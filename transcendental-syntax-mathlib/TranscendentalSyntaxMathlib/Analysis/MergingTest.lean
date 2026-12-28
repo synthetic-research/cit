@@ -18,7 +18,10 @@ from a vertex `v'` to a vertex `v`, and `G` has `k` edges from `v` to `v'` (`Wor
   of the proposition reads it (`Words.mergingUnchanged_iff`), which is the hypothesis of
   `Words.determinant_forced` of `ForcedDeterminant`. So `m = ∞` on `(0, 1)`, or
   `m(x) = -c log(1 - x)` there for some `c ≥ 0`
-  (`Words.determinant_forced_of_mergingUnchanged`).
+  (`Words.determinant_forced_of_mergingUnchanged`). With values in `[0, ∞]`, where every sum
+  converges, to `∞` if need be, `Words.MergingUnchanged` is the hypothesis of the proposition.
+  With real values a divergent sum counts as `0` in it; the test for real values is
+  `Words.PassesTest`, below.
 - The paragraph *Any sign* after the proof: a real function `m` passes the test
   (`Words.PassesTest`) when the sum that defines `⟦F, G⟧_m` converges absolutely and merging does
   not change it. This is the identity with absolute convergence, `Words.MergingKeeps` of
@@ -53,8 +56,10 @@ abbrev testF : WeightedGraph (Fin 2) Unit := WeightedGraph.oneEdge 1 0
 abbrev testG {k : ℕ} (w : Fin k → ℝ) : WeightedGraph (Fin 2) (Fin k) :=
   WeightedGraph.parallel 0 1 w
 
+/-- The edge of `F` goes from `1` to `0`. -/
 theorem testF_src_tgt : testF.src () = 1 ∧ testF.tgt () = 0 := ⟨rfl, rfl⟩
 
+/-- The edges of `G` go from `0` to `1`. -/
 theorem testG_src_tgt {k : ℕ} (w : Fin k → ℝ) (i : Fin k) :
     (testG w).src i = 0 ∧ (testG w).tgt i = 1 := ⟨rfl, rfl⟩
 
@@ -77,7 +82,9 @@ theorem graphMeasurement_merged_testG (m : ℝ → M) {k : ℕ} (hk : 0 < k) (w 
 
 /-- **Merging does not change the measurement** of the test (Paper II (Algebra) at main
 c21fa109, Proposition 7.19, ALG-111): for every `k ≥ 2` and all weights in `(0, 1)` with a sum
-less than `1`, `⟦F, G⟧_m = ⟦F, Ĝ⟧_m`. -/
+less than `1`, `⟦F, G⟧_m = ⟦F, Ĝ⟧_m`. With values in `[0, ∞]`, where every sum converges, this is
+the hypothesis of the proposition. With real values a divergent sum counts as `0` here; the test
+for real values is `PassesTest`. -/
 def MergingUnchanged (m : ℝ → M) : Prop :=
   ∀ k : ℕ, 2 ≤ k → ∀ w : Fin k → ℝ, (∀ i, 0 < w i ∧ w i < 1) → ∑ i, w i < 1 →
     graphMeasurement m testF (testG w) = graphMeasurement m testF (testG w).merged
@@ -128,7 +135,9 @@ variable {E : Type*} [NormedAddCommGroup E]
 /-- **Passes the test** with values in a normed group, with the norm, as Paper II (Algebra) at
 main c21fa109, Remark 7.31 (ALG-187), reads it in a real Banach space: for every `k ≥ 2` and all
 weights in `(0, 1)` with a sum less than `1`, the sum that defines `⟦F, G⟧_m` converges
-absolutely, in norm, and merging does not change it. -/
+absolutely, in norm, and merging does not change it. No completeness is assumed: in a group that
+is not complete, a family that is summable in norm may have no sum, and its `tsum` is then `0`, as
+in `MergingKeepsIn`, with which the test agrees in every normed group. -/
 def PassesTestIn (m : ℝ → E) : Prop :=
   ∀ k : ℕ, 2 ≤ k → ∀ w : Fin k → ℝ, (∀ i, 0 < w i ∧ w i < 1) → ∑ i, w i < 1 →
     Summable (fun ξ : Circuit testF (testG w) => ‖m (circuitWeight ξ)‖) ∧

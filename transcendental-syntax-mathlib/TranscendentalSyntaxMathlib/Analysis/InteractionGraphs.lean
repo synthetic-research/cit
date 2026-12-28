@@ -9,7 +9,8 @@ Seiller's *Interaction graphs: multiplicatives*, with real weights:
 - a graph (`Words.WeightedGraph`) has edges, each with a source and a target among its vertices,
   and a weight; loops and parallel edges are allowed. Its merged graph
   (`Words.WeightedGraph.merged`) has one edge from `v` to `v'` when it has some, with the sum of
-  their weights (item (1));
+  their weights (item (1)). The sum is a `tsum`: for countably many edges whose weights have a
+  divergent sum, it is `0` here, where the paper has `∞`. The test has finitely many edges;
 - two edges of the union of `F` and `G` follow each other in an alternating path
   (`Words.Follows`) when they come from different graphs and the first ends where the second
   starts. The alternating 1-circuits `Circ(F, G)` (`Words.Circuit`) are the cycles of edges up to
@@ -40,13 +41,17 @@ The proof: a word `i₁ ⋯ iₙ` gives the list of edges `i₁, F, i₂, F, …
 the word is (`Words.isPrimitive_interleave_iff`), two such lists are rotations of each other
 exactly when the words are (`Words.isRotated_interleave_iff`), and every alternating list that
 starts with an edge of `G` is such a list (`Words.eq_interleave_of_isChain`). The core's
-`QuantitativeCycle.word` interleaves in the same way, by indices over `Option ι`, without
-rotations or primitivity.
+`QuantitativeCycle.word` interleaves in the same way, by indices over `Option ι`, and it has
+rotations, though no primitivity: `QuantitativeCycle.word_rotation` and
+`QuantitativeCycle.word_iso_iff`, through `QuantitativeCycle.isomorphic_iff_rotation`, relate the
+rotations of words `Fin n → ι` to the isomorphisms of their cycles of interactions, by maps on
+positions. This module works on lists instead, with `List.rotate` and Mathlib's `Cycle`, so it
+repeats none of them.
 
-Uses `Words.IsPrimitive`, `Words.isPrimitive_iff_rotate`, `Words.isPrimitive_singleton`,
-`Words.isPrimitive_replicate_iff`, `Words.IsPrimitiveCycle`, `Words.isPrimitiveCycle_coe`,
-`Words.exists_coe`, `Words.PrimitiveCycle`, `Words.weight` and `Words.weight_coe` of
-`PrimitiveWords`. No declaration of the core is used.
+Uses `Words.IsPrimitive`, `Words.IsPrimitive.ne_nil`, `Words.isPrimitive_iff_rotate`,
+`Words.isPrimitive_singleton`, `Words.isPrimitive_replicate_iff`, `Words.IsPrimitiveCycle`,
+`Words.isPrimitiveCycle_coe`, `Words.exists_coe`, `Words.PrimitiveCycle`, `Words.weight` and
+`Words.weight_coe` of `PrimitiveWords`. No declaration of the core is used.
 -/
 
 namespace Contraction
@@ -76,7 +81,8 @@ abbrev MergedEdge (G : WeightedGraph V E) : Type _ :=
 
 /-- The merged graph `Ĝ` of Definition 7.10(1): one edge from `v` to `v'` when `G` has an edge
 from `v` to `v'`, with the sum of the weights of the edges of `G` from `v` to `v'`, a `tsum`; for
-finitely many edges, as in the test, it is the finite sum. -/
+finitely many edges, as in the test, it is the finite sum. For countably many edges whose weights
+have a divergent sum, the `tsum` is `0`, where the paper has `∞`. -/
 noncomputable def merged (G : WeightedGraph V E) : WeightedGraph V G.MergedEdge where
   src p := p.1.1
   tgt p := p.1.2
@@ -142,15 +148,19 @@ theorem follows_eq_alternate {v v' : V} {F : WeightedGraph V Unit} {G : Weighted
 of `G` followed by the edge of `F`. -/
 def interleave (u : List ι) : List (Unit ⊕ ι) := u.flatMap fun i => [.inr i, .inl ()]
 
+/-- The empty word gives the empty list. -/
 @[simp] theorem interleave_nil : interleave ([] : List ι) = [] := rfl
 
+/-- A letter `i` puts the edge `i` of `G` and the edge of `F` in front of the list. -/
 @[simp] theorem interleave_cons (i : ι) (u : List ι) :
     interleave (i :: u) = .inr i :: .inl () :: interleave u := rfl
 
+/-- The list of a concatenation of words is the concatenation of their lists. -/
 theorem interleave_append (u u' : List ι) :
     interleave (u ++ u') = interleave u ++ interleave u' := by
   simp [interleave, List.flatMap_append]
 
+/-- The list of a word is twice as long as the word. -/
 @[simp] theorem length_interleave (u : List ι) : (interleave u).length = 2 * u.length := by
   induction u with
   | nil => rfl
@@ -158,6 +168,7 @@ theorem interleave_append (u u' : List ι) :
     rw [interleave_cons, List.length_cons, List.length_cons, ih, List.length_cons]
     ring
 
+/-- Different words have different lists. -/
 theorem interleave_injective : Function.Injective (interleave (ι := ι)) := by
   intro u u' h
   induction u generalizing u' with
@@ -174,6 +185,7 @@ theorem interleave_injective : Function.Injective (interleave (ι := ι)) := by
       obtain ⟨-, h3⟩ := List.cons.inj h2
       rw [Sum.inr.inj h1, ih h3]
 
+/-- The rotation by `2` of the list of a word is the list of the word rotated by `1`. -/
 theorem rotate_two_interleave (u : List ι) :
     (interleave u).rotate 2 = interleave (u.rotate 1) := by
   cases u with
@@ -203,6 +215,7 @@ theorem rotate_interleave_odd {u : List ι} (hu : u ≠ []) (s : ℕ) :
   rw [← List.rotate_rotate, rotate_interleave_two_mul, hju]
   exact List.rotate_append_length_eq [Sum.inr j] (Sum.inl () :: interleave u')
 
+/-- The rotation by an odd number of the list of a nonempty word is the list of no word. -/
 theorem rotate_interleave_odd_ne {u : List ι} (hu : u ≠ []) (s : ℕ) (u' : List ι) :
     (interleave u).rotate (2 * s + 1) ≠ interleave u' := by
   obtain ⟨t, ht⟩ := rotate_interleave_odd hu s
@@ -246,6 +259,7 @@ theorem isRotated_interleave_iff {u u' : List ι} :
   · rintro ⟨s, rfl⟩
     exact ⟨2 * s, rotate_interleave_two_mul u s⟩
 
+/-- The list of a word, followed by an edge of `G`, alternates. -/
 theorem isChain_interleave_append (u : List ι) (j : ι) :
     List.IsChain Alternate (interleave u ++ [.inr j]) := by
   induction u with
@@ -282,9 +296,11 @@ theorem eq_interleave_of_isChain : ∀ (i j : ι) (t : List (Unit ⊕ ι)),
 def interleaveCycle : Cycle ι → Cycle (Unit ⊕ ι) :=
   Quotient.map' interleave fun _ _ h => isRotated_interleave_iff.mpr h
 
+/-- On the cycle of a word, `interleaveCycle` is the cycle of the list of the word. -/
 @[simp] theorem interleaveCycle_coe (u : List ι) :
     interleaveCycle (u : Cycle ι) = (interleave u : Cycle (Unit ⊕ ι)) := rfl
 
+/-- The cycle of a word alternates, its last edge and its first included. -/
 theorem chain_interleaveCycle (c : Cycle ι) : (interleaveCycle c).Chain Alternate := by
   obtain ⟨u, rfl⟩ := exists_coe c
   rw [interleaveCycle_coe]
@@ -294,6 +310,7 @@ theorem chain_interleaveCycle (c : Cycle ι) : (interleaveCycle c).Chain Alterna
     rw [interleave_cons, Cycle.chain_coe_cons]
     exact isChain_interleave_append (i :: u) i
 
+/-- Words that are not rotations of each other have different cycles. -/
 theorem interleaveCycle_injective : Function.Injective (interleaveCycle (ι := ι)) := by
   intro c d h
   obtain ⟨u, rfl⟩ := exists_coe c
@@ -301,6 +318,7 @@ theorem interleaveCycle_injective : Function.Injective (interleaveCycle (ι := �
   rw [interleaveCycle_coe, interleaveCycle_coe, Cycle.coe_eq_coe] at h
   exact Cycle.coe_eq_coe.mpr (isRotated_interleave_iff.mp h)
 
+/-- The cycle of a word up to rotation is primitive exactly when the word is. -/
 theorem isPrimitiveCycle_interleaveCycle_iff {c : Cycle ι} :
     IsPrimitiveCycle (interleaveCycle c) ↔ IsPrimitiveCycle c := by
   obtain ⟨u, rfl⟩ := exists_coe c
@@ -329,12 +347,15 @@ theorem exists_interleaveCycle_eq {c : Cycle (Unit ⊕ ι)} (hc : c.Chain Altern
       congrArg (fun l : List (Unit ⊕ ι) => (l : Cycle (Unit ⊕ ι)))
         (eq_interleave_of_isChain i i t hc).symm⟩
 
+/-- With the weight `1` on the edge of `F`, the product of the weights along the list of a word
+is that along the word. -/
 theorem prod_map_interleave (f : ι → ℝ) (u : List ι) :
     ((interleave u).map (Sum.elim (fun _ : Unit => (1 : ℝ)) f)).prod = (u.map f).prod := by
   induction u with
   | nil => rfl
   | cons i u ih => simp [ih]
 
+/-- With the weight `1` on the edge of `F`, the cycle of a word has the weight of the word. -/
 theorem weight_interleaveCycle (f : ι → ℝ) (c : Cycle ι) :
     weight (Sum.elim (fun _ : Unit => (1 : ℝ)) f) (interleaveCycle c) = weight f c := by
   obtain ⟨u, rfl⟩ := exists_coe c
@@ -346,10 +367,10 @@ section Test
 
 variable {v v' : V} {F : WeightedGraph V Unit} {G : WeightedGraph V ι}
 
-/-- **The circuits of the test** (Paper II at main c21fa109, the paragraph before Proposition
-7.19, ALG-111): if `F` has one edge, from `v'` to `v`, and the edges `ι` of `G` all go from `v` to
-`v'`, the alternating 1-circuits of `F` and `G` are the primitive words over `ι` up to rotation,
-an edge of `G` and the edge of `F` in turn. -/
+/-- **The circuits of the test** (Paper II (Algebra) at main c21fa109, the paragraph before
+Proposition 7.19, ALG-111): if `F` has one edge, from `v'` to `v`, and the edges `ι` of `G` all go
+from `v` to `v'`, the alternating 1-circuits of `F` and `G` are the primitive words over `ι` up to
+rotation, an edge of `G` and the edge of `F` in turn. -/
 noncomputable def circuitEquiv (hF : F.src () = v' ∧ F.tgt () = v)
     (hG : ∀ i, G.src i = v ∧ G.tgt i = v') : PrimitiveCycle ι ≃ Circuit F G :=
   Equiv.ofBijective
@@ -410,12 +431,14 @@ theorem tsum_primitiveCycle_subsingleton {α M : Type*} [Subsingleton α] [AddCo
   subst hla
   rfl
 
+/-- The merged edge of `G` goes from `v` to `v'`. -/
 theorem merged_parallel_src_tgt (w : ι → ℝ) (p : (WeightedGraph.parallel v v' w).MergedEdge) :
     (WeightedGraph.parallel v v' w).merged.src p = v ∧
       (WeightedGraph.parallel v v' w).merged.tgt p = v' := by
   obtain ⟨⟨a, b⟩, e, h1, h2⟩ := p
   exact ⟨h1.symm, h2.symm⟩
 
+/-- The merged `G` has at most one edge. -/
 theorem subsingleton_mergedEdge_parallel (w : ι → ℝ) :
     Subsingleton (WeightedGraph.parallel v v' w).MergedEdge :=
   ⟨fun ⟨⟨_, _⟩, _, h1, h2⟩ ⟨⟨_, _⟩, _, h1', h2'⟩ =>
@@ -429,9 +452,9 @@ theorem merged_parallel_weight (w : ι → ℝ) (p : (WeightedGraph.parallel v v
       (WeightedGraph.parallel v v' w).tgt e' = b := fun _ => ⟨h1, h2⟩
   exact (Equiv.subtypeUnivEquiv hall).tsum_eq w
 
-/-- **Merging the test graph** (Paper II at main c21fa109, the paragraph before Proposition 7.19,
-ALG-111): the merged `G` has one edge, of weight `∑ w`, and `F` and it have one circuit, so
-`⟦F, Ĝ⟧_m = m(∑ w)`. -/
+/-- **Merging the test graph** (Paper II (Algebra) at main c21fa109, the paragraph before
+Proposition 7.19, ALG-111): the merged `G` has one edge, of weight `∑ w`, and `F` and it have one
+circuit, so `⟦F, Ĝ⟧_m = m(∑ w)`. -/
 theorem graphMeasurement_merged_parallel {M : Type*} [AddCommMonoid M] [TopologicalSpace M]
     (m : ℝ → M) (hF : F.src () = v' ∧ F.tgt () = v) (h1 : F.weight () = 1) [Nonempty ι]
     (w : ι → ℝ) :

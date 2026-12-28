@@ -164,6 +164,7 @@ noncomputable def derivationOfAdditive (A : ℝ → ℝ) (hadd : ∀ x y, A (x +
     simp only [AddMonoidHom.coe_toRatLinearMap, AddMonoidHom.mk'_apply, smul_eq_mul]
     exact hmul x y
 
+/-- The Mathlib derivation of an additive map with the product rule has the values of the map. -/
 @[simp] theorem coe_derivationOfAdditive (A : ℝ → ℝ) (hadd : ∀ x y, A (x + y) = A x + A y)
     (hmul : ∀ x y, A (x * y) = x * A y + y * A x) : ⇑(derivationOfAdditive A hadd hmul) = A :=
   rfl

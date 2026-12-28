@@ -8401,57 +8401,57 @@
     {
      "name": "Contraction.Words.determinant_forced_of_mergingUnchanged",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 101
+     "line": 108
     },
     {
      "name": "Contraction.Words.testF",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 49
+     "line": 52
     },
     {
      "name": "Contraction.Words.testG",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 53
+     "line": 56
     },
     {
      "name": "Contraction.Words.WeightedGraph",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 60
+     "line": 65
     },
     {
      "name": "Contraction.Words.MergingUnchanged",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 81
+     "line": 88
     },
     {
      "name": "Contraction.Words.WeightedGraph.merged",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 80
+     "line": 86
     },
     {
      "name": "Contraction.Words.graphMeasurement",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 120
+     "line": 126
     },
     {
      "name": "Contraction.Words.Circuit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 109
+     "line": 115
     },
     {
      "name": "Contraction.Words.circuitEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 353
+     "line": 374
     },
     {
      "name": "Contraction.Words.circuitWeight_circuitEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 371
+     "line": 392
     },
     {
      "name": "Contraction.Words.graphMeasurement_merged_parallel",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 435
+     "line": 458
     },
     {
      "name": "Contraction.Words.PrimitiveCycle",
@@ -8466,7 +8466,7 @@
     {
      "name": "Contraction.Words.mergingUnchanged_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 87
+     "line": 94
     },
     {
      "name": "Contraction.Words.determinant_forced",
@@ -8614,12 +8614,12 @@
     {
      "name": "Contraction.Words.PassesTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 110
+     "line": 117
     },
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 117
+     "line": 124
     }
    ],
    "proofs": [
@@ -8734,7 +8734,7 @@
     {
      "name": "Contraction.Words.PassesTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 110
+     "line": 117
     },
     {
      "name": "Contraction.Words.MergingKeeps",
@@ -8744,7 +8744,7 @@
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 117
+     "line": 124
     },
     {
      "name": "Contraction.Words.derivationOfAdditive",
@@ -8754,12 +8754,12 @@
     {
      "name": "Contraction.Words.coe_derivationOfAdditive",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
-     "line": 167
+     "line": 168
     },
     {
      "name": "Contraction.Words.additive_ratCast_eq_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
-     "line": 173
+     "line": 174
     }
    ],
    "proofs": [],
@@ -8840,7 +8840,7 @@
     {
      "name": "Contraction.Words.PassesTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 110
+     "line": 117
     },
     {
      "name": "Contraction.Words.MergingKeeps",
@@ -8850,7 +8850,7 @@
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 117
+     "line": 124
     }
    ],
    "proofs": [
@@ -8920,7 +8920,7 @@
     {
      "name": "Contraction.Words.PassesTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 110
+     "line": 117
     },
     {
      "name": "Contraction.Words.MergingKeeps",
@@ -8930,7 +8930,7 @@
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 117
+     "line": 124
     }
    ],
    "proofs": [],
@@ -8983,12 +8983,12 @@
     {
      "name": "Contraction.Words.PassesTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 110
+     "line": 117
     },
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 117
+     "line": 124
     }
    ],
    "proofs": [
@@ -9040,12 +9040,12 @@
     {
      "name": "Contraction.Words.PassesTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 110
+     "line": 117
     },
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 117
+     "line": 124
     }
    ],
    "proofs": [
@@ -9112,12 +9112,12 @@
     {
      "name": "Contraction.Words.PassesTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 110
+     "line": 117
     },
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 117
+     "line": 124
     }
    ],
    "proofs": [
@@ -9211,7 +9211,7 @@
     {
      "name": "Contraction.Words.PassesTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 110
+     "line": 117
     },
     {
      "name": "Contraction.Words.MergingKeeps",
@@ -9221,7 +9221,7 @@
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 117
+     "line": 124
     }
    ],
    "proofs": [],
@@ -9279,12 +9279,12 @@
     {
      "name": "Contraction.Words.PassesTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 110
+     "line": 117
     },
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 117
+     "line": 124
     }
    ],
    "proofs": [
@@ -9485,17 +9485,17 @@
     {
      "name": "Contraction.Words.PassesTestIn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 132
+     "line": 141
     },
     {
      "name": "Contraction.Words.passesTestIn_iff_mergingKeepsIn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 138
+     "line": 147
     },
     {
      "name": "Contraction.Words.PassesTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 110
+     "line": 117
     },
     {
      "name": "Contraction.Words.MergingKeeps",
@@ -9505,7 +9505,7 @@
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 117
+     "line": 124
     }
    ],
    "proofs": [],
@@ -10518,12 +10518,12 @@
     {
      "name": "Contraction.Words.PassesTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 110
+     "line": 117
     },
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
-     "line": 117
+     "line": 124
     }
    ],
    "proofs": [
