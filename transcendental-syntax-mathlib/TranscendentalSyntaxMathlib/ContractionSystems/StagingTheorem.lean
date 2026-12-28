@@ -6,48 +6,48 @@ import TranscendentalSyntaxMathlib.ContractionSystems.Multiplicities
 
 Paper I (Structure) at main 63647c06, Section 4.4: the general form of Theorem 4.24 (*The staging
 theorem*, `thm:staging`, STR-066), its map `Θ` and part (i), with the paper's proof, for every
-contraction system that satisfies (C1)–(C4), sets of symbols `A` and `B`, sets of types `ρ₁`, `ρ₂`
+contraction system that satisfies (C1)–(C4), sets of symbols `A` and `B`, sets of types `R₁`, `R₂`
 and `L`, and every groupoid `X` over `R_k^L`.
 
-* `stagedRequired`: the requirement `q'' := (ρ₁ ∩ 𝕋_A) ∪ (ρ₂ ∩ 𝕋_B)`. `CoveringOn`: `L` is
-  covering on a set of symbols `H` relative to `ρ`, the definition before the theorem.
+* `stagedRequired`: the requirement `Q'' := (R₁ ∩ 𝕋_A) ∪ (R₂ ∩ 𝕋_B)`. `CoveringOn`: `L` is
+  covering on a set of symbols `H` relative to `R`, the definition before the theorem.
   `StagingConditionA`: condition (a).
-* `symbolSelection_mul_marks_of_compl`: `σ := (A, ρ₁) · (B, ρ₂)` gives a pair on the symbol `f`
-  the marks `[f ∈ A] + [no end in ρ₁ ∩ 𝕋_A] [f ∈ B]`; `support_symbolSelection_mul`:
-  `|σ| = (A ∪ B, q'')`.
+* `symbolSelection_mul_marks_of_compl`: `σ := (A, R₁) · (B, R₂)` gives a pair on the symbol `f`
+  the marks `[f ∈ A] + [no end in R₁ ∩ 𝕋_A] [f ∈ B]`; `support_symbolSelection_mul`:
+  `|σ| = (A ∪ B, Q'')`.
 * `simpleOn_symbolSelection_mul_iff`: `σ` is simple on `L` exactly when (b) holds;
-  `agreeOn_stagedRequired_iff`: `(A ∪ B, q'')` and `(A ∪ B, ρ₂)` agree on `L` exactly when (a)
+  `agreeOn_stagedRequired_iff`: `(A ∪ B, Q'')` and `(A ∪ B, R₂)` agree on `L` exactly when (a)
   holds.
-* `stagingTheta`: **`Θ = U_σ ∘ Expand`**, read into `Int_{(A ∪ B, q'')}(X)` through
-  `|σ| = (A ∪ B, q'')`, a map over `R_k` that keeps weights and degrees (`stagingTheta_keeps`), and
+* `stagingTheta`: **`Θ = U_σ ∘ Expand`**, read into `Int_{(A ∪ B, Q'')}(X)` through
+  `|σ| = (A ∪ B, Q'')`, a map over `R_k` that keeps weights and degrees (`stagingTheta_keeps`), and
   an equivalence when `σ` gives every link of every object of `Int_{|σ|}(X)` at most one mark
   (`stagingTheta_isEquivalence`).
-* `stagingMap`: `Θ` read into `Int_{(A ∪ B, ρ₂)}(X)` under (a), through Proposition 4.20(1), with
+* `stagingMap`: `Θ` read into `Int_{(A ∪ B, R₂)}(X)` under (a), through Proposition 4.20(1), with
   `stagingMap_keeps`.
 * `staging_of_conditionA_of_coveringOn`: **Theorem 4.24(i)**: under (a) and (b),
-  `Int_{(A ∪ B, q'')}(X) = Int_{(A ∪ B, ρ₂)}(X)`, every mark of an expansion is `1`
-  (`expand_c_eq_one`), and `Θ` is an equivalence onto `Int_{(A ∪ B, ρ₂)}(X)`
+  `Int_{(A ∪ B, Q'')}(X) = Int_{(A ∪ B, R₂)}(X)`, every mark of an expansion is `1`
+  (`expand_c_eq_one`), and `Θ` is an equivalence onto `Int_{(A ∪ B, R₂)}(X)`
   (`stagingMap_isEquivalence`).
 
 Readings of the paper's text, besides those of `ComparingSelections.lean` in this folder:
-* The selection `(A, ρ)` of a set of symbols `A` and a set of types `ρ` is
-  `symbolSelection ρ A` of `Multiplicities.lean`, with the marks `[f ∈ A]` on the pairs of
-  complementary types on the symbol `f` and the requirement `ρ ∩ 𝕋_A`; Lean's `σ · σ'` is `σ * σ'`.
-* `Θ` is `U_σ ∘ Expand` followed by the identification `|σ| = (A ∪ B, q'')`, an equation of
-  selections, read through `intRelabel`. "`Θ` is an equivalence onto `Int_{(A ∪ B, ρ₂)}(X)`" is
-  read as: `Θ` followed by the map `intAgree` of Proposition 4.20(1) from `Int_{(A ∪ B, q'')}(X)`
-  to `Int_{(A ∪ B, ρ₂)}(X)` is an equivalence over `R_k`.
+* The selection `(A, R)` of a set of symbols `A` and a set of types `R` is
+  `symbolSelection R A` of `Multiplicities.lean`, with the marks `[f ∈ A]` on the pairs of
+  complementary types on the symbol `f` and the requirement `R ∩ 𝕋_A`; Lean's `σ · σ'` is `σ * σ'`.
+* `Θ` is `U_σ ∘ Expand` followed by the identification `|σ| = (A ∪ B, Q'')`, an equation of
+  selections, read through `intRelabel`. "`Θ` is an equivalence onto `Int_{(A ∪ B, R₂)}(X)`" is
+  read as: `Θ` followed by the map `intAgree` of Proposition 4.20(1) from `Int_{(A ∪ B, Q'')}(X)`
+  to `Int_{(A ∪ B, R₂)}(X)` is an equivalence over `R_k`.
 * "Every mark of an expansion is `1`" is read for the expansions `Expand(Γ)` of the objects `Γ` of
-  `Int_{(B, ρ₂)}(Int_{(A, ρ₁)}(X))`, at the links of `Expand(Γ)`.
+  `Int_{(B, R₂)}(Int_{(A, R₁)}(X))`, at the links of `Expand(Γ)`.
 
 By hand remain (ii), which rests on Proposition 4.20(4), and the programme form of the theorem
 beyond programmes whose clauses carry no groups, which reads programmes as contraction systems
 through Lemma "The stellar reading" and Corollary "Sums".
 
-The proof is the paper's: `σ` requires `q''` and has the support `(A ∪ B, q'')`, so `Θ` is a map
+The proof is the paper's: `σ` requires `Q''` and has the support `(A ∪ B, Q'')`, so `Θ` is a map
 over `R_k` that keeps weights and degrees, by Theorem 4.18 and Proposition 4.20(2); by (a),
-`(A ∪ B, q'')` and `(A ∪ B, ρ₂)` agree on `L`, and by (b), `σ` is simple on `L`, so that by
-Proposition 4.20(1) and (3), `Int_{(A ∪ B, q'')}(X) = Int_{(A ∪ B, ρ₂)}(X)` and `U_σ` is an
+`(A ∪ B, Q'')` and `(A ∪ B, R₂)` agree on `L`, and by (b), `σ` is simple on `L`, so that by
+Proposition 4.20(1) and (3), `Int_{(A ∪ B, Q'')}(X) = Int_{(A ∪ B, R₂)}(X)` and `U_σ` is an
 isomorphism, and `Θ` is an equivalence by Theorem 4.18.
 
 The package declarations used are `Selection` with its fields `marks` and `required`, the product
@@ -86,86 +86,86 @@ variable {Sym : Type w} {Ty : Type w'} {Conf : Type u → Type v}
 
 /-! ## The two stages as one selection -/
 
-/-- The requirement `q'' := (ρ₁ ∩ 𝕋_A) ∪ (ρ₂ ∩ 𝕋_B)` of the stages `(A, ρ₁)` and then `(B, ρ₂)`
+/-- The requirement `Q'' := (R₁ ∩ 𝕋_A) ∪ (R₂ ∩ 𝕋_B)` of the stages `(A, R₁)` and then `(B, R₂)`
 (Paper I, Theorem 4.24). -/
-def stagedRequired (ρ₁ ρ₂ : Set Ty) (A B : Set Sym) : Set Ty :=
-  (ρ₁ ∩ K.typesOn A) ∪ (ρ₂ ∩ K.typesOn B)
+def stagedRequired (R₁ R₂ : Set Ty) (A B : Set Sym) : Set Ty :=
+  (R₁ ∩ K.typesOn A) ∪ (R₂ ∩ K.typesOn B)
 
-/-- `L` is **covering** on a set of symbols `H` relative to `ρ` (Paper I, before Theorem 4.24):
+/-- `L` is **covering** on a set of symbols `H` relative to `R` (Paper I, before Theorem 4.24):
 every two complementary types in `L` whose symbol lies in `H`, possibly one type complementary to
-itself, include one in `ρ`. -/
-def CoveringOn (L : Set Ty) (H : Set Sym) (ρ : Set Ty) : Prop :=
-  ∀ a ∈ L, ∀ b ∈ L, K.Compl a b → a ∈ K.typesOn H → a ∈ ρ ∨ b ∈ ρ
+itself, include one in `R`. -/
+def CoveringOn (L : Set Ty) (H : Set Sym) (R : Set Ty) : Prop :=
+  ∀ a ∈ L, ∀ b ∈ L, K.Compl a b → a ∈ K.typesOn H → a ∈ R ∨ b ∈ R
 
-/-- **Condition (a)** of Theorem 4.24(i): `ρ₁ ∩ 𝕋_A ∩ L ⊆ ρ₂` and `ρ₂ ∩ 𝕋_{A \ B} ∩ L ⊆ ρ₁`; on
+/-- **Condition (a)** of Theorem 4.24(i): `R₁ ∩ 𝕋_A ∩ L ⊆ R₂` and `R₂ ∩ 𝕋_{A \ B} ∩ L ⊆ R₁`; on
 `A \ B` the first stage requires the same types of `L` as the direct execution, and on `A ∩ B`
 only types that the direct execution requires. -/
-def StagingConditionA (L ρ₁ ρ₂ : Set Ty) (A B : Set Sym) : Prop :=
-  ρ₁ ∩ K.typesOn A ∩ L ⊆ ρ₂ ∧ ρ₂ ∩ K.typesOn (A \ B) ∩ L ⊆ ρ₁
+def StagingConditionA (L R₁ R₂ : Set Ty) (A B : Set Sym) : Prop :=
+  R₁ ∩ K.typesOn A ∩ L ⊆ R₂ ∧ R₂ ∩ K.typesOn (A \ B) ∩ L ⊆ R₁
 
 /-- `𝕋_A ⊆ 𝕋_{A'}` when `A ⊆ A'`. -/
 theorem typesOn_mono {A A' : Set Sym} (h : A ⊆ A') : K.typesOn A ⊆ K.typesOn A' :=
   fun _ ⟨f, hf, e⟩ => ⟨f, h hf, e⟩
 
 /-- A type has at most one symbol: a type on `A \ B` is not on `B`. -/
-theorem not_mem_typesOn_of_mem_typesOn_diff {A B : Set Sym} {a : Ty}
+theorem notMem_typesOn_of_mem_typesOn_diff {A B : Set Sym} {a : Ty}
     (ha : a ∈ K.typesOn (A \ B)) : a ∉ K.typesOn B := fun ⟨g, hg, eg⟩ => by
   obtain ⟨f, hf, ef⟩ := ha
   rw [ef] at eg
   exact hf.2 (Option.some_injective _ eg ▸ hg)
 
-/-- The marks of `(A, ρ₁) · (B, ρ₂)` on two complementary types with the symbol `f`:
-`[f ∈ A] + [no end in ρ₁ ∩ 𝕋_A] [f ∈ B]` (Paper I, Definition 4.7 and the proof of
+/-- The marks of `(A, R₁) · (B, R₂)` on two complementary types with the symbol `f`:
+`[f ∈ A] + [no end in R₁ ∩ 𝕋_A] [f ∈ B]` (Paper I, Definition 4.7 and the proof of
 Theorem 4.24). -/
-theorem symbolSelection_mul_marks_of_compl (ρ₁ ρ₂ : Set Ty) (A B : Set Sym) {a b : Ty} {f : Sym}
+theorem symbolSelection_mul_marks_of_compl (R₁ R₂ : Set Ty) (A B : Set Sym) {a b : Ty} {f : Sym}
     (hab : K.Compl a b) (hf : K.sym a = some f) [Decidable (f ∈ A)] [Decidable (f ∈ B)]
-    [Decidable (IsFree (ρ₁ ∩ K.typesOn A) s(a, b))] :
-    (K.symbolSelection ρ₁ A * K.symbolSelection ρ₂ B).marks s(a, b) =
+    [Decidable (IsFree (R₁ ∩ K.typesOn A) s(a, b))] :
+    (K.symbolSelection R₁ A * K.symbolSelection R₂ B).marks s(a, b) =
       (if f ∈ A then 1 else 0) +
-        if IsFree (ρ₁ ∩ K.typesOn A) s(a, b) then (if f ∈ B then 1 else 0) else 0 := by
+        if IsFree (R₁ ∩ K.typesOn A) s(a, b) then (if f ∈ B then 1 else 0) else 0 := by
   classical
-  show (K.symbolSelection ρ₁ A).marks s(a, b) +
-      Selection.freeMarks (K.symbolSelection ρ₁ A).required (K.symbolSelection ρ₂ B).marks
+  show (K.symbolSelection R₁ A).marks s(a, b) +
+      Selection.freeMarks (K.symbolSelection R₁ A).required (K.symbolSelection R₂ B).marks
         s(a, b) = _
   simp only [symbolSelection, Selection.freeMarks, pairSym_mk_of_compl K hab, hf, Option.elim]
   congr 1 <;> split_ifs <;> rfl
 
 /-- **The support of the two stages** (Paper I, proof of Theorem 4.24):
-`|(A, ρ₁) · (B, ρ₂)| = (A ∪ B, q'')`. The composite gives a pair on `f` the marks
-`[f ∈ A] + [no end in ρ₁ ∩ 𝕋_A] [f ∈ B]`: one if `f ∈ A ∪ B`, but two if `f ∈ A ∩ B` and the
-pair has no end in `ρ₁`, and none otherwise; it requires `q''`. -/
-theorem support_symbolSelection_mul (ρ₁ ρ₂ : Set Ty) (A B : Set Sym) :
-    (K.symbolSelection ρ₁ A * K.symbolSelection ρ₂ B).support =
-      K.symbolSelection (K.stagedRequired ρ₁ ρ₂ A B) (A ∪ B) := by
+`|(A, R₁) · (B, R₂)| = (A ∪ B, Q'')`. The composite gives a pair on `f` the marks
+`[f ∈ A] + [no end in R₁ ∩ 𝕋_A] [f ∈ B]`: one if `f ∈ A ∪ B`, but two if `f ∈ A ∩ B` and the
+pair has no end in `R₁`, and none otherwise; it requires `Q''`. -/
+theorem support_symbolSelection_mul (R₁ R₂ : Set Ty) (A B : Set Sym) :
+    (K.symbolSelection R₁ A * K.symbolSelection R₂ B).support =
+      K.symbolSelection (K.stagedRequired R₁ R₂ A B) (A ∪ B) := by
   classical
   refine Selection.ext (funext fun e => ?_) ?_
-  · show min ((K.symbolSelection ρ₁ A).marks e +
-        Selection.freeMarks (K.symbolSelection ρ₁ A).required (K.symbolSelection ρ₂ B).marks e)
-          1 = (K.symbolSelection (K.stagedRequired ρ₁ ρ₂ A B) (A ∪ B)).marks e
+  · show min ((K.symbolSelection R₁ A).marks e +
+        Selection.freeMarks (K.symbolSelection R₁ A).required (K.symbolSelection R₂ B).marks e)
+          1 = (K.symbolSelection (K.stagedRequired R₁ R₂ A B) (A ∪ B)).marks e
     simp only [symbolSelection, Selection.freeMarks]
     cases hp : K.pairSym e with
-    | none => by_cases hfr : IsFree (ρ₁ ∩ K.typesOn A) e <;> simp [hfr]
+    | none => by_cases hfr : IsFree (R₁ ∩ K.typesOn A) e <;> simp [hfr]
     | some f =>
       simp only [Option.elim, Set.mem_union]
       by_cases hA : f ∈ A
       · simp [hA]
-      · have hfree : IsFree (ρ₁ ∩ K.typesOn A) e := fun c hc hc' => by
+      · have hfree : IsFree (R₁ ∩ K.typesOn A) e := fun c hc hc' => by
           obtain ⟨g, hg, hcg⟩ := hc'.2
           rw [K.sym_of_mem_of_pairSym hp hc] at hcg
           exact hA (Option.some_injective _ hcg ▸ hg)
         by_cases hB : f ∈ B <;> simp [hA, hB, hfree]
-  · show (K.symbolSelection ρ₁ A).required ∪ (K.symbolSelection ρ₂ B).required =
-      K.stagedRequired ρ₁ ρ₂ A B ∩ K.typesOn (A ∪ B)
+  · show (K.symbolSelection R₁ A).required ∪ (K.symbolSelection R₂ B).required =
+      K.stagedRequired R₁ R₂ A B ∩ K.typesOn (A ∪ B)
     ext a
     simp only [symbolSelection, stagedRequired, typesOn_union, Set.mem_union,
       Set.mem_inter_iff]
     tauto
 
-/-- **Condition (b)** says exactly that `(A, ρ₁) · (B, ρ₂)` is simple on `L`: it gives no two
+/-- **Condition (b)** says exactly that `(A, R₁) · (B, R₂)` is simple on `L`: it gives no two
 complementary types of `L` two marks (Paper I, proof of Theorem 4.24). -/
-theorem simpleOn_symbolSelection_mul_iff {L ρ₁ ρ₂ : Set Ty} {A B : Set Sym} :
-    K.SimpleOn L (K.symbolSelection ρ₁ A * K.symbolSelection ρ₂ B) ↔
-      K.CoveringOn L (A ∩ B) ρ₁ := by
+theorem simpleOn_symbolSelection_mul_iff {L R₁ R₂ : Set Ty} {A B : Set Sym} :
+    K.SimpleOn L (K.symbolSelection R₁ A * K.symbolSelection R₂ B) ↔
+      K.CoveringOn L (A ∩ B) R₁ := by
   classical
   rw [simpleOn_iff]
   constructor
@@ -173,21 +173,21 @@ theorem simpleOn_symbolSelection_mul_iff {L ρ₁ ρ₂ : Set Ty} {A B : Set Sym
     by_contra hn
     rw [not_or] at hn
     obtain ⟨f, ⟨hfA, hfB⟩, hf⟩ := haH
-    have hfree : IsFree (ρ₁ ∩ K.typesOn A) s(a, b) := by
+    have hfree : IsFree (R₁ ∩ K.typesOn A) s(a, b) := by
       intro c hc hc'
       rcases Sym2.mem_iff.1 hc with rfl | rfl
       · exact hn.1 hc'.1
       · exact hn.2 hc'.1
     have := h a ha b hb hab
-    rw [symbolSelection_mul_marks_of_compl K ρ₁ ρ₂ A B hab hf, ite_eq_left hfA, ite_eq_left hfree,
+    rw [symbolSelection_mul_marks_of_compl K R₁ R₂ A B hab hf, ite_eq_left hfA, ite_eq_left hfree,
       ite_eq_left hfB] at this
     omega
   · intro h a ha b hb hab
     obtain ⟨f, hf⟩ := Option.isSome_iff_exists.1 (K.isSome_sym hab)
-    rw [symbolSelection_mul_marks_of_compl K ρ₁ ρ₂ A B hab hf]
+    rw [symbolSelection_mul_marks_of_compl K R₁ R₂ A B hab hf]
     by_cases hfA : f ∈ A
     · by_cases hfB : f ∈ B
-      · have hnf : ¬ IsFree (ρ₁ ∩ K.typesOn A) s(a, b) := by
+      · have hnf : ¬ IsFree (R₁ ∩ K.typesOn A) s(a, b) := by
           intro hfree
           rcases h a ha b hb hab ⟨f, ⟨hfA, hfB⟩, hf⟩ with h' | h'
           · exact hfree a (Sym2.mem_mk_left a b) ⟨h', f, hfA, hf⟩
@@ -198,11 +198,11 @@ theorem simpleOn_symbolSelection_mul_iff {L ρ₁ ρ₂ : Set Ty} {A B : Set Sym
     · rw [ite_eq_right hfA]
       split_ifs <;> omega
 
-/-- **Condition (a)** says exactly that `(A ∪ B, q'')` and `(A ∪ B, ρ₂)` agree on `L`: they give
+/-- **Condition (a)** says exactly that `(A ∪ B, Q'')` and `(A ∪ B, R₂)` agree on `L`: they give
 the same marks, and require the same types of `L` (Paper I, proof of Theorem 4.24). -/
-theorem agreeOn_stagedRequired_iff {L ρ₁ ρ₂ : Set Ty} {A B : Set Sym} :
-    K.AgreeOn L (K.symbolSelection (K.stagedRequired ρ₁ ρ₂ A B) (A ∪ B))
-        (K.symbolSelection ρ₂ (A ∪ B)) ↔ K.StagingConditionA L ρ₁ ρ₂ A B := by
+theorem agreeOn_stagedRequired_iff {L R₁ R₂ : Set Ty} {A B : Set Sym} :
+    K.AgreeOn L (K.symbolSelection (K.stagedRequired R₁ R₂ A B) (A ∪ B))
+        (K.symbolSelection R₂ (A ∪ B)) ↔ K.StagingConditionA L R₁ R₂ A B := by
   classical
   have hA : K.typesOn A ⊆ K.typesOn (A ∪ B) := K.typesOn_mono Set.subset_union_left
   have hAB : K.typesOn (A \ B) ⊆ K.typesOn A := K.typesOn_mono Set.sdiff_subset
@@ -212,7 +212,7 @@ theorem agreeOn_stagedRequired_iff {L ρ₁ ρ₂ : Set Ty} {A B : Set Sym} :
     · exact ((h.1 a haL).1 ⟨Or.inl ⟨ha1, haA⟩, hA haA⟩).1
     · rcases ((h.1 a haL).2 ⟨ha2, hA (hAB haAB)⟩).1 with h' | h'
       · exact h'.1
-      · exact absurd h'.2 (K.not_mem_typesOn_of_mem_typesOn_diff haAB)
+      · exact absurd h'.2 (K.notMem_typesOn_of_mem_typesOn_diff haAB)
   · rintro ⟨ha, hb⟩
     refine ⟨fun a haL => ⟨fun ⟨h', hu⟩ => ⟨?_, hu⟩, fun ⟨h', hu⟩ => ⟨?_, hu⟩⟩,
       fun _ _ _ _ _ => rfl⟩
@@ -237,91 +237,91 @@ section Theta
 variable (h1 : K.TypesKept) (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged)
 
 /-- **`Θ`** (Paper I, Theorem 4.24, the general form): forgetting the marks of expansion,
-`Θ = U_σ ∘ Expand : Int_{(B, ρ₂)}(Int_{(A, ρ₁)}(X)) → Int_{(A ∪ B, q'')}(X)`, for
-`σ = (A, ρ₁) · (B, ρ₂)`, read through `|σ| = (A ∪ B, q'')`. -/
-noncomputable def stagingTheta (ρ₁ ρ₂ : Set Ty) (A B : Set Sym)
+`Θ = U_σ ∘ Expand : Int_{(B, R₂)}(Int_{(A, R₁)}(X)) → Int_{(A ∪ B, Q'')}(X)`, for
+`σ = (A, R₁) · (B, R₂)`, read through `|σ| = (A ∪ B, Q'')`. -/
+noncomputable def stagingTheta (R₁ R₂ : Set Ty) (A B : Set Sym)
     (X : GroupoidOver.{u, v, w, w', x, x'} K) :
-    MapOver (int h2 (K.symbolSelection ρ₂ B) (int h2 (K.symbolSelection ρ₁ A) X))
-      (int h2 (K.symbolSelection (K.stagedRequired ρ₁ ρ₂ A B) (A ∪ B)) X) :=
+    MapOver (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X))
+      (int h2 (K.symbolSelection (K.stagedRequired R₁ R₂ A B) (A ∪ B)) X) :=
   ((expand h1 h2 h3 h4).comp (forgetMarks h2)).comp
-    (intRelabel h2 (K.support_symbolSelection_mul ρ₁ ρ₂ A B))
+    (intRelabel h2 (K.support_symbolSelection_mul R₁ R₂ A B))
 
 /-- **Theorem 4.24**, the general form: `Θ` is a map over `R_k` that keeps weights and
 degrees. -/
-theorem stagingTheta_keeps (ρ₁ ρ₂ : Set Ty) (A B : Set Sym)
+theorem stagingTheta_keeps (R₁ R₂ : Set Ty) (A B : Set Sym)
     (X : GroupoidOver.{u, v, w, w', x, x'} K) :
-    (K.stagingTheta h1 h2 h3 h4 ρ₁ ρ₂ A B X).Keeps :=
+    (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B X).Keeps :=
   ((expand_keeps h1 h2 h3 h4).comp (forgetMarks_keeps h2)).comp (intRelabel_keeps h2 _)
 
-variable {L ρ₁ ρ₂ : Set Ty} {A B : Set Sym} {X : GroupoidOver.{u, v, w, w', x, x'} K}
+variable {L R₁ R₂ : Set Ty} {A B : Set Sym} {X : GroupoidOver.{u, v, w, w', x, x'} K}
 
 /-- **Theorem 4.24(i)**: under (b), every mark of an expansion is `1`. -/
-theorem expand_c_eq_one (hX : OverTypes L X) (hb : K.CoveringOn L (A ∩ B) ρ₁)
-    (Γ : (int h2 (K.symbolSelection ρ₂ B) (int h2 (K.symbolSelection ρ₁ A) X)).Obj)
+theorem expand_c_eq_one (hX : OverTypes L X) (hb : K.CoveringOn L (A ∩ B) R₁)
+    (Γ : (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)).Obj)
     {t : Sym2 ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.y.Pos}
     (ht : t ∈ ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.N) :
     ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.c t = 1 := by
-  have hm : MarksAtMostOne (K.symbolSelection ρ₁ A * K.symbolSelection ρ₂ B) X :=
+  have hm : MarksAtMostOne (K.symbolSelection R₁ A * K.symbolSelection R₂ B) X :=
     marksAtMostOne_of_simpleOn hX (K.simpleOn_symbolSelection_mul_iff.2 hb)
   have h₁ := ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.one_le t ht
   have h₂ := ((expand h1 h2 h3 h4).functor.obj Γ).c_le_one_of_marksAtMostOne hm t
   omega
 
-/-- **Theorem 4.24(i)**, the core of the proof: when `σ = (A, ρ₁) · (B, ρ₂)` gives at most one
+/-- **Theorem 4.24(i)**, the core of the proof: when `σ = (A, R₁) · (B, R₂)` gives at most one
 mark to every link of every object of `Int_{|σ|}(X)`, `Θ` is an equivalence over `R_k`, since
 forgetting marks is then one (Proposition 4.20(3)), and so is expansion (Theorem 4.18). -/
 theorem stagingTheta_isEquivalence
-    (hm : MarksAtMostOne (K.symbolSelection ρ₁ A * K.symbolSelection ρ₂ B) X) :
-    (K.stagingTheta h1 h2 h3 h4 ρ₁ ρ₂ A B X).functor.IsEquivalence := by
+    (hm : MarksAtMostOne (K.symbolSelection R₁ A * K.symbolSelection R₂ B) X) :
+    (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B X).functor.IsEquivalence := by
   have := forgetMarks_isEquivalence h2 hm
-  have := expand_isEquivalence h1 h2 h3 h4 (σ := K.symbolSelection ρ₁ A)
-    (σ' := K.symbolSelection ρ₂ B) (X := X)
-  have : ((expand h1 h2 h3 h4 (σ := K.symbolSelection ρ₁ A) (σ' := K.symbolSelection ρ₂ B)
+  have := expand_isEquivalence h1 h2 h3 h4 (σ := K.symbolSelection R₁ A)
+    (σ' := K.symbolSelection R₂ B) (X := X)
+  have : ((expand h1 h2 h3 h4 (σ := K.symbolSelection R₁ A) (σ' := K.symbolSelection R₂ B)
       (X := X)).comp (forgetMarks h2)).functor.IsEquivalence :=
     inferInstanceAs (Functor.IsEquivalence (_ ⋙ _))
-  have := intRelabel_isEquivalence h2 (K.support_symbolSelection_mul ρ₁ ρ₂ A B) (X := X)
+  have := intRelabel_isEquivalence h2 (K.support_symbolSelection_mul R₁ R₂ A B) (X := X)
   exact inferInstanceAs (Functor.IsEquivalence (_ ⋙ _))
 
-/-- **Theorem 4.24(i)**, the map: `Θ`, read into `Int_{(A ∪ B, ρ₂)}(X)`, which under (a) is
-`Int_{(A ∪ B, q'')}(X)` for `X` over `R_k^L` (Proposition 4.20(1)). -/
-noncomputable def stagingMap (hX : OverTypes L X) (ha : K.StagingConditionA L ρ₁ ρ₂ A B) :
-    MapOver (int h2 (K.symbolSelection ρ₂ B) (int h2 (K.symbolSelection ρ₁ A) X))
-      (int h2 (K.symbolSelection ρ₂ (A ∪ B)) X) :=
-  (K.stagingTheta h1 h2 h3 h4 ρ₁ ρ₂ A B X).comp
+/-- **Theorem 4.24(i)**, the map: `Θ`, read into `Int_{(A ∪ B, R₂)}(X)`, which under (a) is
+`Int_{(A ∪ B, Q'')}(X)` for `X` over `R_k^L` (Proposition 4.20(1)). -/
+noncomputable def stagingMap (hX : OverTypes L X) (ha : K.StagingConditionA L R₁ R₂ A B) :
+    MapOver (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X))
+      (int h2 (K.symbolSelection R₂ (A ∪ B)) X) :=
+  (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B X).comp
     (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha))
 
 /-- The map of Theorem 4.24(i) keeps weights and degrees. -/
-theorem stagingMap_keeps (hX : OverTypes L X) (ha : K.StagingConditionA L ρ₁ ρ₂ A B) :
+theorem stagingMap_keeps (hX : OverTypes L X) (ha : K.StagingConditionA L R₁ R₂ A B) :
     (K.stagingMap h1 h2 h3 h4 hX ha).Keeps :=
-  (K.stagingTheta_keeps h1 h2 h3 h4 ρ₁ ρ₂ A B X).comp (intAgree_keeps h2 hX _)
+  (K.stagingTheta_keeps h1 h2 h3 h4 R₁ R₂ A B X).comp (intAgree_keeps h2 hX _)
 
 /-- **Theorem 4.24(i)**: under (a) and (b), `Θ` is an equivalence over `R_k` onto
-`Int_{(A ∪ B, ρ₂)}(X)`, for every contraction system with (C1)–(C4) and every groupoid `X` over
-`R_k^L`. By (b), `(A, ρ₁) · (B, ρ₂)` is simple on `L`, so forgetting marks is an isomorphism
-(Proposition 4.20(3)); by (a), `(A ∪ B, q'')` and `(A ∪ B, ρ₂)` agree on `L` (Proposition
+`Int_{(A ∪ B, R₂)}(X)`, for every contraction system with (C1)–(C4) and every groupoid `X` over
+`R_k^L`. By (b), `(A, R₁) · (B, R₂)` is simple on `L`, so forgetting marks is an isomorphism
+(Proposition 4.20(3)); by (a), `(A ∪ B, Q'')` and `(A ∪ B, R₂)` agree on `L` (Proposition
 4.20(1)); and expansion is an equivalence (Theorem 4.18). -/
-theorem stagingMap_isEquivalence (hX : OverTypes L X) (ha : K.StagingConditionA L ρ₁ ρ₂ A B)
-    (hb : K.CoveringOn L (A ∩ B) ρ₁) :
+theorem stagingMap_isEquivalence (hX : OverTypes L X) (ha : K.StagingConditionA L R₁ R₂ A B)
+    (hb : K.CoveringOn L (A ∩ B) R₁) :
     (K.stagingMap h1 h2 h3 h4 hX ha).functor.IsEquivalence := by
-  have hm : MarksAtMostOne (K.symbolSelection ρ₁ A * K.symbolSelection ρ₂ B) X :=
+  have hm : MarksAtMostOne (K.symbolSelection R₁ A * K.symbolSelection R₂ B) X :=
     marksAtMostOne_of_simpleOn hX (K.simpleOn_symbolSelection_mul_iff.2 hb)
   have := K.stagingTheta_isEquivalence h1 h2 h3 h4 hm
   have := intAgree_isEquivalence h2 hX (K.agreeOn_stagedRequired_iff.2 ha)
   exact inferInstanceAs (Functor.IsEquivalence (_ ⋙ _))
 
 /-- **Theorem 4.24(i)** (Paper I, `thm:staging`, STR-066), the general form: for a contraction
-system with (C1)–(C4), sets of symbols `A` and `B`, sets of types `ρ₁`, `ρ₂` and `L`, and `X` over
-`R_k^L`, under (a) and (b): `Int_{(A ∪ B, q'')}(X) = Int_{(A ∪ B, ρ₂)}(X)`, read as a map over
+system with (C1)–(C4), sets of symbols `A` and `B`, sets of types `R₁`, `R₂` and `L`, and `X` over
+`R_k^L`, under (a) and (b): `Int_{(A ∪ B, Q'')}(X) = Int_{(A ∪ B, R₂)}(X)`, read as a map over
 `R_k` with the identity bijections on residuals that is bijective on objects, an equivalence, and
 keeps weights and degrees; every mark of an expansion is `1`; and `Θ` is an equivalence over `R_k`
-onto `Int_{(A ∪ B, ρ₂)}(X)` that keeps weights and degrees. -/
+onto `Int_{(A ∪ B, R₂)}(X)` that keeps weights and degrees. -/
 theorem staging_of_conditionA_of_coveringOn (hX : OverTypes L X)
-    (ha : K.StagingConditionA L ρ₁ ρ₂ A B) (hb : K.CoveringOn L (A ∩ B) ρ₁) :
+    (ha : K.StagingConditionA L R₁ R₂ A B) (hb : K.CoveringOn L (A ∩ B) R₁) :
     ((∀ e r, (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).pos e r = r) ∧
       Function.Bijective (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).functor.obj ∧
       (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).functor.IsEquivalence ∧
       (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).Keeps) ∧
-    (∀ (Γ : (int h2 (K.symbolSelection ρ₂ B) (int h2 (K.symbolSelection ρ₁ A) X)).Obj)
+    (∀ (Γ : (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)).Obj)
       (t : Sym2 ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.y.Pos),
       t ∈ ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.N →
         ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.c t = 1) ∧

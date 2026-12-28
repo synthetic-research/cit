@@ -10,7 +10,7 @@ that satisfies (C2), selections with marks in `ℕ` and groupoids `X` over `R_k^
 (2) but its last two sentences, on the groupoid of the pairs `(Γ, ξ)` and the sum over classes; and
 part (3) but its last sentence, the converse under (R_L); with the definitions before it.
 
-* `Selection.support`: the support `|σ| := (min(m, 1), q)` of a selection. `AgreeOn`: two
+* `Selection.support`: the support `|σ| := (min(n, 1), Q)` of a selection. `AgreeOn`: two
   selections agree on a set of types `L`, they give the same number of marks to every two
   complementary types in `L` and require the same types of `L`. `SimpleOn`: `σ` agrees with `|σ|`
   on `L`; `simpleOn_iff`: no two complementary types in `L` have two marks or more.
@@ -26,7 +26,7 @@ part (3) but its last sentence, the converse under (R_L); with the definitions b
   (`forgetMarks_keeps`), faithful (`forgetMarks_faithful`) and surjective on objects, each `Δ`
   being `U_σ(Δ, 1)` (`forgetMarks_surjective`, `Execution.unmark`).
 * `forgetMarks_tfae`: **Proposition 4.20(3)**: `U_σ` is an equivalence exactly when it is an
-  isomorphism, bijective on objects and full, exactly when `m(λ) ≤ 1` for every link `λ` of every
+  isomorphism, bijective on objects and full, exactly when `n(λ) ≤ 1` for every link `λ` of every
   object of `Int_{|σ|}(X)` (`MarksAtMostOne`); `forgetMarks_isEquivalence` is the last implication,
   and `marksAtMostOne_of_full` the converse through `Execution.markTwo`, the marks `2` at one link
   and `1` at the others. `marksAtMostOne_of_simpleOn`: this holds when `σ` is simple on `L`.
@@ -49,7 +49,9 @@ Readings of the paper's text:
 * "It is an isomorphism at every groupoid over `R_k^L` if it is one at `R_k^L`" is proved for
   equivalences, which (3) shows are the isomorphisms. `R_k^L` has the universes of `R_k`; `X` may
   have any.
-* The marks of a selection are natural numbers, as in `Algebra/Selections.lean`.
+* The paper's selections `𝗌 = (𝗇, 𝖰)` and `𝗌'` are written `σ` and `τ`, as in the rest of the
+  library, with the marks `n = σ.marks`, in `ℕ` as in `Algebra/Selections.lean`, and the
+  requirement `Q = σ.required`.
 
 By hand remain, in (2), the groupoid of the pairs `(Γ, ξ)`, equivalent to the discrete groupoid on
 the markings of `Δ`, and `∑_{[Γ]} 1/|Aut(Γ)| = N_σ(Δ)/|Aut(Δ)|`; in (3), that under (R_L) both
@@ -89,13 +91,13 @@ namespace Selection
 
 variable {Ty : Type*}
 
-/-- **The support** `|σ| := (min(m, 1), q)` of a selection `σ = (m, q)` (Paper I, before
+/-- **The support** `|σ| := (min(n, 1), Q)` of a selection `σ = (n, Q)` (Paper I, before
 Proposition 4.20, `staging:prop:compare`): one mark on each pair that `σ` marks, and the same
 required types. -/
 def support (σ : Selection ℕ Ty) : Selection ℕ Ty :=
   ⟨fun e => min (σ.marks e) 1, σ.required⟩
 
-/-- The marks of the support are `min(m, 1)`. -/
+/-- The marks of the support are `min(n, 1)`. -/
 @[simp] theorem support_marks (σ : Selection ℕ Ty) (e : Sym2 Ty) :
     σ.support.marks e = min (σ.marks e) 1 :=
   rfl
@@ -400,12 +402,12 @@ theorem forgetMarks_naturality (F : MapOver X X') :
 
 /-! ## Proposition 4.20(3): when forgetting marks is an equivalence -/
 
-/-- `m(λ) ≤ 1` for every link `λ` of every object of `Int_{|σ|}(X)`. -/
+/-- `n(λ) ≤ 1` for every link `λ` of every object of `Int_{|σ|}(X)`. -/
 def MarksAtMostOne (σ : Selection ℕ Ty) (X : GroupoidOver.{u, v, w, w', x, x'} K) : Prop :=
   ∀ (Δ : Execution σ.support X), ∀ t ∈ Δ.toMarked.N,
     σ.marks (K.pairTypes ((fam X).over.proj.obj Δ.toMarked.y).C t) ≤ 1
 
-/-- When `m(λ) ≤ 1` on links, the marks of an execution of `σ` are at most `1`. -/
+/-- When `n(λ) ≤ 1` on links, the marks of an execution of `σ` are at most `1`. -/
 theorem Execution.c_le_one_of_marksAtMostOne (hm : MarksAtMostOne σ X) (e : Execution σ X)
     (t : Sym2 e.toMarked.y.Pos) : e.toMarked.c t ≤ 1 := by
   by_cases ht : t ∈ e.toMarked.N
@@ -413,7 +415,7 @@ theorem Execution.c_le_one_of_marksAtMostOne (hm : MarksAtMostOne σ X) (e : Exe
   · rw [e.toMarked.eq_zero t ht]
     exact Nat.zero_le 1
 
-/-- When `m(λ) ≤ 1` on links, every execution of `σ` is `(U_σ(Γ), 1)`. -/
+/-- When `n(λ) ≤ 1` on links, every execution of `σ` is `(U_σ(Γ), 1)`. -/
 theorem Execution.unmark_forgetMarks (hm : MarksAtMostOne σ X) (e : Execution σ X) :
     e.forgetMarks.unmark = e :=
   Execution.ext <| Marked.ext rfl HEq.rfl <| heq_of_eq <| funext fun t => by
@@ -421,7 +423,7 @@ theorem Execution.unmark_forgetMarks (hm : MarksAtMostOne σ X) (e : Execution �
     have := e.c_le_one_of_marksAtMostOne hm t
     omega
 
-/-- **Proposition 4.20(3)**: when `m(λ) ≤ 1` for every link `λ` of every object of
+/-- **Proposition 4.20(3)**: when `n(λ) ≤ 1` for every link `λ` of every object of
 `Int_{|σ|}(X)`, `U_σ` is bijective on objects. -/
 theorem forgetMarks_bijective (hm : MarksAtMostOne σ X) :
     Function.Bijective (forgetMarks h2 (σ := σ) (X := X)).functor.obj :=
@@ -430,7 +432,7 @@ theorem forgetMarks_bijective (hm : MarksAtMostOne σ X) :
       exact congrArg Execution.unmark he,
     forgetMarks_surjective h2⟩
 
-/-- **Proposition 4.20(3)**: when `m(λ) ≤ 1` for every link `λ` of every object of
+/-- **Proposition 4.20(3)**: when `n(λ) ≤ 1` for every link `λ` of every object of
 `Int_{|σ|}(X)`, `U_σ` is full. -/
 theorem forgetMarks_full (hm : MarksAtMostOne σ X) :
     (forgetMarks h2 (σ := σ) (X := X)).functor.Full where
@@ -451,7 +453,7 @@ theorem Execution.c_eq_one (Δ : Execution σ.support X) {t : Sym2 Δ.toMarked.y
 
 open Classical in
 /-- An execution `Δ` of `|σ|` with the mark `2` at one link `t₀` and `1` at the others, an
-execution of `σ` when `m(t₀) ≥ 2`. -/
+execution of `σ` when `n(t₀) ≥ 2`. -/
 noncomputable def Execution.markTwo (Δ : Execution σ.support X) {t₀ : Sym2 Δ.toMarked.y.Pos}
     (ht₀ : t₀ ∈ Δ.toMarked.N)
     (h₂ : 2 ≤ σ.marks (K.pairTypes ((fam X).over.proj.obj Δ.toMarked.y).C t₀)) :
@@ -515,7 +517,7 @@ theorem Execution.forgetMarks_markTwo (Δ : Execution σ.support X) {t₀ : Sym2
       have := Δ.c_le_one t
       omega
 
-/-- **Proposition 4.20(3)**, the converse: if `U_σ` is full, then `m(λ) ≤ 1` for every link `λ`
+/-- **Proposition 4.20(3)**, the converse: if `U_σ` is full, then `n(λ) ≤ 1` for every link `λ`
 of every object `Δ` of `Int_{|σ|}(X)`. Otherwise, with `d` marking a link `t₀` with `2` and the
 others with `1`, `U_σ(Δ, 1) = Δ = U_σ(Δ, d)`, but no morphism `(Δ, 1) → (Δ, d)` exists: it
 would carry a link marked `1` to `t₀`, marked `2`. -/
@@ -546,7 +548,7 @@ theorem marksAtMostOne_of_full (hf : (forgetMarks h2 (σ := σ) (X := X)).functo
   omega
 
 /-- **Proposition 4.20(3)**: `U_σ` is an equivalence exactly when it is an isomorphism, bijective
-on objects and full, exactly when `m(λ) ≤ 1` for every link `λ` of every object of
+on objects and full, exactly when `n(λ) ≤ 1` for every link `λ` of every object of
 `Int_{|σ|}(X)`. -/
 theorem forgetMarks_tfae :
     [(forgetMarks h2 (σ := σ) (X := X)).functor.IsEquivalence,
@@ -561,13 +563,13 @@ theorem forgetMarks_tfae :
       essSurj := ⟨fun Δ => ⟨_, ⟨eqToIso ((hb.2 Δ).choose_spec)⟩⟩⟩ }
   tfae_finish
 
-/-- **Proposition 4.20(3)**: when `m(λ) ≤ 1` for every link `λ` of every object of
+/-- **Proposition 4.20(3)**: when `n(λ) ≤ 1` for every link `λ` of every object of
 `Int_{|σ|}(X)`, `U_σ` is an equivalence. -/
 theorem forgetMarks_isEquivalence (hm : MarksAtMostOne σ X) :
     (forgetMarks h2 (σ := σ) (X := X)).functor.IsEquivalence :=
   ((forgetMarks_tfae h2 (σ := σ) (X := X)).out 3 1).1 hm
 
-/-- **Proposition 4.20(3)**: for `X` over `R_k^L`, `m(λ) ≤ 1` for every link `λ` of every object
+/-- **Proposition 4.20(3)**: for `X` over `R_k^L`, `n(λ) ≤ 1` for every link `λ` of every object
 of `Int_{|σ|}(X)` when `σ` is simple on `L`, so `U_σ` is then an isomorphism. -/
 theorem marksAtMostOne_of_simpleOn {L : Set Ty} (hX : OverTypes L X) (hσ : K.SimpleOn L σ) :
     MarksAtMostOne σ X := fun Δ _ ht => by
@@ -618,7 +620,7 @@ def toGenericOver (hX : OverTypes L X) : MapOver X (genericOver K L) where
 variable (h2 : K.Natural) {σ : Selection ℕ Ty}
 
 include h2 in
-/-- **Proposition 4.20(3)**: if `m(λ) ≤ 1` for every link `λ` of every object of
+/-- **Proposition 4.20(3)**: if `n(λ) ≤ 1` for every link `λ` of every object of
 `Int_{|σ|}(R_k^L)`, then for every groupoid `X` over `R_k^L`: `p` carries the links of an object of
 `Int_{|σ|}(X)` to links of one of `Int_{|σ|}(R_k^L)` with the same types. -/
 theorem marksAtMostOne_of_genericOver (hX : OverTypes L X)
