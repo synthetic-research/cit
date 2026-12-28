@@ -470,6 +470,7 @@ import TranscendentalSyntaxMathlib.Width.DoublingMachines
 import TranscendentalSyntaxMathlib.Width.FlatPartners
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
+import TranscendentalSyntaxMathlib.Width.FlowAndSwap
 import TranscendentalSyntaxMathlib.Width.Folding
 import TranscendentalSyntaxMathlib.Width.FoldingCertificates
 import TranscendentalSyntaxMathlib.Width.ForcedLabels
