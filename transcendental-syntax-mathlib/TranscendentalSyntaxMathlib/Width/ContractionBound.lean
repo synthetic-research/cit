@@ -15,6 +15,10 @@ pairs and a unifier of the decorated equations back to `P`; here they are
   component of itself, so it has at most as many instances as the bound on components; its links
   join occurrences of these instances, none twice. So a finite programme whose matchings have
   components of bounded size has finitely many shapes.
+* **How many** (`occurrencesBelow`, `length_endpoints_le`, `exists_shapeLists`, `shape_injective`,
+  `card_shape_le`): for a bound `N` on the components and a bound `M` on the lengths of the
+  clauses, a shape has at most `N M` ends of links, and it is fixed by its lists of instances and
+  of links, so there are at most `(|ι| + 1)^N ((N M)^2 + 1)^(N M)` shapes.
 * **The height of a shape** (`shapeHeight`, `height_le_shapeHeight`): the largest height of an
   argument of the shape after its principal unifier.
 * **Lean's `d`** (`contractionHeight`): the largest height of a shape, plus twice the size on `R`
@@ -50,15 +54,19 @@ and `symbol`, `slot`, `Term.rename`, `Term.subst`, `ProtectedFork.height`,
 `satisfiesHFor_decorations`, `partnerSet_decoratedPairs`), `Width/PartnerSetMatchings.lean`
 (`IsMatchingFor` with the fields `matching` and `inner`), `Width/InnerComponents.lean`
 (`PartnerSet` with the field `symm`, `BoundedComponents`, `innerComponent`, `mem_innerComponent`,
-`innerPart_eq_self`, `listsWithin`, `mem_listsWithin`), `Width/CycleRankOne.lean` (`sizeOnR`),
+`innerPart_eq_self`, `listsWithin`, `mem_listsWithin`, `card_listsWithin_le`),
+`Width/CycleRankOne.lean` (`sizeOnR`),
 `Width/RouteFlows.lean` (`literalAt`) and `Width/Matchings.lean` (`IsMatching` with the fields
 `partners` and `disjoint`, `Connected`, `SatisfiesH`, `SatisfiesHeight`,
 `SatisfiesHeight.satisfiesH`, `le_foldr_max`). From Mathlib: `Finite`, `Finite.of_injective`,
-`Fintype`, `Fintype.ofFinite`, `Finset.range`, `Finset.card_range`, `Finset.card_le_card`,
-`Finset.mem_range`, `Finset.mem_image`, `Finset.mem_product`, `Finset.mem_univ`, `Finset.sup`,
-`Finset.le_sup`, `List.toFinset_card_of_nodup`, `List.mem_toFinset`,
-`List.getElem?_eq_some_iff`, `List.mem_map`, `Subtype.mk.injEq`, `Prod.mk.injEq`,
-`Classical.byContradiction` and `lt_of_lt_of_le`.
+`Fintype`, `Fintype.ofFinite`, `Fintype.card`, `Fintype.card_le_of_injective`,
+`Fintype.card_coe`, `Finset.range`, `Finset.card_range`, `Finset.card_le_card`,
+`Finset.card_image_le`, `Finset.card_product`, `Finset.card_univ`, `Finset.mem_range`,
+`Finset.mem_image`, `Finset.mem_product`, `Finset.mem_univ`, `Finset.sup`, `Finset.le_sup`,
+`List.toFinset_card_of_nodup`, `List.mem_toFinset`, `List.getElem?_eq_some_iff`, `List.mem_map`,
+`Prod.mk.injEq`, `Classical.byContradiction` and `lt_of_lt_of_le`. From Lean's library:
+`Function.Injective`, `Nat.le_trans`, `Nat.le_refl`, `Nat.mul_le_mul`, `Nat.pow_le_pow_left`,
+`Nat.add_le_add_right` and `Nat.pow_two`.
 -/
 
 namespace Contraction
@@ -86,55 +94,112 @@ theorem length_le_of_boundedComponents {N : Nat}
           exact k.2.2.2 w (Finset.mem_range.1 hw)⟩
     _ ≤ N := hN k.1 k.2.1.matching 0
 
+/-- **The occurrences of at most `N` instances, at places below `M`.** -/
+def occurrencesBelow (N M : Nat) : Finset Occurrence :=
+  (Finset.range N ×ˢ Finset.range M).image fun q => (⟨q.1, q.2⟩ : Occurrence)
+
+/-- There are at most `N M` occurrences of at most `N` instances at places below `M`. -/
+theorem card_occurrencesBelow_le (N M : Nat) : (occurrencesBelow N M).card ≤ N * M :=
+  Nat.le_trans Finset.card_image_le
+    (by simp only [Finset.card_product, Finset.card_range, Nat.le_refl])
+
+/-- An occurrence of a literal of a shape is an occurrence of at most `N` instances at a place
+below `M`, for a bound `N` on the components and a bound `M` on the lengths of the clauses. -/
+theorem mem_occurrencesBelow {N M : Nat}
+    (hN : ∀ Γ, IsMatching P R Γ → ∀ v, (innerComponent I Γ v).card ≤ N)
+    (hM : ∀ j, (P j).length ≤ M) (k : Shape P R I) {o : Occurrence} {a : Literal Symbol}
+    (ho : k.1.literal P o = some a) : o ∈ occurrencesBelow N M := by
+  obtain ⟨i, hi, hp⟩ := Interaction.item_eq_some.1 (Interaction.literal_eq_some.1 ho)
+  refine Finset.mem_image.2 ⟨(o.inst, o.pos), Finset.mem_product.2
+    ⟨Finset.mem_range.2 ?_, Finset.mem_range.2 ?_⟩, rfl⟩
+  · exact lt_of_lt_of_le (List.getElem?_eq_some_iff.1 hi).1 (length_le_of_boundedComponents hN k)
+  · exact lt_of_lt_of_le (List.getElem?_eq_some_iff.1 hp).1 (hM i)
+
+/-- The ends of the links of a shape hold literals, so they are occurrences of at most `N`
+instances at places below `M`. -/
+theorem mem_occurrencesBelow_of_mem_endpoints {N M : Nat}
+    (hN : ∀ Γ, IsMatching P R Γ → ∀ v, (innerComponent I Γ v).card ≤ N)
+    (hM : ∀ j, (P j).length ≤ M) (k : Shape P R I) {o : Occurrence} (ho : o ∈ k.1.endpoints) :
+    o ∈ occurrencesBelow N M := by
+  obtain ⟨l, hl, rfl | rfl⟩ := Interaction.mem_endpoints.1 ho
+  · obtain ⟨a, -, ha, -⟩ := k.2.1.matching.partners l hl
+    exact mem_occurrencesBelow hN hM k ha
+  · obtain ⟨-, b, -, hb, -⟩ := k.2.1.matching.partners l hl
+    exact mem_occurrencesBelow hN hM k hb
+
+/-- **A shape has at most `N M` ends of links**: they are occurrences of at most `N` instances at
+places below `M`, none an end twice. -/
+theorem length_endpoints_le {N M : Nat}
+    (hN : ∀ Γ, IsMatching P R Γ → ∀ v, (innerComponent I Γ v).card ≤ N)
+    (hM : ∀ j, (P j).length ≤ M) (k : Shape P R I) : k.1.endpoints.length ≤ N * M := by
+  classical
+  rw [← List.toFinset_card_of_nodup k.2.1.matching.disjoint]
+  exact Nat.le_trans (Finset.card_le_card fun o ho =>
+    mem_occurrencesBelow_of_mem_endpoints hN hM k (List.mem_toFinset.1 ho))
+    (card_occurrencesBelow_le N M)
+
+/-- **The instances and the links of the shapes lie in a set of at most
+`(|ι| + 1)^N ((N M)^2 + 1)^(N M)` pairs of lists**, for a bound `N` on the components and a bound
+`M` on the lengths of the clauses: at most `N` indices, and at most `N M` links between
+occurrences of `N` instances at places below `M` (`listsWithin`, `card_listsWithin_le`). -/
+theorem exists_shapeLists [Fintype ι] {N M : Nat}
+    (hN : ∀ Γ, IsMatching P R Γ → ∀ v, (innerComponent I Γ v).card ≤ N)
+    (hM : ∀ j, (P j).length ≤ M) :
+    ∃ T : Finset (List ι × List Link),
+      T.card ≤ (Fintype.card ι + 1) ^ N * ((N * M) ^ 2 + 1) ^ (N * M) ∧
+        ∀ k : Shape P R I, (k.1.instances, k.1.links) ∈ T := by
+  classical
+  refine ⟨listsWithin Finset.univ N ×ˢ
+    listsWithin (occurrencesBelow N M ×ˢ occurrencesBelow N M) (N * M), ?_, fun k => ?_⟩
+  · rw [Finset.card_product]
+    refine Nat.mul_le_mul ?_ (Nat.le_trans (card_listsWithin_le _ _)
+      (Nat.pow_le_pow_left (Nat.add_le_add_right ?_ 1) _))
+    · simpa only [Finset.card_univ] using card_listsWithin_le (Finset.univ : Finset ι) N
+    · rw [Finset.card_product, Nat.pow_two]
+      exact Nat.mul_le_mul (card_occurrencesBelow_le N M) (card_occurrencesBelow_le N M)
+  · refine Finset.mem_product.2 ⟨mem_listsWithin (length_le_of_boundedComponents hN k)
+      fun _ _ => Finset.mem_univ _, mem_listsWithin ?_ fun l hl => Finset.mem_product.2 ⟨?_, ?_⟩⟩
+    · show k.1.links.length ≤ N * M
+      have h₁ := Interaction.length_endpoints k.1
+      have h₂ := length_endpoints_le hN hM k
+      omega
+    · exact mem_occurrencesBelow_of_mem_endpoints hN hM k
+        (Interaction.mem_endpoints.2 ⟨l, hl, Or.inl rfl⟩)
+    · exact mem_occurrencesBelow_of_mem_endpoints hN hM k
+        (Interaction.mem_endpoints.2 ⟨l, hl, Or.inr rfl⟩)
+
+/-- **A shape is fixed by its instances and its links.** -/
+theorem shape_injective :
+    Function.Injective fun k : Shape P R I => (k.1.instances, k.1.links) := by
+  rintro ⟨⟨is, ls⟩, hk⟩ ⟨⟨is', ls'⟩, hk'⟩ h
+  simp only [Prod.mk.injEq] at h
+  obtain ⟨rfl, rfl⟩ := h
+  rfl
+
 /-- **Finitely many shapes** (Appendix A.6, proof of Proposition 7.15(1), RES-083, "the finitely
 many components"): when the components of the matchings of a finite programme have bounded size,
 it has finitely many shapes. A shape has at most as many instances as the bound, and its links
-join occurrences of these instances, each occurrence in at most one link. -/
+join occurrences of these instances, each occurrence in at most one link (`exists_shapeLists`). -/
 theorem finite_shape [Fintype ι] (hB : BoundedComponents P R I) : Finite (Shape P R I) := by
-  classical
   obtain ⟨N, hN⟩ := hB
-  -- the occurrences of at most `N` instances, at positions below the longest clause
-  let M : Nat := Finset.univ.sup fun j => (P j).length
-  let occs : Finset Occurrence :=
-    (Finset.range N ×ˢ Finset.range M).image fun q => (⟨q.1, q.2⟩ : Occurrence)
-  have hocc : ∀ (k : Shape P R I) (o : Occurrence) (a : Literal Symbol),
-      k.1.literal P o = some a → o ∈ occs := by
-    intro k o a ho
-    obtain ⟨i, hi, hp⟩ := Interaction.item_eq_some.1 (Interaction.literal_eq_some.1 ho)
-    refine Finset.mem_image.2 ⟨(o.inst, o.pos), Finset.mem_product.2
-      ⟨Finset.mem_range.2 ?_, Finset.mem_range.2 ?_⟩, rfl⟩
-    · exact lt_of_lt_of_le (List.getElem?_eq_some_iff.1 hi).1
-        (length_le_of_boundedComponents hN k)
-    · exact lt_of_lt_of_le (List.getElem?_eq_some_iff.1 hp).1
-        (Finset.le_sup (f := fun j => (P j).length) (Finset.mem_univ i))
-  have hend : ∀ (k : Shape P R I) (o : Occurrence), o ∈ k.1.endpoints → o ∈ occs := by
-    intro k o ho
-    obtain ⟨l, hl, rfl | rfl⟩ := Interaction.mem_endpoints.1 ho
-    · obtain ⟨a, -, ha, -⟩ := k.2.1.matching.partners l hl
-      exact hocc k _ a ha
-    · obtain ⟨-, b, -, hb, -⟩ := k.2.1.matching.partners l hl
-      exact hocc k _ b hb
-  -- the instances and the links of a shape
-  let T : Finset (List ι × List Link) :=
-    listsWithin Finset.univ N ×ˢ listsWithin (occs ×ˢ occs) occs.card
-  have hmem : ∀ k : Shape P R I, (k.1.instances, k.1.links) ∈ T := by
-    intro k
-    refine Finset.mem_product.2 ⟨mem_listsWithin (length_le_of_boundedComponents hN k)
-      fun _ _ => Finset.mem_univ _, mem_listsWithin ?_ fun l hl => Finset.mem_product.2 ⟨?_, ?_⟩⟩
-    · show k.1.links.length ≤ occs.card
-      have h₁ := Interaction.length_endpoints k.1
-      have h₂ : k.1.endpoints.length ≤ occs.card := by
-        rw [← List.toFinset_card_of_nodup k.2.1.matching.disjoint]
-        exact Finset.card_le_card fun o ho => hend k o (List.mem_toFinset.1 ho)
-      omega
-    · exact hend k _ (Interaction.mem_endpoints.2 ⟨l, hl, Or.inl rfl⟩)
-    · exact hend k _ (Interaction.mem_endpoints.2 ⟨l, hl, Or.inr rfl⟩)
-  refine Finite.of_injective (β := {x // x ∈ T}) (fun k => ⟨(k.1.instances, k.1.links), hmem k⟩)
-    ?_
-  rintro ⟨⟨is, ls⟩, hk⟩ ⟨⟨is', ls'⟩, hk'⟩ h
-  simp only [Subtype.mk.injEq, Prod.mk.injEq] at h
-  obtain ⟨rfl, rfl⟩ := h
-  rfl
+  obtain ⟨T, -, hT⟩ := exists_shapeLists (M := Finset.univ.sup fun j => (P j).length) hN
+    fun j => Finset.le_sup (f := fun j => (P j).length) (Finset.mem_univ j)
+  exact Finite.of_injective (β := {x // x ∈ T}) (fun k => ⟨_, hT k⟩)
+    fun _ _ h => shape_injective (congrArg Subtype.val h)
+
+/-- **The shapes are at most `(|ι| + 1)^N ((N M)^2 + 1)^(N M)`**, for a bound `N` on the
+components and a bound `M` on the lengths of the clauses (`exists_shapeLists`). -/
+theorem card_shape_le [Fintype ι] [Fintype (Shape P R I)] {N M : Nat}
+    (hN : ∀ Γ, IsMatching P R Γ → ∀ v, (innerComponent I Γ v).card ≤ N)
+    (hM : ∀ j, (P j).length ≤ M) :
+    Fintype.card (Shape P R I) ≤ (Fintype.card ι + 1) ^ N * ((N * M) ^ 2 + 1) ^ (N * M) := by
+  classical
+  obtain ⟨T, hTc, hT⟩ := exists_shapeLists hN hM
+  calc Fintype.card (Shape P R I) ≤ Fintype.card {x // x ∈ T} :=
+        Fintype.card_le_of_injective (fun k => ⟨_, hT k⟩)
+          fun _ _ h => shape_injective (congrArg Subtype.val h)
+    _ = T.card := Fintype.card_coe T
+    _ ≤ _ := hTc
 
 /-! ## The bound -/
 
