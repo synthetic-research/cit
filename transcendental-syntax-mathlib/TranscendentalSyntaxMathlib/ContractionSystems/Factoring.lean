@@ -84,8 +84,9 @@ with its fields `proj`, `degree` and `degree_eq_of_hom`, `GroupoidOver.Bundled` 
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `GroupoidOver.classesOver`,
 `GroupoidOver.finite_classesOver`, `GroupoidOver.character`, `GroupoidOver.characterSeries` and
 `GroupoidOver.natCard_classesOver_eq` (`TranscendentalSyntaxMathlib/Algebra/Characters.lean`);
+`GroupoidOver.Bundled.sum` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`);
 `GroupoidOver.characterSeries_eq_of_isEquivalence`
-(`TranscendentalSyntaxMathlib/Algebra/CharacterInvariance.lean`); `GroupoidOver.Bundled.sum`,
+(`TranscendentalSyntaxMathlib/Algebra/CharacterInvariance.lean`);
 `GroupoidOver.finite_setOf_degree_sum`, `GroupoidOver.encard_classesOver_of_isEquivalence`,
 `GroupoidOver.character_eq_of_characterSeries_eq`,
 `GroupoidPolynomial.characterSeries_over_sum_congr` and
