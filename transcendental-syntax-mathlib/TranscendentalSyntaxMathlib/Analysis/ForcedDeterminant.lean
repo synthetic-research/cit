@@ -3,7 +3,7 @@ import TranscendentalSyntaxMathlib.Analysis.ForcedLogarithm
 /-!
 # The determinant is forced
 
-The forcing direction of Paper II (Algebra) at main 02a3ca34, Proposition 7.16 (ALG-111),
+The forcing direction of Paper II (Algebra) at main c21fa109, Proposition 7.19 (ALG-111),
 *The determinant is forced*: a measurement `m : (0, 1) → [0, ∞]` that merging of parallel edges
 keeps is `∞` on `(0, 1)` or `-c log(1 - x)` with `c ≥ 0` (`Words.determinant_forced`). A
 measurement is a function `ℝ → [0, ∞]` here, of which only the values on `(0, 1)` are used.
@@ -49,7 +49,7 @@ theorem superadditive_mul_le
       _ = f (((n : ℝ) + 1 + 1) * y) := by ring_nf
 
 /-- For a nonnegative, superadditive and monotone `f`, and `0 < x < y ≤ x₀`,
-`f(x) / x ≤ f(y) / (y - x)`: the proof of Proposition 7.16, with `n = ⌊y / x⌋`. -/
+`f(x) / x ≤ f(y) / (y - x)`: the proof of Proposition 7.19, with `n = ⌊y / x⌋`. -/
 theorem div_le_div_sub_of_superadditive
     (hnonneg : ∀ y, 0 < y → y ≤ x₀ → 0 ≤ f y)
     (hsup : ∀ a b, 0 < a → 0 < b → a + b ≤ x₀ → f a + f b ≤ f (a + b))
@@ -76,7 +76,7 @@ theorem div_le_div_sub_of_superadditive
     _ = ((j : ℝ) + 1) * f x * x := by ring
     _ ≤ f y * x := by gcongr; linarith
 
-/-- The linear bound of the proof of Proposition 7.16: `f(y) ≤ (2 f(x₀) / x₀) y`. -/
+/-- The linear bound of the proof of Proposition 7.19: `f(y) ≤ (2 f(x₀) / x₀) y`. -/
 theorem le_mul_of_superadditive (hx₀ : 0 < x₀)
     (hnonneg : ∀ y, 0 < y → y ≤ x₀ → 0 ≤ f y)
     (hsup : ∀ a b, 0 < a → 0 < b → a + b ≤ x₀ → f a + f b ≤ f (a + b))
@@ -97,7 +97,7 @@ theorem le_mul_of_superadditive (hx₀ : 0 < x₀)
         rw [div_mul_eq_mul_div, le_div_iff₀ hx₀]
         nlinarith
 
-/-- The derivative at `0` of the proof of Proposition 7.16: `f(y) / y` tends to the infimum
+/-- The derivative at `0` of the proof of Proposition 7.19: `f(y) / y` tends to the infimum
 of its values on `(0, x₀]`. -/
 theorem tendsto_div_of_superadditive (hx₀ : 0 < x₀)
     (hnonneg : ∀ y, 0 < y → y ≤ x₀ → 0 ≤ f y)
@@ -181,7 +181,7 @@ theorem equal_weights_of_merging (m : ℝ → ℝ≥0∞) {k : ℕ} (hk : 2 ≤ 
   simp_rw [weight_const]
   exact tsum_by_length k (fun n => m ((x / k) ^ n))
 
-/-- The forcing direction of Proposition 7.16 under the hypotheses its proof uses: `m` is
+/-- The forcing direction of Proposition 7.19 under the hypotheses its proof uses: `m` is
 superadditive on `(0, 1)`, and at each `x ∈ (0, 1)` the identity
 `m(x) = ∑_n M_k(n) m((x / k) ^ n)` of `k` edges of weight `x / k` holds for infinitely many
 `k`. -/
@@ -320,8 +320,8 @@ theorem forced_of_superadditive (m : ℝ → ℝ≥0∞)
   rw [hlog, smul_eq_mul]
   ring_nf
 
-/-- **The determinant is forced**, the forcing direction of Paper II (Algebra) at main 02a3ca34,
-Proposition 7.16 (ALG-111). Let `m : (0, 1) → [0, ∞]` keep the measurement when `k` parallel
+/-- **The determinant is forced**, the forcing direction of Paper II (Algebra) at main c21fa109,
+Proposition 7.19 (ALG-111). Let `m : (0, 1) → [0, ∞]` keep the measurement when `k` parallel
 edges of weights `w₁, …, w_k` in `(0, 1)` with a sum less than `1` are merged, for every
 `k ≥ 2`: `m(w₁ + ⋯ + w_k)` is the sum of `m` over the primitive words up to rotation, at their
 weights. Then `m = ∞` on `(0, 1)`, or `m(x) = -c log(1 - x)` there for some `c ≥ 0`. -/

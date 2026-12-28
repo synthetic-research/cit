@@ -26,7 +26,7 @@ The core library is `transcendental-syntax/TranscendentalSyntax.lean` and the fo
 
 ```
 TranscendentalSyntax/
-  Terms/                 terms, lists as nested pairs, size
+  Terms/                 terms, lists as nested pairs, size, symbols
     Unification/         substitution, unification and the certified unifier
       Fuel/              the unifier with fuel, and the fuel it needs
   Interactions/          signs, literals, clauses, interactions, isomorphism, resolvents

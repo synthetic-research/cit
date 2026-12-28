@@ -4,11 +4,11 @@ import TranscendentalSyntaxMathlib.ContractionSystems.Witnesses
 /-!
 # Without (C2), the contraction operator is not defined on classes
 
-Paper II (Algebra) at main 1bc4e5e9, Definition 3.3 (ALG-015), defines `D_B [C] := ∑_P [C/P]` on
+Paper II (Algebra) at main c21fa109, Definition 3.7 (ALG-015), defines `D_B [C] := ∑_P [C/P]` on
 the configuration algebra `Λ(𝕂)` and shows it well defined by (C2), the standing assumption of
-Section 3. The paragraph after Theorem 4.12 (ALG-038) asserts its part (2), and Corollary 4.13
-(ALG-039), for every linear contraction system that satisfies (C3), with its contraction operator
-in place of `D_B`. That operator needs (C2):
+Section 3. The paragraph after Theorem 4.18 (ALG-038) asserts its part (2), and Corollary 4.19
+(ALG-039), in every linear contraction system that satisfies (C2) and (C3), with its contraction
+operator in place of `D_B`; at main 1bc4e5e9 it asked (C3) alone. That operator needs (C2):
 
 * `avoidingSystem_not_exists_classContraction`: in the system on typed sets in which only the sets
   of pairs that avoid a position `p₀` contract (`avoidingSystem`), which satisfies (C1), (C3),
@@ -104,7 +104,7 @@ end Weighted
 /-- **Without (C2), `D_B` is not defined on classes**: in the system in which only the sets of
 pairs that avoid the position `p₀` contract, which satisfies (C1), (C3), (C4), (U) and (R) but not
 (C2) (`avoidingSystem_axioms`), no operator on `Λ(𝕂)` sends every class `[C]` to `∑_P [C/P]`
-(Definition 3.3, ALG-015). The configuration `[a⁺, a⁻]` on `p, q` contracts to the empty typed set,
+(Definition 3.7, ALG-015). The configuration `[a⁺, a⁻]` on `p, q` contracts to the empty typed set,
 and its transport to `p₀, q`, in the same class, contracts to `0`. -/
 theorem avoidingSystem_not_exists_classContraction {p q p₀ : Pos} (hpq : p ≠ q) (hp : p ≠ p₀)
     (hq : q ≠ p₀) :
