@@ -15,7 +15,8 @@ every groupoid `X` over `I`.
 * `GroupoidPolynomial.shapesOver F`: the shapes as a groupoid over `J` by `polout`, with no
   weights and the degree `0`.
 * `GroupoidPolynomial.framedAut ψ β`: `ψ⁻¹ polout(β) ψ ∈ Aut(K)` for a frame `ψ : K ⟶ polout(b)`;
-  `framedAut_eq_iff`: it is `y` exactly when `polout(β) ψ = ψ y`.
+  `framedAut_eq_iff`: it is `y` exactly when `polout(β) ψ = ψ y`; `framingHom_shapesOver`: it is
+  the framing homomorphism `GroupoidOver.framingHom` of `shapesOver F` at `b`, applied to `β`.
 * `GroupoidPolynomial.LiesOver β y`: **`β` lies over the class of `y`**, `ψ⁻¹ polout(β) ψ` being
   conjugate to `y` for some frame `ψ`. `isConj_framedAut` and `liesOver_iff_forall`: **for one,
   equivalently every, frame**; `liesOver_iff_exists`: exactly when some frame `ψ` gives
@@ -54,7 +55,8 @@ The package declarations used are `LiftsMorphisms`
 (`TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean`); `GroupoidOver.TwistedInertia`
 with `GroupoidOver.TwistedInertia.Hom`, `GroupoidOver.TwistedInertia.hom_ext`,
 `GroupoidOver.TwistedInertia.comp_hom`, `GroupoidOver.TwistedInertia.eqToHom_hom` and
-`GroupoidOver.TwistedInertia.mk_eq_mk` (`TranscendentalSyntaxMathlib/Algebra/TwistedInertia.lean`);
+`GroupoidOver.TwistedInertia.mk_eq_mk`, and `GroupoidOver.framingHom` with
+`GroupoidOver.framingHom_eq_iff` (`TranscendentalSyntaxMathlib/Algebra/TwistedInertia.lean`);
 `GroupoidPolynomial.Extension.transport` and `GroupoidPolynomial.Extension.transportHom`
 (`TranscendentalSyntaxMathlib/Algebra/ExtensionShapes.lean`); `GroupoidPolynomial.Extension` with
 `GroupoidPolynomial.Extension.Hom` and `GroupoidPolynomial.Extension.over`
@@ -105,6 +107,11 @@ theorem framedAut_eq_iff {ψ : K ⟶ F.output.obj b} {β : b ⟶ b} {y : Aut K} 
     ext
     simp only [framedAut, asIso_hom]
     rw [← reassoc_of% h, IsIso.hom_inv_id, Category.comp_id]
+
+/-- `framedAut ψ β` is the framing homomorphism of the shapes over `J` at `b`, applied to `β`. -/
+theorem framingHom_shapesOver (ψ : K ⟶ F.output.obj b) (β : b ⟶ b) :
+    F.shapesOver.framingHom b ψ (Aut.of (asIso β)) = framedAut ψ β :=
+  (F.shapesOver.framingHom_eq_iff).2 (framedAut_eq_iff.1 rfl)
 
 /-- An automorphism `β` of a shape `b` **lies over the class of** `y ∈ Aut(K)` when, for some
 frame `ψ : K ⟶ polout(b)`, `ψ⁻¹ polout(β) ψ` is conjugate to `y` in `Aut(K)`. -/
