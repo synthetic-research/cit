@@ -21,10 +21,10 @@ place of the set of symbols `B` and the requirement.
   and `Int_σ((U' + V) + W)` have the same residuals, for presentations `U` and `U'` of one index
   over the same `L`, with any groups, weights and degrees, every `V` and `W` over `R_k` and every
   selection `σ`.
-* `encard_classesOver_int_sum_oneIndex_congr`: **Corollary "The Gassmann obstruction"(2)**: when
+* `mk_classesOver_int_sum_oneIndex_congr`: **Corollary "The Gassmann obstruction"(2)**: when
   `ρ(G)` and `ρ'(G')` are Gassmann equivalent in `Aut(L)`, `Int_σ((U + V) + W)` and
-  `Int_σ((U' + V) + W)` have the same counts, refined by degree, for every `V` and `W` over `R_k`
-  with degrees at least `1`, finite in each degree or not, and every selection `σ`.
+  `Int_σ((U' + V) + W)` have the same counts, refined by degree, as cardinals, for every `V` and
+  `W` over `R_k` with degrees at least `1`, finite in each degree or not, and every selection `σ`.
 * `div_natCard_eq_div_natCard_iff`: **the remark of Corollary "The Gassmann obstruction"(3)**: for
   faithful actions with Gassmann equivalent images, the condition `w / |G| = w' / |G'|` reads
   `w = w'`.
@@ -41,9 +41,9 @@ statement except the first, which is a departure until skeletal presentations ar
 * The residuals of a groupoid over `R_k` are `GroupoidOver.residuals`, the configurations with a
   morphism to some `p(x)`, closed under isomorphism; "the same residuals" is the equality of these
   sets.
-* The counts of (2) are read in `ℕ∞` (Mathlib's `Set.encard`), as in Corollary "Factoring"(2),
-  since `V` and `W` may have infinitely many classes of a degree; the degrees are at least `1`, as
-  for every programme of Paper I.
+* The counts of (2) are cardinals, as in Definition "Observations"(2) and in Corollary
+  "Factoring"(2) (`mk_classesOver_int_sum_congr`), since `V` and `W` may have infinitely many
+  classes of a degree; the degrees are at least `1`, as for every programme of Paper I.
 * The configuration `K` of the paper is named `L'` in (2), as `K` names the contraction system and
   `L` the list of the index `j_0`.
 
@@ -70,17 +70,18 @@ Lemma `lem:orbit-stabiliser` instead: the interactions over `X + W` are those ov
 presentations with trivial groups. The proof of (2) is the paper's: the index `j_0` alone has the
 same character in `X` and in `X'` by Lemma `lem:cosets` with the frame `id_L`
 (`GroupoidOver.characterSeries_oneIndex_eq`), and Corollary "Factoring"(2), with the context
-`V + W` (`encard_classesOver_int_sum_congr`), gives the counts of `Int_σ(U + (V + W))`, carried to
+`V + W` (`mk_classesOver_int_sum_congr`), gives the counts of `Int_σ(U + (V + W))`, carried to
 `Int_σ((U + V) + W)` along the associativity map by Lemma "Maps and equivalences"(3)
-(`intMap_isEquivalence`) and `GroupoidOver.encard_classesOver_of_isEquivalence`.
+(`intMap_isEquivalence`) and the bijection of the classes that an equivalence gives
+(`GroupoidOver.classesOverEquiv`).
 
 The package declarations used are `GroupoidOver.Bundled` with its field `over`, `MapOver` with
 its field `functor`, `MapOver.id` and `MapOver.Keeps` with its field `degree`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
 `IsGassmannEquivalent` and `GroupoidOver.classesOver`
-(`TranscendentalSyntaxMathlib/Algebra/Characters.lean`); `GroupoidOver.Bundled.sum` and
-`GroupoidOver.encard_classesOver_of_isEquivalence`
-(`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`); `MapOver.sum`,
+(`TranscendentalSyntaxMathlib/Algebra/Characters.lean`); `GroupoidOver.Bundled.sum`
+(`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`); `GroupoidOver.classesOverEquiv`
+(`TranscendentalSyntaxMathlib/Algebra/ContextCardinals.lean`); `MapOver.sum`,
 `MapOver.essImage_sum`, `GroupoidOver.Bundled.sumAssoc` and `GroupoidOver.Bundled.sumAssoc_keeps`
 (`TranscendentalSyntaxMathlib/Algebra/MapsOfSums.lean`); `GroupoidOver.residuals`,
 `GroupoidOver.residuals_eq_of_essImage` and `GroupoidPolynomial.residuals_over_eq_of_essImage`
@@ -96,8 +97,8 @@ its field `functor`, `MapOver.id` and `MapOver.Keeps` with its field `degree`
 `intMap_isEquivalence` (`TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean`);
 `polyExt`, `polyExtToInt` and `polyExtToInt_surjective`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean`); and
-`encard_classesOver_int_sum_congr`
-(`TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean`). No core declaration is used.
+`mk_classesOver_int_sum_congr` (`TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean`).
+No core declaration is used.
 -/
 
 open CategoryTheory
@@ -154,35 +155,35 @@ theorem residuals_int_sum_oneIndex (ρ : G →* Aut L) (ρ' : G' →* Aut L) (w 
 /-- **Corollary "The Gassmann obstruction"(2)** in the form of the contraction systems: when
 `ρ(G)` and `ρ'(G')` are Gassmann equivalent in `Aut(L)`, `Int_σ((U + V) + W)` and
 `Int_σ((U' + V) + W)` have, in each degree `m` and over each configuration `L'`, the same number
-of classes, in `ℕ∞`, for presentations `U` and `U'` of one index over `L` of one degree
+of classes, as a cardinal, for presentations `U` and `U'` of one index over `L` of one degree
 `n ≥ 1`, and every `V` and `W` over `R_k` with degrees at least `1`, finite in each degree or
 not. -/
-theorem encard_classesOver_int_sum_oneIndex_congr (ρ : G →* Aut L) (ρ' : G' →* Aut L)
+theorem mk_classesOver_int_sum_oneIndex_congr (ρ : G →* Aut L) (ρ' : G' →* Aut L)
     (w w' : ENNReal) {n : ℕ} (hn : 1 ≤ n) {V W : GroupoidOver.{u, v, w, w', x, x'} K}
     (hV1 : ∀ y, 1 ≤ V.over.degree y) (hW1 : ∀ y, 1 ≤ W.over.degree y)
     (hG : IsGassmannEquivalent ρ.range ρ'.range) (m : ℕ) (L' : K.Configurations) :
-    ((int h2 σ (((GroupoidOver.Bundled.oneIndex L ρ w n).sum V).sum W)).over.classesOver m
-      L').encard =
-      ((int h2 σ (((GroupoidOver.Bundled.oneIndex L ρ' w' n).sum V).sum W)).over.classesOver m
-        L').encard := by
+    Cardinal.mk ((int h2 σ (((GroupoidOver.Bundled.oneIndex L ρ w n).sum V).sum W)).over.classesOver
+      m L') =
+      Cardinal.mk ((int h2 σ (((GroupoidOver.Bundled.oneIndex L ρ' w' n).sum V).sum
+        W)).over.classesOver m L') := by
   set U := GroupoidOver.Bundled.oneIndex.{_, _, _, x} L ρ w n
   set U' := GroupoidOver.Bundled.oneIndex.{_, _, _, x} L ρ' w' n
   have := intMap_isEquivalence h2 σ (GroupoidOver.Bundled.sumAssoc U V W)
   have := intMap_isEquivalence h2 σ (GroupoidOver.Bundled.sumAssoc U' V W)
-  have e := GroupoidOver.encard_classesOver_of_isEquivalence
+  have e := Cardinal.mk_congr (GroupoidOver.classesOverEquiv
     (intMap (GroupoidOver.Bundled.sumAssoc U V W) h2 σ)
-    (intMap_keeps _ h2 σ (GroupoidOver.Bundled.sumAssoc_keeps U V W)).degree m L'
-  have e' := GroupoidOver.encard_classesOver_of_isEquivalence
+    (intMap_keeps _ h2 σ (GroupoidOver.Bundled.sumAssoc_keeps U V W)).degree m L')
+  have e' := Cardinal.mk_congr (GroupoidOver.classesOverEquiv
     (intMap (GroupoidOver.Bundled.sumAssoc U' V W) h2 σ)
-    (intMap_keeps _ h2 σ (GroupoidOver.Bundled.sumAssoc_keeps U' V W)).degree m L'
+    (intMap_keeps _ h2 σ (GroupoidOver.Bundled.sumAssoc_keeps U' V W)).degree m L')
   have hVW : ∀ y, 1 ≤ (V.sum W).over.degree y := by
     rintro (y | y)
     exacts [hV1 y, hW1 y]
-  have c := encard_classesOver_int_sum_congr h2 σ (X := U) (X' := U') (W := V.sum W)
+  have c := mk_classesOver_int_sum_congr h2 σ (X := U) (X' := U') (W := V.sum W)
     (GroupoidOver.finite_setOf_degree_oneIndex L ρ w n) (fun _ => hn)
     (GroupoidOver.finite_setOf_degree_oneIndex L ρ' w' n) (fun _ => hn) hVW
     (GroupoidOver.characterSeries_oneIndex_eq L ρ ρ' w w' n hG) m L'
-  exact e.symm.trans (c.trans e')
+  exact e.trans (c.trans e'.symm)
 
 omit [Finite G'] in
 /-- **The remark of Corollary "The Gassmann obstruction"(3)**: for faithful actions `ρ` and `ρ'`
