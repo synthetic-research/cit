@@ -281,15 +281,10 @@ instance intAgree_essSurj (hX : OverTypes L X) (h : K.AgreeOn L σ τ) :
     (intAgree h2 hX h).functor.EssSurj where
   mem_essImage e' := ⟨e'.agree hX h.symm, ⟨Iso.refl _⟩⟩
 
-/-- `intAgree` is an equivalence of groupoids. -/
-instance (hX : OverTypes L X) (h : K.AgreeOn L σ τ) :
-    (intAgree h2 hX h).functor.IsEquivalence where
-
 /-- **Proposition 4.20(1)**: `intAgree` is an equivalence over `R_k`; it is bijective on objects
 (`intAgree_bijective`), so an isomorphism of groupoids. -/
-theorem intAgree_isEquivalence (hX : OverTypes L X) (h : K.AgreeOn L σ τ) :
-    (intAgree h2 hX h).functor.IsEquivalence :=
-  inferInstance
+instance intAgree_isEquivalence (hX : OverTypes L X) (h : K.AgreeOn L σ τ) :
+    (intAgree h2 hX h).functor.IsEquivalence where
 
 end Agree
 
