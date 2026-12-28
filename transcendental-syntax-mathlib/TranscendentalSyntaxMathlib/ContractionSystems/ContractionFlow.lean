@@ -4,12 +4,12 @@ import TranscendentalSyntaxMathlib.ContractionSystems.FlowOperators
 /-!
 # The contraction flow on the configuration algebra
 
-Paper II (Algebra) at main 1bc4e5e9, Section 4.4, in a linear contraction system (Definition 3.1,
+Paper II (Algebra) at main c21fa109, Section 4.4, in a linear contraction system (Definition 3.1,
 ALG-013), on the configuration algebra `Λ(𝕂)` (the paragraph after Lemma 3.2, ALG-014), when the
 type of positions is infinite:
 
 * `paramContraction τ`: the operator `D_τ = ∑_f τ_f D_{{f}}` of a parameter vector `τ` with values
-  in the field (the paragraph before Theorem 4.12, ALG-038), the operator `D_c` with the weight
+  in the field (the paragraph before Theorem 4.18, ALG-038), the operator `D_c` with the weight
   `τ_f` on the edges with the symbol `f` (`paramWeight`, `classWeighted`). On a configuration it is
   the finite sum `∑_f τ_f D_{{f}}` over any finite set of symbols that contains those of its types
   (`weighted_paramWeight_single`, and on classes under (C2) `paramContraction_single`). It is
@@ -18,26 +18,26 @@ type of positions is infinite:
   (`locallyNilpotent_paramContraction`); with no axiom it sends `1` to `0`
   (`paramContraction_one`, `classContraction_apply_one`); under (C1), (C2) and (C4) any two
   commute (`commute_paramContraction`), in particular `D_B D_{B'} = D_{B'} D_B`,
-  Proposition 3.8(1) (ALG-020) on `Λ(𝕂)` (`commute_classContraction`).
-* `classProject R B`: the requirement projection `cp_{B,R}` on `Λ(𝕂)` (Definition 3.3,
+  Proposition 3.13(1) (ALG-020) on `Λ(𝕂)` (`commute_classContraction`).
+* `classProject R B`: the requirement projection `cp_{B,R}` on `Λ(𝕂)` (Definition 3.7,
   ALG-015), an idempotent algebra homomorphism with `cp_{B,R} cp_{B',R} = cp_{B ∪ B',R}`
   (`classProject_comp_classProject`, `classProject_classProject`): the paragraph after
-  Definition 3.3, which carries Proposition 2.11(1) (ALG-012) over to `Λ(𝕂)`. No axiom is used.
+  Definition 3.7, which carries Proposition 2.11(1) (ALG-012) over to `Λ(𝕂)`. No axiom is used.
   Under (C2), `E_{B,R} = cp_{B,R} e^{D_B}` on `Λ(𝕂)` (`algebraExpectation_eq`), as Definition 4.1
   (ALG-027) defines the expectation.
-* `paramFlow τ S`: the flow `Φ_τ(S) = log(e^{D_τ} e^S)` of Theorem 4.12 (ALG-038), for a parameter
-  vector `τ` with values in the field. **Theorem 4.12(1)**: `paramFlow_zero`, `Φ_0(S) = S`, with
+* `paramFlow τ S`: the flow `Φ_τ(S) = log(e^{D_τ} e^S)` of Theorem 4.18 (ALG-038), for a parameter
+  vector `τ` with values in the field. **Theorem 4.18(1)**: `paramFlow_zero`, `Φ_0(S) = S`, with
   no axiom; `paramFlow_paramFlow`, `Φ_τ(Φ_{τ'}(S)) = Φ_{τ+τ'}(S)`, under (C1), (C2) and (C4); and,
   along one vector `σ`, `paramFlow_smul_paramFlow_smul`, `Φ_{sσ}(Φ_{tσ}(S)) = Φ_{(s+t)σ}(S)`,
   under (C2) alone, for every `σ`, `1_B` among them (`paramFlow_smul_indicator`).
-  **Theorem 4.12(3)**: `seriesLog_algebraExpectation_seriesExp`,
+  **Theorem 4.18(3)**: `seriesLog_algebraExpectation_seriesExp`,
   `log E_{B,R}[e^S] = cp_{B,R} Φ_{1_B}(S)`, under (C2).
 * `locExp_paramContraction_mul_locExp`: the operator identity `e^{D_{τ'}} e^{D_τ} = e^{D_{τ+τ'}}`
-  behind part (1) is the case `R = ∅`, `B = B' = ∅` of Theorem 5.6 (ALG-047), *Staging adds
+  behind part (1) is the case `R = ∅`, `B = B' = ∅` of Theorem 5.7 (ALG-047), *Staging adds
   multiplicities*: with no requirement and no symbol nothing is forced or projected away, and
   `E_{(τ,∅),∅} = e^{D_τ}` (`expectation_empty`, `forcedWeight_empty`, `freeWeight_empty`), so that
   `D_τ` is `D^free_τ` of Definition 5.4(2) (ALG-045) for the empty requirement set.
-* **Corollary 4.13** (ALG-039), with `Φ^(j)` the coefficient of `τʲ` (`paramCoeff`) of the flow
+* **Corollary 4.19** (ALG-039), with `Φ^(j)` the coefficient of `τʲ` (`paramCoeff`) of the flow
   `Φ_τ(S) = log(e^{τ D_B} e^S)` with a formal parameter `τ` (`flow`): `paramCoeff_zero_classFlow`,
   `Φ^(0) = S`, with no axiom; `paramCoeff_succ_classFlow`, the recursion
   `(j + 1) Φ^(j+1) = D_B Φ^(j) + ½ ∑_{i + i' = j} {Φ^(i), Φ^(i')}_B`, under (C2) and (C3);
@@ -45,13 +45,13 @@ type of positions is infinite:
   in `z`, under (C2); `paramFlow_indicator_eq_finsum`, `Φ_{1_B}(S) = ∑_j Φ^(j)`, and
   `seriesLog_algebraExpectation_eq_finsum`, `log E_{B,R}[e^S] = cp_{B,R} ∑_j Φ^(j)`, under (C2).
 
-The paragraph after Theorem 4.12, "Which properties of contraction does the flow use?", reads here
+The paragraph after Theorem 4.18, "Which properties of contraction does the flow use?", reads here
 as follows. Part (1) uses that the operators `D_τ` are locally nilpotent, send `1` to `0` and
 commute; commutation rests on (C1) and (C4), and (C2) puts `D_τ` on `Λ(𝕂)`. It uses neither (C3)
-nor order two. Along one vector it needs no commutation, so it uses (C2) only, and it holds along
-every vector, not only along `1_B`. Part (3) uses that `cp_{B,R}` is a homomorphism, with no
+nor order two. Along one vector, for `τ` and `τ'` multiples of a single vector, it needs no
+commutation, so it uses (C2) only. Part (3) uses that `cp_{B,R}` is a homomorphism, with no
 axiom, and (C2), which makes `E_{B,R}` equal `cp_{B,R} e^{D_B}` on `Λ(𝕂)`; it does not use (C3).
-In Corollary 4.13 only the recursion uses (C3). Nothing here uses (U) or (R).
+In Corollary 4.19 only the recursion uses (C3). Nothing here uses (U) or (R).
 
 The package declarations used are `LinearContractionSystem` with its fields `positions_smul`,
 `positions_one` and `isSome_sym`, and with `TypesKept`, `Natural`, `Local` and `Staged`
@@ -169,13 +169,13 @@ theorem locallyNilpotent_classWeighted (h2 : K.Natural) (c : Sym2 Ty → k) :
   (locallyNilpotent_descend (K.weighted_equivariant h2 c) (K.locallyNilpotent_weighted c)).conj _
 
 /-- Under (C1), (C2) and (C4), the operators `D_c` commute on `Λ(𝕂)`: Paper II (Algebra) at main
-1bc4e5e9, Proposition 3.8(1) (ALG-020), with weights. -/
+c21fa109, Proposition 3.13(1) (ALG-020), with weights. -/
 theorem commute_classWeighted (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
     (c c' : Sym2 Ty → k) : Commute (K.classWeighted c) (K.classWeighted c') :=
   commute_conj (commute_descend (K.weighted_equivariant h2 c) (K.weighted_equivariant h2 c')
     (K.weighted_comm h1 h4 c c')) _
 
-/-- **Proposition 3.8(1)** (Paper II (Algebra) at main 1bc4e5e9, ALG-020) on `Λ(𝕂)`: under (C1),
+/-- **Proposition 3.13(1)** (Paper II (Algebra) at main c21fa109, ALG-020) on `Λ(𝕂)`: under (C1),
 (C2) and (C4), `D_B D_{B'} = D_{B'} D_B`. -/
 theorem commute_classContraction (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
     (B B' : Set Sym) : Commute (K.classContraction B) (K.classContraction B') :=
@@ -253,8 +253,8 @@ theorem paramWeight_indicator (B : Set Sym) :
     · rw [Set.indicator_of_notMem hf,
         Set.indicator_of_notMem fun he => hf ((K.edgeOn_iff h B).1 he)]
 
-/-- `D_τ = ∑_f τ_f D_{{f}}` on a configuration, a finite sum (the paragraph before Theorem 4.12,
-Paper II (Algebra) at main 1bc4e5e9, ALG-038): the sum may run over any finite set of symbols `F`
+/-- `D_τ = ∑_f τ_f D_{{f}}` on a configuration, a finite sum (the paragraph before Theorem 4.18,
+Paper II (Algebra) at main c21fa109, ALG-038): the sum may run over any finite set of symbols `F`
 that contains the symbols of the types of the configuration. No axiom is used. -/
 theorem weighted_paramWeight_single (τ : Sym → k) (C : Conf) (F : Finset Sym)
     (hF : ∀ p ∈ K.positions C, ∀ f, K.sym (K.typ C p) = some f → f ∈ F) :
@@ -281,7 +281,7 @@ theorem weighted_paramWeight_single (τ : Sym → k) (C : Conf) (F : Finset Sym)
   · exact fun h => absurd hfF h
 
 /-- **The operator of a parameter vector** `D_τ := ∑_f τ_f D_{{f}}` on `Λ(𝕂)` (the paragraph before
-Theorem 4.12, Paper II (Algebra) at main 1bc4e5e9, ALG-038), for a parameter vector `τ` with values
+Theorem 4.18, Paper II (Algebra) at main c21fa109, ALG-038), for a parameter vector `τ` with values
 in the field: `D_c` with the weight `τ_f` on the edges with the symbol `f`. -/
 noncomputable def paramContraction (τ : Sym → k) : Module.End k K.ClassAlgebra :=
   K.classWeighted (K.paramWeight τ)
@@ -306,8 +306,8 @@ theorem paramContraction_zero : K.paramContraction (0 : Sym → k) = 0 := by
   rw [paramContraction, paramWeight_zero, classWeighted_zero]
 
 /-- Under (C2), `D_τ [C] = ∑_f τ_f D_{{f}} [C]` on `Λ(𝕂)`, over any finite set of symbols `F` that
-contains the symbols of the types of `C` (the paragraph before Theorem 4.12, Paper II (Algebra) at
-main 1bc4e5e9, ALG-038). -/
+contains the symbols of the types of `C` (the paragraph before Theorem 4.18, Paper II (Algebra) at
+main c21fa109, ALG-038). -/
 theorem paramContraction_single (h2 : K.Natural) (τ : Sym → k) (C : Conf) (F : Finset Sym)
     (hF : ∀ p ∈ K.positions C, ∀ f, K.sym (K.typ C p) = some f → f ∈ F) :
     K.paramContraction τ (MonoidAlgebra.single (K.classOf C) 1) =
@@ -322,8 +322,8 @@ theorem locallyNilpotent_paramContraction (h2 : K.Natural) (τ : Sym → k) :
     LocallyNilpotent (K.paramContraction τ) :=
   K.locallyNilpotent_classWeighted h2 _
 
-/-- Under (C1), (C2) and (C4), the operators `D_τ` commute: Proposition 3.8(1) (Paper II
-(Algebra) at main 1bc4e5e9, ALG-020), with parameter vectors. -/
+/-- Under (C1), (C2) and (C4), the operators `D_τ` commute: Proposition 3.13(1) (Paper II
+(Algebra) at main c21fa109, ALG-020), with parameter vectors. -/
 theorem commute_paramContraction (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
     (τ τ' : Sym → k) : Commute (K.paramContraction τ) (K.paramContraction τ') :=
   K.commute_classWeighted h1 h2 h4 _ _
@@ -333,7 +333,7 @@ theorem locallyNilpotent_classContraction (h2 : K.Natural) (B : Set Sym) :
     LocallyNilpotent (K.classContraction B) :=
   K.locallyNilpotent_classWeighted h2 _
 
-/-! ## Theorem 4.12(1) as a case of Theorem 5.6 -/
+/-! ## Theorem 4.18(1) as a case of Theorem 5.7 -/
 
 /-- With no symbol, no edge is forced. -/
 theorem forcedWeight_empty (R : Set Ty) : K.forcedWeight R ∅ = 0 := by
@@ -355,7 +355,7 @@ theorem expectation_empty (τ : Sym → k) :
   rw [expectation, project_empty, one_mul, forced, forcedWeight_empty, weighted_zero, zero_add,
     free, freeWeight_empty]
 
-/-- **Theorem 4.12(1) from Theorem 5.6** (Paper II (Algebra) at main 1bc4e5e9, ALG-038 and
+/-- **Theorem 4.18(1) from Theorem 5.7** (Paper II (Algebra) at main c21fa109, ALG-038 and
 ALG-047): under (C1), (C2) and (C4), `e^{D_{τ'}} e^{D_τ} = e^{D_{τ+τ'}}` on `Λ(𝕂)`, the operator
 identity behind part (1), is the case `R = ∅`, `B = B' = ∅` of *Staging adds multiplicities*,
 `E_{(τ',∅),∅} E_{(τ,∅),∅} = E_{(τ+τ',∅),∅}`, since `E_{(τ,∅),∅} = e^{D_τ}`. -/
@@ -397,8 +397,8 @@ theorem classWeighted_one (c : Sym2 Ty → k) : K.classWeighted c 1 = 0 := by
 theorem paramContraction_one (τ : Sym → k) : K.paramContraction τ 1 = 0 :=
   K.classWeighted_one _
 
-/-- `D_B(1) = 0`, with no axiom (the paragraph after Definition 3.3, Paper II (Algebra) at main
-1bc4e5e9, ALG-015); `classContraction_one` derives it from order two, under (C2) and (C3). -/
+/-- `D_B(1) = 0`, with no axiom (the paragraph after Definition 3.7, Paper II (Algebra) at main
+c21fa109, ALG-015); `classContraction_one` derives it from order two, under (C2) and (C3). -/
 theorem classContraction_apply_one (B : Set Sym) : K.classContraction B 1 = 0 :=
   K.classWeighted_one _
 
@@ -426,10 +426,10 @@ noncomputable def classKept (R : Set Ty) (B : Set Sym) : K.Classes →* K.ClassA
     · rw [ite_eq_right fun h' => hC (h.1 h').1,
         ite_eq_right fun h' => hC ((K.kept_rep_classOf_iff C).1 h'), zero_mul]
 
-/-- **The requirement projection** `cp_{B,R}` on `Λ(𝕂)` (Definition 3.3, Paper II (Algebra) at main
-1bc4e5e9, ALG-015): it keeps the classes with no position required on `B` relative to `R` and sends
+/-- **The requirement projection** `cp_{B,R}` on `Λ(𝕂)` (Definition 3.7, Paper II (Algebra) at main
+c21fa109, ALG-015): it keeps the classes with no position required on `B` relative to `R` and sends
 the others to `0`. It is an algebra homomorphism by construction (the paragraph after
-Definition 3.3, and Proposition 2.11(1), ALG-012). No axiom is used. -/
+Definition 3.7, and Proposition 2.11(1), ALG-012). No axiom is used. -/
 noncomputable def classProject (R : Set Ty) (B : Set Sym) :
     K.ClassAlgebra →ₐ[k] K.ClassAlgebra :=
   MonoidAlgebra.lift k K.ClassAlgebra K.Classes (K.classKept R B)
@@ -459,8 +459,8 @@ theorem classProject_toClassAlgebra (R : Set Ty) (B : Set Sym) (w : Conf →₀ 
     · rw [ite_eq_right hC, K.project_single_of_not_kept hC, map_zero]
   exact LinearMap.congr_fun h w
 
-/-- `cp_{B,R} cp_{B',R} = cp_{B ∪ B',R}` on `Λ(𝕂)` (the paragraph after Definition 3.3, and
-Proposition 2.11(1), Paper II (Algebra) at main 1bc4e5e9, ALG-012). No axiom is used. -/
+/-- `cp_{B,R} cp_{B',R} = cp_{B ∪ B',R}` on `Λ(𝕂)` (the paragraph after Definition 3.7, and
+Proposition 2.11(1), Paper II (Algebra) at main c21fa109, ALG-012). No axiom is used. -/
 theorem classProject_comp_classProject (R : Set Ty) (B B' : Set Sym) :
     (K.classProject R B).comp (K.classProject R B') = K.classProject R (B ∪ B') := by
   refine MonoidAlgebra.algHom_ext (fun x => ?_) (Subsingleton.elim _ _)
@@ -480,7 +480,7 @@ theorem classProject_classProject (R : Set Ty) (B : Set Sym) (x : K.ClassAlgebra
 
 /-- Under (C2), the expectation on `Λ(𝕂)` is `E_{B,R} = cp_{B,R} e^{D_B}`, with the requirement
 projection and the contraction operator of `Λ(𝕂)`, as Definition 4.1 (Paper II (Algebra) at main
-1bc4e5e9, ALG-027) defines it. -/
+c21fa109, ALG-027) defines it. -/
 theorem algebraExpectation_eq (h2 : K.Natural) (R : Set Ty) (B : Set Sym) :
     K.algebraExpectation R B =
       (K.classProject R B).toLinearMap * locExp (K.classContraction B) := by
@@ -491,26 +491,26 @@ theorem algebraExpectation_eq (h2 : K.Natural) (R : Set Ty) (B : Set Sym) :
     classProject_toClassAlgebra]
   rfl
 
-/-! ## Theorem 4.12, parts (1) and (3) -/
+/-! ## Theorem 4.18, parts (1) and (3) -/
 
 variable [CharZero k]
 
-/-- **The contraction flow at a parameter vector** `Φ_τ(S) = log(e^{D_τ} e^S)` (Theorem 4.12,
-Paper II (Algebra) at main 1bc4e5e9, ALG-038), for a parameter vector `τ` with values in the
+/-- **The contraction flow at a parameter vector** `Φ_τ(S) = log(e^{D_τ} e^S)` (Theorem 4.18,
+Paper II (Algebra) at main c21fa109, ALG-038), for a parameter vector `τ` with values in the
 field. -/
 noncomputable def paramFlow (τ : Sym → k) (S : PowerSeries K.ClassAlgebra) :
     PowerSeries K.ClassAlgebra :=
   flowAt (K.paramContraction τ) S
 
-/-- **Theorem 4.12(1)** (Paper II (Algebra) at main 1bc4e5e9, ALG-038), the first identity:
+/-- **Theorem 4.18(1)** (Paper II (Algebra) at main c21fa109, ALG-038), the first identity:
 `Φ_0(S) = S`. No axiom is used. -/
 theorem paramFlow_zero {S : PowerSeries K.ClassAlgebra} (hS : constantCoeff S = 0) :
     K.paramFlow 0 S = S := by
   rw [paramFlow, paramContraction_zero, flowAt_zero hS]
 
-/-- **Theorem 4.12(1)** (Paper II (Algebra) at main 1bc4e5e9, ALG-038), the composition: under
+/-- **Theorem 4.18(1)** (Paper II (Algebra) at main c21fa109, ALG-038), the composition: under
 (C1), (C2) and (C4), `Φ_τ(Φ_{τ'}(S)) = Φ_{τ+τ'}(S)` for all parameter vectors `τ` and `τ'` with
-values in the field. The operators `D_τ` and `D_{τ'}` commute (Proposition 3.8(1), ALG-020), so
+values in the field. The operators `D_τ` and `D_{τ'}` commute (Proposition 3.13(1), ALG-020), so
 `e^{D_τ} e^{D_{τ'}} = e^{D_{τ+τ'}}`. Neither (C3) nor order two is used. -/
 theorem paramFlow_paramFlow (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
     (τ τ' : Sym → k) {S : PowerSeries K.ClassAlgebra} (hS : constantCoeff S = 0) :
@@ -519,7 +519,7 @@ theorem paramFlow_paramFlow (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
     (K.locallyNilpotent_paramContraction h2 τ') (K.paramContraction_one τ')
     (K.commute_paramContraction h1 h2 h4 τ τ') hS, paramFlow, paramContraction_add]
 
-/-- **Theorem 4.12(1) along one vector** (Paper II (Algebra) at main 1bc4e5e9, ALG-038, and the
+/-- **Theorem 4.18(1) along one vector** (Paper II (Algebra) at main c21fa109, ALG-038, and the
 paragraph after it): under (C2) alone, `Φ_{sσ}(Φ_{tσ}(S)) = Φ_{(s+t)σ}(S)` for every parameter
 vector `σ` and all `s` and `t` in the field, since `D_{sσ} = s D_σ` and `D_{tσ}` commute. -/
 theorem paramFlow_smul_paramFlow_smul (h2 : K.Natural) (σ : Sym → k) (s t : k)
@@ -534,7 +534,7 @@ theorem paramFlow_smul_indicator (B : Set Sym) (t : k) (S : PowerSeries K.ClassA
     K.paramFlow (t • B.indicator 1) S = flowAt (t • K.classContraction B) S := by
   rw [paramFlow, paramContraction_smul, paramContraction_indicator]
 
-/-- **Theorem 4.12(3)** (Paper II (Algebra) at main 1bc4e5e9, ALG-038): under (C2), for every
+/-- **Theorem 4.18(3)** (Paper II (Algebra) at main c21fa109, ALG-038): under (C2), for every
 requirement set `R`, `log E_{B,R}[e^S] = cp_{B,R} Φ_{1_B}(S)`. The requirement projection is an
 algebra homomorphism (`classProject`), so it commutes with the logarithm. -/
 theorem seriesLog_algebraExpectation_seriesExp (h2 : K.Natural) (R : Set Ty) (B : Set Sym)
@@ -545,15 +545,15 @@ theorem seriesLog_algebraExpectation_seriesExp (h2 : K.Natural) (R : Set Ty) (B 
     seriesLog_map_coefficientwise_locExp _ (K.locallyNilpotent_classContraction h2 B)
       (K.classContraction_apply_one B) hS, paramFlow, paramContraction_indicator]
 
-/-! ## Corollary 4.13 -/
+/-! ## Corollary 4.19 -/
 
-/-- **Corollary 4.13** (Paper II (Algebra) at main 1bc4e5e9, ALG-039), the start: `Φ^(0) = S`.
+/-- **Corollary 4.19** (Paper II (Algebra) at main c21fa109, ALG-039), the start: `Φ^(0) = S`.
 No axiom is used. -/
 theorem paramCoeff_zero_classFlow (B : Set Sym) {S : PowerSeries K.ClassAlgebra}
     (hS : constantCoeff S = 0) : paramCoeff 0 (flow (K.classContraction B) S) = S :=
   paramCoeff_zero_flow (K.classContraction_apply_one B) hS
 
-/-- **Corollary 4.13** (Paper II (Algebra) at main 1bc4e5e9, ALG-039), the recursion: under (C2)
+/-- **Corollary 4.19** (Paper II (Algebra) at main c21fa109, ALG-039), the recursion: under (C2)
 and (C3), `(j + 1) Φ^(j+1) = D_B Φ^(j) + ½ ∑_{i + i' = j} {Φ^(i), Φ^(i')}_B`. -/
 theorem paramCoeff_succ_classFlow (h2 : K.Natural) (h3 : K.Local) (B : Set Sym)
     {S : PowerSeries K.ClassAlgebra} (hS : constantCoeff S = 0) (j : ℕ) :
@@ -565,7 +565,7 @@ theorem paramCoeff_succ_classFlow (h2 : K.Natural) (h3 : K.Local) (B : Set Sym)
             (paramCoeff p.2 (flow (K.classContraction B) S)) :=
   (K.orderAtMostTwo_classContraction h2 h3 B).paramCoeff_succ_flow hS j
 
-/-- **Corollary 4.13** (Paper II (Algebra) at main 1bc4e5e9, ALG-039), finiteness: under (C2), in
+/-- **Corollary 4.19** (Paper II (Algebra) at main c21fa109, ALG-039), finiteness: under (C2), in
 each degree in `z` only finitely many `Φ^(j)` are nonzero. -/
 theorem finite_support_coeff_paramCoeff_classFlow (h2 : K.Natural) (B : Set Sym)
     {S : PowerSeries K.ClassAlgebra} (hS : constantCoeff S = 0) (n : ℕ) :
@@ -575,7 +575,7 @@ theorem finite_support_coeff_paramCoeff_classFlow (h2 : K.Natural) (B : Set Sym)
 
 /-- Under (C2), `Φ_{1_B}(S) = ∑_j Φ^(j)`, a finite sum in each degree in `z`: the flow with a
 formal parameter has polynomial coefficients, whose values at `1` are those of the flow at `1_B`
-(the proof of Corollary 4.13, Paper II (Algebra) at main 1bc4e5e9, ALG-039). -/
+(the proof of Corollary 4.19, Paper II (Algebra) at main c21fa109, ALG-039). -/
 theorem paramFlow_indicator_eq_finsum (h2 : K.Natural) (B : Set Sym)
     {S : PowerSeries K.ClassAlgebra} (hS : constantCoeff S = 0) :
     K.paramFlow (B.indicator 1) S =
@@ -584,7 +584,7 @@ theorem paramFlow_indicator_eq_finsum (h2 : K.Natural) (B : Set Sym)
   exact flowAt_eq_finsum (K.locallyNilpotent_classContraction h2 B)
     (K.classContraction_apply_one B) hS
 
-/-- **Corollary 4.13** (Paper II (Algebra) at main 1bc4e5e9, ALG-039), the identity: under (C2),
+/-- **Corollary 4.19** (Paper II (Algebra) at main c21fa109, ALG-039), the identity: under (C2),
 for every requirement set `R`, `log E_{B,R}[e^S] = cp_{B,R} ∑_j Φ^(j)`, a finite sum in each degree
 in `z`. -/
 theorem seriesLog_algebraExpectation_eq_finsum (h2 : K.Natural) (R : Set Ty) (B : Set Sym)

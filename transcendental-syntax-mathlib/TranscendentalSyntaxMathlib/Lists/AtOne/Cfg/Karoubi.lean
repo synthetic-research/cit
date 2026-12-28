@@ -41,15 +41,16 @@ Theorem 8.3 (2)."
   the same for multiples, and the zero series is a zero morphism (`KarCfg.comp_zero`,
   `KarCfg.zero_comp`).
 
-Package declarations used: `Contraction.KaroubiMonoidal.monoidalCategory`,
-`Contraction.KaroubiMonoidal.symmetricCategory`, `Contraction.KaroubiMonoidal.scalarEquiv`
-(`Algebra/KaroubiMonoidal.lean`); `Contraction.KaroubiMonoidal.rigidCategory`
-(`Algebra/KaroubiRigid.lean`); `InterfaceCfg`, `InterfaceCfg.dual`, `InterfaceCfg.rigidCategory`,
+Package declarations used: `Contraction.KaroubiMonoidal.symmetricCategory`,
+`Contraction.KaroubiMonoidal.scalarEquiv` (`Algebra/KaroubiMonoidal.lean`);
+`Contraction.KaroubiMonoidal.rigidCategory` (`Algebra/KaroubiRigid.lean`); `Interface`
+(`Lists/AtOne/Prog/Interfaces.lean`); `CfgSeries` (`Lists/AtOne/Cfg/Product.lean`);
+`sortedCfgSubmonoid`, `SortedCfgSeries` (`Lists/AtOne/Cfg/Rules.lean`); `CalculusCfg`
+(`Lists/AtOne/Cfg/Category.lean`); `Interface.toCfg`, `InterfaceCfg`, `InterfaceCfg.dual`,
 `InterfaceCfg.sum`, `InterfaceCfg.smul`, `InterfaceCfg.zero`, `InterfaceCfg.comp_sum`,
 `InterfaceCfg.sum_comp`, `InterfaceCfg.comp_smul`, `InterfaceCfg.smul_comp`,
 `InterfaceCfg.comp_zero`, `InterfaceCfg.zero_comp`, `InterfaceCfg.tensorHom_sum`,
-`InterfaceCfg.sum_tensorHom`, `InterfaceCfg.tensorHom_smul`, `InterfaceCfg.smul_tensorHom`,
-`InterfaceCfg.monoidalCategory`, `InterfaceCfg.symmetricCategory`
+`InterfaceCfg.sum_tensorHom`, `InterfaceCfg.tensorHom_smul`, `InterfaceCfg.smul_tensorHom`
 (`Lists/AtOne/Cfg/Interfaces.lean`).
 -/
 

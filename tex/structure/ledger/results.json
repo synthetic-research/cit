@@ -4479,52 +4479,52 @@
     {
      "name": "Contraction.GroupoidPolynomial.Extension.instGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 212
+     "line": 215
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 266
+     "line": 283
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 298
+     "line": 315
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 310
+     "line": 327
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 360
+     "line": 377
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 373
+     "line": 390
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.isEquivalence_mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 352
+     "line": 369
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.eta",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 395
+     "line": 412
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.eta_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 404
+     "line": 421
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.isEquivalence_eta",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 408
+     "line": 425
     },
     {
      "name": "Contraction.GroupoidPolynomial.restrict",
@@ -4534,27 +4534,27 @@
     {
      "name": "Contraction.GroupoidPolynomial.Extension.inclusion_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 477
+     "line": 494
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.inclusion_comp_mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 480
+     "line": 497
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.sumInclusion",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 500
+     "line": 517
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.bijective_sumInclusion_obj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 506
+     "line": 523
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.fullyFaithfulSumInclusion",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 525
+     "line": 542
     },
     {
      "name": "Contraction.GroupoidPolynomial.ofCovering",
@@ -4848,87 +4848,87 @@
     {
      "name": "Contraction.ContractionSystem.polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 330
+     "line": 310
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntObj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 288
+     "line": 268
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 312
+     "line": 292
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntObj_c",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 352
+     "line": 332
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 347
+     "line": 327
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntFullyFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 405
+     "line": 385
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_surjective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 456
+     "line": 436
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 460
+     "line": 440
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 357
+     "line": 337
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 491
+     "line": 471
     },
     {
      "name": "Contraction.ContractionSystem.eta_comp_polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 514
+     "line": 494
     },
     {
      "name": "Contraction.ContractionSystem.etaOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 525
+     "line": 505
     },
     {
      "name": "Contraction.ContractionSystem.etaOver_comp_polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 532
+     "line": 512
     },
     {
      "name": "Contraction.ContractionSystem.executionPolynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 242
+     "line": 222
     },
     {
      "name": "Contraction.ContractionSystem.shapeLeaves",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 225
+     "line": 205
     },
     {
      "name": "Contraction.ContractionSystem.shapeInput",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 233
+     "line": 213
     },
     {
      "name": "Contraction.ContractionSystem.polyExt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 253
+     "line": 233
     },
     {
      "name": "Contraction.ContractionSystem.multiplicitySelection",
@@ -4938,7 +4938,7 @@
     {
      "name": "Contraction.ContractionSystem.Marked.transport",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 139
+     "line": 119
     }
    ],
    "proofs": [
@@ -4984,12 +4984,12 @@
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_symbolSelection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 468
+     "line": 448
     },
     {
      "name": "Contraction.ContractionSystem.executionPolynomial_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 341
+     "line": 321
     },
     {
      "name": "Contraction.ContractionSystem.symbolSelection",
@@ -13427,8 +13427,8 @@
    "file": "sections/s1-problem.tex",
    "line": 313,
    "end_line": 318,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "1.1",
+   "section_title": "Four losses",
    "status_class": "Lean",
    "status": "Lean Examples.Consumed.closed_sameResolvents, Examples.Consumed.closed_not_sameCounts, Examples.DropOut.closed_sameResolvents, Examples.DropOut.closed_sameCounts, Examples.Eligibility.direct_closed, Examples.Eligibility.staged_closed, at main 8438f77d",
    "lean": [
@@ -13470,8 +13470,8 @@
    "file": "sections/s1-problem.tex",
    "line": 325,
    "end_line": 329,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "1.1",
+   "section_title": "Four losses",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
@@ -13482,8 +13482,8 @@
    "file": "sections/s4-staging.tex",
    "line": 1302,
    "end_line": 1304,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "4.4",
+   "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
    "status": "partly Lean: for programmes whose clauses carry no groups, with every requirement, Programme.labelsNotRequired_hide, Programme.LabelsNotRequired.union, Programme.required_or_iff, Programme.admissible_or_iff, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 0e8f3800; by hand: clauses with groups, in the paragraph above",
    "lean": [
@@ -13525,8 +13525,8 @@
    "file": "sections/s5-polynomial.tex",
    "line": 401,
    "end_line": 408,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "5.1",
+   "section_title": "Polynomials over groupoids",
    "status_class": "partly Lean",
    "status": "partly Lean: the middle square is a pullback, Contraction.GroupoidPolynomial.Pullback, Contraction.GroupoidPolynomial.toPullback, Contraction.GroupoidPolynomial.CartesianMorphism.bijective_toPullback_obj and Contraction.GroupoidPolynomial.CartesianMorphism.fullyFaithfulToPullback, at main 5a29b7ab; cited: that these are the cartesian morphisms of Gambino and Kock, with the strong natural transformations they induce, and the statement of Kock. There the pullback of α and polsh is the category of the pairs (b', u) with α b' = polsh(u) and the pairs (β', μ) with αβ' = polsh(μ), an equality of morphisms between equal objects; and that the square is a pullback is read as: the functor u' ↦ (polsh'(u'), α̂(u')) to it is bijective on objects and fully faithful, an isomorphism of categories",
    "lean": [
@@ -13558,8 +13558,8 @@
    "file": "sections/s7-plain.tex",
    "line": 404,
    "end_line": 418,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "7.2",
+   "section_title": "Under completeness",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
@@ -13570,8 +13570,8 @@
    "file": "sections/s7-plain.tex",
    "line": 514,
    "end_line": 527,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "7.3",
+   "section_title": "Under structural maximality",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
@@ -13582,8 +13582,8 @@
    "file": "sections/s7-plain.tex",
    "line": 587,
    "end_line": 609,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "7.3",
+   "section_title": "Under structural maximality",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
@@ -13594,8 +13594,8 @@
    "file": "sections/s7-plain.tex",
    "line": 993,
    "end_line": 1010,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "7.5",
+   "section_title": "Limits of plain representations",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
@@ -13606,8 +13606,8 @@
    "file": "sections/s7-plain.tex",
    "line": 1411,
    "end_line": 1419,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "7.6",
+   "section_title": "What must be remembered",
    "status_class": "open",
    "status": "open",
    "lean": [],
@@ -13618,8 +13618,8 @@
    "file": "sections/s8-sources.tex",
    "line": 407,
    "end_line": 411,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "8.3",
+   "section_title": "Staging by parts under structural maximality",
    "status_class": "Lean",
    "status": "Lean Staging.finiteClasses_iff_maximal, Staging.bijective_of_finiteClasses_maximal, at main 8438f77d",
    "lean": [
@@ -13641,8 +13641,8 @@
    "file": "sections/s8-sources.tex",
    "line": 455,
    "end_line": 456,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "8.3",
+   "section_title": "Staging by parts under structural maximality",
    "status_class": "Lean",
    "status": "Lean Staging.VariablesSeparated.sameResolvents, at main 8438f77d",
    "lean": [
@@ -13659,8 +13659,8 @@
    "file": "sections/s8-sources.tex",
    "line": 552,
    "end_line": 568,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "8.3",
+   "section_title": "Staging by parts under structural maximality",
    "status_class": "Lean",
    "status": "Lean LocatedLinear.conditionsHold, LocatedLinear.bracketing, Staging.sameResolvents_bracketings_of_locatedLinear, Staging.sameCounts_bracketings_of_locatedLinear, Orthogonal.trefoil_finiteResolvents_of_locatedLinear, Orthogonal.trefoil_oneResolvent_of_locatedLinear, Orthogonal.trefoil_finiteClasses_of_locatedLinear, Orthogonal.trefoil_oneClass_of_locatedLinear, Orthogonal.adjunction_finiteResolvents_of_locatedLinear, Orthogonal.adjunction_oneResolvent_of_locatedLinear, Orthogonal.adjunction_finiteClasses_of_locatedLinear, Orthogonal.adjunction_oneClass_of_locatedLinear, Staging.AtMostOnePartner.separated, Located.keepsEachPartner, Located.everyClauseInClass, at main 8438f77d",
    "lean": [
@@ -13747,8 +13747,8 @@
    "file": "sections/s8-sources.tex",
    "line": 583,
    "end_line": 594,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "8.3",
+   "section_title": "Staging by parts under structural maximality",
    "status_class": "by hand",
    "status": "by hand, proof in the supplement",
    "lean": [],
