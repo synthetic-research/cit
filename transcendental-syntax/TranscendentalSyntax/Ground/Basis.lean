@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Terms.Size
+import TranscendentalSyntax.Terms.Symbols
 import TranscendentalSyntax.Interactions.Grounding
 
 /-!
@@ -14,11 +15,6 @@ namespace GroundBasis
 open GroundSemantics ResourceOverlay
 universe v
 variable {Symbol : Type v}
-
-def symbols : Term Symbol → List Symbol
-  | .var _ => []
-  | .symbol a => [a]
-  | .pair a b => symbols a ++ symbols b
 
 def FreshSupply (Symbol : Type v) : Prop :=
   ∀ L : List Symbol, ∃ e : Nat → Symbol,
