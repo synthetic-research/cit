@@ -5,6 +5,7 @@ import TranscendentalSyntaxMathlib.Algebra.CharacterInvariance
 import TranscendentalSyntaxMathlib.Algebra.Characters
 import TranscendentalSyntaxMathlib.Algebra.ClassSeries
 import TranscendentalSyntaxMathlib.Algebra.CofreeComonoids
+import TranscendentalSyntaxMathlib.Algebra.CycleDecorations
 import TranscendentalSyntaxMathlib.Algebra.Exponential
 import TranscendentalSyntaxMathlib.Algebra.ExponentialMaps
 import TranscendentalSyntaxMathlib.Algebra.ExtensionInertia
