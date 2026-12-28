@@ -7,7 +7,7 @@ import TranscendentalSyntaxMathlib.ContractionSystems.MapsAndEquivalences
 Paper I (Structure) at main 63647c06, Section 4.3: Proposition 4.20 (*Comparing selections*,
 `staging:prop:compare`, STR-402), with the proof of its appendix, for every contraction system
 that satisfies (C2), selections with marks in `ℕ` and groupoids `X` over `R_k^L`: part (1); part
-(2) but its last two sentences, on the groupoid of the pairs `(Γ, ξ)` and the sum over classes; and
+(2) but its last sentence, on the groupoid of the pairs `(Γ, ξ)` and the sum over classes; and
 part (3) but its last sentence, the converse under (R_L); with the definitions before it.
 
 * `Selection.support`: the support `|σ| := (min(n, 1), Q)` of a selection. `AgreeOn`: two

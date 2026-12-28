@@ -28,6 +28,12 @@ and `L`, and every groupoid `X` over `R_k^L`.
   `Int_{(A ∪ B, Q'')}(X) = Int_{(A ∪ B, R₂)}(X)`, every mark of an expansion is `1`
   (`expand_c_eq_one`), and `Θ` is an equivalence onto `Int_{(A ∪ B, R₂)}(X)`
   (`stagingMap_isEquivalence`).
+* Each conclusion of (i) needs one condition only: the identification needs (a) alone
+  (`intAgree`); every mark of an expansion is `1`, and `Θ` is an equivalence onto
+  `Int_{(A ∪ B, Q'')}(X)`, under (b) alone (`expand_c_eq_one`,
+  `stagingTheta_isEquivalence_of_coveringOn`).
+* `stagingTheta_isEquivalence_of_genericOver`: `Θ` is an equivalence at every groupoid over
+  `R_k^L` if it is one at the generic `R_k^L`, as for `U_σ` in Proposition 4.20(3).
 
 Readings of the paper's text, besides those of `ComparingSelections.lean` in this folder:
 * The selection `(A, R)` of a set of symbols `A` and a set of types `R` is
@@ -67,8 +73,9 @@ of selections, `IsFree` and `Selection.freeMarks`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean`); and `Selection.support`,
 `AgreeOn`, `SimpleOn`, `simpleOn_iff`, `OverTypes`, `intAgree`, `intAgree_pos`, `intAgree_keeps`,
 `intAgree_bijective`, `intAgree_isEquivalence`, `forgetMarks`, `forgetMarks_keeps`,
-`forgetMarks_isEquivalence`, `MarksAtMostOne`, `Execution.c_le_one_of_marksAtMostOne` and
-`marksAtMostOne_of_simpleOn`
+`forgetMarks_isEquivalence`, `MarksAtMostOne`, `Execution.c_le_one_of_marksAtMostOne`,
+`marksAtMostOne_of_full`, `marksAtMostOne_of_simpleOn`, `genericOver` and
+`marksAtMostOne_of_genericOver`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean`).
 No core declaration is used.
 -/
@@ -282,6 +289,46 @@ theorem stagingTheta_isEquivalence
   have := intRelabel_isEquivalence h2 (K.support_symbolSelection_mul R₁ R₂ A B) (X := X)
   exact inferInstanceAs (Functor.IsEquivalence (_ ⋙ _))
 
+/-- **Theorem 4.24(i)** under (b) alone: `Θ` is an equivalence over `R_k` onto
+`Int_{(A ∪ B, Q'')}(X)` for `X` over `R_k^L`; (a) serves only to read this target as
+`Int_{(A ∪ B, R₂)}(X)`. By (b), `(A, R₁) · (B, R₂)` is simple on `L`, so that forgetting marks is
+an isomorphism (Proposition 4.20(3)). -/
+theorem stagingTheta_isEquivalence_of_coveringOn (hX : OverTypes L X)
+    (hb : K.CoveringOn L (A ∩ B) R₁) :
+    (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B X).functor.IsEquivalence := by
+  have hm : MarksAtMostOne (K.symbolSelection R₁ A * K.symbolSelection R₂ B) X :=
+    marksAtMostOne_of_simpleOn hX (K.simpleOn_symbolSelection_mul_iff.2 hb)
+  exact K.stagingTheta_isEquivalence h1 h2 h3 h4 hm
+
+/-- `Θ` is an equivalence at every groupoid over `R_k^L` if it is one at the generic groupoid
+`R_k^L`. Expansion and the identification `|σ| = (A ∪ B, Q'')` are equivalences, so `Θ` is one
+exactly when forgetting marks is, and Proposition 4.20(3) carries this from `R_k^L` to `X`. -/
+theorem stagingTheta_isEquivalence_of_genericOver (hX : OverTypes L X)
+    (h : (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B (genericOver K L)).functor.IsEquivalence) :
+    (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B X).functor.IsEquivalence := by
+  have := expand_isEquivalence h1 h2 h3 h4 (σ := K.symbolSelection R₁ A)
+    (σ' := K.symbolSelection R₂ B) (X := genericOver K L)
+  have := intRelabel_isEquivalence h2 (K.support_symbolSelection_mul R₁ R₂ A B)
+    (X := genericOver K L)
+  have h₀ : (((expand h1 h2 h3 h4 (σ := K.symbolSelection R₁ A) (σ' := K.symbolSelection R₂ B)
+      (X := genericOver K L)).functor ⋙
+      (forgetMarks h2 (σ := K.symbolSelection R₁ A * K.symbolSelection R₂ B)
+        (X := genericOver K L)).functor) ⋙
+      (intRelabel h2 (K.support_symbolSelection_mul R₁ R₂ A B)
+        (X := genericOver K L)).functor).IsEquivalence := h
+  have h₁ : ((expand h1 h2 h3 h4 (σ := K.symbolSelection R₁ A) (σ' := K.symbolSelection R₂ B)
+      (X := genericOver K L)).functor ⋙
+      (forgetMarks h2 (σ := K.symbolSelection R₁ A * K.symbolSelection R₂ B)
+        (X := genericOver K L)).functor).IsEquivalence :=
+    Functor.isEquivalence_of_comp_right _
+      (intRelabel h2 (K.support_symbolSelection_mul R₁ R₂ A B) (X := genericOver K L)).functor
+  have hF : (forgetMarks h2 (σ := K.symbolSelection R₁ A * K.symbolSelection R₂ B)
+      (X := genericOver K L)).functor.IsEquivalence :=
+    Functor.isEquivalence_of_comp_left (expand h1 h2 h3 h4 (σ := K.symbolSelection R₁ A)
+      (σ' := K.symbolSelection R₂ B) (X := genericOver K L)).functor _
+  exact K.stagingTheta_isEquivalence h1 h2 h3 h4
+    (marksAtMostOne_of_genericOver h2 hX (marksAtMostOne_of_full h2 hF.full))
+
 /-- **Theorem 4.24(i)**, the map: `Θ`, read into `Int_{(A ∪ B, R₂)}(X)`, which under (a) is
 `Int_{(A ∪ B, Q'')}(X)` for `X` over `R_k^L` (Proposition 4.20(1)). -/
 noncomputable def stagingMap (hX : OverTypes L X) (ha : K.StagingConditionA L R₁ R₂ A B) :
@@ -303,9 +350,7 @@ theorem stagingMap_keeps (hX : OverTypes L X) (ha : K.StagingConditionA L R₁ R
 theorem stagingMap_isEquivalence (hX : OverTypes L X) (ha : K.StagingConditionA L R₁ R₂ A B)
     (hb : K.CoveringOn L (A ∩ B) R₁) :
     (K.stagingMap h1 h2 h3 h4 hX ha).functor.IsEquivalence := by
-  have hm : MarksAtMostOne (K.symbolSelection R₁ A * K.symbolSelection R₂ B) X :=
-    marksAtMostOne_of_simpleOn hX (K.simpleOn_symbolSelection_mul_iff.2 hb)
-  have := K.stagingTheta_isEquivalence h1 h2 h3 h4 hm
+  have := K.stagingTheta_isEquivalence_of_coveringOn h1 h2 h3 h4 (R₂ := R₂) hX hb
   have := intAgree_isEquivalence h2 hX (K.agreeOn_stagedRequired_iff.2 ha)
   exact inferInstanceAs (Functor.IsEquivalence (_ ⋙ _))
 
