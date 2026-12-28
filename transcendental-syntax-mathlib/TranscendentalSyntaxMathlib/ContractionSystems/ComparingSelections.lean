@@ -1,12 +1,82 @@
 import TranscendentalSyntaxMathlib.Algebra.FullSubgroupoids
-import TranscendentalSyntaxMathlib.ContractionSystems.Multiplicities
+import TranscendentalSyntaxMathlib.ContractionSystems.MapsAndEquivalences
 
 /-!
 # Comparing selections
 
 Paper I (Structure) at main 63647c06, Section 4.3: Proposition 4.20 (*Comparing selections*,
-`staging:prop:compare`, STR-402), parts (1), (2) and (3), for every contraction system that
-satisfies (C2) and every groupoid `X` over `R_k^L`, with the definitions before it.
+`staging:prop:compare`, STR-402), with the proof of its appendix, for every contraction system
+that satisfies (C2), selections with marks in `ℕ` and groupoids `X` over `R_k^L`: part (1); part
+(2) but its last two sentences, on the groupoid of the pairs `(Γ, ξ)` and the sum over classes; and
+part (3) but its last sentence, the converse under (R_L); with the definitions before it.
+
+* `Selection.support`: the support `|σ| := (min(m, 1), q)` of a selection. `AgreeOn`: two
+  selections agree on a set of types `L`, they give the same number of marks to every two
+  complementary types in `L` and require the same types of `L`. `SimpleOn`: `σ` agrees with `|σ|`
+  on `L`; `simpleOn_iff`: no two complementary types in `L` have two marks or more.
+* `OverTypes L X`: `X` lies over `R_k^L`, the types of its configurations lie in `L`;
+  `overTypes_fam`, `overTypes_int`: so do its families and, under (C1), its executions.
+* `intAgree`: **Proposition 4.20(1)**: for selections `σ` and `τ` that agree on `L`,
+  `Int_σ(X) = Int_τ(X)`, a map over `R_k` with the identity bijections on residuals
+  (`intAgree_pos`) that keeps weights and degrees (`intAgree_keeps`), is bijective on objects
+  (`intAgree_bijective`) and is an equivalence (`intAgree_isEquivalence`).
+* `forgetMarks`: forgetting marks, `U_σ : Int_σ(X) → Int_{|σ|}(X)`, `(Δ, c) ↦ Δ`.
+  **Proposition 4.20(2)**: a map over `R_k` with the identity bijections on residuals
+  (`forgetMarks_pos`), natural in `X` (`forgetMarks_naturality`), that keeps weights and degrees
+  (`forgetMarks_keeps`), faithful (`forgetMarks_faithful`) and surjective on objects, each `Δ`
+  being `U_σ(Δ, 1)` (`forgetMarks_surjective`, `Execution.unmark`).
+* `forgetMarks_tfae`: **Proposition 4.20(3)**: `U_σ` is an equivalence exactly when it is an
+  isomorphism, bijective on objects and full, exactly when `m(λ) ≤ 1` for every link `λ` of every
+  object of `Int_{|σ|}(X)` (`MarksAtMostOne`); `forgetMarks_isEquivalence` is the last implication,
+  and `marksAtMostOne_of_full` the converse through `Execution.markTwo`, the marks `2` at one link
+  and `1` at the others. `marksAtMostOne_of_simpleOn`: this holds when `σ` is simple on `L`.
+* `genericOver`: the generic groupoid `R_k^L`, the full subgroupoid of `R_k` on the
+  configurations whose types lie in `L` (`TypesIn`), with every weight and degree `1`;
+  `toGenericOver`: the map `p : X → R_k^L` over `R_k`. **Proposition 4.20(3)**: `U_σ` is an
+  isomorphism at every groupoid over `R_k^L` if it is one at `R_k^L`
+  (`forgetMarks_isEquivalence_of_genericOver`), as `Int_{|σ|}(p)` keeps links and their types
+  (`marksAtMostOne_of_genericOver`).
+
+Readings of the paper's text:
+* "`Int_σ(X) = Int_{σ'}(X)`, with the same residuals, weights and degrees" in (1) is read as the
+  map `intAgree`: the identity on families, matchings, marks, residuals and morphisms, bijective on
+  objects and an equivalence, so an isomorphism of groupoids over `R_k`. In Lean an execution of
+  `σ` is not one of `τ`, as it carries the bounds of its marks by `σ`.
+* An isomorphism of groupoids is a functor bijective on objects and fully faithful; `U_σ` is
+  faithful, so (3) asks it to be bijective on objects and full.
+* "Natural in `X`" is the equation `U_σ ∘ Int_σ(G, a) = Int_{|σ|}(G, a) ∘ U_σ` of maps over `R_k`,
+  for every map `(G, a) : X → X'` over `R_k`, with the maps of Lemma "Maps and equivalences"(2).
+* "It is an isomorphism at every groupoid over `R_k^L` if it is one at `R_k^L`" is proved for
+  equivalences, which (3) shows are the isomorphisms. `R_k^L` has the universes of `R_k`; `X` may
+  have any.
+* The marks of a selection are natural numbers, as in `Algebra/Selections.lean`.
+
+By hand remain, in (2), the groupoid of the pairs `(Γ, ξ)`, equivalent to the discrete groupoid on
+the markings of `Δ`, and `∑_{[Γ]} 1/|Aut(Γ)| = N_σ(Δ)/|Aut(Δ)|`; in (3), that under (R_L) both
+hold only if `σ` is simple on `L`; and (4).
+
+The proofs are the paper's.
+
+The package declarations used are `Selection` with its fields `marks` and `required`
+(`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `GroupoidOver` with its fields `proj`,
+`weight`, `degree`, `weight_eq_of_hom` and `degree_eq_of_hom`, `GroupoidOver.Bundled` with its
+fields `Obj` and `over`, `MapOver` with its fields `functor` and `iso`, `MapOver.comp` and
+`MapOver.Keeps` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `FullSubgroupoid` and
+`FullSubgroupoid.incl` (`TranscendentalSyntaxMathlib/Algebra/FullSubgroupoids.lean`);
+`ContractionSystem` with its fields `Compl` and `typ`, `Configurations` with its fields `S` and
+`C`, `ConfigurationHom.toEquiv`, `hom_ext`, `Natural`, `TypesKept`,
+`ContractionSystem.GroupoidOver`, `ContractionSystem.MapOver` and `sym2Equiv`
+(`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`); `prod`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ProductsOfFamilies.lean`); `Marked` with its
+fields `y`, `N`, `c`, `res`, `isMatching`, `contract_eq`, `complete`, `one_le`, `le_marks` and
+`eq_zero`, `Marked.Hom` with its fields `base`, `map_N` and `map_c`, `Marked.ext`,
+`Marked.hom_ext`, `MapOver.pos`, `pairTypes` and `pairTypes_toEquiv`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean`); `Family`, `Family.Pos`,
+`typ_prod`, `fam`, `famMap`, `Execution` with its fields `toMarked` and `connected`, `int`,
+`intMapObj` and `intMap` (`TranscendentalSyntaxMathlib/ContractionSystems/Families.lean`); and
+`Execution.ext` and `MapOver.ext_pos`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean`). No core declaration
+is used.
 -/
 
 open CategoryTheory
@@ -25,13 +95,13 @@ required types. -/
 def support (σ : Selection ℕ Ty) : Selection ℕ Ty :=
   ⟨fun e => min (σ.marks e) 1, σ.required⟩
 
-@[simp]
-theorem support_marks (σ : Selection ℕ Ty) (e : Sym2 Ty) :
+/-- The marks of the support are `min(m, 1)`. -/
+@[simp] theorem support_marks (σ : Selection ℕ Ty) (e : Sym2 Ty) :
     σ.support.marks e = min (σ.marks e) 1 :=
   rfl
 
-@[simp]
-theorem support_required (σ : Selection ℕ Ty) : σ.support.required = σ.required :=
+/-- The support requires the types that `σ` requires. -/
+@[simp] theorem support_required (σ : Selection ℕ Ty) : σ.support.required = σ.required :=
   rfl
 
 end Selection
@@ -86,8 +156,8 @@ theorem simpleOn_iff {L : Set Ty} {σ : Selection ℕ Ty} :
 
 /-! ## Groupoids over `R_k^L` -/
 
-/-- A groupoid over `R_k` **lies over `R_k^L`** (Paper I, before Proposition 4.20) when the types
-of its configurations lie in `L`. -/
+/-- A groupoid over `R_k` **lies over `R_k^L`** (Paper I, Section 4.1, the paragraph "The groupoid
+of configurations") when the types of its configurations lie in `L`. -/
 def OverTypes (L : Set Ty) (X : GroupoidOver.{u, v, w, w', x, x'} K) : Prop :=
   ∀ (z : X.Obj) (r : (X.over.proj.obj z).S), K.typ (X.over.proj.obj z).C r ∈ L
 
@@ -517,9 +587,9 @@ def TypesIn (L : Set Ty) (C : K.Configurations) : Prop :=
   ∀ r, K.typ C.C r ∈ L
 
 variable (K) in
-/-- **The generic groupoid `R_k^L`** (Paper I, before Proposition 4.20): the full subgroupoid of
-`R_k` on the configurations whose types lie in `L`, over `R_k` by its inclusion, with every weight
-and degree `1`. -/
+/-- **The generic groupoid `R_k^L`** (Paper I, Section 4.1 and before Proposition 4.20): the full
+subgroupoid of `R_k` on the configurations whose types lie in `L`, over `R_k` by its inclusion, with
+every weight and degree `1`. -/
 def genericOver (L : Set Ty) : GroupoidOver.{u, v, w, w', max (u + 1) v, u} K where
   Obj := FullSubgroupoid K.Configurations (K.TypesIn L)
   «over» :=

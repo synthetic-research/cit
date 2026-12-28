@@ -1,12 +1,76 @@
 import TranscendentalSyntaxMathlib.ContractionSystems.ComparingSelections
+import TranscendentalSyntaxMathlib.ContractionSystems.Multiplicities
 
 /-!
 # The staging theorem in contraction systems
 
 Paper I (Structure) at main 63647c06, Section 4.4: the general form of Theorem 4.24 (*The staging
-theorem*, `thm:staging`, STR-066), its map `Θ` and part (i), for every contraction system that
-satisfies (C1)–(C4), sets of symbols `A` and `B`, sets of types `ρ₁`, `ρ₂` and `L`, and every
-groupoid `X` over `R_k^L`.
+theorem*, `thm:staging`, STR-066), its map `Θ` and part (i), with the paper's proof, for every
+contraction system that satisfies (C1)–(C4), sets of symbols `A` and `B`, sets of types `ρ₁`, `ρ₂`
+and `L`, and every groupoid `X` over `R_k^L`.
+
+* `stagedRequired`: the requirement `q'' := (ρ₁ ∩ 𝕋_A) ∪ (ρ₂ ∩ 𝕋_B)`. `CoveringOn`: `L` is
+  covering on a set of symbols `H` relative to `ρ`, the definition before the theorem.
+  `StagingConditionA`: condition (a).
+* `symbolSelection_mul_marks_of_compl`: `σ := (A, ρ₁) · (B, ρ₂)` gives a pair on the symbol `f`
+  the marks `[f ∈ A] + [no end in ρ₁ ∩ 𝕋_A] [f ∈ B]`; `support_symbolSelection_mul`:
+  `|σ| = (A ∪ B, q'')`.
+* `simpleOn_symbolSelection_mul_iff`: `σ` is simple on `L` exactly when (b) holds;
+  `agreeOn_stagedRequired_iff`: `(A ∪ B, q'')` and `(A ∪ B, ρ₂)` agree on `L` exactly when (a)
+  holds.
+* `stagingTheta`: **`Θ = U_σ ∘ Expand`**, read into `Int_{(A ∪ B, q'')}(X)` through
+  `|σ| = (A ∪ B, q'')`, a map over `R_k` that keeps weights and degrees (`stagingTheta_keeps`), and
+  an equivalence when `σ` gives every link of every object of `Int_{|σ|}(X)` at most one mark
+  (`stagingTheta_isEquivalence`).
+* `stagingMap`: `Θ` read into `Int_{(A ∪ B, ρ₂)}(X)` under (a), through Proposition 4.20(1), with
+  `stagingMap_keeps`.
+* `staging_of_conditionA_of_coveringOn`: **Theorem 4.24(i)**: under (a) and (b),
+  `Int_{(A ∪ B, q'')}(X) = Int_{(A ∪ B, ρ₂)}(X)`, every mark of an expansion is `1`
+  (`expand_c_eq_one`), and `Θ` is an equivalence onto `Int_{(A ∪ B, ρ₂)}(X)`
+  (`stagingMap_isEquivalence`).
+
+Readings of the paper's text, besides those of `ComparingSelections.lean` in this folder:
+* The selection `(A, ρ)` of a set of symbols `A` and a set of types `ρ` is
+  `symbolSelection ρ A` of `Multiplicities.lean`, with the marks `[f ∈ A]` on the pairs of
+  complementary types on the symbol `f` and the requirement `ρ ∩ 𝕋_A`; Lean's `σ · σ'` is `σ * σ'`.
+* `Θ` is `U_σ ∘ Expand` followed by the identification `|σ| = (A ∪ B, q'')`, an equation of
+  selections, read through `intRelabel`. "`Θ` is an equivalence onto `Int_{(A ∪ B, ρ₂)}(X)`" is
+  read as: `Θ` followed by the map `intAgree` of Proposition 4.20(1) from `Int_{(A ∪ B, q'')}(X)`
+  to `Int_{(A ∪ B, ρ₂)}(X)` is an equivalence over `R_k`.
+* "Every mark of an expansion is `1`" is read for the expansions `Expand(Γ)` of the objects `Γ` of
+  `Int_{(B, ρ₂)}(Int_{(A, ρ₁)}(X))`, at the links of `Expand(Γ)`.
+
+By hand remain (ii), which rests on Proposition 4.20(4), and the programme form of the theorem
+beyond programmes whose clauses carry no groups, which reads programmes as contraction systems
+through Lemma "The stellar reading" and Corollary "Sums".
+
+The proof is the paper's: `σ` requires `q''` and has the support `(A ∪ B, q'')`, so `Θ` is a map
+over `R_k` that keeps weights and degrees, by Theorem 4.18 and Proposition 4.20(2); by (a),
+`(A ∪ B, q'')` and `(A ∪ B, ρ₂)` agree on `L`, and by (b), `σ` is simple on `L`, so that by
+Proposition 4.20(1) and (3), `Int_{(A ∪ B, q'')}(X) = Int_{(A ∪ B, ρ₂)}(X)` and `U_σ` is an
+isomorphism, and `Θ` is an equivalence by Theorem 4.18.
+
+The package declarations used are `Selection` with its fields `marks` and `required`, the product
+of selections, `IsFree` and `Selection.freeMarks`
+(`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `GroupoidOver.Bundled` with its field
+`Obj`, `MapOver.comp`, `MapOver.Keeps` and `MapOver.Keeps.comp`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `ContractionSystem` with its fields
+`Compl`, `sym`, `isSome_sym` and `sym_eq`, `TypesKept`, `Natural`, `Local`, `Staged`,
+`ContractionSystem.GroupoidOver` and `ContractionSystem.MapOver`
+(`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`); `Marked` with its fields
+`N`, `c` and `one_le` (`TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean`);
+`Family.Pos` and `int` (`TranscendentalSyntaxMathlib/ContractionSystems/Families.lean`); `expand`,
+`expand_keeps` and `expand_isEquivalence`
+(`TranscendentalSyntaxMathlib/ContractionSystems/TwoStages.lean`); `typesOn`, `typesOn_union`,
+`pairSym`, `pairSym_mk_of_compl`, `sym_of_mem_of_pairSym`, `symbolSelection`, `intRelabel`,
+`intRelabel_keeps` and `intRelabel_isEquivalence`
+(`TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean`); and `Selection.support`,
+`AgreeOn`, `SimpleOn`, `simpleOn_iff`, `OverTypes`, `intAgree`, `intAgree_pos`, `intAgree_keeps`,
+`intAgree_bijective`, `intAgree_isEquivalence`, `forgetMarks`, `forgetMarks_keeps`,
+`forgetMarks_isEquivalence`, `MarksAtMostOne`, `Execution.c_le_one_of_marksAtMostOne` and
+`marksAtMostOne_of_simpleOn`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean`).
+No core declaration is used.
 -/
 
 open CategoryTheory
@@ -244,6 +308,29 @@ theorem stagingMap_isEquivalence (hX : OverTypes L X) (ha : K.StagingConditionA 
   have := K.stagingTheta_isEquivalence h1 h2 h3 h4 hm
   have := intAgree_isEquivalence h2 hX (K.agreeOn_stagedRequired_iff.2 ha)
   exact inferInstanceAs (Functor.IsEquivalence (_ ⋙ _))
+
+/-- **Theorem 4.24(i)** (Paper I, `thm:staging`, STR-066), the general form: for a contraction
+system with (C1)–(C4), sets of symbols `A` and `B`, sets of types `ρ₁`, `ρ₂` and `L`, and `X` over
+`R_k^L`, under (a) and (b): `Int_{(A ∪ B, q'')}(X) = Int_{(A ∪ B, ρ₂)}(X)`, read as a map over
+`R_k` with the identity bijections on residuals that is bijective on objects, an equivalence, and
+keeps weights and degrees; every mark of an expansion is `1`; and `Θ` is an equivalence over `R_k`
+onto `Int_{(A ∪ B, ρ₂)}(X)` that keeps weights and degrees. -/
+theorem staging_of_conditionA_of_coveringOn (hX : OverTypes L X)
+    (ha : K.StagingConditionA L ρ₁ ρ₂ A B) (hb : K.CoveringOn L (A ∩ B) ρ₁) :
+    ((∀ e r, (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).pos e r = r) ∧
+      Function.Bijective (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).functor.obj ∧
+      (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).functor.IsEquivalence ∧
+      (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).Keeps) ∧
+    (∀ (Γ : (int h2 (K.symbolSelection ρ₂ B) (int h2 (K.symbolSelection ρ₁ A) X)).Obj)
+      (t : Sym2 ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.y.Pos),
+      t ∈ ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.N →
+        ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.c t = 1) ∧
+    (K.stagingMap h1 h2 h3 h4 hX ha).functor.IsEquivalence ∧
+    (K.stagingMap h1 h2 h3 h4 hX ha).Keeps :=
+  ⟨⟨intAgree_pos h2 hX _, intAgree_bijective h2 hX _, intAgree_isEquivalence h2 hX _,
+      intAgree_keeps h2 hX _⟩,
+    fun Γ _ ht => K.expand_c_eq_one h1 h2 h3 h4 hX hb Γ ht,
+    K.stagingMap_isEquivalence h1 h2 h3 h4 hX ha hb, K.stagingMap_keeps h1 h2 h3 h4 hX ha⟩
 
 end Theta
 
