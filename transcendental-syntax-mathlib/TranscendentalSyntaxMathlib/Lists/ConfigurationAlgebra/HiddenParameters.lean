@@ -87,10 +87,8 @@ a list represents the configuration of `res(Γ)[ν']` when it is isomorphic to `
   ground solutions (`isIsomorphic_elementsMk_iff`), which meet each class in finitely many objects
   of the fibre.
 
-* `Term.eqOn_vars_of_subst_eq`, `Item.eqOn_vars_of_subst_eq`, `Term.vars_eq_nil_of_subst`,
-  `Term.subst_vars_eq_nil`, `Term.mem_vars_rename` and `Item.mem_vars_subst_of_rename`:
-  substitutions that agree on an expression, ground instances, and the variables of an instance
-  under a renaming.
+* `Term.eqOn_vars_of_subst_eq`, `Item.eqOn_vars_of_subst_eq`, `Term.vars_eq_nil_of_subst` and
+  `Term.subst_vars_eq_nil`: substitutions that agree on an expression, and ground instances.
 * `symbolTower`, `symbolTower_injective`, `symbolTower_mem` and `groundTerms_infinite`, with the
   instances `Infinite (groundTerms Symbol)` and `Nonempty (groundTerms Symbol)`: with a symbol,
   `Herb` is infinite.
@@ -140,10 +138,11 @@ and `Item.subst_of_vars_eq_nil` (`GroundConfigurations.lean`); `groundTerms`, `s
 `PlacedLabelledList.Hom`, `Hom.toEquiv`, `Hom.exists_rename` and `Hom.ext`
 (`LabelledLists.lean`); `LabelledProgramme` with `toGroupoidOver` and `toProgramme`, and
 `LabelledProgramme.FiniteInEachDegree` (`LabelledProgrammes.lean`);
-`Item.arg_subst` (`Matching.lean`); `PlacedList.positions` and `PlacedList.item`
-(`PlacedConfiguration.lean`); `PlacedList.principal_unifier` and `PlacedList.solves_equations_iff`
-(`PlacedContraction.lean`); `Label`, `PlacedLabelledList` with `values` and `label`, and
-`Item.Renaming.refl` (`PlacedLabelledConfiguration.lean`); `LabelledProgramme.InteractionGroupoid`,
+`Item.arg_subst` (`Matching.lean`); `PlacedList.positions`, `PlacedList.item` and
+`Item.mem_vars_subst_of_rename` (`PlacedConfiguration.lean`); `PlacedList.principal_unifier` and
+`PlacedList.solves_equations_iff` (`PlacedContraction.lean`); `Label`, `PlacedLabelledList` with
+`values` and `label`, and `Item.Renaming.refl` (`PlacedLabelledConfiguration.lean`);
+`LabelledProgramme.InteractionGroupoid`,
 `interactions`, `residualFunctor`, `residualFunctor_map_apply`, `solvable_of_mem`,
 `finite_hom_interactionGroupoid` and `finiteInEachDegree_interactions`
 (`ProgrammeExecutions.lean`); `IndexedFamily.instanceCode`, `LabelledProgramme.list`, `value`,
@@ -223,29 +222,6 @@ theorem Term.subst_vars_eq_nil {κ : ℕ → Term Symbol} {t : Term Symbol}
     obtain ⟨w, hw, hyw⟩ := Term.mem_vars_subst.1 hy
     rw [h w hw] at hyw
     exact List.not_mem_nil hyw
-
-/-- The variables of a renamed term are the images of its variables. The core's
-`TranscendentalSyntax.Term.mem_vars_rename` states the same with `y = f x`, in
-`Staging/Locations.lean`, outside the imports that `Lists/ConfigurationAlgebra` may reach. -/
-theorem Term.mem_vars_rename {f : ℕ → ℕ} {t : Term Symbol} {y : ℕ} :
-    y ∈ (t.rename f).vars ↔ ∃ x ∈ t.vars, f x = y := by
-  simp only [TranscendentalSyntax.Term.rename, Term.mem_vars_subst, Term.vars,
-    List.mem_singleton]
-  exact ⟨fun ⟨x, hx, h⟩ => ⟨x, hx, h.symm⟩, fun ⟨x, hx, h⟩ => ⟨x, hx, h.symm⟩⟩
-
-/-- When `θ'` is `θ` followed by a renaming `σ` on the variables of an expression `e`, the
-variables of `e[θ']` are the images under `σ` of those of `e[θ]`. -/
-theorem Item.mem_vars_subst_of_rename {θ θ' : ℕ → Term Symbol} {σ : ℕ → ℕ} {e : Item Symbol}
-    (h : ∀ x ∈ e.vars, θ' x = (θ x).rename σ) {y : ℕ} :
-    y ∈ (e.subst θ').vars ↔ ∃ z ∈ (e.subst θ).vars, σ z = y := by
-  simp only [Item.mem_vars_subst]
-  constructor
-  · rintro ⟨x, hx, hy⟩
-    rw [h x hx, Term.mem_vars_rename] at hy
-    obtain ⟨z, hz, rfl⟩ := hy
-    exact ⟨z, ⟨x, hx, hz⟩, rfl⟩
-  · rintro ⟨z, ⟨x, hx, hz⟩, rfl⟩
-    exact ⟨x, hx, by rw [h x hx, Term.mem_vars_rename]; exact ⟨z, hz, rfl⟩⟩
 
 end Substitutions
 

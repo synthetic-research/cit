@@ -29,7 +29,8 @@ configurations, whose monoid algebra is the configuration algebra `Λ(𝕂)`.
   objects. `FiniteInEachDegree`: finitely many classes of each degree.
 * `term y`: `w(y)/|Aut y|` at the value `v(y)`, in the monoid algebra `k[M]`, with
   `|Aut y| = Nat.card (y ⟶ y)`. `series`: in degree `d`, the sum of the terms of the classes of
-  degree `d`, a `finsum`, which is the paper's sum when the groupoid is finite in each degree.
+  degree `d`, a `finsum`, which is the paper's sum when the groupoid is finite in each degree;
+  with degrees at least `1` it has no constant term (`constantCoeff_series`).
 * `classMap G`: the map that a functor induces on the classes; it is injective when `G` is full
   (`classMap_injective`), and bijective when `G` is an equivalence (`classMap_bijective`).
 * `series_eq_of_fullyFaithful` (Lemma 4.6(4), abstract form): a fully faithful, essentially
@@ -157,6 +158,18 @@ theorem coeff_series (d : ℕ) :
     PowerSeries.coeff d X.series =
       ∑ᶠ (κ : IsoClasses Y) (_ : κ ∈ {κ : IsoClasses Y | X.degree κ.out = d}), X.term κ.out :=
   PowerSeries.coeff_mk _ _
+
+/-- With degrees at least `1`, the series has no constant term. -/
+theorem constantCoeff_series (hn : ∀ y, 1 ≤ X.degree y) :
+    PowerSeries.constantCoeff X.series = 0 := by
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_series]
+  have h : {κ : IsoClasses Y | X.degree κ.out = 0} = ∅ :=
+    Set.eq_empty_of_forall_notMem fun κ hκ => by
+      have := hn κ.out
+      rw [Set.mem_ofPred_eq] at hκ
+      omega
+  rw [h]
+  exact finsum_mem_empty
 
 end Series
 
