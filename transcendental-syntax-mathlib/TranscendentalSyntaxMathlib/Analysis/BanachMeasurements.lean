@@ -19,11 +19,16 @@ solution (`Words.MergingKeepsIn.comp`).
   `v = m(1 - e⁻¹)` (`Words.eq_smul_neg_log_of_separating`). So a solution bounded in norm on a
   null-measurable set of positive measure, or on a non-meagre set with the Baire property, in
   `(0, 1)` is `-log(1 - x) v` (`Words.MergingKeepsIn.eq_smul_neg_log_of_measure`,
-  `Words.MergingKeepsIn.eq_smul_neg_log_of_baire`).
+  `Words.MergingKeepsIn.eq_smul_neg_log_of_baire`). Under the remark's own hypothesis, each
+  functional of the family bounded on one side on a Lebesgue measurable set of positive measure in
+  `(0, 1)`, which may depend on the functional, `m(x) = -log(1 - x) v` for exactly one `v`
+  (`Words.MergingKeepsIn.existsUnique_smul_neg_log_of_separating`).
 
 Uses `Words.MergingKeeps.logarithmic_law` of `LogarithmicLaw`,
-`Words.MergingKeeps.eq_neg_log_of_le_of_measure`, `Words.MergingKeeps.eq_neg_log_of_le_of_baire`,
-`Words.oneSubExpNeg`, `Words.oneSubExpNeg_pos` and `Words.oneSubExpNeg_lt_one` of
+`Words.MergingKeeps.eq_neg_log_of_le_of_measure`, `Words.MergingKeeps.eq_neg_log_of_ge_of_measure`,
+`Words.MergingKeeps.eq_neg_log_of_le_of_baire`,
+`Words.oneSubExpNeg`, `Words.oneSubExpNeg_pos`, `Words.oneSubExpNeg_lt_one` and
+`Words.log_one_sub_oneSubExpNeg` of
 `MeasurementRegularity`, `Words.MergingKeeps` of `MeasurementWords`, and `Words.PrimitiveCycle`
 and `Words.weight` of `PrimitiveWords`; from Mathlib, the Hahn-Banach theorem in the form
 `SeparatingDual.eq_iff_forall_dual_eq`. No declaration of the core is used.
@@ -61,10 +66,8 @@ theorem eq_smul_neg_log_of_separating (F : Set (StrongDual ℝ E))
   rw [← sub_eq_zero]
   refine hF _ fun φ hφ => ?_
   obtain ⟨c, hc⟩ := h φ hφ
-  have hlog : Real.log (1 - oneSubExpNeg 1) = -1 := by
-    rw [oneSubExpNeg, sub_sub_cancel, Real.log_exp]
   rw [map_sub, map_smul, smul_eq_mul, hc x hx0 hx1,
-    hc _ (oneSubExpNeg_pos one_pos) (oneSubExpNeg_lt_one 1), hlog]
+    hc _ (oneSubExpNeg_pos one_pos) (oneSubExpNeg_lt_one 1), log_one_sub_oneSubExpNeg]
   ring
 
 theorem dual_apply_le_of_norm_le (φ : StrongDual ℝ E) {v : E} {M : ℝ} (hv : ‖v‖ ≤ M) : φ v ≤ ‖φ‖ * M :=
@@ -118,6 +121,27 @@ theorem MergingKeepsIn.eq_smul_neg_log_of_baire (hm : MergingKeepsIn m) {S : Set
   eq_smul_neg_log_of_separating univ dual_separates_points
     (fun φ _ => (hm.comp φ).eq_neg_log_of_le_of_baire hS hnm hS01
       fun y hy => dual_apply_le_of_norm_le φ (hM y hy)) hx0 hx1
+
+/-- **Theorem 7.25 through functionals**, as Remark 7.31 (ALG-187) of Paper II (Algebra) at main
+c21fa109 states it: if `m` passes the test in norm, and for each functional `φ` of a set that
+separates points `φ ∘ m` is bounded on one side on a Lebesgue measurable set of positive measure
+in `(0, 1)`, which may depend on `φ`, then `m(x) = -log(1 - x) v` on `(0, 1)` for exactly one
+`v`. Each `φ ∘ m` passes the test (`MergingKeepsIn.comp`), so Theorem 7.25 gives its form. -/
+theorem MergingKeepsIn.existsUnique_smul_neg_log_of_separating (hm : MergingKeepsIn m)
+    (F : Set (StrongDual ℝ E)) (hF : ∀ v : E, (∀ φ ∈ F, φ v = 0) → v = 0)
+    (h : ∀ φ ∈ F, ∃ S : Set ℝ, NullMeasurableSet S volume ∧ S ⊆ Ioo 0 1 ∧ 0 < volume S ∧
+      ((∃ M, ∀ x ∈ S, φ (m x) ≤ M) ∨ ∃ M, ∀ x ∈ S, M ≤ φ (m x))) :
+    ∃! v : E, ∀ x, 0 < x → x < 1 → m x = (-Real.log (1 - x)) • v := by
+  have hc : ∀ φ ∈ F, ∃ c : ℝ, ∀ x, 0 < x → x < 1 → φ (m x) = -c * Real.log (1 - x) := by
+    intro φ hφ
+    obtain ⟨S, hS, hS01, hpos, ⟨M, hM⟩ | ⟨M, hM⟩⟩ := h φ hφ
+    · exact (hm.comp φ).eq_neg_log_of_le_of_measure hS hS01 hpos hM
+    · exact (hm.comp φ).eq_neg_log_of_ge_of_measure hS hS01 hpos hM
+  refine ⟨m (oneSubExpNeg 1), fun x hx0 hx1 => eq_smul_neg_log_of_separating F hF hc hx0 hx1,
+    fun v hv => ?_⟩
+  have h1 := hv _ (oneSubExpNeg_pos one_pos) (oneSubExpNeg_lt_one 1)
+  rw [log_one_sub_oneSubExpNeg, neg_neg, one_smul] at h1
+  exact h1.symm
 
 end Words
 end Contraction

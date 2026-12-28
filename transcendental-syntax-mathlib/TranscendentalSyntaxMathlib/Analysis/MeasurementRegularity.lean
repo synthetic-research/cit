@@ -24,9 +24,9 @@ above, or bounded below, on
 
 With the converses, (1), (2) and (3) are equivalent (`Words.MergingKeeps.regularity_tfae`), and
 (1) gives (4): `m` restricted to `(0, 1)` is measurable for the Lebesgue measure
-(`Words.exists_nullMeasurable_restrict_of_eq_neg_log`). The converse (4) ⇒ (1) is proved here
-for a Borel measurable set and a Borel measurable restriction only
-(`Words.MergingKeeps.eq_neg_log_of_measurable_restrict`).
+(`Words.exists_nullMeasurable_restrict_of_eq_neg_log`), and conversely (4) gives (1)
+(`Words.MergingKeeps.eq_neg_log_of_nullMeasurable_restrict`), for a Lebesgue measurable set and
+a restriction measurable for the Lebesgue measure, as in the theorem.
 
 Paper II, Theorem 7.24 (*The logarithmic law*, ALG-181), its second sentence: the law holds
 exactly when `m(x) = Λ(-log(1 - x))` on `(0, 1)` for exactly one additive `Λ : ℝ → ℝ`
@@ -50,11 +50,9 @@ Consequences, each a corollary of Theorem 7.25:
   `Words.MergingKeeps.eq_neg_log_of_le_near_zero`);
 - Paper II (Algebra) at main c21fa109, Proposition 7.19 (*The determinant is forced*, ALG-111),
   in the finite-valued case (`Words.determinant_forced_of_finite`);
-- a bound on an interval, continuity at one point, monotonicity on one interval, or
-  measurability on one set of positive measure each suffices
+- a bound on an interval, continuity at one point or monotonicity on one interval each suffices
   (`Words.MergingKeeps.eq_neg_log_of_le_on_interval`,
-  `Words.MergingKeeps.eq_neg_log_of_continuousAt`, `Words.MergingKeeps.eq_neg_log_of_monotoneOn`,
-  `Words.MergingKeeps.eq_neg_log_of_measurable_restrict`).
+  `Words.MergingKeeps.eq_neg_log_of_continuousAt`, `Words.MergingKeeps.eq_neg_log_of_monotoneOn`).
 
 Uses `Words.MergingKeeps.logarithmic_law` of `LogarithmicLaw`, `Words.additiveBelowOne_iff` and
 `Words.addMonoidHom_ext_Ioo` of `MeasurementClassification`, `Words.AdditiveBelowOne` of
@@ -189,6 +187,9 @@ theorem oneSubExpNeg_neg_log {x : ℝ} (hx : x < 1) : oneSubExpNeg (-Real.log (1
   unfold oneSubExpNeg
   rw [neg_neg, Real.exp_log (by linarith)]
   ring
+
+theorem log_one_sub_oneSubExpNeg (t : ℝ) : Real.log (1 - oneSubExpNeg t) = -t := by
+  rw [oneSubExpNeg, sub_sub_cancel, Real.log_exp]
 
 theorem oneSubExpNeg_add (s t : ℝ) :
     oneSubExpNeg (s + t) = oneSubExpNeg s + oneSubExpNeg t - oneSubExpNeg s * oneSubExpNeg t := by
@@ -637,36 +638,6 @@ theorem MergingKeeps.eq_neg_log_of_monotoneOn (hm : MergingKeeps m) {α β : ℝ
       hγ.2 hβ fun x hx => ?_
     exact hanti hγ ⟨hγ.1.trans hx.1, hx.2⟩ hx.1.le
 
-/-- Measurability on one measurable set of positive measure suffices: Theorem 7.25, (4) ⇒ (1),
-for a Borel measurable set and a Borel measurable restriction. -/
-theorem MergingKeeps.eq_neg_log_of_measurable_restrict (hm : MergingKeeps m) {E : Set ℝ}
-    (hE : MeasurableSet E) (hE01 : E ⊆ Ioo 0 1) (hpos : 0 < volume E)
-    (hmeas : Measurable (E.domRestrict m)) :
-    ∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x) := by
-  set F : ℕ → Set ℝ := fun n => Subtype.val '' ((E.domRestrict m) ⁻¹' Iic (n : ℝ)) with hF
-  have hFm : ∀ n, MeasurableSet (F n) := fun n => hE.subtype_image (hmeas measurableSet_Iic)
-  have hcover : E = ⋃ n, F n := by
-    ext x
-    simp only [hF, mem_iUnion, mem_image, mem_preimage, mem_Iic]
-    constructor
-    · intro hx
-      obtain ⟨n, hn⟩ := exists_nat_ge (m x)
-      exact ⟨n, ⟨x, hx⟩, hn, rfl⟩
-    · rintro ⟨n, ⟨y, hy⟩, -, rfl⟩
-      exact hy
-  have : ∃ n, 0 < volume (F n) := by
-    by_contra! h0
-    have : volume E = 0 := by
-      rw [hcover]
-      exact measure_iUnion_null fun n => nonpos_iff_eq_zero.mp (h0 n)
-    exact hpos.ne' this
-  obtain ⟨n, hn⟩ := this
-  refine hm.eq_neg_log_of_le_of_measure (hFm n).nullMeasurableSet ?_ hn (M := n) ?_
-  · rintro _ ⟨y, -, rfl⟩
-    exact hE01 y.2
-  · rintro _ ⟨y, hy, rfl⟩
-    exact hy
-
 /-- `|-c log(1 - x)| ≤ |c| log 2` for `0 < x < 1/2`: a function `-c log(1 - x)` is bounded on
 `(0, 1/2)`, which gives (1) ⇒ (2) and (1) ⇒ (3) of Theorem 7.25. -/
 theorem abs_neg_mul_log_le {c x : ℝ} (hx0 : 0 < x) (hx : x < 1 / 2) :
@@ -728,6 +699,35 @@ theorem exists_nullMeasurable_restrict_of_eq_neg_log {c : ℝ}
     have hEq : m =ᵐ[volume.restrict (Ioo 0 1)] fun x => -c * Real.log (1 - x) :=
       ae_restrict_of_forall_mem measurableSet_Ioo fun x hx => h x hx.1 hx.2
     exact (hg.aemeasurable.congr hEq.symm).nullMeasurable
+
+/-- **Theorem 7.25**, (4) ⇒ (1) (Paper II (Algebra) at main c21fa109, ALG-182), for a Lebesgue
+measurable set and a restriction measurable for the Lebesgue measure: if `m` passes the test and
+is measurable for the Lebesgue measure restricted to a Lebesgue measurable set `E ⊆ (0, 1)` of
+positive measure, then `m(x) = -c log(1 - x)` on `(0, 1)`. The sets `{x ∈ E : m(x) ≤ n}` cover
+`E`, so one of them has positive measure, and (2) ⇒ (1) applies to it. -/
+theorem MergingKeeps.eq_neg_log_of_nullMeasurable_restrict (hm : MergingKeeps m) {E : Set ℝ}
+    (hE : NullMeasurableSet E volume) (hE01 : E ⊆ Ioo 0 1) (hpos : 0 < volume E)
+    (hmeas : NullMeasurable m (volume.restrict E)) :
+    ∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x) := by
+  have hF : ∀ n : ℕ, NullMeasurableSet (m ⁻¹' Iic (n : ℝ) ∩ E) volume := fun n =>
+    (nullMeasurableSet_restrict hE).mp (hmeas measurableSet_Iic)
+  have hcover : E = ⋃ n : ℕ, m ⁻¹' Iic (n : ℝ) ∩ E := by
+    ext x
+    simp only [mem_iUnion, mem_inter_iff, mem_preimage, mem_Iic]
+    constructor
+    · intro hx
+      obtain ⟨n, hn⟩ := exists_nat_ge (m x)
+      exact ⟨n, hn, hx⟩
+    · rintro ⟨n, -, hx⟩
+      exact hx
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, 0 < volume (m ⁻¹' Iic (n : ℝ) ∩ E) := by
+    by_contra! h0
+    have : volume E = 0 := by
+      rw [hcover]
+      exact measure_iUnion_null fun n => nonpos_iff_eq_zero.mp (h0 n)
+    exact hpos.ne' this
+  exact hm.eq_neg_log_of_le_of_measure (hF n) (fun x hx => hE01 hx.2) hn (M := n)
+    fun x hx => hx.1
 
 end Consequences
 
