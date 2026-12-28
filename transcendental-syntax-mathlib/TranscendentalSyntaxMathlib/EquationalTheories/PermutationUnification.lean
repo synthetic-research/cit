@@ -13,7 +13,7 @@ Theorem 3.43 (*Decomposable theories*, ALG-200), so Theorem 3.43 gives it proper
 
 * sizes for the occurs check: an argument of an application is smaller than the application
   (`RankedTerm.size_lt_size_app`), and the value of a variable of a term is at most as large as
-  the instance of the term (`RankedTerm.size_le_size_subst_of_mem`), and smaller when the term
+  the instance of the term (`RankedTerm.size_apply_le_size_subst`), and smaller when the term
   is an application (`RankedTerm.size_lt_size_subst_app`);
 * **permutation theories are decomposable**, for the size `eqnSize`
   (`EquationalTheory.permutationTheory_decomposable`): by the description of equality, a
@@ -66,7 +66,7 @@ theorem size_lt_size_app (f : Symbol) {ts : List (RankedTerm Symbol)} {t : Ranke
   omega
 
 /-- The value of a variable of a term is at most as large as the instance of the term. -/
-theorem size_le_size_subst_of_mem (θ : ℕ → RankedTerm Symbol) {x : ℕ} (t : RankedTerm Symbol) :
+theorem size_apply_le_size_subst (θ : ℕ → RankedTerm Symbol) {x : ℕ} (t : RankedTerm Symbol) :
     x ∈ vars t → size (θ x) ≤ size (subst θ t) := by
   induction t using TranscendentalSyntax.RankedTerm.induction with
   | var y =>
@@ -86,7 +86,7 @@ theorem size_lt_size_subst_app (θ : ℕ → RankedTerm Symbol) {x : ℕ} {f : S
     size (θ x) < size (subst θ (.app f ts)) := by
   obtain ⟨t, ht, hxt⟩ := mem_vars_app.1 hx
   rw [subst_app]
-  exact (size_le_size_subst_of_mem θ t hxt).trans_lt
+  exact (size_apply_le_size_subst θ t hxt).trans_lt
     (size_lt_size_app f (List.mem_map.2 ⟨t, ht, rfl⟩))
 
 end RankedTerm
@@ -181,8 +181,8 @@ theorem permutationTheory_propertyF (K : Type*) [Ring K] : (permutationTheory G)
 /-- **Theorem 3.44**, the combinations of property (F) (Paper II at main c21fa109, ALG-193): for
 an equation `s ≐ t` between ranked terms and a finite set `V` that holds their variables, the
 indicator function of `Sol^V(s ≐ t)` is `χ_R` for a combination `R` with integer coefficients of
-unifiers of `s ≐ t` on `V` whose new variables lie in `V` (`SolvedCombination`), by Theorem
-3.43 (`exists_solvedCombination`). -/
+solved unifiers of `s ≐ t` on `V`, so their new variables lie in `V` (`SolvedCombination`), by
+Theorem 3.43 (`exists_solvedCombination`). -/
 theorem permutationTheory_solvedCombination {s t : RankedTerm Symbol} (hs : RespectsArity ar s)
     (ht : RespectsArity ar t) {V : Finset ℕ} (hsV : vars s ⊆ V) (htV : vars t ⊆ V) :
     (permutationTheory G).SolvedCombination V [(s, t)]
