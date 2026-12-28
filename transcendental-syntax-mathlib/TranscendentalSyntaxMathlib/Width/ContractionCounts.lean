@@ -33,7 +33,9 @@ by numbers computed from the clauses of the indices in a list `idx` that holds e
   (`sizeOnR_decorations_le_decorationSizeOf`).
 
 Readings:
-* The proof prints no bound. The bounds here are crude: they count lists of instances and links
+* The proof bounds the components by `1 + δ + ⋯ + δ^|pos|` instances (Readings of
+  `Width/InnerComponents.lean`), but not the number of shapes, their heights or the size of their
+  decorations. The bounds here are crude: they count lists of instances and links
   (`exists_shapeLists`) and lists of places (`card_listsWithin_le`), and `H` takes every argument
   of `P`, not only those on `R`.
 * "Computed" is read as: defined from `P` and `idx` by recursion on lists and arithmetic, so that
