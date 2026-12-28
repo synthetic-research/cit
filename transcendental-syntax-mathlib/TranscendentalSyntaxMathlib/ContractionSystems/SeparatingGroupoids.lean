@@ -9,8 +9,10 @@ import TranscendentalSyntaxMathlib.ContractionSystems.Realisation
 Paper I (Structure) at main 63647c06, Sections 4.3 and 4.4, for contraction systems: Proposition
 4.20(4) (*Comparing selections*, `staging:prop:compare`, STR-402) but the last clause of its second
 sentence, and (ii) of Theorem 4.24 (*The staging theorem*, `thm:staging`, STR-066) as printed on
-main but the last clause of its last sentence, with the proofs of the paper. Realisation provides
-groupoids with one object on which selections that differ on `L` execute differently.
+main but the last clause of its last sentence, with the proofs of the paper, but a shorter one for
+the first sentence of (4), which needs neither the count of instances and links nor connectedness.
+Realisation provides groupoids with one object on which selections that differ on `L` execute
+differently.
 
 * `pointOver E`: the presentation of one index over `E` with the trivial group, of weight and
   degree `1` (`GroupoidOver.Bundled.oneIndex`): one object, with only its identity
@@ -45,7 +47,7 @@ groupoids with one object on which selections that differ on `L` execute differe
   require different types of `L` (`required_inter_ne_of_not_stagingConditionA`); if (b) fails at
   two types, the composite gives their pair two marks and the direct execution one
   (`marks_of_not_coveringOn`). Hence the two sentences
-  (`exists_not_isEquivalence_of_not_conditionA`,
+  (`exists_not_isEquivalence_of_not_stagingConditionA`,
   `exists_not_keepsDegrees_of_not_coveringOn`).
 
 Lean reads the paper's text as follows.
@@ -54,8 +56,9 @@ Lean reads the paper's text as follows.
   objects; "with its object of degree `1`" asks the degree `1` of every object.
 * "An object over `E`" is an object `e` with `E ≅ p(e)`. "One execution has one class over `E'`
   and the other none" is read through the residuals (`GroupoidOver.residuals`): `E'` is a residual
-  of one execution and not of the other. "The classes of degree `1` over `E₀`" are
-  `GroupoidOver.classesOver 1 E₀`.
+  of one execution, that is, it has a class over `E'`, and not of the other. That this class is
+  the only one is not shown; the conclusion does not need it. "The classes of degree `1` over
+  `E₀`" are `GroupoidOver.classesOver 1 E₀`.
 * "No equivalence over `R_k` relates `Y` and `Y'`" is read in both directions: no map over `R_k`
   from `Y` to `Y'` whose functor is an equivalence, and none from `Y'` to `Y`. "Keeps degrees"
   asks only the degrees, `n(G y) = n(y)`, not the weights.
@@ -68,7 +71,7 @@ Lean reads the paper's text as follows.
 By hand remain the last clause of the second sentence of (4) ("and none exists at all if
 `min(k, k') ≤ 1` and neither type is complementary to itself") and the last clause of the last
 sentence of (ii) ("and none exists at all if neither of the two types at which (b) fails is
-complementary to itself").
+complementary to itself, as in stellar resolution").
 
 The package declarations used are `Selection` with its fields `marks` and `required`, and
 `IsFree` (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `MapOver` with its field
@@ -492,7 +495,7 @@ STR-066): if (a) fails and the system satisfies (C1)–(C4) and (R0_L), there is
 `Int_{(B, R₂)}(Int_{(A, R₁)}(X))` and the direct execution `Int_{(A ∪ B, R₂)}(X)`. Expand relates
 the two stages and `Int_σ(X)` for the composite `σ`, which requires other types of `L` than the
 direct execution; the point of Proposition 4.20(4) separates them. -/
-theorem exists_not_isEquivalence_of_not_conditionA (hR : K.RealisedZeroOn L)
+theorem exists_not_isEquivalence_of_not_stagingConditionA (hR : K.RealisedZeroOn L)
     (ha : ¬ K.StagingConditionA L R₁ R₂ A B) :
     ∃ X : GroupoidOver.{u, v, w, w', x, x'} K, OverTypes L X ∧ Nonempty (Unique X.Obj) ∧
       (∀ z z' : X.Obj, Subsingleton (z ⟶ z')) ∧

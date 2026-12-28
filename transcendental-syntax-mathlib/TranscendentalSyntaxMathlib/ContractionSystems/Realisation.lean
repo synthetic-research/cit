@@ -120,11 +120,11 @@ noncomputable def toLoneFamily (y : X.Obj) :
   ⟨(Equiv.uniqueSigma fun _ : PUnit => (X.over.proj.obj y).S).symm,
     (K.prod_unique (fun _ : PUnit => (X.over.proj.obj y).S) fun _ => (X.over.proj.obj y).C).symm⟩
 
-/-- **The one instance of `y` with its pair linked** (Paper I, Appendix, the proof of Proposition
-4.20(3)): for an object `y` of `X` over a configuration `C_y` on two positions `r` and `q` that form
-a pair, with `C_y/{{r, q}}` defined, and a mark `m` between `1` and the marks that the selection `σ`
-gives the pair, the execution `((y)_{v ∈ {1}}, {{(1, r), (1, q)}}, m)`: solvable by (C2), complete,
-as its pair covers every position, and connected, as it has one instance. -/
+/-- **The one instance of `y` with its pair linked** (Paper I, Appendix, the proofs of Proposition
+4.20(3) and (4)): for an object `y` of `X` over a configuration `C_y` on two positions `r` and `q`
+that form a pair, with `C_y/{{r, q}}` defined, and a mark `m` between `1` and the marks that the
+selection `σ` gives the pair, the execution `((y)_{v ∈ {1}}, {{(1, r), (1, q)}}, m)`: solvable by
+(C2), complete, as its pair covers every position, and connected, as it has one instance. -/
 noncomputable def pairExecution (y : X.Obj) {r q : (X.over.proj.obj y).S}
     (hp : K.IsPair (X.over.proj.obj y).C s(r, q)) (hrq : ∀ r', r' = r ∨ r' = q)
     {D : Conf (Unmatched ({s(r, q)} : Finset (Sym2 (X.over.proj.obj y).S)))}
