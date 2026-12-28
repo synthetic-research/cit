@@ -35,8 +35,9 @@ says the same, but package Unification reaches only core Terms/Unification.
 
 The value of a variable of a term is no higher than the term under the substitution
 (`height_value_le`), and a term gains at most `B` in height when the values of its own variables
-have height at most `B` (`height_subst_le_of`). The slots of Theorem 7.33 and the contraction of
-Proposition 7.15 use them.
+have height at most `B` (`height_subst_le_of`); `height_subst_le_add` is the case of all the
+variables. The slots of Theorem 7.33 use the first two, and the contraction of Proposition 7.15
+uses `height_value_le` and `height_subst_le_add`.
 
 Uses, from the core: `Term` with `subst`, `subst_var`, `subst_pair`, `subst_comp`, `Absent`;
 `FiniteUnification.Solves`, `Principal`, `FactorsThrough.subst_eq`, `compose`, `transform`,
@@ -64,18 +65,6 @@ theorem height_le_height_subst (ρ : Nat → Term Symbol) :
   | .pair a b => by
     have ha := height_le_height_subst ρ a
     have hb := height_le_height_subst ρ b
-    simp only [Term.subst_pair, height_pair]
-    omega
-
-/-- A term gains at most `B` in height under a substitution whose values have height at most
-`B`. -/
-theorem height_subst_le_add {σ : Nat → Term Symbol} {B : Nat} (h : ∀ y, height (σ y) ≤ B) :
-    ∀ t : Term Symbol, height (t.subst σ) ≤ height t + B
-  | .var y => Nat.le_trans (h y) (Nat.le_add_left B _)
-  | .symbol _ => Nat.le_add_right _ _
-  | .pair a b => by
-    have ha := height_subst_le_add h a
-    have hb := height_subst_le_add h b
     simp only [Term.subst_pair, height_pair]
     omega
 
@@ -116,6 +105,12 @@ theorem height_subst_le_of {σ : Nat → Term Symbol} {B : Nat} :
         Nat.max_le.mpr ⟨Nat.le_trans ha (Nat.add_le_add_right (Nat.le_max_left _ _) _),
           Nat.le_trans hb (Nat.add_le_add_right (Nat.le_max_right _ _) _)⟩
       omega
+
+/-- A term gains at most `B` in height under a substitution whose values have height at most
+`B`: `height_subst_le_of`, for all the variables. -/
+theorem height_subst_le_add {σ : Nat → Term Symbol} {B : Nat} (h : ∀ y, height (σ y) ≤ B) :
+    ∀ t : Term Symbol, height (t.subst σ) ≤ height t + B :=
+  fun _ => height_subst_le_of fun y _ => h y
 
 /-- **Least heights**: under a principal unifier of a system, every term has height at most its
 height under any unifier of the system. -/

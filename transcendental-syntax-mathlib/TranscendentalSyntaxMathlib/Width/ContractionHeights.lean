@@ -37,30 +37,34 @@ Readings:
   pairs (`Width/PartnerSetPumping.lean`) gives `d = 2|P^dec|` when the arguments at the decorated
   pairs are linear.
 
-Uses, from the core: `Interaction` with `literal`, `argument`, `equations`, `links` and
-`instances`, `Interaction.argument_eq_some`, `Interaction.solves_equations_iff`,
-`Interaction.equations_reindex`, `Interaction.literal_reindex`,
-`Interaction.inst_lt_of_literal_eq_some`, `Interaction.Iso.literal_relabel`,
-`Interaction.Iso.solves_rename`, `Interaction.Iso.toFun_lt`,
-`Occurrence.relabel`, `Literal` with `arg` and `symbol`, `Literal.Complementary`, `Item.literal`,
-`slot`, `renameSlots_slot`, `Term.Absent`, `Term.subst_congr_of_absent`, `Term.subst_rename`,
-`Term.subst_comp`, `FiniteUnification.Solves`, `FiniteUnification.Solves.compose`,
-`FiniteUnification.compose`, `ProtectedFork.height`; from `Staging`: `staged`, `direct`, `expand`,
-`offset`, `width_inr`, `exists_block`, `literal_expand_inr`, `pieceUnifier`,
-`principal_pieceUnifier`, `expandSubst`, `compatible_expandSubst`, `solves_expand`,
-`itemWith_copy`, `itemWith_of_literal`, `ByLinks.Contraction.iso` and
+Uses, from the core: `Clause`, `Term`, `Interaction` with `literal`, `argument`, `equations`,
+`links`, `instances`, `endpoints`, `Admissible` and `Solvable`, `Interaction.argument_eq_some`,
+`Interaction.solves_equations_iff`, `Interaction.equations_reindex`,
+`Interaction.literal_reindex`, `Interaction.inst_lt_of_literal_eq_some`,
+`Interaction.Iso.toFun`, `Interaction.Iso.literal_relabel`, `Interaction.Iso.solves_rename`,
+`Interaction.Iso.toFun_lt`, `Occurrence` with `inst` and `pos`, `Occurrence.relabel`, `Literal`
+with `arg` and `symbol`, `Literal.Complementary`, `Item.literal`, `Item.literal.inj`, `slot`,
+`renameSlots`, `renameSlots_slot`, `Term.rename`, `Term.subst`, `Term.Absent`,
+`Term.subst_congr_of_absent`, `Term.subst_rename`, `Term.subst_comp`, `FiniteUnification.Solves`,
+`FiniteUnification.Solves.compose`, `FiniteUnification.compose`, `ProtectedFork.height`; from
+`Staging`: `staged`, `direct`, `expand`, `offset`, `width_inr`, `exists_block`,
+`literal_expand_inr`, `pieceUnifier`, `principal_pieceUnifier`, `Compatible`, `expandSubst`,
+`compatible_expandSubst`, `solves_expand`, `itemWith_copy`, `itemWith_of_literal`,
+`ByLinks.Contraction.contracted`, `ByLinks.Contraction.iso` and
 `ByLinks.Contraction.exists_item_contracted`. From this package: `Width/MatchingContraction.lean`
 (`contraction`, `contractedShapes`, `reindex_contractedShapes`, `isMatchingFor_contractedShapes`,
 `toDirect`, `length_toDirect`, `admissible_toDirect`), `Width/Decorations.lean` (`Shape`,
-`decorations`, `decoratedPairs`, `pairing`, `shape_inst_lt`), `Width/PartnerSetMatchings.lean`
-(`IsMatchingFor` with the field `matching`), `Width/RouteHeights.lean`
-(`satisfiesHeight_of_connected`), `Width/Cells.lean` (`HasGroundUnifier`),
+`decorations`, `decoratedPairs`, `pairing`, `shape_inst_lt`), `Width/PartnerSetPumping.lean`
+(`SatisfiesHeightFor`), `Width/PartnerSetMatchings.lean` (`IsMatchingFor` with the field
+`matching`), `Width/RouteHeights.lean` (`satisfiesHeight_of_connected`), `Width/Cells.lean`
+(`HasGroundUnifier`),
 `Width/Matchings.lean` (`IsMatching` with the field `partners`, `SatisfiesHeight`,
 `admissible_iff`), `Unification/CutHeights.lean` (`Unifiers.height_value_le`,
 `Unifiers.height_subst_le_add`) and `Unification/UnifierHeight.lean`
-(`Unifiers.height_subst_symbol`, `Unifiers.absent_subst_symbol`). From Lean's library, besides
-the rules of equality and of the connectives: `Option.some.inj`, `Nat.zero_le` and
-`Nat.add_le_add_right`.
+(`Unifiers.height_subst_symbol`, `Unifiers.absent_subst_symbol`). From Mathlib: `LE.le.trans`.
+From Lean's library, besides its types with their constructors and fields and the rules of
+equality and of the connectives: `Empty.elim`, `List.length`, `Option.some.inj`, `Nat.zero_le`
+and `Nat.add_le_add_right`.
 -/
 
 namespace Contraction

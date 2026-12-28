@@ -15,10 +15,9 @@ pairs and a unifier of the decorated equations back to `P`; here they are
   component of itself, so it has at most as many instances as the bound on components; its links
   join occurrences of these instances, none twice. So a finite programme whose matchings have
   components of bounded size has finitely many shapes.
-* **The height of a shape** (`shapeHeight`, `height_le_shapeHeight`): the largest height of an
-  argument of the shape after its principal unifier.
-* **Lean's `d`** (`contractionHeight`): the largest height of a shape, plus twice the size on `R`
-  of the programme of the decorations, the proof's `2|P^dec|`.
+* **Lean's `d`** (`contractionHeight`): the largest height of an argument on `R` of a shape after
+  the shape's principal unifier (`maxHeightOnR`, `Width/Cells.lean`), the proof's `h′`, plus twice
+  the size on `R` of the programme of the decorations, in place of the proof's `2|P^dec|`.
 * **The sentence** (`satisfiesH_iff_satisfiesHeight_contractionHeight`, and
   `exists_fintype_satisfiesH_iff` under bounded components): for an inner partner set whose
   decorations have linear arguments on `R` at the places of the decorated pairs, `P` satisfies (H)
@@ -30,35 +29,39 @@ pairs and a unifier of the decorated equations back to `P`; here they are
 Readings:
 * **Lean's `d` is larger than the proof's.** The proof's `d` is `2|P^dec| + h′`, for the
   decorations of the finitely many components up to isomorphism, their exposed occurrences only,
-  and `h′` the largest height of an argument after the unifier of its component. Lean's `d` is
-  defined from the programme of the decorations of all shapes, each the whole resolvent of its
-  shape (`Width/Decorations.lean`), and its heights run over every literal of every shape. Each
-  choice can only make it larger. The smaller `d` stays by hand.
+  and `h′` the largest height of an argument after the unifier of its component. Lean's `2|P^dec|`
+  term is defined from the programme of the decorations of all shapes, each the whole resolvent of
+  its shape (`Width/Decorations.lean`). Each choice can only make it larger. The smaller `d` stays
+  by hand.
+* The proof's `h′` is read for the arguments on `R`, the only ones that `H_d` bounds; on every
+  shape, solvable or not, Lean's height term takes the arguments on `R` after the shape's
+  principal unifier, the identity when there is none (`Staging.pieceUnifier`).
 * "The exposed arguments of the decorations are linear" is read for the places of the decorated
   pairs only (`hlin`), those that a matching for the decorated pairs can link.
 * "Decidable" and "computed" are not proved here: `contractionHeight` is defined, not computed.
 
-Uses, from the core: `Interaction` with `instances`, `links`, `literal`, `endpoints` and
-`occurrences`, `Interaction.item_eq_some`, `Interaction.literal_eq_some`,
-`Interaction.mem_endpoints`, `Interaction.mem_occurrences_of_item_eq_some`,
-`Interaction.length_endpoints`, `Occurrence` with `inst` and `pos`, `Link`, `Literal` with `arg`
-and `symbol`, `slot`, `Term.rename`, `Term.subst`, `ProtectedFork.height`,
-`ResourceOverlay.Linear`, `Staging.pieceUnifier`. From this package:
-`Width/ContractionHeights.lean` (`satisfiesHeight_of_contraction`),
+Uses, from the core: `Clause`, `Interaction` with `instances`, `links`, `literal`, `endpoints`
+and `Solvable`, `Interaction.item_eq_some`, `Interaction.literal_eq_some`,
+`Interaction.mem_endpoints`, `Interaction.length_endpoints`, `Occurrence` with `inst` and `pos`,
+`Link`, `Literal` with `arg` and `symbol`, `ResourceOverlay.Linear`, `Staging.pieceUnifier`. From
+this package: `Width/ContractionHeights.lean` (`satisfiesHeight_of_contraction`),
 `Width/PartnerSetPumping.lean` (`satisfiesHeightFor_of_linear`), `Width/Decorations.lean`
 (`Shape`, `decorations`, `decoratedPairs`, `pairing`, `not_satisfiesH_of_pairing`,
 `satisfiesHFor_decorations`, `partnerSet_decoratedPairs`), `Width/PartnerSetMatchings.lean`
 (`IsMatchingFor` with the fields `matching` and `inner`), `Width/InnerComponents.lean`
 (`PartnerSet` with the field `symm`, `BoundedComponents`, `innerComponent`, `mem_innerComponent`,
 `innerPart_eq_self`, `listsWithin`, `mem_listsWithin`), `Width/CycleRankOne.lean` (`sizeOnR`),
-`Width/RouteFlows.lean` (`literalAt`) and `Width/Matchings.lean` (`IsMatching` with the fields
-`partners` and `disjoint`, `Connected`, `SatisfiesH`, `SatisfiesHeight`,
-`SatisfiesHeight.satisfiesH`, `le_foldr_max`). From Mathlib: `Finite`, `Finite.of_injective`,
-`Fintype`, `Fintype.ofFinite`, `Finset.range`, `Finset.card_range`, `Finset.card_le_card`,
-`Finset.mem_range`, `Finset.mem_image`, `Finset.mem_product`, `Finset.mem_univ`, `Finset.sup`,
-`Finset.le_sup`, `List.toFinset_card_of_nodup`, `List.mem_toFinset`,
-`List.getElem?_eq_some_iff`, `List.mem_map`, `Subtype.mk.injEq`, `Prod.mk.injEq`,
-`Classical.byContradiction` and `lt_of_lt_of_le`.
+`Width/Cells.lean` (`maxHeightOnR`, `height_le_maxHeightOnR`), `Width/RouteFlows.lean`
+(`literalAt`) and `Width/Matchings.lean` (`IsMatching` with the fields `partners` and
+`disjoint`, `Connected`, `SatisfiesH`, `SatisfiesHeight`, `SatisfiesHeight.satisfiesH`). From
+Mathlib: `Finite`, `Finite.of_injective`, `Fintype`, `Fintype.ofFinite`, `Finset`,
+`Finset.univ`, `Finset.image`, `Finset.card`, `Finset.range`, `Finset.card_range`,
+`Finset.card_le_card`, `Finset.mem_range`, `Finset.mem_image`, `Finset.mem_product`,
+`Finset.mem_univ`, `Finset.sup`, `Finset.le_sup`, `List.toFinset_card_of_nodup`,
+`List.mem_toFinset`, `LE.le.trans` and `lt_of_lt_of_le`. From Lean's library, besides its types
+with their constructors and fields and the rules of equality and of the connectives:
+`List.length`, `List.getElem?_eq_some_iff`, `Subtype.mk.injEq`, `Prod.mk.injEq` and
+`Classical.byContradiction`.
 -/
 
 namespace Contraction
@@ -86,8 +89,8 @@ theorem length_le_of_boundedComponents {N : Nat}
           exact k.2.2.2 w (Finset.mem_range.1 hw)⟩
     _ ≤ N := hN k.1 k.2.1.matching 0
 
-/-- **Finitely many shapes** (Appendix A.6, proof of Proposition 7.15(1), RES-083, "the finitely
-many components"): when the components of the matchings of a finite programme have bounded size,
+/-- **Finitely many shapes** ("the finitely many components" of the statement of Proposition
+7.15(1), RES-083): when the components of the matchings of a finite programme have bounded size,
 it has finitely many shapes. A shape has at most as many instances as the bound, and its links
 join occurrences of these instances, each occurrence in at most one link. -/
 theorem finite_shape [Fintype ι] (hB : BoundedComponents P R I) : Finite (Shape P R I) := by
@@ -140,29 +143,16 @@ theorem finite_shape [Fintype ι] (hB : BoundedComponents P R I) : Finite (Shape
 
 variable [DecidableEq Symbol]
 
-/-- **The height of a shape after its unifier**: the largest height of an argument of the shape,
-at any occurrence, after the shape's principal unifier (`Staging.pieceUnifier`). -/
-def shapeHeight (k : Shape P R I) : Nat :=
-  ((k.1.occurrences P).map fun o =>
-    ((k.1.literal P o).map fun a =>
-      height ((a.arg.rename (slot o.inst)).subst (Staging.pieceUnifier P Subtype.val k))).getD
-        0).foldr max 0
-
-/-- Every argument of a shape, after the shape's unifier, has height at most the height of the
-shape. -/
-theorem height_le_shapeHeight (k : Shape P R I) {u : Occurrence} {a : Literal Symbol}
-    (h : k.1.literal P u = some a) :
-    height ((a.arg.rename (slot u.inst)).subst (Staging.pieceUnifier P Subtype.val k)) ≤
-      shapeHeight k :=
-  le_foldr_max (List.mem_map.2 ⟨u, Interaction.mem_occurrences_of_item_eq_some
-    (Interaction.literal_eq_some.1 h), by rw [h]; rfl⟩)
-
+open scoped Classical in
 variable (P R I) in
 /-- **Lean's bound `d`** in the third sentence of Proposition 7.15(1) (RES-083): the largest height
-of a shape after its unifier, plus twice the size on `R` of the programme of the decorations, the
-proof's `2|P^dec|`. -/
+of an argument on `R` of a shape after the shape's principal unifier (`maxHeightOnR`,
+`Staging.pieceUnifier`), the proof's `h′`, plus twice the size on `R` of the programme of the
+decorations, in place of the proof's `2|P^dec|`. -/
 noncomputable def contractionHeight [Fintype (Shape P R I)] : Nat :=
-  (Finset.univ : Finset (Shape P R I)).sup shapeHeight + 2 * sizeOnR (decorations P R I) R
+  (Finset.univ : Finset (Shape P R I)).sup
+      (fun k => maxHeightOnR P R k.1 (Staging.pieceUnifier P Subtype.val k)) +
+    2 * sizeOnR (decorations P R I) R
 
 /-- **The third sentence of Proposition 7.15(1), but for "decidable" and "computed"** (RES-083;
 Appendix A.6): for an inner partner set `I` with finitely many shapes, if the arguments on `R` of
@@ -175,6 +165,7 @@ theorem satisfiesH_iff_satisfiesHeight_contractionHeight [Fintype (Shape P R I)]
       literalAt (decorations P R I) q.1 q.2 = some a → R a.symbol →
         ResourceOverlay.Linear a.arg) :
     SatisfiesH P R ↔ SatisfiesHeight P R (contractionHeight P R I) := by
+  classical
   refine ⟨fun hH => ?_, SatisfiesHeight.satisfiesH⟩
   have hpair : ∀ (k k' : Shape P R I) (p p' : Nat), decoratedPairs P R I (k, p) (k', p') →
       (pairing k k' p p').Solvable (decorations P R I) := fun _ _ _ _ hd =>
@@ -182,7 +173,9 @@ theorem satisfiesH_iff_satisfiesHeight_contractionHeight [Fintype (Shape P R I)]
   exact satisfiesHeight_of_contraction c (fun k => hH _ k.2.1.matching) hpair
     (satisfiesHeightFor_of_linear c (partnerSet_decoratedPairs hI hpair).symm hlin
       (satisfiesHFor_decorations hH))
-    fun k _ _ hu _ => (height_le_shapeHeight k hu).trans (Finset.le_sup (Finset.mem_univ k))
+    fun k _ _ hu hR => (height_le_maxHeightOnR hu hR).trans
+      (Finset.le_sup (f := fun k : Shape P R I => maxHeightOnR P R k.1
+        (Staging.pieceUnifier P Subtype.val k)) (Finset.mem_univ k))
 
 /-- **The third sentence of Proposition 7.15(1), but for "decidable" and "computed", under bounded
 components** (RES-083): when the components of the matchings of a finite programme have bounded
