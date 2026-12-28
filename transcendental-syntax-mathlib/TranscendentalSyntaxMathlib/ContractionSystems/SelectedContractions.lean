@@ -556,7 +556,7 @@ theorem freeWeight_ne_zero {R : Set Ty} {B : Set Sym} {τ : Sym → k} {e : Sym2
   · exact absurd rfl he
 
 /-- A forced pair on a symbol of `B` has an end required on `B`, so `D^forced_{B'}` vanishes on the
-image of `cp_{B,R}` for `B' ⊆ B` (step 1 of Theorem 5.7's proof at main e8453b24, ALG-047). -/
+image of `cp_{B,R}` for `B' ⊆ B` (step 1 of Theorem 5.6's proof at main 1bc4e5e9, ALG-047). -/
 theorem forced_mul_project {R : Set Ty} {B B' : Set Sym} (h : B' ⊆ B) :
     K.forced R B' * K.project R B = 0 := by
   refine linearMap_ext_single fun C => ?_

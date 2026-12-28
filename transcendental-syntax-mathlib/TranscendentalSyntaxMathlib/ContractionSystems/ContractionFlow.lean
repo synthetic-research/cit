@@ -48,8 +48,8 @@ type of positions is infinite:
 The paragraph after Theorem 4.18, "Which properties of contraction does the flow use?", reads here
 as follows. Part (1) uses that the operators `D_τ` are locally nilpotent, send `1` to `0` and
 commute; commutation rests on (C1) and (C4), and (C2) puts `D_τ` on `Λ(𝕂)`. It uses neither (C3)
-nor order two. Along one vector it needs no commutation, so it uses (C2) only, and it holds along
-every vector, not only along `1_B`. Part (3) uses that `cp_{B,R}` is a homomorphism, with no
+nor order two. Along one vector, for `τ` and `τ'` multiples of a single vector, it needs no
+commutation, so it uses (C2) only. Part (3) uses that `cp_{B,R}` is a homomorphism, with no
 axiom, and (C2), which makes `E_{B,R}` equal `cp_{B,R} e^{D_B}` on `Λ(𝕂)`; it does not use (C3).
 In Corollary 4.19 only the recursion uses (C3). Nothing here uses (U) or (R).
 

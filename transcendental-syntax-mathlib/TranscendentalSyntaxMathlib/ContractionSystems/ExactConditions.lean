@@ -166,9 +166,9 @@ theorem pairs_eq_singleton {C : Conf} {p q : Pos} (hpq : p ≠ q) (hC : K.positi
       · exact K.compl_symm hc
       · exact absurd rfl hxy
 
-/-- The witness of a free edge (proofs of Theorem 5.14, ALG-053, and Corollary 5.9, ALG-049): on
-a configuration `C` on two positions `p` and `q` of complementary types outside `R`, on the symbol
-`f`, `E_{(τ,B),R} C = C + τ_f C/{p,q}`. -/
+/-- The witness of a free edge (proofs of Theorem 5.14, ALG-053, and of Theorem 5.6(3), ALG-340,
+which Corollary 5.9 cites): on a configuration `C` on two positions `p` and `q` of complementary
+types outside `R`, on the symbol `f`, `E_{(τ,B),R} C = C + τ_f C/{p,q}`. -/
 theorem expectation_single_of_free_pair {C : Conf} {p q : Pos} (hpq : p ≠ q)
     (hC : K.positions C = {p, q}) (hc : K.Compl (K.typ C p) (K.typ C q)) {R : Set Ty}
     (hp : K.typ C p ∉ R) (hq : K.typ C q ∉ R) {f : Sym} (hf : K.sym (K.typ C p) = some f)
