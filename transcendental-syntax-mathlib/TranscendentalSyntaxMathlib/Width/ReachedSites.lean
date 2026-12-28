@@ -335,13 +335,6 @@ theorem RealisedPath.exists_realises (h₀ : IsStart P R Γ c₀) {c : Nat × Si
         rw [hn, hγn]
         exact hl hc
 
-/-- **A realised path is a run**: forgetting the instances, a realised path from a start is a run
-of the automaton, with the same first and last situations. -/
-theorem RealisedPath.exists_run (h₀ : IsStart P R Γ c₀) {c : Nat × Situation ι}
-    (h : RealisedPath P R Γ c₀ c) : ∃ s n, IsRun P R s n ∧ s 0 = c₀.2 ∧ s n = c.2 :=
-  let ⟨s, n, _, hrun, _, h0, _, hn, _⟩ := RealisedPath.exists_realises h₀ h
-  ⟨s, n, hrun, h0, hn⟩
-
 end Origins
 
 /-! ## The closure of the reached sites -/

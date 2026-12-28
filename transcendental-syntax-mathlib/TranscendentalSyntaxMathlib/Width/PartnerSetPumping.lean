@@ -38,8 +38,8 @@ on `R` (`satisfiesH_iff_of_linear_at_partners`).
   a partner on `R` is linear. Row 4 asks this of every argument on `R`.
 
 Readings:
-* The bound is `2|P|`, for `|P|` the number of positions of `P` on `R` (`sizeOnR`), as in row 4;
-  for the programme of the decorations it is the proof's `2|P^dec|`.
+* The bound is `2|P|`, for `|P|` the sum of the sizes of the arguments on `R` (`sizeOnR`), as
+  in row 4; for the programme of the decorations it is the proof's `2|P^dec|`.
 * Of the partner set, only the symmetry of `J` is used: a matching for `J` is a matching of `P`
   on `R`, whose links join partners anyway.
 * The proof asks that "the exposed arguments of the decorations" be linear; the theorem here asks
