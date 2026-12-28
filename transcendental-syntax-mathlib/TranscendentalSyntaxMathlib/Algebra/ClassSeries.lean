@@ -6,15 +6,15 @@ import TranscendentalSyntaxMathlib.Algebra.PowerSeries
 /-!
 # The series of families of classes
 
-Paper II (Algebra) at main 1bc4e5e9, Lemma 4.6(1) (ALG-032), "Copies": for a groupoid `X` over
+Paper II (Algebra) at main c21fa109, Lemma 4.8(1) (ALG-032), "Copies": for a groupoid `X` over
 `R_k` with degrees at least `1`, finite in each degree, `μ(Fam(X)) = e^{μ(X)}`, where
-`μ(Y) = ∑_{[y]} w(y)/|Aut y| z^{n(y)} C_y`. The paragraph after Lemma 4.6 counts the classes of
-`Fam(X)`: a family with `mᵢ` members in each class `i` of `X` has the automorphism group
+`μ(Y) = ∑_{[y]} w(y)/|Aut y| z^{n(y)} C_y`. The module reads the classes of `Fam(X)` as the
+paragraph after Lemma 4.6 did at main 1bc4e5e9 (the proof at c21fa109 uses the fibres over finite
+sets): a family with `mᵢ` members in each class `i` of `X` has the automorphism group
 `∏ᵢ Aut(xᵢ) ≀ 𝔖_{mᵢ}`, of order `∏ᵢ |Aut xᵢ|^{mᵢ} mᵢ!`, its weight is `∏ᵢ w(xᵢ)^{mᵢ}`, its degree
 `∑ᵢ mᵢ n(xᵢ)` and its configuration `∏ᵢ C_{xᵢ}^{mᵢ}`. So, with `cᵢ := w(xᵢ)/|Aut xᵢ| C_{xᵢ}`, the
 term of the family is `∏ᵢ cᵢ^{mᵢ} / mᵢ! z^{∑ mᵢ nᵢ}`, and the lemma is the identity of this module.
-The groupoids themselves, and the count of the classes and automorphisms of `Fam(X)`, are not
-formalised here.
+The groupoids, and the count of the classes and automorphisms of `Fam(X)`, are not formalised here.
 
 * `classSeries n hfin c`: the series `∑ᵢ cᵢ z^{nᵢ}` of classes `i` with degrees `nᵢ` and
   coefficients `cᵢ` in a commutative `ℚ`-algebra, finitely many of each degree at most `d`
@@ -161,7 +161,7 @@ theorem support_subset_of_mem_familiesOfDegree {d : ℕ} {m : κ →₀ ℕ}
     (hm : m ∈ familiesOfDegree n hfin d) : m.support ⊆ classesUpTo n hfin d :=
   (mem_finsupp_iff.1 (mem_filter.1 hm).1).1
 
-/-- **Lemma 4.6(1) (ALG-032), the count of families**: `e^{μ(X)} = μ(Fam(X))` read off the
+/-- **Lemma 4.8(1) (ALG-032), the count of families**: `e^{μ(X)} = μ(Fam(X))` read off the
 classes. For classes `κ` with degrees at least `1`, finitely many of each degree, the exponential
 of their series is the series of their families: in degree `d`, the sum over the multiplicities
 `m` with `∑ᵢ mᵢ nᵢ = d` of `∏ᵢ cᵢ^{mᵢ} / mᵢ!`. -/

@@ -24,13 +24,13 @@ terms, up to renaming (`left_candidate`). The same holds for the right argument
 renaming (`variant_pair_of_disjoint`).
 
 Uses, from the core: `ResourcePath.Path` with `first`, `last`, `equations`, `freshScopes`,
-`allRules`, `realizes` and `realizes_of_solves`; `ResourceOverlay.Disjoint`;
+`allRules` and `realizes`; `ResourceOverlay.Disjoint`;
 `ResourceClosure.principal_exists`; `FiniteUnification.Principal`, `principal_empty`;
 `GroundBasis.Instance`, `Variant`, `Instance.refl`, `Instance.trans`; `Term.subst_pair`,
-`Term.subst_id`, `Term.subst_congr_of_absent`, `Term.Absent`. From `Width/DisjointFlows.lean`:
-`appendPath` and its lemmas, `pathLength`, `realizes_appendPath`, `realizes_iff_instance`,
-`disjoint_absorbs_front`, `disjoint_absorbs_back`, `variant_of_principal`, `variant_symm`,
-`variant_trans`, `solves_front`, `solves_back`.
+`Term.pair.inj`, `Term.subst_id`, `Term.subst_congr_of_absent`, `Term.Absent`. From
+`Width/DisjointFlows.lean`: `appendPath` and its lemmas, `pathLength`, `realizes_appendPath`,
+`realizes_iff_instance`, `disjoint_absorbs_front`, `disjoint_absorbs_back`, `variant_of_principal`,
+`variant_symm`, `variant_trans`, `solves_front`, `solves_back`.
 -/
 
 namespace Contraction
@@ -98,6 +98,15 @@ theorem realizes_one_iff (a b x y : Term Symbol) :
   · rintro ⟨θ, h⟩
     rw [Term.subst_pair] at h
     exact ⟨θ, (Term.pair.inj h).1, (Term.pair.inj h).2⟩
+
+/-- The instances of a pair of pairs, with the two sides of both pairs exchanged. -/
+theorem instance_pair_swap (x y a b : Term Symbol) :
+    Instance (.pair x y) (.pair a b) ↔ Instance (.pair y x) (.pair b a) := by
+  constructor <;>
+  · rintro ⟨ρ, hρ⟩
+    rw [Term.subst_pair] at hρ
+    obtain ⟨h₁, h₂⟩ := Term.pair.inj hρ
+    exact ⟨ρ, by rw [Term.subst_pair, h₁, h₂]⟩
 
 /-- A path of one flow has, up to renaming, that flow as its product. -/
 theorem variant_one {a b : Term Symbol} {μ : Nat → Term Symbol}

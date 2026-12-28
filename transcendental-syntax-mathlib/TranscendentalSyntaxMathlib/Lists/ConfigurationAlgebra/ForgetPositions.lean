@@ -5,7 +5,7 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ListContractionSys
 /-!
 # Forgetting the positions
 
-Paper II (Algebra) at main bf83d994, Proposition 3.11(2) (ALG-023): the algebra of the list model
+Paper II (Algebra) at main c21fa109, Proposition 3.17(2) (ALG-023): the algebra of the list model
 as a linear contraction system (`listSystem`) is the configuration algebra `Alg` of the list model,
 and at the requirement set of all types its requirement projection, contraction operator and
 expectation are those of the list model, when there are infinitely many positions.
@@ -27,7 +27,7 @@ expectation are those of the list model, when there are infinitely many position
   (`listSystem_expectation_univ`, `forgetLinear_expectation_univ`,
   `classLinearEquiv_classExpectation_univ`).
 * Results of the list model from the theory of contraction systems, with the positions in `ℕ`:
-  the contraction paper at a38b294d, Theorem 5.3(3), `E_{B'} E_B = E_{B ∪ B'}`, from Theorem 5.6
+  the contraction paper at a38b294d, Theorem 5.3(3), `E_{B'} E_B = E_{B ∪ B'}`, from Theorem 5.7
   (ALG-047) (`expectationMap_mul_of_listSystem`); its Proposition 4.6(1) and (2)
   (`contraction_comm_of_listSystem`, from `weighted_comm`, and
   `closure_comp_contraction_of_listSystem`, from `project_weighted_comm`); and the local
@@ -345,7 +345,7 @@ theorem kept_univ_iff (B : Set Symbol) (C : PlacedConfiguration Symbol Pos) :
       exact h ⟨p, hp⟩ (isLiteralOn_iff_head.2 ⟨s, f', hhead, hf⟩)
 
 /-- **The requirement projection at all types is the completeness projection** (Paper II at main
-bf83d994, Proposition 3.11(2), ALG-023): `cp_{B,Types} = cp_B`. -/
+c21fa109, Proposition 3.17(2), ALG-023): `cp_{B,Types} = cp_B`. -/
 theorem forgetLinear_project_univ (B : Set Symbol) (C : PlacedConfiguration Symbol Pos) :
     forgetLinear k ((listSystem k Symbol Pos).project Set.univ B (Finsupp.single C 1)) =
       closureMap k B (MonoidAlgebra.single C.forget 1) := by
@@ -447,7 +447,7 @@ theorem forgetLinear_contract_pair {L : PlacedList Symbol Pos} {B : Set Symbol}
   exact (Configuration.ofFamily_comp_equiv γ _).symm
 
 /-- **The contraction operator of the list model as a contraction system is its contraction
-operator** (Paper II at main bf83d994, Proposition 3.11(2), ALG-023): forgetting the positions
+operator** (Paper II at main c21fa109, Proposition 3.17(2), ALG-023): forgetting the positions
 takes `D_B` of the contraction system to `D_B` of the configuration algebra. -/
 theorem forgetLinear_contraction (B : Set Symbol) (C : PlacedConfiguration Symbol Pos) :
     forgetLinear k ((listSystem k Symbol Pos).contraction B (Finsupp.single C 1)) =
@@ -564,7 +564,7 @@ theorem equivariant_listSystem_expectation (R : Set (Option (Sign × Symbol))) (
         ((listSystem k Symbol Pos).weighted_comm listSystem_typesKept listSystem_staged _ _)))
 
 /-- **The expectation at all types is the expectation of the list model** (Paper II at main
-bf83d994, Proposition 3.11(2), ALG-023, with Definition 5.4, ALG-045): forgetting the positions
+c21fa109, Proposition 3.17(2), ALG-023, with Definition 5.4, ALG-045): forgetting the positions
 takes `E_{(τ,B),Types}` to `E_B` of the configuration algebra, for every `τ`. -/
 theorem forgetLinear_expectation_univ (τ : Symbol → k) (B : Set Symbol)
     (w : PlacedConfiguration Symbol Pos →₀ k) :
@@ -584,7 +584,7 @@ theorem classLinearEquiv_classExpectation_univ [Infinite Pos] (τ : Symbol → k
   classLinearEquiv_descend (equivariant_listSystem_expectation _ τ B)
     (fun C => by rw [forgetLinear_expectation_univ, forgetLinear_single]) x
 
-/-- **The contraction paper at a38b294d, Theorem 5.3(3), from Paper II's Theorem 5.6** (ALG-047):
+/-- **The contraction paper at a38b294d, Theorem 5.3(3), from Paper II's Theorem 5.7** (ALG-047):
 `E_{B'} E_B = E_{B ∪ B'}` on the configuration algebra, from staging in the list model as a
 contraction system, with the positions in `ℕ`. -/
 theorem expectationMap_mul_of_listSystem [CharZero k] (B B' : Set Symbol) :
