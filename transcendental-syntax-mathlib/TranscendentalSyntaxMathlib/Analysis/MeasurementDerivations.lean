@@ -4,13 +4,15 @@ import Mathlib.RingTheory.Derivation.Basic
 /-!
 # Derivations give measurements that merging keeps
 
-Example E, being placed in Paper II Section 7: for every derivation `D` of the reals over `ℚ`,
-`A = D ∘ D` is additive and satisfies (Adm) (`Words.admissible_derivation_comp`), so by Theorem G
-merging keeps `D(x)² / (1 - x)² + D(D(x)) / (1 - x)` (`Words.mergingKeeps_derivationMeasurement`),
-and its generator is `D ∘ D` (`Words.generator_derivationMeasurement`). For a nonzero `D` this
-measurement is not `-c log(1 - x) + D'(x) / (1 - x)` for any `c` and any derivation `D'`
-(`Words.derivationMeasurement_ne`): every derivation vanishes at `1/2`, which forces `c = 0`, and
-comparing `x` with `x + 1/2` forces `D = 0`.
+Example 7.23 (*A composite of derivations*, ALG-184) of Paper II (Algebra) at main c21fa109: for
+every derivation `D` of the reals over `ℚ`, `A = D ∘ D` is additive and summable, condition
+(Adm) (`Words.admissible_derivation_comp`), so by Theorem 7.20 (ALG-180) the function
+`D(x)² / (1 - x)² + D(D(x)) / (1 - x)` passes the test
+(`Words.mergingKeeps_derivationMeasurement`), and its generator is `D ∘ D`
+(`Words.generator_derivationMeasurement`). For a nonzero `D` this measurement is not
+`-c log(1 - x) + D'(x) / (1 - x)` for any `c` and any derivation `D'`
+(`Words.derivationMeasurement_ne`): every derivation vanishes at `1/2`, which forces `c = 0`,
+and comparing `x` with `x + 1/2` forces `D = 0`.
 
 - (Adm): `D(w_u) = w_u ∑_j D(w_{u_j}) / w_{u_j}` (`Words.derivation_wordWeight`), so
   `|D(D(w_u))| ≤ w_u (|u| K' + |u|² K²)` (`Words.abs_derivation_comp_wordWeight_le`), and
@@ -20,7 +22,11 @@ comparing `x` with `x + 1/2` forces `D = 0`.
   geometric series (`Words.hasSum_derivation_comp_pow`).
 
 The statements hold for every derivation; that the reals have a nonzero derivation over `ℚ`,
-through a transcendence basis, is not formalised here.
+through a transcendence basis, is in `RealDerivation` (`Words.exists_derivation_ne_zero`), and
+the examples for such a derivation are in `DerivationExamples`.
+
+The paper proves the summability of `D ∘ D` through Corollary 7.22 (*Polynomial generators*,
+ALG-183); here it is proved directly from the bound on `|D(D(w_u))|`.
 
 Uses `Words.Admissible`, `Words.ofGenerator`, `Words.mergingKeeps_iff_additive` and
 `Words.eq_generator_of_eq_ofGenerator_additive` of `MeasurementClassification`, `Words.generator`
@@ -115,7 +121,8 @@ theorem abs_derivation_comp_wordWeight_le {ι : Type*} {w : ι → ℝ} (hw : �
         gcongr
     _ = wordWeight w u * (u.length * K' + (u.length * K) ^ 2) := by ring
 
-/-- **Example E**, (Adm): `A = D ∘ D` satisfies (Adm) for every derivation `D` of the reals. -/
+/-- **Example 7.23**, summability: `A = D ∘ D` satisfies (Adm) for every derivation `D` of the
+reals. -/
 theorem admissible_derivation_comp : Admissible fun y => D (D y) := by
   intro k hk w hw hS
   set K := ∑ i, |D (w i) / w i| with hKdef
@@ -155,7 +162,8 @@ theorem derivation_comp_pow_succ_div {x : ℝ} (hx0 : 0 < x) (n : ℕ) :
     field_simp
     ring
 
-/-- **Example E**, the formula: `∑_{n ≥ 1} D(D(x^n)) / n = (D x)² / (1 - x)² + D(D x) / (1 - x)`. -/
+/-- **Example 7.23**, the formula:
+`∑_{n ≥ 1} D(D(x^n)) / n = (D x)² / (1 - x)² + D(D x) / (1 - x)`. -/
 theorem hasSum_derivation_comp_pow {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     HasSum (fun n : ℕ => D (D (x ^ n)) / n) (D x ^ 2 / (1 - x) ^ 2 + D (D x) / (1 - x)) := by
   rw [← hasSum_nat_add_iff' 1]
@@ -177,27 +185,27 @@ theorem ofGenerator_derivation_comp {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     ofGenerator (fun y => D (D y)) x = D x ^ 2 / (1 - x) ^ 2 + D (D x) / (1 - x) :=
   (hasSum_derivation_comp_pow D hx0 hx1).tsum_eq
 
-/-- The measurement of **Example E**: `D(x)² / (1 - x)² + D(D(x)) / (1 - x)`. -/
+/-- The measurement `m_A` of **Example 7.23**: `D(x)² / (1 - x)² + D(D(x)) / (1 - x)`. -/
 noncomputable def derivationMeasurement (x : ℝ) : ℝ := D x ^ 2 / (1 - x) ^ 2 + D (D x) / (1 - x)
 
 /-- The additive map `D ∘ D`. -/
 def derivationComp : ℝ →+ ℝ := AddMonoidHom.mk' (fun y => D (D y)) fun a b => by
   simp only [map_add]
 
-/-- **Example E**: for every derivation `D` of the reals, merging keeps
-`D(x)² / (1 - x)² + D(D(x)) / (1 - x)`. -/
+/-- **Example 7.23**: for every derivation `D` of the reals,
+`D(x)² / (1 - x)² + D(D(x)) / (1 - x)` passes the test. -/
 theorem mergingKeeps_derivationMeasurement : MergingKeeps (derivationMeasurement D) :=
   mergingKeeps_iff_additive.mpr ⟨derivationComp D, admissible_derivation_comp D,
     fun _ hx0 hx1 => (ofGenerator_derivation_comp D hx0 hx1).symm⟩
 
-/-- The generator of the measurement of Example E is `D ∘ D`. -/
+/-- The generator of the measurement of Example 7.23 is `D ∘ D`. -/
 theorem generator_derivationMeasurement {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
     generator (derivationMeasurement D) y = D (D y) :=
   (eq_generator_of_eq_ofGenerator_additive (derivationComp D) (admissible_derivation_comp D)
     (fun _ hx0 hx1 => (ofGenerator_derivation_comp D hx0 hx1).symm) hy0 hy1).symm
 
-/-- **Example E**, the guess refuted: for a nonzero derivation `D`, the measurement of Example E
-is not `-c log(1 - x) + D'(x) / (1 - x)` for any `c` and any derivation `D'`. -/
+/-- **Example 7.23**, the last claim: for a nonzero derivation `D`, its measurement is not
+`-c log(1 - x) + D'(x) / (1 - x)` for any `c` and any derivation `D'`. -/
 theorem derivationMeasurement_ne (hD : D ≠ 0) :
     ¬∃ (c : ℝ) (D' : Derivation ℚ ℝ ℝ), ∀ x, 0 < x → x < 1 →
       derivationMeasurement D x = -c * Real.log (1 - x) + D' x / (1 - x) := by

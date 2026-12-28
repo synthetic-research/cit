@@ -288,10 +288,12 @@ class PackageTest(unittest.TestCase):
                         self.assertNotIn(folder, package_reach(target))
 
     def test_what_the_graph_guarantees(self):
-        # Outside Lists/, Width/ and Unification/, no folder reaches the list model,
-        # and the only core module reached is the one of signs, from ExecutionRules/ and ProofNets/.
+        # Outside Lists/, Width/, Unification/ and EquationalTheories/, no folder reaches the list
+        # model, and the only core module reached is the one of signs, from ExecutionRules/ and
+        # ProofNets/.
         for folder in PACKAGE_FOLDERS:
-            if folder.startswith("Lists/") or folder in {"Width", "Unification"}:
+            if folder.startswith("Lists/") or folder in {"Width", "Unification",
+                                                         "EquationalTheories"}:
                 continue
             with self.subTest(folder=folder):
                 reached = package_reach(folder)
@@ -300,6 +302,18 @@ class PackageTest(unittest.TestCase):
                                      {"core:Interactions/Sign"})
         self.assertEqual(package_reach("ExecutionRules"),
                          {"ExecutionRules", "core:Interactions/Sign"})
+        # The equational theories reach the core's module of ranked terms only.
+        self.assertEqual(package_reach("EquationalTheories"),
+                         {"EquationalTheories", "core:Sources/RankedTerms"})
+        # Ranked lists modulo a theory reach the equational theories and the configuration
+        # algebra, and through it the contraction systems; no other folder reaches them.
+        self.assertEqual(package_reach("Lists/ModuloTheories"),
+                         {"Lists/ModuloTheories", "EquationalTheories", "core:Sources/RankedTerms",
+                          "Lists/ConfigurationAlgebra", "ContractionSystems", "Algebra",
+                          "core:Interactions", "core:Terms/Unification", "core:Terms"})
+        for folder in PACKAGE_FOLDERS:
+            if folder != "Lists/ModuloTheories":
+                self.assertNotIn("Lists/ModuloTheories", package_reach(folder))
         # Width/ extends the core's Width/Chains/ and Width/Patterns/: it reaches those folders,
         # with what they reach in the core, the independent unification theory, and the core's
         # Staging/, for expanding the matchings of the programme of decorations; Staging/ adds

@@ -80,16 +80,17 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `mem_valueVars_of_mem`, `Hom.valueRenaming`, `item_toEquiv`, `eq_valueRenaming_of_forall`,
 `valueRenaming_mem`, `valueRenaming_symm_mem`, `valueRenaming_comp` and
 `Term.eqOn_vars_of_rename_eq`, and `LabelledProgramme.groundSubsts` and `groundSolutions`
-(`Grounding.lean`); `Term.mem_vars_rename`, `LabelledProgramme.occurrenceVars`,
+(`Grounding.lean`); `LabelledProgramme.occurrenceVars`,
 `mem_occurrenceVars`, `mem_occurrenceVars_of_mem`, `pair_mem_occurrenceVars`, `parameters`,
 `mem_parameters`, `mem_parameters_of_mem`, `valueVars_residual`, `mem_residualParametersOf`,
 `hiddenParameters`, `parametersSubst`, `solutionOfParameters` and `parametersEquiv`
 (`HiddenParameters.lean`); `PlacedLabelledList.Hom.toEquiv` and `Hom.comp` (`LabelledLists.lean`);
 `LabelledProgramme` with `toGroupoidOver` and `toProgramme` (`LabelledProgrammes.lean`); `Item.arg`,
-`Item.arg_subst` and `Item.vars_eq_arg_vars` (`Matching.lean`); `PlacedList.item`
-(`PlacedConfiguration.lean`); `PlacedList.principal_unifier` and `PlacedList.solves_equations_iff`
-(`PlacedContraction.lean`); `Label` and the field `PlacedLabelledList.values`
-(`PlacedLabelledConfiguration.lean`); `LabelledProgramme.InteractionGroupoid`, `residualFunctor`,
+`Item.arg_subst` and `Item.vars_eq_arg_vars` (`Matching.lean`); `PlacedList.item` and
+`Term.mem_vars_rename` (`PlacedConfiguration.lean`); `PlacedList.principal_unifier` and
+`PlacedList.solves_equations_iff` (`PlacedContraction.lean`); `Label` and the field
+`PlacedLabelledList.values` (`PlacedLabelledConfiguration.lean`);
+`LabelledProgramme.InteractionGroupoid`, `residualFunctor`,
 `residualFunctor_map_apply` and `solvable_of_mem` (`ProgrammeExecutions.lean`);
 `IndexedFamily.instanceCode`, `instanceCode_injective`, `LabelledProgramme.list`, `value`,
 `equations`, `Solvable`, `unifier`, `place`, `residual`, `residual_item` and
