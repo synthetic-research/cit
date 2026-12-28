@@ -34,8 +34,9 @@ other part.
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
 `ValuedGroupoid` with `degree_out`, `term_out`, `series`, `coeff_series`, `FiniteInEachDegree`,
 `Keeps`, `classMap`, `classMap_isoClass`, `classMap_injective` and `term_map`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and `GroupoidOver` and
-`GroupoidOver.Bundled` with its fields `Obj`, `finiteHom` and `over`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and `GroupoidOver` with the fields
+`proj`, `weight`, `degree`, `weight_eq_of_hom` and `degree_eq_of_hom`, which `GroupoidOver.sum`
+uses, and `GroupoidOver.Bundled` with its fields `Obj`, `finiteHom` and `over`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`). No core declaration is used.
 -/
 
