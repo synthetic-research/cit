@@ -1529,7 +1529,13 @@ on the left, and
 where $C(y)$ is the centraliser of $y$ in $\Aut_{\Rc}(K)$ and
 $y^{\Aut_{\Rc}(K)}$ its conjugacy class.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.LabelledLists.cosets, at main 96635271, for every
+% choice of the x_kappa and psi_kappa. There Rc is Contraction.LabelledLists,
+% X has degrees and finitely many classes of degree n, its automorphism groups
+% need not be finite, and the formula, with its division, is read in Q; over
+% any groupoid with finite hom-sets: Contraction.GroupoidOver.framedFibreEquiv,
+% Contraction.GroupoidOver.framedFibreEquiv_smul and
+% Contraction.GroupoidOver.character_eq_finsum_div, at main 96635271
 
 The frames of $x_\kappa$ by $K$ are the $\psi_\kappa a$, for
 $a \in \Aut_{\Rc}(K)$, and two of them give one element of the framed fibre
@@ -1602,7 +1608,13 @@ $\polout(b) \var K$, $\beta$ over the automorphisms of $b$ that lie over the
 class of $y$, $c$ over the cycles of $\beta$, and $u_c$ is the leaf of $c$ at
 which its holonomy starts.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean Contraction.LabelledLists.countsCompose, at main e6feedd8,
+% for F over Rc = Contraction.LabelledLists locally finite,
+% Contraction.GroupoidPolynomial.LocallyFinite, and X with finitely many
+% automorphisms, finitely many classes of each degree and degrees at least
+% 1; the identity read in Q, coefficientwise, for every choice of the
+% shapes b; over any groupoids with finite hom-sets:
+% Contraction.GroupoidPolynomial.countsCompose, at main e6feedd8
 
 The proof (Appendix~\ref{context:app-counts-compose}) reads the character
 as a cardinality. For $y \in \Aut_{\Rc}(K)$, the \emph{twisted inertia
@@ -1673,7 +1685,22 @@ Let $\gamma$ be a completion.
   $(X' + W)^\gamma_B$ have the same counts, refined by degree.
 \end{enumerate}
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: in every contraction system with (C2), over R_k,
+% for groupoids with degrees at least 1 and any selections in place of
+% (A_k, R_k): (1), each stage finite in each degree, with its character,
+% residuals and counts determined by chi_X, the W^(i) and the selections,
+% Contraction.ContractionSystem.stages,
+% Contraction.ContractionSystem.finite_stages,
+% Contraction.ContractionSystem.characterSeries_stages_congr,
+% Contraction.ContractionSystem.residuals_stages_congr,
+% Contraction.ContractionSystem.natCard_classesOver_stages_congr and the
+% count, Contraction.ContractionSystem.natCard_classesOver_stages; (2), the
+% counts as cardinals for every selection,
+% Contraction.ContractionSystem.mk_classesOver_int_sum_congr, and in
+% N u {oo}, Contraction.ContractionSystem.encard_classesOver_int_sum_congr,
+% at main 143f8608; the count of (1) over Rc,
+% Contraction.LabelledLists.natCard_classesOver_eq, at main 96635271; by
+% hand: the stellar form, the requirements and the completion gamma
 
 In (1), each $Y^{(k)}$ is an execution relative to a requirement that
 $\Req(X)$, the $W^{(i)}$ and the completion determine, and characters are
@@ -1762,7 +1789,19 @@ The same holds under completeness. So $X \cxs{H} X'$ for every set of
 symbols $H$, $X \cxc{H} X'$ under the hypothesis of (2), and
 $X \simeq^H_\mu X'$ under that of (3).
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: in every contraction system with (C2), over R_k,
+% for any selection, with X and X' read as sums U + V and U' + V, to
+% which they are equivalent, U and U' presentations of j_0 alone: (1),
+% along every essentially surjective map,
+% Contraction.ContractionSystem.residuals_int_sum_oneIndex,
+% Contraction.ContractionSystem.residuals_int_eq_of_essImage; (2), counts
+% as cardinals, degrees at least 1,
+% Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr;
+% the remark of (3),
+% Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff; at main
+% c0bffab5; by hand: the identification of X and X' with these sums,
+% through Lemma lem:A2, (3) itself, the stellar form, the completions and
+% the contextual equivalences
 
 Indeed, the interactions over $X + W$ and $X' + W$ are the same, accepted
 under the same conditions (Lemma~\ref{lem:orbit-stabiliser}); the index
