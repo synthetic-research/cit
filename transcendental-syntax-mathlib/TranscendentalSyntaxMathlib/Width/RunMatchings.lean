@@ -18,7 +18,9 @@ Lemma 7.7(2), "Address pumping" (RES-077), of Paper IV (Resources) at main 67cec
   The matching is that of a closed walk of steps (`walkMatching` of `Width/WalkMatchings.lean`),
   connected, of cycle rank `1` (`connected_walkMatching`, `cycleRank_walkMatching`): one instance
   with a link between two of its occurrences, two instances with two links between them, or a
-  longer cycle.
+  longer cycle. Each of its links joins the two positions of a crossing of the run
+  (`LinksFollowCrossings`, `IsRun.linksFollowCrossings_closedSteps`), so a matching for a partner
+  set realises the run only through links of pairs of the set (`Width/PartnerSetPumping.lean`).
 
 **The proof**, as in the paper.
 * The visits are counted by the crossings before them (`visitOf`). Each visit has one index
@@ -34,7 +36,8 @@ Lemma 7.7(2), "Address pumping" (RES-077), of Paper IV (Resources) at main 67cec
   another position than the one at which it is entered.
 
 Uses, from the core: `Interaction` with `instances`, `links`, `literal`, `endpoints`, `Linked`,
-`Adjacent` and `Reaches`; `Interaction.endpoints_nodup_iff`. From this package:
+`Adjacent` and `Reaches`; `Interaction.endpoints_nodup_iff`; `Occurrence` with `inst` and `pos`.
+From this package:
 `Width/AddressAutomaton.lean` (the automaton, `Realises`), `Width/WalkMatchings.lean` (`Step`,
 `IsStep`, `StepEdge`, `IsClosedWalk`, `walkMatching`, `walkLink`, `exitAt`, `entryAt`,
 `cycle_chain_iff`, `mem_walkMatching_links`, `getElem?_walkMatching_instances`,
@@ -690,18 +693,51 @@ theorem IsRun.realises_closedSteps (hs : IsRun P R s n) (hc : IsClosed s n) (hn 
       Nat.mod_eq_of_lt hk]
     simp only [closedStep, hf, Nat.add_sub_cancel]
 
+/-- **The links of `Γ` follow crossings of the run** `s` of length `n`: each link of `Γ` joins, at
+instances of their indices, the two positions of some crossing of the run. This is the converse of
+the condition on links of `Realises`, under which each crossing follows a link. -/
+def LinksFollowCrossings (Γ : TranscendentalSyntax.Interaction ι) (s : Nat → Situation ι)
+    (n : Nat) : Prop :=
+  ∀ l ∈ Γ.links, ∃ c < n, IsCrossing (s c) (s (c + 1)) ∧
+    Γ.instances[l.1.inst]? = some (s c).state.index ∧ l.1.pos = (s c).state.pos ∧
+    Γ.instances[l.2.inst]? = some (s (c + 1)).state.index ∧ l.2.pos = (s (c + 1)).state.pos
+
+/-- **Each link of the matching of the closed walk of the visits follows a crossing** of the closed
+run: link `k` joins the exit of visit `k` to the entry of the next visit, the two positions of the
+crossing out of visit `k`. -/
+theorem IsRun.linksFollowCrossings_closedSteps (hs : IsRun P R s n) (hc : IsClosed s n)
+    (hn : 0 < n) : LinksFollowCrossings (walkMatching (closedSteps s n)) s n := by
+  have hm := hs.pos_visitOf_of_closed hc hn
+  have hr := hs.realises_closedSteps hc hn
+  intro l hl
+  obtain ⟨k, hk, rfl⟩ := mem_walkMatching_links.mp hl
+  rw [length_closedSteps] at hk
+  obtain ⟨c, hc₁, hcn, hcross, hv⟩ := crossing_out_of_visit (s := s) hk
+  have h₁ := hr.index c hcn.le
+  have h₂ := hr.index (c + 1) (by omega)
+  rw [hv, Nat.mod_eq_of_lt hk] at h₁
+  rw [visitOf_succ_of_crossing hcross, hv] at h₂
+  obtain ⟨-, hentry⟩ := hs.closedStep_next hc hk
+  refine ⟨c, hcn, hcross, h₁, ?_, by rw [walkLink, length_closedSteps]; exact h₂, ?_⟩
+  · rw [walkLink, exitAt_eq (getElem?_closedSteps hk)]
+    simp only [closedStep, show firstOf s (k + 1) - 1 = c by omega]
+  · rw [walkLink, length_closedSteps, entryAt_eq (getElem?_closedSteps (Nat.mod_lt _ hm)),
+      hentry, ← hc₁]
+
 /-- **Lemma 7.7(2), second sentence** ("Address pumping", RES-077): a closed run of positive length
 without internal switches is realised by a matching whose graph is a cycle, in which its first and
 last visits have the same instance: the matching of the closed walk of its visits, which links each
-instance to the next, cyclically. That matching is connected, of cycle rank `1`. -/
+instance to the next, cyclically. That matching is connected, of cycle rank `1`, and each of its
+links follows a crossing of the run. -/
 theorem IsRun.exists_closedWalk (hs : IsRun P R s n) (hsw : NoInternalSwitch s n)
     (hc : IsClosed s n) (hn : 0 < n) :
     ∃ W γ, IsClosedWalk P R W ∧ IsMatching P R (walkMatching W) ∧ Connected (walkMatching W) ∧
-      cycleRank (walkMatching W) = 1 ∧ Realises (walkMatching W) s n γ ∧ γ n = γ 0 :=
+      cycleRank (walkMatching W) = 1 ∧ Realises (walkMatching W) s n γ ∧ γ n = γ 0 ∧
+      LinksFollowCrossings (walkMatching W) s n :=
   ⟨closedSteps s n, fun i => visitOf s i % visitOf s n, hs.isClosedWalk_closedSteps hsw hc hn,
     isMatching_walkMatching (hs.isClosedWalk_closedSteps hsw hc hn),
     connected_walkMatching (hs.isClosedWalk_closedSteps hsw hc hn).1, cycleRank_walkMatching _,
-    hs.realises_closedSteps hc hn, by simp⟩
+    hs.realises_closedSteps hc hn, by simp, hs.linksFollowCrossings_closedSteps hc hn⟩
 
 end Cycles
 
