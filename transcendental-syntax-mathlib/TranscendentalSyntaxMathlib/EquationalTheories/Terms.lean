@@ -15,8 +15,10 @@ Definition 3.41, ALG-191). The terms are the core's `RankedTerm`, ES2022's terms
 * an induction principle with a hypothesis for every argument (`RankedTerm.induction`);
 * the finite set of the variables of a term (`vars`), the set of the symbols that occur in it
   (`symbols`, finite by `finite_symbols`), and its size, the number of occurrences of symbols
-  and variables in it (`size`, `size_app`), from which the paragraph before Theorem 3.43
-  (ALG-200) measures equations;
+  and variables in it: in function notation (`size`, `size_app`), and as Paper II prints the
+  term, with the `nil` that closes the tuple of an application of two arguments or more
+  (`tupleSize`, `tupleSize_app`). The paragraph before Theorem 3.43 (ALG-200) measures
+  equations by the printed size;
 * substitution: its composition (`subst_subst`), its dependence on the variables of the term
   only (`subst_congr`), the identity (`subst_var_self`) and the variables of an instance
   (`mem_vars_subst`, `vars_subst`);
@@ -25,7 +27,11 @@ Definition 3.41, ALG-191). The terms are the core's `RankedTerm`, ES2022's terms
   symbol occurs (`replace_subst`). The proof of Lemma A.10 (ALG-197) replaces fresh constants by
   variables in this way.
 
-From Mathlib: `Finset`, `Finset.biUnion`, `Set.Finite`.
+Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var`, `app` and its
+recursor, `subst` with `subst_app`, and `RespectsArity` with `RespectsArityList` and
+`respectsArityList_iff`.
+
+From Mathlib, the main notions only: `Finset`, `Finset.biUnion` and `Set.Finite`.
 -/
 
 namespace TranscendentalSyntax
@@ -138,7 +144,9 @@ theorem finite_symbols (t : RankedTerm Symbol) : (symbols t).Finite := by
 
 mutual
 
-/-- The size of a term: the number of occurrences of symbols and variables in it. -/
+/-- The size of a term in function notation: the number of occurrences of symbols and variables in
+it, an application `f(t_1, …, t_k)` counting its symbol once. Paper II prints an application with
+`k ≥ 2` as a tuple closed by `nil`, which `tupleSize` counts as well. -/
 def size : RankedTerm Symbol → ℕ
   | .var _ => 1
   | .app _ ts => sizeList ts + 1
@@ -163,6 +171,38 @@ theorem sizeList_eq_sum : ∀ ts : List (RankedTerm Symbol), sizeList ts = (ts.m
 theorem size_app (f : Symbol) (ts : List (RankedTerm Symbol)) :
     size (.app f ts) = (ts.map size).sum + 1 := by
   rw [size, sizeList_eq_sum]
+
+mutual
+
+/-- The size of a term as Paper II prints it (Section 3.6): the number of occurrences of symbols
+and variables in it, where an application `f(t_1, …, t_k)` is the pair `(f, t_1)` when `k = 1`
+and the tuple `(f, (t_1, (…, (t_k, nil))))` when `k ≥ 2`, with one occurrence of `nil`. -/
+def tupleSize : RankedTerm Symbol → ℕ
+  | .var _ => 1
+  | .app _ ts => tupleSizeList ts + 1 + if 2 ≤ ts.length then 1 else 0
+
+/-- The sum of the sizes of the terms of a list, as Paper II prints them. -/
+def tupleSizeList : List (RankedTerm Symbol) → ℕ
+  | [] => 0
+  | t :: ts => tupleSize t + tupleSizeList ts
+
+end
+
+/-- The printed size of a list is the sum of the printed sizes of its terms. -/
+theorem tupleSizeList_eq_sum :
+    ∀ ts : List (RankedTerm Symbol), tupleSizeList ts = (ts.map tupleSize).sum
+  | [] => rfl
+  | t :: ts => by rw [tupleSizeList, tupleSizeList_eq_sum ts, List.map_cons, List.sum_cons]
+
+/-- A variable has the printed size `1`. -/
+@[simp] theorem tupleSize_var (x : ℕ) : tupleSize (.var x : RankedTerm Symbol) = 1 := by
+  simp [tupleSize]
+
+/-- A printed application counts its symbol, the occurrences in its arguments and, with two
+arguments or more, the `nil` that closes its tuple. -/
+theorem tupleSize_app (f : Symbol) (ts : List (RankedTerm Symbol)) :
+    tupleSize (.app f ts) = (ts.map tupleSize).sum + 1 + if 2 ≤ ts.length then 1 else 0 := by
+  rw [tupleSize, tupleSizeList_eq_sum]
 
 /-! ## Substitution -/
 

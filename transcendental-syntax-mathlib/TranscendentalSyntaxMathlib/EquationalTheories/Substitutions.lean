@@ -12,7 +12,8 @@ Definition 3.41 (ALG-191) and before Theorem 3.43 (ALG-200), on a finite set `V`
 * a substitution of ranked terms (`RankedSubst`); on `V` only its values on `V` count, modulo
   `E`. The paper composes substitutions on the right: `θγ` is `θ` followed by `γ`
   (`RankedSubst.andThen`);
-* the *new variables* of `θ` on `V`, those of the terms `xθ` for `x ∈ V` (`newVars`);
+* the *new variables* of `θ` on `V`, those of the terms `xθ` for `x ∈ V`
+  (`RankedSubst.newVars`);
 * ground terms (`GroundRankedTerm`) and their classes modulo `E` (`EquationalTheory.Ground`), the
   values of ground substitutions; a ground substitution `η` on `V` is a map `V → E.Ground`, read
   through representatives (`EquationalTheory.rep`);
@@ -32,7 +33,14 @@ renaming relation identifies two substitutions whose values on `V` are related, 
 above read `θ` on `V` only. Under (A2) the new variables of the renaming `θπ` are the images of
 those of `θ` (`newVars_eq_image`).
 
-From Mathlib: `Finset`, `Set.InjOn`, `Function.invFunOn`, `Quot` and `Relation.EqvGen`.
+Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var`, `Equation`, `subst`,
+`RespectsArity` and `respectsArity_subst`. From this package: from `Terms.lean`, `vars` with
+`vars_var` and `mem_vars_subst`, `symbols`, `subst_subst`, `subst_congr` and `subst_var_self`;
+from `Theories.lean`, `EquationalTheory` with `axioms`, `Regular`, `Eqv` with `Eqv.refl`,
+`Eqv.symm`, `Eqv.trans` and `Eqv.vars_eq`, and `eqv_subst`.
+
+From Mathlib, the main notions only: `Finset`, `Set.InjOn`, `Function.invFunOn`, `Quot`,
+`Quotient`, `Setoid` and `Relation.EqvGen`.
 -/
 
 namespace Contraction
@@ -93,8 +101,6 @@ def rename (π : ℕ → ℕ) : RankedSubst ar :=
 @[simp] theorem coe_rename (π : ℕ → ℕ) : ⇑(rename π : RankedSubst ar) = fun x => .var (π x) :=
   rfl
 
-end RankedSubst
-
 /-- The new variables on `V` of a substitution: the variables of the terms `x θ` for `x ∈ V`. -/
 def newVars (V : Finset ℕ) (θ : ℕ → RankedTerm Symbol) : Finset ℕ :=
   V.biUnion fun x => vars (θ x)
@@ -108,6 +114,10 @@ theorem mem_newVars {V : Finset ℕ} {θ : ℕ → RankedTerm Symbol} {z : ℕ} 
 theorem vars_subset_newVars {V : Finset ℕ} {θ : ℕ → RankedTerm Symbol} {x : ℕ} (hx : x ∈ V) :
     vars (θ x) ⊆ newVars V θ :=
   fun _ hz => mem_newVars.2 ⟨x, hx, hz⟩
+
+end RankedSubst
+
+open RankedSubst (newVars mem_newVars vars_subset_newVars)
 
 /-- Ground ranked terms over the arities `ar`. -/
 abbrev GroundRankedTerm (ar : Symbol → ℕ) : Type u :=

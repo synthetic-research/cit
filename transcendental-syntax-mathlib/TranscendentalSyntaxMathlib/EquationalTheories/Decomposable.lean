@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.EquationalTheories.Counts
+import TranscendentalSyntaxMathlib.EquationalTheories.Elimination
 import Mathlib.Data.Multiset.DershowitzManna
 
 /-!
@@ -8,151 +8,100 @@ Paper II (Algebra) at main c21fa109, Section 3.6 (*Separating instances*), the p
 Theorem 3.43 (ALG-200), and the proof of Theorem 3.43 in Appendix A:
 
 * the size of an equation `s ≐ t`, the number of occurrences of symbols and variables in `s`
-  and `t` (`eqnSize`);
-* `E` is *decomposable* (`EquationalTheory.Decomposable`) when every equation `s ≐ t` with
-  `s ≠_E t` that is not of the form `x ≐ u` or `u ≐ x`, for a variable `x` that does not occur
-  in `u`, has finitely many finite sets `F₁, …, Fₘ` of smaller equations, with their variables
-  among those of `s` and `t`, such that a substitution unifies `s ≐ t` exactly when it unifies
-  all the equations of some `Fⱼ`;
-* **Theorem 3.43** (*Decomposable theories*): if `E` is regular and decomposable, then for every
-  finite set `S` of equations with its variables in a finite set `V`, the indicator function of
-  `Sol^V(S)` is `χ_R` for a finite combination `R`, with integer coefficients, of solved
-  unifiers of `S` on `V` (`EquationalTheory.exists_solvedCombination`); in particular, `E` has
-  property (F) (`EquationalTheory.propertyF_of_decomposable`), over every ring.
+  and `t`: as Paper II prints the terms, with the `nil` that closes the tuple of an application
+  of two arguments or more (`eqnTupleSize`), and in function notation (`eqnSize`);
+* `E` is *decomposable* for a size `μ` of equations (`EquationalTheory.Decomposable`) when every
+  equation `s ≐ t` with `s ≠_E t` that is not of the form `x ≐ u` or `u ≐ x`, for a variable `x`
+  that does not occur in `u`, has finitely many finite sets `F₁, …, Fₘ` of equations smaller in
+  `μ`, with their variables among those of `s` and `t`, such that a substitution unifies `s ≐ t`
+  exactly when it unifies all the equations of some `Fⱼ`;
+* **Theorem 3.43** (*Decomposable theories*): if `E` is regular and decomposable for a size of
+  equations, then for every finite set `S` of equations with its variables in a finite set `V`,
+  the indicator function of `Sol^V(S)` is `χ_R` for a finite combination `R`, with integer
+  coefficients, of solved unifiers of `S` on `V` (`EquationalTheory.exists_solvedCombination`);
+  in particular, `E` has property (F) (`EquationalTheory.propertyF_of_decomposable`), over every
+  ring. The proof uses only that sizes are natural numbers, so the theorem holds for Paper II's
+  size, `eqnTupleSize`, and for every other, `eqnSize` among them.
 
 The proof is the paper's: it removes a trivial equation, eliminates a variable `x` by the
-substitution `{x ↦ t}` (`RankedSubst.single`), whose counts are those of the rest on
-`V ∖ {x}` (`chi_single_andThen_of`), or splits an equation by inclusion–exclusion over the sets
-`Fⱼ` (`solvedCombination_inclusion_exclusion`). The induction is on the number of variables of
-`V`, and then on the multiset of the sizes of the equations of `S`, in the Dershowitz–Manna order
-(`Multiset.IsDershowitzMannaLT`): each step removes an equation, or replaces one by finitely
-many smaller ones. The paper's measure, the largest size and then the number of equations of
-that size, also decreases when the equation split is a largest one; this order lets any equation
-be split first. Finite sets of equations are lists.
+substitution `{x ↦ t}` (`EquationalTheories/Elimination.lean`), whose counts are those of the
+rest on `V ∖ {x}` (`SolvedCombination.elim`), or splits an equation by inclusion–exclusion over
+the sets `Fⱼ` (`solvedCombination_inclusion_exclusion`). The induction is on the number of
+variables of `V`, and then on the multiset of the sizes of the equations of `S`, in the
+Dershowitz–Manna order (`Multiset.IsDershowitzMannaLT`): each step removes an equation, or
+replaces one by finitely many smaller ones. The paper's measure, the largest size and then the
+number of equations of that size, also decreases when the equation split is a largest one; this
+order lets any equation be split first. Finite sets of equations are lists.
 
-From Mathlib: `Multiset.IsDershowitzMannaLT` and its well-foundedness, `Finsupp.mapDomain`,
-`Quot.map`, and `Set.indicator` with `Set.indicator_union_add_inter_apply`.
+Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var`, `Equation`, `subst`,
+`RespectsArity` and `respectsArity_subst`. From this package: from `Terms.lean`, `size`,
+`tupleSize`, and `vars` with `vars_var`; from `Theories.lean`, `EquationalTheory`, `Regular`,
+`Eqv` with `Eqv.refl` and `Eqv.symm`, and `eqv_subst`; from `Substitutions.lean`, `RankedSubst`
+with `id`, `andThen`, `newVars` and `mem_newVars`, and, in `EquationalTheory`, `Ground`, `rep`
+with `eqv_rep_rep_iff`, `Unifies`, `Sol`, `Solved`, `Renaming` and `RenamingClass`; from
+`Counts.lean`, `Factorises`, `chi` with `chi_out`, `chiComb` with `chiComb_apply`,
+`chiComb_single`, `chiComb_mapDomain` and `chiComb_intCast`, and `PropertyF`; from
+`Elimination.lean`, `substEquations`, `RankedSubst.single`, `vars_subst_single_subset`,
+`unifies_cons`, `unifies_append`, `mem_sol_append`, `sol_eq_of_unifies_iff`,
+`chi_single_andThen_of`, `chi_single_andThen_of_not`, `mem_sol_cons_var_iff`,
+`notMem_sol_cons_var`, `solved_single_andThen`, `unifies_single_andThen` and
+`singleAndThenClass` with `singleAndThenClass_eq`.
+
+From Mathlib, the main notions only: `Multiset.IsDershowitzMannaLT` and its well-foundedness,
+`Finsupp.mapDomain`, and `Set.indicator` with `Set.indicator_union_add_inter_apply`.
 -/
 
 namespace Contraction
 
 open TranscendentalSyntax TranscendentalSyntax.RankedTerm
+open RankedSubst (newVars mem_newVars)
 
 universe u
 variable {Symbol : Type u} {ar : Symbol → ℕ}
 
-/-- The size of an equation `s ≐ t`: the number of occurrences of symbols and variables in `s`
-and `t`. -/
+/-- The size of an equation `s ≐ t` in function notation: the number of occurrences of symbols
+and variables in `s` and `t`, each application counting its symbol once. -/
 def eqnSize (e : Equation Symbol) : ℕ :=
   size e.1 + size e.2
 
-/-- The equations of `S` with the substitution `σ` applied to both sides. -/
-def substEquations (σ : ℕ → RankedTerm Symbol) (S : List (Equation Symbol)) :
-    List (Equation Symbol) :=
-  S.map fun e => (subst σ e.1, subst σ e.2)
+/-- The size of an equation `s ≐ t` as Paper II prints its terms (the paragraph before
+Theorem 3.43, ALG-200): the number of occurrences of symbols and variables in `s` and `t`, with
+the `nil` that closes the tuple of each application of two arguments or more. -/
+def eqnTupleSize (e : Equation Symbol) : ℕ :=
+  tupleSize e.1 + tupleSize e.2
 
 /-- Removing an equation, or replacing it by smaller ones, decreases the multiset of the sizes
-in the Dershowitz–Manna order. -/
-theorem isDershowitzMannaLT_append (S W : List (Equation Symbol)) (e : Equation Symbol)
-    (hW : ∀ e' ∈ W, eqnSize e' < eqnSize e) :
-    Multiset.IsDershowitzMannaLT (((S ++ W).map eqnSize : List ℕ) : Multiset ℕ)
-      (((e :: S).map eqnSize : List ℕ) : Multiset ℕ) := by
-  refine ⟨(S.map eqnSize : Multiset ℕ), (W.map eqnSize : Multiset ℕ), {eqnSize e}, by simp,
-    ?_, ?_, ?_⟩
+in the Dershowitz–Manna order, for every size `μ` of equations. -/
+theorem isDershowitzMannaLT_append (μ : Equation Symbol → ℕ) (S W : List (Equation Symbol))
+    (e : Equation Symbol) (hW : ∀ e' ∈ W, μ e' < μ e) :
+    Multiset.IsDershowitzMannaLT (((S ++ W).map μ : List ℕ) : Multiset ℕ)
+      (((e :: S).map μ : List ℕ) : Multiset ℕ) := by
+  refine ⟨(S.map μ : Multiset ℕ), (W.map μ : Multiset ℕ), {μ e}, by simp, ?_, ?_, ?_⟩
   · rw [List.map_append, ← Multiset.coe_add]
   · rw [List.map_cons, ← Multiset.cons_coe, ← Multiset.singleton_add, add_comm]
   · intro y hy
     rw [Multiset.mem_coe, List.mem_map] at hy
     obtain ⟨e', he', rfl⟩ := hy
-    exact ⟨eqnSize e, Multiset.mem_singleton_self _, hW e' he'⟩
-
-namespace RankedSubst
-
-/-- `{x ↦ t}`: the substitution of `t` for the variable `x`. -/
-def single (x : ℕ) (t : RankedTerm Symbol) (ht : RespectsArity ar t) : RankedSubst ar where
-  toFun y := if y = x then t else .var y
-  respectsArity y := by
-    split
-    · exact ht
-    · trivial
-
-/-- `{x ↦ t}` sends `x` to `t`. -/
-theorem single_apply_self (x : ℕ) {t : RankedTerm Symbol} (ht : RespectsArity ar t) :
-    single x t ht x = t :=
-  ite_eq_left rfl
-
-/-- `{x ↦ t}` fixes the other variables. -/
-theorem single_apply_of_ne {x y : ℕ} {t : RankedTerm Symbol} (ht : RespectsArity ar t)
-    (h : y ≠ x) : single x t ht y = .var y :=
-  ite_eq_right h
-
-/-- `{x ↦ t}` fixes the terms without `x`. -/
-theorem subst_single_of_notMem {x : ℕ} {t : RankedTerm Symbol} (ht : RespectsArity ar t)
-    {u : RankedTerm Symbol} (hu : x ∉ vars u) : subst (single x t ht) u = u := by
-  conv_rhs => rw [← subst_var_self u]
-  exact subst_congr fun y hy => single_apply_of_ne ht fun h => hu (h ▸ hy)
-
-/-- Substituting `θγ` is substituting `θ`, then `γ`. -/
-theorem subst_andThen (θ γ : RankedSubst ar) (u : RankedTerm Symbol) :
-    subst (θ.andThen γ) u = subst γ (subst θ u) :=
-  (subst_subst _ _ u).symm
-
-end RankedSubst
-
-/-- The variables of `u{x ↦ t}` lie in `V ∖ {x}` when those of `u` lie in `V` and those of `t`
-in `V ∖ {x}`. -/
-theorem vars_subst_single_subset {V : Finset ℕ} {x : ℕ} {t : RankedTerm Symbol}
-    (ht : RespectsArity ar t) (htV : vars t ⊆ V.erase x) {u : RankedTerm Symbol}
-    (hu : vars u ⊆ V) : vars (subst (RankedSubst.single x t ht) u) ⊆ V.erase x := by
-  intro z hz
-  obtain ⟨y, hy, hzy⟩ := mem_vars_subst.1 hz
-  by_cases hyx : y = x
-  · subst hyx
-    rw [RankedSubst.single_apply_self] at hzy
-    exact htV hzy
-  · rw [RankedSubst.single_apply_of_ne ht hyx, vars_var, Finset.mem_singleton] at hzy
-    subst hzy
-    exact Finset.mem_erase.2 ⟨hyx, hu hy⟩
-
-/-- The new variables of `{x ↦ t}ρ` on `V` are those of `ρ` on `V ∖ {x}`, when the variables
-of `t` lie in `V ∖ {x}`. -/
-theorem newVars_single_andThen {V : Finset ℕ} {x : ℕ} {t : RankedTerm Symbol}
-    (ht : RespectsArity ar t) (htV : vars t ⊆ V.erase x) (ρ : RankedSubst ar) :
-    newVars V ((RankedSubst.single x t ht).andThen ρ) = newVars (V.erase x) ρ := by
-  ext z
-  simp only [mem_newVars, RankedSubst.andThen_apply]
-  constructor
-  · rintro ⟨y, hy, hz⟩
-    by_cases hyx : y = x
-    · subst hyx
-      rw [RankedSubst.single_apply_self] at hz
-      obtain ⟨w, hw, hzw⟩ := mem_vars_subst.1 hz
-      exact ⟨w, htV hw, hzw⟩
-    · rw [RankedSubst.single_apply_of_ne ht hyx, subst_var] at hz
-      exact ⟨y, Finset.mem_erase.2 ⟨hyx, hy⟩, hz⟩
-  · rintro ⟨y, hy, hz⟩
-    obtain ⟨hyx, hyV⟩ := Finset.mem_erase.1 hy
-    refine ⟨y, hyV, ?_⟩
-    rw [RankedSubst.single_apply_of_ne ht hyx, subst_var]
-    exact hz
+    exact ⟨μ e, Multiset.mem_singleton_self _, hW e' he'⟩
 
 namespace EquationalTheory
 
 variable (E : EquationalTheory Symbol ar)
 
 /-- Decomposable theories (Paper II (Algebra) at main c21fa109, the paragraph before Theorem
-3.43, ALG-200): every equation `s ≐ t` between ranked terms with `s ≠_E t` that is not of the
-form `x ≐ u` or `u ≐ x`, for a variable `x` that does not occur in the term `u`, has finitely many
-finite sets `F₁, …, Fₘ` of equations, `m ≥ 0`, each equation smaller than `s ≐ t` and with its
-variables among those of `s` and `t`, such that a substitution unifies `s ≐ t` exactly when it
-unifies all the equations of some `Fⱼ`. The sets are lists, of equations between ranked
-terms. -/
-def Decomposable : Prop :=
+3.43, ALG-200), for a size `μ` of equations: every equation `s ≐ t` between ranked terms with
+`s ≠_E t` that is not of the form `x ≐ u` or `u ≐ x`, for a variable `x` that does not occur in
+the term `u`, has finitely many finite sets `F₁, …, Fₘ` of equations, `m ≥ 0`, each equation
+smaller than `s ≐ t` in `μ` and with its variables among those of `s` and `t`, such that a
+substitution unifies `s ≐ t` exactly when it unifies all the equations of some `Fⱼ`. The sets
+are lists, of equations between ranked terms. Paper II's size is `eqnTupleSize`; Theorem 3.43
+holds for every `μ`, `eqnSize` among them. -/
+def Decomposable (μ : Equation Symbol → ℕ) : Prop :=
   ∀ s t : RankedTerm Symbol, RespectsArity ar s → RespectsArity ar t → ¬ E.Eqv s t →
     (∀ x, s = .var x → x ∈ vars t) → (∀ x, t = .var x → x ∈ vars s) →
     ∃ Fs : List (List (Equation Symbol)),
       (∀ F ∈ Fs, ∀ e ∈ F, RespectsArity ar e.1 ∧ RespectsArity ar e.2 ∧
-        eqnSize e < eqnSize (s, t) ∧ vars e.1 ∪ vars e.2 ⊆ vars s ∪ vars t) ∧
+        μ e < μ (s, t) ∧ vars e.1 ∪ vars e.2 ⊆ vars s ∪ vars t) ∧
       ∀ θ : RankedSubst ar, E.Eqv (subst θ s) (subst θ t) ↔ ∃ F ∈ Fs, E.Unifies F θ
 
 /-- `f` is `χ_R` for a finite combination `R`, with integer coefficients, of solved unifiers of
@@ -166,29 +115,6 @@ def SolvedCombination (V : Finset ℕ) (S : List (Equation Symbol)) (f : (V → 
     ∀ η, E.chiComb ℤ V R η = f η
 
 variable {E}
-
-/-! ## Unifiers of lists of equations -/
-
-/-- A unifier of `s ≐ t` and `S`. -/
-theorem unifies_cons {s t : RankedTerm Symbol} {S : List (Equation Symbol)}
-    {θ : ℕ → RankedTerm Symbol} :
-    E.Unifies ((s, t) :: S) θ ↔ E.Eqv (subst θ s) (subst θ t) ∧ E.Unifies S θ := by
-  simp only [Unifies, List.mem_cons, forall_eq_or_imp]
-
-/-- A unifier of `S ++ S'`. -/
-theorem unifies_append {S S' : List (Equation Symbol)} {θ : ℕ → RankedTerm Symbol} :
-    E.Unifies (S ++ S') θ ↔ E.Unifies S θ ∧ E.Unifies S' θ := by
-  simp only [Unifies, List.mem_append, or_imp, forall_and]
-
-/-- `Sol^V(S ++ S') = Sol^V(S) ∩ Sol^V(S')`. -/
-theorem mem_sol_append {V : Finset ℕ} {S S' : List (Equation Symbol)} {η : V → E.Ground} :
-    η ∈ E.Sol V (S ++ S') ↔ η ∈ E.Sol V S ∧ η ∈ E.Sol V S' :=
-  unifies_append
-
-/-- Lists of equations with the same unifiers have the same ground unifiers. -/
-theorem sol_eq_of_unifies_iff {V : Finset ℕ} {S S' : List (Equation Symbol)}
-    (h : ∀ θ : RankedSubst ar, E.Unifies S θ ↔ E.Unifies S' θ) : E.Sol V S = E.Sol V S' :=
-  Set.ext fun η => h (E.rep η)
 
 /-! ## Solved combinations -/
 
@@ -276,210 +202,6 @@ theorem solvedCombination_nil (hE : E.Regular) (V : Finset ℕ) :
 
 /-! ## Eliminating a variable -/
 
-/-- The restriction of a ground substitution on `V` to `N ⊆ V`. -/
-def restrict {V N : Finset ℕ} (hN : N ⊆ V) (η : V → E.Ground) : N → E.Ground :=
-  fun y => η ⟨y.1, hN y.2⟩
-
-/-- The restriction has the representatives of `η` on `N`. -/
-theorem rep_restrict {V N : Finset ℕ} (hN : N ⊆ V) (η : V → E.Ground) {z : ℕ} (hz : z ∈ N) :
-    E.rep (restrict hN η) z = E.rep η z := by
-  rw [rep_of_mem _ hz, rep_of_mem _ (hN hz)]
-  rfl
-
-/-- The restriction substitutes as `η` on the terms with their variables in `N`. -/
-theorem subst_rep_restrict {V N : Finset ℕ} (hN : N ⊆ V) (η : V → E.Ground)
-    {u : RankedTerm Symbol} (hu : vars u ⊆ N) :
-    subst (E.rep (restrict hN η)) u = subst (E.rep η) u :=
-  subst_congr fun _ hz => rep_restrict hN η (hu hz)
-
-/-- A ground substitution on `N` has one on `N'` with the same representatives, when `N` and
-`N'` have the same members. -/
-theorem exists_rep_eq {N N' : Finset ℕ} (hN : ∀ z, z ∈ N ↔ z ∈ N') (γ : N → E.Ground) :
-    ∃ γ' : N' → E.Ground, ⇑(E.rep γ) = ⇑(E.rep γ') :=
-  ⟨fun w => γ ⟨w.1, (hN w.1).2 w.2⟩, rep_eq_rep γ _ hN fun _ _ => rfl⟩
-
-/-- The factorisations of `η` through `{x ↦ t}ρ` on `V` are those of the restriction of `η`
-through `ρ` on `V ∖ {x}`, when `xη =_E tη`; there are none otherwise. -/
-theorem factorises_single_andThen_iff {V : Finset ℕ} {x : ℕ} (hx : x ∈ V)
-    {t : RankedTerm Symbol} (ht : RespectsArity ar t) (htV : vars t ⊆ V.erase x)
-    (ρ : RankedSubst ar) (η : V → E.Ground)
-    (γ : newVars V ((RankedSubst.single x t ht).andThen ρ) → E.Ground)
-    (γ' : newVars (V.erase x) ρ → E.Ground) (hγ : ⇑(E.rep γ) = ⇑(E.rep γ')) :
-    E.Factorises V ((RankedSubst.single x t ht).andThen ρ) η γ ↔
-      E.Eqv (subst (E.rep η) t) (E.rep η x) ∧
-        E.Factorises (V.erase x) ρ (restrict (Finset.erase_subset x V) η) γ' := by
-  have hN := Finset.erase_subset x V
-  have hne : ∀ y ∈ V.erase x,
-      (E.Eqv (subst (E.rep γ) ((RankedSubst.single x t ht).andThen ρ y)) (E.rep η y) ↔
-        E.Eqv (subst (E.rep γ') (ρ y)) (E.rep (restrict hN η) y)) := by
-    intro y hy
-    rw [RankedSubst.andThen_apply, RankedSubst.single_apply_of_ne ht (Finset.ne_of_mem_erase hy),
-      subst_var, hγ, rep_restrict hN η hy]
-  have hxt : (∀ y ∈ V.erase x, E.Eqv (subst (E.rep γ') (ρ y)) (E.rep (restrict hN η) y)) →
-      E.Eqv (subst (E.rep γ) ((RankedSubst.single x t ht).andThen ρ x)) (subst (E.rep η) t) := by
-    intro h
-    rw [RankedSubst.andThen_apply, RankedSubst.single_apply_self, subst_subst, hγ]
-    refine eqv_subst_of_vars t fun w hw => ?_
-    rw [← rep_restrict hN η (htV hw)]
-    exact h w (htV hw)
-  constructor
-  · intro h
-    have h' : ∀ y ∈ V.erase x, E.Eqv (subst (E.rep γ') (ρ y)) (E.rep (restrict hN η) y) :=
-      fun y hy => (hne y hy).1 (h y (hN hy))
-    exact ⟨(hxt h').symm.trans (h x hx), h'⟩
-  · rintro ⟨hc, h'⟩ y hy
-    by_cases hyx : y = x
-    · subst hyx
-      exact (hxt h').trans hc
-    · exact (hne y (Finset.mem_erase.2 ⟨hyx, hy⟩)).2 (h' y (Finset.mem_erase.2 ⟨hyx, hy⟩))
-
-/-- When `xη =_E tη`, `η` has as many factorisations through `{x ↦ t}ρ` on `V` as its
-restriction through `ρ` on `V ∖ {x}`. -/
-theorem chi_single_andThen_of {V : Finset ℕ} {x : ℕ} (hx : x ∈ V) {t : RankedTerm Symbol}
-    (ht : RespectsArity ar t) (htV : vars t ⊆ V.erase x) (ρ : RankedSubst ar)
-    (η : V → E.Ground) (hc : E.Eqv (subst (E.rep η) t) (E.rep η x)) :
-    E.chi V ((RankedSubst.single x t ht).andThen ρ) η =
-      E.chi (V.erase x) ρ (restrict (Finset.erase_subset x V) η) := by
-  have hW := newVars_single_andThen ht htV ρ
-  let e : newVars V ((RankedSubst.single x t ht).andThen ρ) ≃ newVars (V.erase x) ρ :=
-    Equiv.subtypeEquivRight fun z => by rw [hW]
-  have hN : ∀ z, z ∈ newVars V ((RankedSubst.single x t ht).andThen ρ) ↔
-      z ∈ newVars (V.erase x) ρ := fun z => by rw [hW]
-  have hrep1 : ∀ γ : newVars V ((RankedSubst.single x t ht).andThen ρ) → E.Ground,
-      ⇑(E.rep γ) = ⇑(E.rep fun w => γ (e.symm w)) :=
-    fun γ => rep_eq_rep γ _ hN fun _ _ => rfl
-  have hrep2 : ∀ γ' : newVars (V.erase x) ρ → E.Ground,
-      ⇑(E.rep fun z => γ' (e z)) = ⇑(E.rep γ') :=
-    fun γ' => rep_eq_rep _ γ' hN fun _ _ => rfl
-  unfold chi
-  exact Nat.card_congr
-    { toFun := fun γ => ⟨fun w => γ.1 (e.symm w),
-        ((factorises_single_andThen_iff hx ht htV ρ η γ.1 _ (hrep1 γ.1)).1 γ.2).2⟩
-      invFun := fun γ' => ⟨fun z => γ'.1 (e z),
-        (factorises_single_andThen_iff hx ht htV ρ η _ γ'.1 (hrep2 γ'.1)).2 ⟨hc, γ'.2⟩⟩
-      left_inv := fun γ => Subtype.ext (funext fun z => by simp)
-      right_inv := fun γ' => Subtype.ext (funext fun w => by simp) }
-
-/-- When `xη ≠_E tη`, `η` has no factorisation through `{x ↦ t}ρ` on `V`. -/
-theorem chi_single_andThen_of_not {V : Finset ℕ} {x : ℕ} (hx : x ∈ V) {t : RankedTerm Symbol}
-    (ht : RespectsArity ar t) (htV : vars t ⊆ V.erase x) (ρ : RankedSubst ar)
-    (η : V → E.Ground) (hc : ¬ E.Eqv (subst (E.rep η) t) (E.rep η x)) :
-    E.chi V ((RankedSubst.single x t ht).andThen ρ) η = 0 := by
-  have hW := newVars_single_andThen ht htV ρ
-  refine chi_eq_zero fun γ hγ => ?_
-  obtain ⟨γ', hγ'⟩ := exists_rep_eq (fun z => by rw [hW]) γ
-  exact hc ((factorises_single_andThen_iff hx ht htV ρ η γ γ' hγ').1 hγ).1
-
-/-- When `xη =_E tη`, the restriction of `η` substitutes on `u{x ↦ t}` as `η` on `u`, modulo
-`E`, for `u` with its variables in `V`. -/
-theorem eqv_subst_single_rep {V : Finset ℕ} {x : ℕ} {t : RankedTerm Symbol}
-    (ht : RespectsArity ar t) (htV : vars t ⊆ V.erase x) (η : V → E.Ground)
-    (hc : E.Eqv (subst (E.rep η) t) (E.rep η x)) {u : RankedTerm Symbol} (hu : vars u ⊆ V) :
-    E.Eqv (subst (E.rep (restrict (Finset.erase_subset x V) η))
-      (subst (RankedSubst.single x t ht) u)) (subst (E.rep η) u) := by
-  rw [subst_subst]
-  refine eqv_subst_of_vars u fun y hy => ?_
-  by_cases hyx : y = x
-  · subst hyx
-    rw [RankedSubst.single_apply_self, subst_rep_restrict _ η htV]
-    exact hc
-  · rw [RankedSubst.single_apply_of_ne ht hyx, subst_var,
-      rep_restrict _ η (Finset.mem_erase.2 ⟨hyx, hu hy⟩)]
-    exact Eqv.refl _
-
-/-- When `xη =_E tη`, `η` solves `x ≐ t` and `S` exactly when its restriction solves
-`S{x ↦ t}`. -/
-theorem mem_sol_cons_var_iff {V : Finset ℕ} {x : ℕ} {t : RankedTerm Symbol}
-    (ht : RespectsArity ar t) (htV : vars t ⊆ V.erase x) {S : List (Equation Symbol)}
-    (hSV : ∀ e ∈ S, vars e.1 ⊆ V ∧ vars e.2 ⊆ V) (η : V → E.Ground)
-    (hc : E.Eqv (subst (E.rep η) t) (E.rep η x)) :
-    η ∈ E.Sol V ((.var x, t) :: S) ↔
-      restrict (Finset.erase_subset x V) η ∈
-        E.Sol (V.erase x) (substEquations (RankedSubst.single x t ht) S) := by
-  show E.Unifies _ (E.rep η) ↔ E.Unifies _ (E.rep _)
-  rw [unifies_cons, subst_var]
-  simp only [substEquations, Unifies, List.forall_mem_map]
-  constructor
-  · rintro ⟨-, h⟩ e he
-    exact (eqv_subst_single_rep ht htV η hc (hSV e he).1).trans
-      ((h e he).trans (eqv_subst_single_rep ht htV η hc (hSV e he).2).symm)
-  · intro h
-    refine ⟨hc.symm, fun e he => ?_⟩
-    exact (eqv_subst_single_rep ht htV η hc (hSV e he).1).symm.trans
-      ((h e he).trans (eqv_subst_single_rep ht htV η hc (hSV e he).2))
-
-/-- When `xη ≠_E tη`, `η` does not solve `x ≐ t`. -/
-theorem notMem_sol_cons_var {V : Finset ℕ} {x : ℕ} {t : RankedTerm Symbol}
-    {S : List (Equation Symbol)} (η : V → E.Ground)
-    (hc : ¬ E.Eqv (subst (E.rep η) t) (E.rep η x)) : η ∉ E.Sol V ((.var x, t) :: S) := by
-  intro h
-  have h1 := (unifies_cons.1 h).1
-  rw [subst_var] at h1
-  exact hc h1.symm
-
-/-- `{x ↦ t}ρ` is solved on `V` when `ρ` is solved on `V ∖ {x}`. -/
-theorem solved_single_andThen {V : Finset ℕ} {x : ℕ} {t : RankedTerm Symbol}
-    (ht : RespectsArity ar t) (htV : vars t ⊆ V.erase x) {ρ : RankedSubst ar}
-    (hρ : E.Solved (V.erase x) ρ) : E.Solved V ((RankedSubst.single x t ht).andThen ρ) := by
-  have key : ∀ w ∈ V.erase x, ∀ z ∈ vars (ρ w),
-      z ∈ V ∧ E.Eqv ((RankedSubst.single x t ht).andThen ρ z) (.var z) := by
-    intro w hw z hzw
-    obtain ⟨hzN, hzρ⟩ := hρ w hw z hzw
-    obtain ⟨hzx, hzV⟩ := Finset.mem_erase.1 hzN
-    refine ⟨hzV, ?_⟩
-    rw [RankedSubst.andThen_apply, RankedSubst.single_apply_of_ne ht hzx, subst_var]
-    exact hzρ
-  intro y hy z hz
-  rw [RankedSubst.andThen_apply] at hz
-  by_cases hyx : y = x
-  · subst hyx
-    rw [RankedSubst.single_apply_self] at hz
-    obtain ⟨w, hw, hzw⟩ := mem_vars_subst.1 hz
-    exact key w (htV hw) z hzw
-  · rw [RankedSubst.single_apply_of_ne ht hyx, subst_var] at hz
-    exact key y (Finset.mem_erase.2 ⟨hyx, hy⟩) z hz
-
-/-- `{x ↦ t}ρ` unifies `x ≐ t` and `S` when `ρ` unifies `S{x ↦ t}`, for `x` not in `t`. -/
-theorem unifies_single_andThen {x : ℕ} {t : RankedTerm Symbol} (ht : RespectsArity ar t)
-    (hxt : x ∉ vars t) {S : List (Equation Symbol)} {ρ : RankedSubst ar}
-    (hρ : E.Unifies (substEquations (RankedSubst.single x t ht) S) ρ) :
-    E.Unifies ((.var x, t) :: S) ((RankedSubst.single x t ht).andThen ρ) := by
-  rw [unifies_cons, RankedSubst.subst_andThen, RankedSubst.subst_andThen, subst_var,
-    RankedSubst.single_apply_self, RankedSubst.subst_single_of_notMem ht hxt]
-  refine ⟨Eqv.refl _, fun e he => ?_⟩
-  rw [RankedSubst.subst_andThen, RankedSubst.subst_andThen]
-  exact hρ _ (List.mem_map_of_mem he)
-
-/-- `ρ ↦ {x ↦ t}ρ` keeps renamings, from `V ∖ {x}` to `V`. -/
-theorem renaming_single_andThen {V : Finset ℕ} {x : ℕ} {t : RankedTerm Symbol}
-    (ht : RespectsArity ar t) (htV : vars t ⊆ V.erase x) {ρ ρ' : RankedSubst ar}
-    (h : E.Renaming (V.erase x) ρ ρ') :
-    E.Renaming V ((RankedSubst.single x t ht).andThen ρ)
-      ((RankedSubst.single x t ht).andThen ρ') := by
-  obtain ⟨π, hπ, hρ'⟩ := h
-  refine ⟨π, by rw [newVars_single_andThen ht htV]; exact hπ, fun y hy => ?_⟩
-  simp only [RankedSubst.andThen_apply]
-  by_cases hyx : y = x
-  · subst hyx
-    rw [RankedSubst.single_apply_self, subst_subst]
-    exact eqv_subst_of_vars t fun w hw => hρ' w (htV hw)
-  · rw [RankedSubst.single_apply_of_ne ht hyx, subst_var, subst_var]
-    exact hρ' y (Finset.mem_erase.2 ⟨hyx, hy⟩)
-
-/-- `ρ ↦ {x ↦ t}ρ` on the classes up to renaming. -/
-def singleAndThenClass {V : Finset ℕ} {x : ℕ} {t : RankedTerm Symbol}
-    (ht : RespectsArity ar t) (htV : vars t ⊆ V.erase x) :
-    E.RenamingClass (V.erase x) → E.RenamingClass V :=
-  Quot.map (fun ρ => (RankedSubst.single x t ht).andThen ρ)
-    fun _ _ h => renaming_single_andThen ht htV h
-
-/-- The class of `{x ↦ t}ρ`, for the representative `ρ` of a class. -/
-theorem singleAndThenClass_eq {V : Finset ℕ} {x : ℕ} {t : RankedTerm Symbol}
-    (ht : RespectsArity ar t) (htV : vars t ⊆ V.erase x) (c : E.RenamingClass (V.erase x)) :
-    singleAndThenClass ht htV c =
-      Quot.mk _ ((RankedSubst.single x t ht).andThen (Quot.out c)) :=
-  (congrArg (singleAndThenClass ht htV) (Quot.out_eq c)).symm
-
 /-- Theorem 3.43 for `x ≐ t` and `S`, with `x` not in `t`, from Theorem 3.43 for
 `S{x ↦ t}` on `V ∖ {x}`: `R := Σ_ρ R'(ρ) [{x ↦ t}ρ]`. -/
 theorem SolvedCombination.elim (hE : E.Regular) {V : Finset ℕ} {x : ℕ} (hx : x ∈ V)
@@ -501,7 +223,7 @@ theorem SolvedCombination.elim (hE : E.Regular) {V : Finset ℕ} {x : ℕ} (hx :
     by_cases hc : E.Eqv (subst (E.rep η) t) (E.rep η x)
     · simp only [chi_single_andThen_of hx ht htV _ η hc]
       rw [← chiComb_apply, hR'χ]
-      by_cases hs : restrict (Finset.erase_subset x V) η ∈
+      by_cases hs : Finset.restrict₂ (π := fun _ => E.Ground) (Finset.erase_subset x V) η ∈
           E.Sol (V.erase x) (substEquations (RankedSubst.single x t ht) S)
       · rw [Set.indicator_of_mem hs,
           Set.indicator_of_mem ((mem_sol_cons_var_iff ht htV hSV η hc).2 hs)]
@@ -564,16 +286,17 @@ theorem solvedCombination_inclusion_exclusion {V : Finset ℕ} {S : List (Equati
 /-! ## Theorem 3.43 -/
 
 /-- **Decomposable theories** (Paper II (Algebra) at main c21fa109, Theorem 3.43, ALG-200): if
-`E` is regular and decomposable, then for every finite set `S` of equations between ranked terms
-with its variables in a finite set `V`, the indicator function of `Sol^V(S)` is `χ_R` for a
-finite combination `R`, with integer coefficients, of solved unifiers of `S` on `V`, up to
-renaming. -/
-theorem exists_solvedCombination (hE : E.Regular) (hD : E.Decomposable) (V : Finset ℕ)
+`E` is regular and decomposable for a size `μ` of equations, Paper II's `eqnTupleSize` or any
+other, then for every finite set `S` of equations between ranked terms with its variables in a
+finite set `V`, the indicator function of `Sol^V(S)` is `χ_R` for a finite combination `R`, with
+integer coefficients, of solved unifiers of `S` on `V`, up to renaming. -/
+theorem exists_solvedCombination (hE : E.Regular) {μ : Equation Symbol → ℕ}
+    (hD : E.Decomposable μ) (V : Finset ℕ)
     (S : List (Equation Symbol)) (hS : ∀ e ∈ S, RespectsArity ar e.1 ∧ RespectsArity ar e.2)
     (hV : ∀ e ∈ S, vars e.1 ⊆ V ∧ vars e.2 ⊆ V) :
     E.SolvedCombination V S ((E.Sol V S).indicator 1) := by
   suffices key : ∀ (n : ℕ) (V : Finset ℕ), V.card = n → ∀ (M : Multiset ℕ)
-      (S : List (Equation Symbol)), ((S.map eqnSize : List ℕ) : Multiset ℕ) = M →
+      (S : List (Equation Symbol)), ((S.map μ : List ℕ) : Multiset ℕ) = M →
       (∀ e ∈ S, RespectsArity ar e.1 ∧ RespectsArity ar e.2) →
       (∀ e ∈ S, vars e.1 ⊆ V ∧ vars e.2 ⊆ V) →
       E.SolvedCombination V S ((E.Sol V S).indicator 1) from
@@ -594,12 +317,12 @@ theorem exists_solvedCombination (hE : E.Regular) (hD : E.Decomposable) (V : Fin
   have hV' : ∀ e ∈ S', vars e.1 ⊆ V ∧ vars e.2 ⊆ V :=
     fun e he => hV e (List.mem_cons_of_mem _ he)
   -- the induction hypothesis on the lists with `s ≐ t` replaced by smaller equations
-  have hsmaller : ∀ W : List (Equation Symbol), (∀ e ∈ W, eqnSize e < eqnSize (s, t)) →
+  have hsmaller : ∀ W : List (Equation Symbol), (∀ e ∈ W, μ e < μ (s, t)) →
       (∀ e ∈ W, RespectsArity ar e.1 ∧ RespectsArity ar e.2) →
       (∀ e ∈ W, vars e.1 ⊆ V ∧ vars e.2 ⊆ V) →
       E.SolvedCombination V (S' ++ W) ((E.Sol V (S' ++ W)).indicator 1) := by
     intro W hW h1 h2
-    refine IHM _ (hM ▸ isDershowitzMannaLT_append S' W (s, t) hW) (S' ++ W) rfl ?_ ?_
+    refine IHM _ (hM ▸ isDershowitzMannaLT_append μ S' W (s, t) hW) (S' ++ W) rfl ?_ ?_
     · intro e he
       rcases List.mem_append.1 he with he | he
       · exact hS' e he
@@ -666,7 +389,7 @@ theorem exists_solvedCombination (hE : E.Regular) (hD : E.Decomposable) (V : Fin
     exact And.comm
   rw [hsol]
   refine solvedCombination_inclusion_exclusion Fs S' fun T hT hne => ?_
-  have hW : ∀ e ∈ T.flatten, eqnSize e < eqnSize (s, t) ∧
+  have hW : ∀ e ∈ T.flatten, μ e < μ (s, t) ∧
       (RespectsArity ar e.1 ∧ RespectsArity ar e.2) ∧ (vars e.1 ⊆ V ∧ vars e.2 ⊆ V) := by
     intro e he
     obtain ⟨F, hF, heF⟩ := List.mem_flatten.1 he
@@ -685,10 +408,10 @@ theorem exists_solvedCombination (hE : E.Regular) (hD : E.Decomposable) (V : Fin
   exact ⟨⟨F, hT.subset hF, fun e he => hθ.2 e (List.mem_flatten.2 ⟨F, hF, he⟩)⟩, hθ.1⟩
 
 /-- **Decomposable theories**, the last claim (Paper II (Algebra) at main c21fa109,
-Theorem 3.43, ALG-200): a regular decomposable theory has property (F), with the integer
-coefficients of `exists_solvedCombination` in any ring. -/
-theorem propertyF_of_decomposable (hE : E.Regular) (hD : E.Decomposable) (K : Type*) [Ring K] :
-    E.PropertyF K := by
+Theorem 3.43, ALG-200): a regular theory decomposable for some size of equations has property
+(F), with the integer coefficients of `exists_solvedCombination` in any ring. -/
+theorem propertyF_of_decomposable (hE : E.Regular) {μ : Equation Symbol → ℕ}
+    (hD : E.Decomposable μ) (K : Type*) [Ring K] : E.PropertyF K := by
   intro s t hs ht V hsV htV
   obtain ⟨R, hR, hχ⟩ := exists_solvedCombination hE hD V [(s, t)] (by simp [hs, ht])
     (by simp [hsV, htV])
