@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Algebra.FullSubgroupoids
 import TranscendentalSyntaxMathlib.ContractionSystems.Multiplicities
 
 /-!
@@ -505,6 +506,70 @@ theorem marksAtMostOne_of_simpleOn {L : Set Ty} (hX : OverTypes L X) (hσ : K.Si
   exact simpleOn_iff.1 hσ a ha b hb hab
 
 end Forget
+
+/-! ## Proposition 4.20(3): the generic groupoid `R_k^L` -/
+
+section Generic
+
+variable (K) in
+/-- The configurations of `R_k` whose types all lie in `L`. -/
+def TypesIn (L : Set Ty) (C : K.Configurations) : Prop :=
+  ∀ r, K.typ C.C r ∈ L
+
+variable (K) in
+/-- **The generic groupoid `R_k^L`** (Paper I, before Proposition 4.20): the full subgroupoid of
+`R_k` on the configurations whose types lie in `L`, over `R_k` by its inclusion, with every weight
+and degree `1`. -/
+def genericOver (L : Set Ty) : GroupoidOver.{u, v, w, w', max (u + 1) v, u} K where
+  Obj := FullSubgroupoid K.Configurations (K.TypesIn L)
+  «over» :=
+    { proj := FullSubgroupoid.incl _ _
+      weight := fun _ => 1
+      degree := fun _ => 1
+      weight_eq_of_hom := fun _ => rfl
+      degree_eq_of_hom := fun _ => rfl }
+
+/-- `R_k^L` lies over `R_k^L`. -/
+theorem overTypes_genericOver (L : Set Ty) : OverTypes L (genericOver K L) :=
+  fun z r => z.2 r
+
+variable {L : Set Ty} {X : GroupoidOver.{u, v, w, w', x, x'} K}
+
+/-- **The map `p : X → R_k^L`** over `R_k` of a groupoid over `R_k^L` (Paper I, before
+Proposition 4.20): its functor `p`, with the identity isomorphism. -/
+def toGenericOver (hX : OverTypes L X) : MapOver X (genericOver K L) where
+  functor :=
+    { obj := fun z => (⟨X.over.proj.obj z, hX z⟩ : {C : K.Configurations // K.TypesIn L C})
+      map := fun f => InducedCategory.homMk (X.over.proj.map f)
+      map_id := fun z => InducedCategory.hom_ext (X.over.proj.map_id z)
+      map_comp := fun f g => InducedCategory.hom_ext (X.over.proj.map_comp f g) }
+  iso := Iso.refl _
+
+variable (h2 : K.Natural) {σ : Selection ℕ Ty}
+
+include h2 in
+/-- **Proposition 4.20(3)**: if `m(λ) ≤ 1` for every link `λ` of every object of
+`Int_{|σ|}(R_k^L)`, then for every groupoid `X` over `R_k^L`: `p` carries the links of an object of
+`Int_{|σ|}(X)` to links of one of `Int_{|σ|}(R_k^L)` with the same types. -/
+theorem marksAtMostOne_of_genericOver (hX : OverTypes L X)
+    (h : MarksAtMostOne σ (genericOver K L)) : MarksAtMostOne σ X := by
+  intro Δ t ht
+  have hmem : Sym2.map ((famMap (toGenericOver hX)).pos Δ.toMarked.y) t ∈
+      (intMapObj (toGenericOver hX) h2 σ.support Δ).toMarked.N :=
+    Finset.mem_map_of_mem _ ht
+  have e := pairTypes_toEquiv ((famMap (toGenericOver hX)).iso.hom.app Δ.toMarked.y) t
+  rw [← e]
+  exact h _ _ hmem
+
+/-- **Proposition 4.20(3)**: `U_σ` is an isomorphism at every groupoid over `R_k^L` if it is one
+at `R_k^L`; by `forgetMarks_tfae`, an equivalence is one. -/
+theorem forgetMarks_isEquivalence_of_genericOver (hX : OverTypes L X)
+    (h : (forgetMarks h2 (σ := σ) (X := genericOver K L)).functor.IsEquivalence) :
+    (forgetMarks h2 (σ := σ) (X := X)).functor.IsEquivalence :=
+  forgetMarks_isEquivalence h2
+    (marksAtMostOne_of_genericOver h2 hX (marksAtMostOne_of_full h2 h.full))
+
+end Generic
 
 end ContractionSystem
 
