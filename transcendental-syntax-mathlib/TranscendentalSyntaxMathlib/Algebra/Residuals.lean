@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Algebra.ContextCounts
+import TranscendentalSyntaxMathlib.Algebra.PolynomialExtensions
 
 /-!
 # Residuals along maps
@@ -15,8 +15,8 @@ carry them, for Corollary "The Gassmann obstruction"(1) (STR-130).
   degrees.
 * `GroupoidPolynomial.residuals_over_eq_of_essImage`: the same for the extensions along a
   polynomial `F`: such a map gives extensions `Ext_F(X)` and `Ext_F(X')` with the same residuals,
-  since the extension of the map reaches every object up to isomorphism
-  (`GroupoidPolynomial.Extension.mem_essImage_mapFunctor`).
+  since its functor is essentially surjective, and so is the extension of the map
+  (`GroupoidPolynomial.Extension.essSurj_mapFunctor`).
 
 Reading of the paper's text: the residuals, labelled lists up to variants, are read as a set of
 objects of `B` closed under isomorphism, so that two groupoids have the same residuals when the
@@ -24,11 +24,10 @@ two sets are equal.
 
 The package declarations used are `GroupoidOver` with its field `proj`, and `MapOver` with its
 fields `functor` and `iso` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
-`GroupoidPolynomial` (`TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean`);
-`GroupoidPolynomial.Extension.over` and `GroupoidPolynomial.Extension.map`
-(`TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean`); and
-`GroupoidPolynomial.Extension.mem_essImage_mapFunctor`
-(`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`). No core declaration is used.
+`GroupoidPolynomial` (`TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean`); and
+`GroupoidPolynomial.Extension.over`, `GroupoidPolynomial.Extension.mapFunctor`,
+`GroupoidPolynomial.Extension.essSurj_mapFunctor` and `GroupoidPolynomial.Extension.map`
+(`TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean`). No core declaration is used.
 -/
 
 open CategoryTheory
@@ -73,9 +72,11 @@ variable (F : GroupoidPolynomial.{u'''', v'''', w} I J) in
 groupoids over `I` along a polynomial `F` have the same residuals when a map over `I` between the
 two groupoids reaches every object up to isomorphism. -/
 theorem residuals_over_eq_of_essImage (φ : MapOver X X') (h : ∀ y', φ.functor.essImage y') :
-    (Extension.over F X).residuals = (Extension.over F X').residuals :=
-  GroupoidOver.residuals_eq_of_essImage (Extension.map F φ) fun e =>
-    Extension.mem_essImage_mapFunctor _ _ e fun _ => h _
+    (Extension.over F X).residuals = (Extension.over F X').residuals := by
+  have : φ.functor.EssSurj := ⟨h⟩
+  have := Extension.essSurj_mapFunctor (F := F) φ.functor φ.iso.hom
+  exact GroupoidOver.residuals_eq_of_essImage (Extension.map F φ) fun e =>
+    Functor.EssSurj.mem_essImage (Extension.mapFunctor F φ.functor φ.iso.hom) e
 
 end GroupoidPolynomial
 

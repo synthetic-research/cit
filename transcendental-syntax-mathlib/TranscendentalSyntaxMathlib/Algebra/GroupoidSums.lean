@@ -15,6 +15,8 @@ series of a sum, in the abstract form of `Algebra/GroupoidSeries.lean`.
   finite when those of `Y` and `Y'` are. `fullyFaithfulSumInl`, `fullyFaithfulSumInr`: the two
   inclusions are fully faithful.
 * `isoClass_inl_ne_isoClass_inr`: a class of `Y` and a class of `Y'` stay apart in `Y ⊕ Y'`.
+* `faithful_sum`, `full_sum`: the sum `F ⊕ G` of two faithful functors is faithful, and that of
+  two full functors is full; Mathlib has neither instance for `Functor.sum`.
 * `ValuedGroupoid.setOf_degree_eq_union`: for a valued groupoid on `Y ⊕ Y'` that restricts along
   the two inclusions to `X` and `X'` (`Keeps`), its classes of degree `d` are those of `X` and those
   of `X'` of degree `d`. `ValuedGroupoid.series_eq_add_of_keeps`: its series is
@@ -22,6 +24,7 @@ series of a sum, in the abstract form of `Algebra/GroupoidSeries.lean`.
   (`ValuedGroupoid.finiteInEachDegree_of_keeps`).
 * `GroupoidOver.sum`: the sum of two groupoids over `B`, over `B` by `p` on `Y` and `p'` on `Y'`
   (Mathlib's `Functor.sum'`), with the weights and degrees of the two parts.
+  `GroupoidOver.Bundled.sum`: the same for bundled groupoids over `B`, whose hom-sets are finite.
 
 Without finiteness in each degree the sum of the series can fail: Mathlib's `finsum` is `0` over an
 infinite support, so when a part has infinitely many classes of nonzero term in one degree, that
@@ -31,7 +34,8 @@ other part.
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
 `ValuedGroupoid` with `degree_out`, `term_out`, `series`, `coeff_series`, `FiniteInEachDegree`,
 `Keeps`, `classMap`, `classMap_isoClass`, `classMap_injective` and `term_map`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and `GroupoidOver`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and `GroupoidOver` and
+`GroupoidOver.Bundled` with its fields `Obj`, `finiteHom` and `over`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`). No core declaration is used.
 -/
 
@@ -39,7 +43,7 @@ namespace Contraction
 
 open CategoryTheory
 
-universe u v u' v' u'' v'' w
+universe u v u' v' u'' v'' u''' v''' w
 
 /-! ## The groupoid of a disjoint union -/
 
@@ -86,6 +90,42 @@ theorem isoClass_inl_ne_isoClass_inr (y : Y) (y' : Y') :
   exact PEmpty.elim f
 
 end SumGroupoid
+
+/-! ## Sums of functors -/
+
+section SumFunctor
+
+variable {A : Type u} [Category.{v} A] {A' : Type u'} [Category.{v'} A'] {C : Type u''}
+  [Category.{v''} C] {C' : Type u'''} [Category.{v'''} C']
+
+/-- The sum `F ⊕ G : A ⊕ C ⥤ A' ⊕ C'` of two faithful functors is faithful. -/
+instance faithful_sum (F : A ⥤ A') (G : C ⥤ C') [F.Faithful] [G.Faithful] :
+    (F.sum G).Faithful where
+  map_injective {a b} f g h := by
+    induction f with
+    | inl a b f =>
+      obtain ⟨g⟩ := g
+      have h' := congrArg ULift.down h
+      rw [Functor.sum_map_inl] at h'
+      exact congrArg ULift.up (F.map_injective h')
+    | inr a b f =>
+      obtain ⟨g⟩ := g
+      have h' := congrArg ULift.down h
+      rw [Functor.sum_map_inr] at h'
+      exact congrArg ULift.up (G.map_injective h')
+
+/-- The sum `F ⊕ G : A ⊕ C ⥤ A' ⊕ C'` of two full functors is full. -/
+instance full_sum (F : A ⥤ A') (G : C ⥤ C') [F.Full] [G.Full] : (F.sum G).Full where
+  map_surjective {a b} f := by
+    rcases a with a | a <;> rcases b with b | b
+    · obtain ⟨g, hg⟩ := F.map_surjective (ULift.down f)
+      exact ⟨ULift.up g, congrArg ULift.up hg⟩
+    · exact (hom_inl_inr_false _ _ f).elim
+    · exact (hom_inr_inl_false _ _ f).elim
+    · obtain ⟨g, hg⟩ := G.map_surjective (ULift.down f)
+      exact ⟨ULift.up g, congrArg ULift.up hg⟩
+
+end SumFunctor
 
 /-! ## The series of a sum -/
 
@@ -180,6 +220,14 @@ def sum (X : GroupoidOver B W Y) (X' : GroupoidOver B W Y') : GroupoidOver B W (
     induction f with
     | inl y y₁ f => exact X.degree_eq_of_hom f
     | inr y y₁ f => exact X'.degree_eq_of_hom f
+
+/-- **The sum of two bundled groupoids over `B`**: the sum of the groupoids over `B`, whose
+hom-sets are finite. -/
+noncomputable def Bundled.sum (X X' : Bundled.{u'', v'', u, v, w} B W) :
+    Bundled.{u'', v'', u, v, w} B W where
+  Obj := X.Obj ⊕ X'.Obj
+  finiteHom := finite_hom_sum X.Obj X'.Obj
+  «over» := X.over.sum X'.over
 
 end GroupoidOver
 

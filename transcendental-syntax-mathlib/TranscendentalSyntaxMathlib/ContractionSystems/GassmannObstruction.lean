@@ -97,7 +97,7 @@ with its field `over`, `MapOver` with its field `functor`, `MapOver.id`, `MapOve
 `MapOver.Keeps` with its field `degree`, `MapOver.Keeps.id` and `MapOver.Keeps.comp`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `IsGassmannEquivalent` and
 `GroupoidOver.classesOver` (`TranscendentalSyntaxMathlib/Algebra/Characters.lean`);
-`GroupoidOver.Bundled.sum` (`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`);
+`GroupoidOver.Bundled.sum` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`);
 `GroupoidOver.classesOverEquiv` (`TranscendentalSyntaxMathlib/Algebra/ContextCardinals.lean`);
 `MapOver.sum`, `MapOver.sum_keeps`, `MapOver.essImage_sum`, `MapOver.isEquivalence_sum`,
 `GroupoidOver.Bundled.sumAssoc` and `GroupoidOver.Bundled.sumAssoc_keeps`

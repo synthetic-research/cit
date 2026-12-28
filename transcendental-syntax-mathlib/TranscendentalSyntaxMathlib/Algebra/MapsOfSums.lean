@@ -1,5 +1,5 @@
 import Mathlib.CategoryTheory.Sums.Associator
-import TranscendentalSyntaxMathlib.Algebra.ContextCounts
+import TranscendentalSyntaxMathlib.Algebra.GroupoidSums
 
 /-!
 # Maps of sums over a groupoid
@@ -14,19 +14,18 @@ beside the context `V + W`.
   up to isomorphism when both functors do (`MapOver.essImage_sum`).
 * `MapOver.isEquivalence_sum`: **sums respect equivalence over `B`**, as the paragraph after
   Definition "Equivalence over `R_c`" says: the functor of the sum of two maps over `B` whose
-  functors are equivalences is an equivalence, through the sum of two faithful functors, which is
-  faithful (`faithful_sum`), and `MapOver.essImage_sum`; the functor of the identity map over `B`
-  is an equivalence (`MapOver.isEquivalence_id`).
+  functors are equivalences is an equivalence, through the sums of faithful and of full functors
+  (`faithful_sum`, `full_sum`) and `MapOver.essImage_sum`; the functor of the identity map over
+  `B` is an equivalence (`MapOver.isEquivalence_id`).
 * `MapOver.sumAssoc`: the associativity `(X + Y) + Z → X + (Y + Z)` over the identity of `B`, an
   equivalence that keeps weights and degrees (`MapOver.sumAssoc_keeps`);
   `GroupoidOver.Bundled.sumAssoc`, the same for bundled groupoids over `B`.
 
 The package declarations used are `GroupoidOver`, `MapOver` with its fields `functor` and `iso`,
 `MapOver.id`, `MapOver.Keeps` with its fields `weight` and `degree`, and `GroupoidOver.Bundled`
-with its field `over` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
-`GroupoidOver.sum` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`); and `full_sum` and
-`GroupoidOver.Bundled.sum` (`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`). No core
-declaration is used.
+with its field `over` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); and
+`faithful_sum`, `full_sum`, `GroupoidOver.sum` and `GroupoidOver.Bundled.sum`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`). No core declaration is used.
 -/
 
 open CategoryTheory
@@ -34,29 +33,6 @@ open CategoryTheory
 universe u v u' v' u'' v'' u''' v''' u'''' v'''' w
 
 namespace Contraction
-
-section SumFunctor
-
-variable {A : Type u} [Category.{v} A] {A' : Type u'} [Category.{v'} A'] {C : Type u''}
-  [Category.{v''} C] {C' : Type u'''} [Category.{v'''} C']
-
-/-- The sum `F ⊕ G : A ⊕ C ⥤ A' ⊕ C'` of two faithful functors is faithful. -/
-instance faithful_sum (F : A ⥤ A') (G : C ⥤ C') [F.Faithful] [G.Faithful] :
-    (F.sum G).Faithful where
-  map_injective {a b} f g h := by
-    induction f with
-    | inl a b f =>
-      obtain ⟨g⟩ := g
-      have h' := congrArg ULift.down h
-      rw [Functor.sum_map_inl] at h'
-      exact congrArg ULift.up (F.map_injective h')
-    | inr a b f =>
-      obtain ⟨g⟩ := g
-      have h' := congrArg ULift.down h
-      rw [Functor.sum_map_inr] at h'
-      exact congrArg ULift.up (G.map_injective h')
-
-end SumFunctor
 
 namespace MapOver
 
