@@ -13,13 +13,12 @@ bijection, for every groupoid `Z` over `I` with degrees at least `1`, finite in 
 not. `TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean` proves the same counts in `ℕ∞`,
 which does not tell infinite cardinals apart.
 
-* `nonempty_equiv_of_fibres`: bijections between the fibres of two maps to one type glue into a
-  bijection.
 * `finite_support_eq`, `natCard_support_subset_eq_sum` and
   `nonempty_equiv_of_natCard_support_subset`: **counting by supports**: two types with maps to
   the finite subsets of a type `ι` are in bijection when, for every finite `T`, they have finitely
   many elements of support in `T`, and as many; the numbers of elements of each support then agree
-  by strong induction on `T`.
+  by strong induction on `T`, and bijections between the elements of each support glue into a
+  bijection (Mathlib's `Equiv.ofFiberEquiv`).
 * `GroupoidOver.classesOverEquiv`: an equivalence over `B` that keeps degrees gives a bijection
   between the classes of degree `n` over `K`.
 * `GroupoidPolynomial.meetsSubsetEquiv`: the classes of `Ext_F(X + Z)` whose finite set of met
@@ -63,13 +62,6 @@ namespace Contraction
 
 /-! ## Counting by supports -/
 
-/-- **Gluing bijections fibre by fibre**: two types with maps to `ι` whose fibres over each `i`
-are in bijection are in bijection. -/
-theorem nonempty_equiv_of_fibres {α β ι : Type*} (f : α → ι) (g : β → ι)
-    (h : ∀ i, Nonempty ({a // f a = i} ≃ {b // g b = i})) : Nonempty (α ≃ β) :=
-  ⟨(Equiv.sigmaFiberEquiv f).symm.trans
-    ((Equiv.sigmaCongrRight fun i => (h i).some).trans (Equiv.sigmaFiberEquiv g))⟩
-
 section Supports
 
 variable {α β ι : Type*}
@@ -97,8 +89,8 @@ theorem natCard_support_subset_eq_sum (f : α → Finset ι) (T : Finset ι)
 
 /-- **Bijections from counts by supports**: two types with maps to the finite subsets of `ι` are in
 bijection, support by support, when for every finite `T` they have finitely many elements of
-support in `T`, and as many: the numbers of elements of each support agree by strong induction,
-an inclusion and exclusion on finite numbers. -/
+support in `T`, and as many: the numbers of elements of each support agree by strong induction on
+`T`, and bijections between the elements of each support glue into a bijection. -/
 theorem nonempty_equiv_of_natCard_support_subset (f : α → Finset ι) (g : β → Finset ι)
     (hf : ∀ T, Finite {a // f a ⊆ T}) (hg : ∀ T, Finite {b // g b ⊆ T})
     (h : ∀ T, Nat.card {a // f a ⊆ T} = Nat.card {b // g b ⊆ T}) : Nonempty (α ≃ β) := by
@@ -115,7 +107,7 @@ theorem nonempty_equiv_of_natCard_support_subset (f : α → Finset ι) (g : β 
         Finset.sum_congr rfl fun T' hT' => ih T' (Finset.ssubset_iff_subset_ne.2
           ⟨Finset.mem_powerset.1 (Finset.mem_erase.1 hT').2, (Finset.mem_erase.1 hT').1⟩)] at e
       exact Nat.add_right_cancel e
-  refine nonempty_equiv_of_fibres f g fun T => ?_
+  refine ⟨Equiv.ofFiberEquiv (f := f) (g := g) fun T => Classical.choice ?_⟩
   have := hf T
   have := hg T
   have := finite_support_eq f T
