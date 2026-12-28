@@ -312,6 +312,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Recorders
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Relabelling
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Rings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Rules
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Splitting
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Suprema
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Graded.ExponentialFormula
