@@ -95,9 +95,10 @@ Readings of the paper's statements:
   every `L` and every `y ∈ Aut(L)`.
 
 Not proved here: the example of the kernels (the clause `∅` with the groups `ℤ/4` and `ℤ/2` acting
-trivially), which lives in Paper I's model; the isomorphism over `ℚ` of the permutation
-representations, which the paper cites from Sutherland and does not use; and the invariance and
-additivity of characters (STR-190).
+trivially), which lives in Paper I's model; and the isomorphism over `ℚ` of the permutation
+representations, which the paper cites from Sutherland and does not use. The invariance and
+additivity of characters (Lemma `lem:character-invariance`, STR-190) are proved in
+`TranscendentalSyntaxMathlib/Algebra/CharacterInvariance.lean`.
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out` and
 `nonempty_hom_out` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and `GroupoidOver`
