@@ -1,6 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.ModuloTheories.IndicatorCombinations
 import TranscendentalSyntaxMathlib.Lists.ModuloTheories.GroundMatching
-import TranscendentalSyntaxMathlib.ContractionSystems.TypedSets
 
 /-!
 # The indicator system

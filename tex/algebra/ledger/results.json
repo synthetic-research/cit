@@ -2533,7 +2533,7 @@
     {
      "name": "Contraction.indicatorSystem",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorSystem.lean",
-     "line": 407
+     "line": 406
     },
     {
      "name": "Contraction.LinearContractionSystem.contract_eq_of_contractsByUnifiers",
