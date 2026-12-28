@@ -4,7 +4,7 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.OrderTwo
 /-!
 # The contraction flow on the list model
 
-Paper II (Algebra) at main 1bc4e5e9, Theorem 4.12 (ALG-038), parts (1) and (3), and Corollary 4.13
+Paper II (Algebra) at main c21fa109, Theorem 4.18 (ALG-038), parts (1) and (3), and Corollary 4.19
 (ALG-039), for the list model on its own configuration algebra, under completeness. The results on
 the configuration algebra `Λ(𝕂)` of a linear contraction system
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`) are carried over by the
@@ -13,16 +13,16 @@ configuration algebra of the list model, which carries `D_B` to the list model's
 operator (`classAlgEquiv_classContraction`).
 
 * `paramContraction k τ`: the operator `D_τ = ∑_f τ_f D_{{f}}` of a parameter vector `τ` with
-  values in the field (the paragraph before Theorem 4.12), with `D_{1_B} = D_B`
+  values in the field (the paragraph before Theorem 4.18), with `D_{1_B} = D_B`
   (`paramContraction_indicator`). It is linear in `τ`, locally nilpotent, sends `1` to `0`, and any
-  two commute (`commute_paramContraction`, Proposition 3.8(1), ALG-020), since `listSystem`
+  two commute (`commute_paramContraction`, Proposition 3.13(1), ALG-020), since `listSystem`
   satisfies (C1), (C2) and (C4).
-* `paramFlow k τ S`: the flow `Φ_τ(S) = log(e^{D_τ} e^S)`. **Theorem 4.12(1)**: `paramFlow_zero`,
+* `paramFlow k τ S`: the flow `Φ_τ(S) = log(e^{D_τ} e^S)`. **Theorem 4.18(1)**: `paramFlow_zero`,
   `Φ_0(S) = S`, and `paramFlow_paramFlow`, `Φ_τ(Φ_{τ'}(S)) = Φ_{τ+τ'}(S)` for all parameter vectors.
-  **Theorem 4.12(3)** under completeness: `seriesLog_expectation_seriesExp`,
+  **Theorem 4.18(3)** under completeness: `seriesLog_expectation_seriesExp`,
   `log E_B[e^S] = cp_B Φ_{1_B}(S)`, whose left side is the execution `S_B` of Definition 4.1
   (ALG-027), `hide k B S`.
-* **Corollary 4.13**, with `Φ^(j)` the coefficient of `τʲ` (`paramCoeff`) of the flow
+* **Corollary 4.19**, with `Φ^(j)` the coefficient of `τʲ` (`paramCoeff`) of the flow
   `Φ_τ(S) = log(e^{τ D_B} e^S)` with a formal parameter `τ` (`flow`):
   `paramCoeff_zero_flow_contraction`, `Φ^(0) = S`; `paramCoeff_succ_flow_contraction`, the
   recursion `(j + 1) Φ^(j+1) = D_B Φ^(j) + ½ ∑_{i + i' = j} {Φ^(i), Φ^(i')}_B`;
@@ -66,9 +66,9 @@ section ListFlow
 
 variable (k : Type*) [Field k] {Symbol : Type u}
 
-/-- The operator `D_τ = ∑_f τ_f D_{{f}}` of a parameter vector `τ` (the paragraph before Theorem 4.12,
-Paper II (Algebra) at main 1bc4e5e9, ALG-038) on the configuration algebra of the list model: the
-operator `D_τ` of `listSystem`, with the positions in `ℕ`, carried by `classAlgEquiv`. -/
+/-- The operator `D_τ = ∑_f τ_f D_{{f}}` of a parameter vector `τ` (the paragraph before
+Theorem 4.18, Paper II (Algebra) at main c21fa109, ALG-038) on the configuration algebra of the list
+model: the operator `D_τ` of `listSystem`, with the positions in `ℕ`, carried by `classAlgEquiv`. -/
 noncomputable def paramContraction (τ : Symbol → k) :
     Module.End k (ConfigurationAlgebra k Symbol) :=
   (classAlgEquiv k Symbol ℕ).toLinearEquiv.conj ((listSystem k Symbol ℕ).paramContraction τ)
@@ -108,8 +108,8 @@ theorem locallyNilpotent_paramContraction (τ : Symbol → k) :
     LocallyNilpotent (paramContraction k τ) :=
   ((listSystem k Symbol ℕ).locallyNilpotent_paramContraction listSystem_natural τ).conj _
 
-/-- **Proposition 3.8(1) for the list model, with parameter vectors** (Paper II (Algebra) at main
-1bc4e5e9, ALG-020): the operators `D_τ` commute, from (C1), (C2) and (C4) of `listSystem`. -/
+/-- **Proposition 3.13(1) for the list model, with parameter vectors** (Paper II (Algebra) at main
+c21fa109, ALG-020): the operators `D_τ` commute, from (C1), (C2) and (C4) of `listSystem`. -/
 theorem commute_paramContraction (τ τ' : Symbol → k) :
     Commute (paramContraction k τ) (paramContraction k τ') :=
   commute_conj ((listSystem k Symbol ℕ).commute_paramContraction listSystem_typesKept
@@ -118,20 +118,20 @@ theorem commute_paramContraction (τ τ' : Symbol → k) :
 variable [CharZero k]
 
 variable (k) in
-/-- The flow `Φ_τ(S) = log(e^{D_τ} e^S)` of Theorem 4.12 (Paper II (Algebra) at main 1bc4e5e9,
+/-- The flow `Φ_τ(S) = log(e^{D_τ} e^S)` of Theorem 4.18 (Paper II (Algebra) at main c21fa109,
 ALG-038) on the configuration algebra of the list model, for a parameter vector `τ` with values in
 the field. -/
 noncomputable def paramFlow (τ : Symbol → k) (S : PowerSeries (ConfigurationAlgebra k Symbol)) :
     PowerSeries (ConfigurationAlgebra k Symbol) :=
   flowAt (paramContraction k τ) S
 
-/-- **Theorem 4.12(1) for the list model** (Paper II (Algebra) at main 1bc4e5e9, ALG-038), the
+/-- **Theorem 4.18(1) for the list model** (Paper II (Algebra) at main c21fa109, ALG-038), the
 first identity: `Φ_0(S) = S`. -/
 theorem paramFlow_zero {S : PowerSeries (ConfigurationAlgebra k Symbol)}
     (hS : constantCoeff S = 0) : paramFlow k 0 S = S := by
   rw [paramFlow, paramContraction_zero, flowAt_zero hS]
 
-/-- **Theorem 4.12(1) for the list model** (Paper II (Algebra) at main 1bc4e5e9, ALG-038), the
+/-- **Theorem 4.18(1) for the list model** (Paper II (Algebra) at main c21fa109, ALG-038), the
 composition: `Φ_τ(Φ_{τ'}(S)) = Φ_{τ+τ'}(S)` for all parameter vectors `τ` and `τ'` with values in
 the field. -/
 theorem paramFlow_paramFlow (τ τ' : Symbol → k) {S : PowerSeries (ConfigurationAlgebra k Symbol)}
@@ -140,7 +140,7 @@ theorem paramFlow_paramFlow (τ τ' : Symbol → k) {S : PowerSeries (Configurat
     (locallyNilpotent_paramContraction τ') (paramContraction_one τ')
     (commute_paramContraction τ τ') hS, paramFlow, paramContraction_add]
 
-/-- **Theorem 4.12(3) for the list model** (Paper II (Algebra) at main 1bc4e5e9, ALG-038), under
+/-- **Theorem 4.18(3) for the list model** (Paper II (Algebra) at main c21fa109, ALG-038), under
 completeness: `log E_B[e^S] = cp_B Φ_{1_B}(S)`, with the completeness projection `cp_B`
 (`closure`), an algebra homomorphism, so that it commutes with the logarithm. The left side is the
 execution `S_B` of Definition 4.1 (ALG-027), `hide k B S`. -/
@@ -153,16 +153,16 @@ theorem seriesLog_expectation_seriesExp (B : Set Symbol)
     seriesLog_map_coefficientwise_locExp _ (locallyNilpotent_contraction k B)
       (contraction_one_of_listSystem B) hS, paramFlow, paramContraction_indicator]
 
-/-! ## Corollary 4.13 for the list model -/
+/-! ## Corollary 4.19 for the list model -/
 
-/-- **Corollary 4.13 for the list model** (Paper II (Algebra) at main 1bc4e5e9, ALG-039), the
+/-- **Corollary 4.19 for the list model** (Paper II (Algebra) at main c21fa109, ALG-039), the
 start: `Φ^(0) = S`, for the flow `Φ_τ(S) = log(e^{τ D_B} e^S)` with a formal parameter `τ`. -/
 theorem paramCoeff_zero_flow_contraction (B : Set Symbol)
     {S : PowerSeries (ConfigurationAlgebra k Symbol)} (hS : constantCoeff S = 0) :
     paramCoeff 0 (flow (contraction k B) S) = S :=
   paramCoeff_zero_flow (contraction_one_of_listSystem B) hS
 
-/-- **Corollary 4.13 for the list model** (Paper II (Algebra) at main 1bc4e5e9, ALG-039), the
+/-- **Corollary 4.19 for the list model** (Paper II (Algebra) at main c21fa109, ALG-039), the
 recursion: `(j + 1) Φ^(j+1) = D_B Φ^(j) + ½ ∑_{i + i' = j} {Φ^(i), Φ^(i')}_B`. -/
 theorem paramCoeff_succ_flow_contraction (B : Set Symbol)
     {S : PowerSeries (ConfigurationAlgebra k Symbol)} (hS : constantCoeff S = 0) (j : ℕ) :
@@ -174,7 +174,7 @@ theorem paramCoeff_succ_flow_contraction (B : Set Symbol)
             (paramCoeff p.2 (flow (contraction k B) S)) :=
   (orderAtMostTwo_contraction_of_listSystem B).paramCoeff_succ_flow hS j
 
-/-- **Corollary 4.13 for the list model** (Paper II (Algebra) at main 1bc4e5e9, ALG-039),
+/-- **Corollary 4.19 for the list model** (Paper II (Algebra) at main c21fa109, ALG-039),
 finiteness: in each degree in `z` only finitely many `Φ^(j)` are nonzero. -/
 theorem finite_support_coeff_paramCoeff_flow_contraction (B : Set Symbol)
     {S : PowerSeries (ConfigurationAlgebra k Symbol)} (hS : constantCoeff S = 0) (n : ℕ) :
@@ -183,7 +183,7 @@ theorem finite_support_coeff_paramCoeff_flow_contraction (B : Set Symbol)
     (contraction_one_of_listSystem B) hS n
 
 /-- `Φ_{1_B}(S) = ∑_j Φ^(j)` on the configuration algebra of the list model, a finite sum in each
-degree in `z` (the proof of Corollary 4.13, Paper II (Algebra) at main 1bc4e5e9, ALG-039). -/
+degree in `z` (the proof of Corollary 4.19, Paper II (Algebra) at main c21fa109, ALG-039). -/
 theorem paramFlow_indicator_eq_finsum (B : Set Symbol)
     {S : PowerSeries (ConfigurationAlgebra k Symbol)} (hS : constantCoeff S = 0) :
     paramFlow k (B.indicator 1) S =
@@ -191,7 +191,7 @@ theorem paramFlow_indicator_eq_finsum (B : Set Symbol)
   rw [paramFlow, paramContraction_indicator]
   exact flowAt_eq_finsum (locallyNilpotent_contraction k B) (contraction_one_of_listSystem B) hS
 
-/-- **Corollary 4.13 for the list model** (Paper II (Algebra) at main 1bc4e5e9, ALG-039), the
+/-- **Corollary 4.19 for the list model** (Paper II (Algebra) at main c21fa109, ALG-039), the
 identity, under completeness: `log E_B[e^S] = cp_B ∑_j Φ^(j)`, a finite sum in each degree in
 `z`. -/
 theorem seriesLog_expectation_eq_finsum (B : Set Symbol)
