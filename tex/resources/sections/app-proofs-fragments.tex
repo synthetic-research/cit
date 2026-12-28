@@ -202,9 +202,9 @@ $\UH$, neither halts on it.
 Folding certificates rest on a description of the solutions of a matching
 by the labels that its links force at each address. Let $\Gamma$ be a
 matching. A \emph{site} of $\Gamma$ is a triple $(\gamma, r, \omega)$ of
-an instance $\gamma$, a position $r$ of its index and an address $\omega$;
-its \emph{depth} is the length of $\omega$. The \emph{site graph} of
-$\Gamma$ has the sites as vertices and two kinds of edges, its
+an instance $\gamma$, a position $r$ on $R$ of its index and an address
+$\omega$; its \emph{depth} is the length of $\omega$. The \emph{site graph}
+of $\Gamma$ has the sites as vertices and two kinds of edges, its
 \emph{moves}, for every address $\omega$:
 \begin{itemize}
 \item a \emph{link move} joins $(\gamma, r, \omega)$ and $(\gamma', r',
@@ -220,8 +220,9 @@ and is not a variable; its \emph{label} is $t_r|_\omega$ when it is a
 symbol, and the word pair otherwise. A label is \emph{forced} at a site
 when the site is joined, in the site graph, to a labelled site with that
 label. The proofs below use only that the links are equations between
-the arguments of their occurrences, so they apply to any finite set of
-instances of clauses with such links.
+the arguments of their occurrences, that each joins the occurrences of
+two partners, and that each occurrence lies in at most one link, so they
+apply to any finite set of instances of clauses with such links.
 
 \begin{lemma}[Forced labels]\label{frag:lem-forced}
 A matching $\Gamma$ is solvable exactly when no site has two different
@@ -349,7 +350,7 @@ depth. In the first case, two labelled sites with different labels are
 joined by a path, and Lemma~\ref{frag:lem-paths} gives a run between them
 that $\Gamma$ realises; by Lemma~\ref{frag:lem-folding}, folding accepts
 its route, and it is a run (A). In the second case, as there are finitely
-many labelled sites, one of them is joined to sites of every depth. Let
+many labelled sites, one of them is joined to sites of unbounded depth. Let
 $n_\Gamma$ be the number of triples of an instance of $\Gamma$, a place of
 its index and a direction, and take a site of depth at least $n_\Gamma$
 joined to that labelled site. Lemma~\ref{frag:lem-paths} gives a run that
