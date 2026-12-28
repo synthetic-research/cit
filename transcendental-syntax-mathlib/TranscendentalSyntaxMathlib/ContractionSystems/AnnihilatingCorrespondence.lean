@@ -4,23 +4,23 @@ import TranscendentalSyntaxMathlib.ContractionSystems.RequiredPositionSeries
 /-!
 # The correspondence fails for `C_e`
 
-Paper II (Algebra) at main 1bc4e5e9, the Proposition "Coherence does not give locality", being
-placed in Paper II Section 3, part (3): for the system `C_e` (`annihilatingSystem`), which satisfies
-(C1), (C2), (C4), (U) and (R) but not (C3), the contraction correspondence (Theorem 3.10, ALG-022)
+Paper II (Algebra) at main c21fa109, Proposition 3.16 (*Coherence does not give locality*,
+ALG-145), part (3): for the system `C_e` (`annihilatingSystem`), which satisfies
+(C1), (C2), (C4), (U) and (R) but not (C3), the contraction correspondence (Theorem 3.15, ALG-022)
 fails. For the groupoid `X` of the two configurations `[a⁺, a⁻]` and `[e]` with weights and degrees
 `1`, so that `μ(X) = z[a⁺, a⁻] + z[e]`, and for `x := [e]`,
 `cp_{a,𝕋} e^{D_a} e^{μ(X)} = e^{zx} + z/(1 - z)`; in degree `2` its logarithm has the coefficient
 `1/2 - x`, while the right side of the theorem, `zx - log(1 - z)`, has `1/2`. The series are those
 of the configuration algebra `Λ(C_e)` (the paragraph after Lemma 3.2, ALG-014), with `exp` and
-`log` of Definition 3.3 (ALG-015).
+`log` of Definition 3.7 (ALG-015).
 
 * `TypedSet.count`: the number of positions of a typed set of a given type, with its behaviour
   under transport, union and removal of positions.
 * `annihilatingSystem_project_locExp_single`: `cp_{a,𝕋} e^{D_a}` on one configuration of `C_e`
   with `n₊` positions of type `a⁺`, `n₋` of type `a⁻` and `nₑ` of type `e` is the configuration
   itself when `n₊ = n₋ = 0`, `n₊! [ ]` when `n₊ = n₋ ≠ 0` and `nₑ = 0`, and `0` otherwise. The proof
-  is the recursion of the Proposition "One required position at a time", being placed in Paper II
-  Section 4, part (1) (`project_locExp_contraction_single`), which needs only (C1) and (C4).
+  is the recursion of Proposition 4.20(1) (*One required position at a time*, ALG-152)
+  (`project_locExp_contraction_single`), which needs only (C1) and (C4).
 * `annihilatingSystem_algebraExpectation_pow_mul_pow`: in `Λ(C_e)`,
   `cp_{a,𝕋} e^{D_a} ([a⁺, a⁻]^m [e]^l)` is `[e]^l` when `m = 0`, `m!` when `m ≠ 0` and `l = 0`, and
   `0` otherwise.
@@ -29,7 +29,7 @@ of the configuration algebra `Λ(C_e)` (the paragraph after Lemma 3.2, ALG-014),
 * `annihilatingSystem_coeff_two_seriesLog`: its logarithm has the coefficient `1/2 - [e]` in degree
   `2`; so (`annihilatingSystem_seriesLog_ne`) it is not `z[e] - log(1 - z)`.
 
-That `z[e] - log(1 - z)` is the right side of Theorem 3.10 for `X` is computed by hand, as in the
+That `z[e] - log(1 - z)` is the right side of Theorem 3.15 for `X` is computed by hand, as in the
 paper: the classes of connected interactions of `X` on `a` that are complete for every type are
 one copy of `[e]`, with the value `[e]`, and, for each `k ≥ 1`, `k` copies of `[a⁺, a⁻]` joined in
 a cycle, with the value `[ ]` and `k` automorphisms; so the right side is
@@ -304,8 +304,8 @@ theorem annihilatingSystem_contraction_single_eq_zero {C : TypedSet WitnessType 
 open Classical in
 /-- **`cp_{a,𝕋} e^{D_a}` on one configuration of `C_e`**: for a typed set with `n₊` positions of
 type `a⁺`, `n₋` of type `a⁻` and `nₑ` of type `e`, the typed set itself when `n₊ = n₋ = 0`,
-`n₊! [ ]` when `n₊ = n₋ ≠ 0` and `nₑ = 0`, and `0` otherwise. By the Proposition "One required
-position at a time", being placed in Paper II Section 4, part (1), which needs (C1) and (C4). -/
+`n₊! [ ]` when `n₊ = n₋ ≠ 0` and `nₑ = 0`, and `0` otherwise. By Proposition 4.20(1), which needs
+(C1) and (C4). -/
 theorem annihilatingSystem_project_locExp_single [CharZero k] (C : TypedSet WitnessType Pos) :
     (annihilatingSystem k Pos).project Set.univ Set.univ
         (locExp ((annihilatingSystem k Pos).contraction Set.univ) (Finsupp.single C 1)) =
@@ -543,9 +543,9 @@ section ClassSeries
 
 variable (k : Type*) [Field k] [CharZero k] {Pos : Type*} [DecidableEq Pos] [Infinite Pos]
 
-/-- **Coherence does not give locality** (3), the displayed identity, being placed in Paper II
-Section 3: for the groupoid of the two configurations `[a⁺, a⁻]` and `[e]` with weights and degrees
-`1`, `cp_{a,𝕋} e^{D_a} e^{z[a⁺, a⁻] + z[e]} = e^{z[e]} + z/(1 - z)`. -/
+/-- **Proposition 3.16(3)** (*Coherence does not give locality*), the displayed identity: for the
+groupoid of the two configurations `[a⁺, a⁻]` and `[e]` with weights and degrees `1`,
+`cp_{a,𝕋} e^{D_a} e^{z[a⁺, a⁻] + z[e]} = e^{z[e]} + z/(1 - z)`. -/
 theorem annihilatingSystem_algebraExpectation_seriesExp {p q : Pos} (hpq : p ≠ q) (r : Pos) :
     coefficientwise ((annihilatingSystem k Pos).algebraExpectation Set.univ Set.univ)
         (seriesExp (X * C (plusMinusClass k p q + eClass k r))) =
@@ -586,8 +586,8 @@ theorem annihilatingSystem_algebraExpectation_seriesExp {p q : Pos} (hpq : p ≠
       ← map_natCast (algebraMap ℚ (annihilatingSystem k Pos).ClassAlgebra), ← map_mul,
       one_div_mul_cancel (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)), map_one]
 
-/-- **Coherence does not give locality** (3), being placed in Paper II Section 3: in degree `2`,
-the logarithm of `cp_{a,𝕋} e^{D_a} e^{z[a⁺, a⁻] + z[e]}` has the coefficient `1/2 - [e]`. -/
+/-- **Proposition 3.16(3)**: in degree `2`, the logarithm of `cp_{a,𝕋} e^{D_a} e^{z[a⁺, a⁻] + z[e]}`
+has the coefficient `1/2 - [e]`. -/
 theorem annihilatingSystem_coeff_two_seriesLog {p q : Pos} (hpq : p ≠ q) (r : Pos) :
     coeff 2 (seriesLog (coefficientwise
         ((annihilatingSystem k Pos).algebraExpectation Set.univ Set.univ)
@@ -595,9 +595,9 @@ theorem annihilatingSystem_coeff_two_seriesLog {p q : Pos} (hpq : p ≠ q) (r : 
       algebraMap ℚ _ (1 / 2) - eClass k r := by
   rw [annihilatingSystem_algebraExpectation_seriesExp k hpq r, coeff_two_seriesLog_seriesExp_add]
 
-/-- **Coherence does not give locality** (3), being placed in Paper II Section 3: the logarithm of
+/-- **Proposition 3.16(3)**: the logarithm of
 `cp_{a,𝕋} e^{D_a} e^{z[a⁺, a⁻] + z[e]}` is not `z[e] - log(1 - z) = z[e] + ∑_{n ≥ 1} zⁿ / n`, the
-right side of the contraction correspondence (Theorem 3.10, ALG-022) for the groupoid of the two
+right side of the contraction correspondence (Theorem 3.15, ALG-022) for the groupoid of the two
 configurations `[a⁺, a⁻]` and `[e]` with weights and degrees `1`: their coefficients in degree `2`
 are `1/2 - [e]` and `1/2`. -/
 theorem annihilatingSystem_seriesLog_ne {p q : Pos} (hpq : p ≠ q) (r : Pos) :

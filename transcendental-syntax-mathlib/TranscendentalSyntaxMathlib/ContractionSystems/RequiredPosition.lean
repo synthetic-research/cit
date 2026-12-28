@@ -4,15 +4,15 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ModuleLaw
 /-!
 # One required position at a time
 
-The Proposition "One required position at a time", being placed in Paper II Section 4: part (1),
-and part (2) for one configuration in place of `e^S`. Part (1), in a linear contraction system
-(Paper II (Algebra) at main 1bc4e5e9, Definition 3.1, ALG-013) that satisfies (C1) and (C4): for a
+Paper II (Algebra) at main c21fa109, Proposition 4.20 (*One required position at a time*,
+ALG-152): part (1), and part (2) for one configuration in place of `e^S`. Part (1), in a linear
+contraction system (Definition 3.1, ALG-013) that satisfies (C1) and (C4): for a
 configuration `C` with a position `r` whose type lies in `R ∩ 𝕋_B`, and summing over the positions
 `r'` of `C` such that `{r, r'}` is a pair on `B`,
 `cp_{B,R} e^{D_B} [C] = ∑_{r'} cp_{B,R} e^{D_B} [C/{r, r'}]`. A required position must be linked
 to one of its partners, and what remains is again an expectation: the Schwinger–Dyson, or Tutte,
 recursion. Here `cp_{B,R}` and `D_B` are the requirement projection and the contraction operator of
-Definition 3.3 (ALG-015).
+Definition 3.7 (ALG-015).
 
 * `project_locExp_contraction_single`: the statement on formal combinations of configurations,
   under (C1) and (C4); naturality (C2) is not used.
@@ -23,7 +23,7 @@ Definition 3.3 (ALG-015).
 * `classExpectation_indicator_single`: the statement on the configuration algebra, the formal
   combinations of classes of configurations, as the paper states it, under (C1), (C2) and (C4).
 
-The paper proves part (1) from the matching identity (Proposition 3.9, ALG-021), which the package
+The paper proves part (1) from the matching identity (Proposition 3.14, ALG-021), which the package
 has for the list model only. The proof here splits `D_B = D_{B,∖r} + D_{B,r}` into the pairs away
 from `r` and the pairs through `r` (`contraction_eq_away_add_at`). Under (C1) and (C4) the two
 commute, by the argument of Lemma 5.5(1) (ALG-046), so `e^{D_B} = e^{D_{B,∖r}} e^{D_{B,r}}`. On `C`,
@@ -366,8 +366,8 @@ theorem filter_pairs_eq_image {C : Conf} {r : Pos} [DecidablePred fun r' => K.Is
     exact ⟨hP, Sym2.mem_mk_left r r'⟩
 
 open Classical in
-/-- **One required position at a time**, part (1), the Proposition being placed in Paper II
-Section 4: in a linear contraction system that satisfies (C1) and (C4), for a configuration `C`
+/-- **Proposition 4.20** (*One required position at a time*), part (1): in a linear contraction
+system that satisfies (C1) and (C4), for a configuration `C`
 with a position `r` required on `B` relative to `R` (its type lies in `R ∩ 𝕋_B`), and summing over
 the positions `r'` of `C` such that `{r, r'}` is a pair,
 `cp_{B,R} e^{D_B} [C] = ∑_{r'} cp_{B,R} e^{D_B} [C/{r, r'}]`. Every pair through `r` is on `B`,
@@ -420,15 +420,14 @@ theorem multiplicityOperators_expectation (h1 : K.TypesKept) (h4 : K.Staged) (R 
 
 open Classical in
 /-- The fusion bracket at `r` of `C` with a configuration `G`: `⟨C, G⟩_r = ∑_{r''} (C G)/{r, r''}`
-over the positions `r''` of `G` that form a pair with `r` (the Proposition "One required position
-at a time", being placed in Paper II Section 4, part (2)). -/
+over the positions `r''` of `G` that form a pair with `r` (Proposition 4.20(2)). -/
 noncomputable def fusionAt (C G : Conf) (r : Pos) : Conf →₀ k :=
   ∑ r'' ∈ (K.positions G).filter (fun r'' => K.IsPair (K.mul C G) s(r, r'')),
     K.contract (K.mul C G) {s(r, r'')}
 
 open Classical in
-/-- **One required position at a time**, part (2), for one factor, the Proposition being placed in
-Paper II Section 4: in a linear contraction system that satisfies (C1), (C3) and (C4), for a
+/-- **Proposition 4.20** (*One required position at a time*), part (2), for one factor: in a
+linear contraction system that satisfies (C1), (C3) and (C4), for a
 configuration `C` with a position `r` required on `B` relative to `R`, and a configuration `G` on
 other positions,
 `cp_{B,R} e^{D_B} [C G] = ∑_{r'} cp_{B,R} e^{D_B} ([C/{r, r'}] G) + cp_{B,R} e^{D_B} ⟨C, G⟩_r`,
