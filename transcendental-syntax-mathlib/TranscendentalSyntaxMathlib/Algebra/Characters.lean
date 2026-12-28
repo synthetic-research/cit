@@ -19,10 +19,11 @@ the claims of the paragraphs around it, the lemma on cosets (STR-126), and the c
 displayed in Corollary "Factoring" (STR-128), for a groupoid `X` over any groupoid `B`.
 
 * `IsGassmannEquivalent H H'`: **Gassmann equivalence** in `G`, `|H ∩ C| = |H' ∩ C|` for every
-  conjugacy class `C` of `G`. `IsGassmannEquivalent.natCard_eq`: then `|H| = |H'|`, summing over
-  the classes (`natCard_eq_finsum_inter_carrier`). `isGassmannEquivalent_iff_natCard_fixedBy`:
-  `H` and `H'` are Gassmann equivalent exactly when every element of `G` fixes as many cosets of
-  `H` as of `H'`, that is when the permutation characters on the cosets agree.
+  conjugacy class `C` of `G`. For a finite group `G`: `IsGassmannEquivalent.natCard_eq`, then
+  `|H| = |H'|`, summing over the classes (`natCard_eq_finsum_inter_carrier`); and
+  `isGassmannEquivalent_iff_natCard_fixedBy`, `H` and `H'` are Gassmann equivalent exactly when
+  every element of `G` fixes as many cosets of `H` as of `H'`, that is when the permutation
+  characters on the cosets agree.
 * `natCard_fixedBy_quotient_mul_natCard`: **fixed cosets**, `|Fix_y(G/H)| |H| = |C(y)| |H ∩ y^G|`,
   with `C(y)` the centraliser and `y^G` the conjugacy class of `y`: a coset `gH` is fixed by `y`
   exactly when `g⁻¹ y g ∈ H` (`mk_mem_fixedBy_quotient_iff`), and each element of `H ∩ y^G` is
@@ -52,14 +53,16 @@ displayed in Corollary "Factoring" (STR-128), for a groupoid `X` over any groupo
   `χ_X(n, K; y) = ∑_κ |C(y)| |H_κ ∩ y^{Aut K}| / |H_κ|`. `basePair` gives one choice.
 * `orbitsEquivClassesOver`, `finsum_character` and `natCard_classesOver_eq`: **the count of
   classes**, displayed in Corollary "Factoring"(1): the number of classes of degree `n` over `K`
-  is `(1/|Aut(K)|) ∑_{y ∈ Aut(K)} χ_X(n, K; y)`, by Burnside's lemma, for every groupoid over `B`
-  with finitely many classes of degree `n`.
+  is `(1/|Aut(K)|) ∑_{y ∈ Aut(K)} χ_X(n, K; y)`, by Burnside's lemma, when `B` has finite
+  hom-sets, for every groupoid over `B` with finitely many classes of degree `n`.
 * One class over `K`: `character_eq_natCard_fixedBy`, `character_mul_natCard`,
   `character_one_mul_natCard` and `natCard_inter_conjugatesOf_mul_character_one`, the character
   records and determines the numbers `|H ∩ y^{Aut K}|` for the framed image `H`;
-  `character_eq_iff_isGassmannEquivalent` and `character_eq_iff_isGassmannEquivalent_of_oneClass`:
-  two groupoids with one class each, over `K` and of one degree, have the same character exactly
-  when their framed images are Gassmann equivalent in `Aut(K)`.
+  `character_eq_iff_isGassmannEquivalent`: for two groupoids with one class each of degree `n`
+  over `K`, the characters at `n` and `K` agree exactly when their framed images are Gassmann
+  equivalent in `Aut(K)`; `character_eq_iff_isGassmannEquivalent_of_oneClass`: for two groupoids
+  with one class each in all, every object being isomorphic to the object of one framed pair of
+  degree `n` by `K`, the characters agree at every degree and every object of `B` exactly then.
 
 Conventions: composition in Lean is diagrammatic, so the paper's `p(h) ψ` is `ψ ≫ p.map h` and
 `ψ y⁻¹` is `y.asIso.inv ≫ ψ`. Mathlib's `Aut K` multiplies as the paper composes,
@@ -246,14 +249,15 @@ theorem natCard_eq_finsum_inter_carrier [Finite G] (H : Subgroup G) :
       right_inv := fun ⟨_, _, _, hC⟩ =>
         Sigma.subtype_ext (ConjClasses.mem_carrier_iff_mk_eq.1 hC) rfl }
 
-/-- Gassmann equivalent subgroups have the same order: summing over the classes. -/
+/-- Gassmann equivalent subgroups of a finite group have the same order: summing over the
+classes. -/
 theorem IsGassmannEquivalent.natCard_eq [Finite G] {H H' : Subgroup G}
     (h : IsGassmannEquivalent H H') : Nat.card H = Nat.card H' := by
   rw [natCard_eq_finsum_inter_carrier H, natCard_eq_finsum_inter_carrier H']
   exact finsum_congr h
 
-/-- **Permutation characters and Gassmann equivalence**: `H` and `H'` are Gassmann equivalent in
-`G` exactly when every element of `G` fixes as many cosets of `H` as of `H'`. -/
+/-- **Permutation characters and Gassmann equivalence**: in a finite group `G`, `H` and `H'` are
+Gassmann equivalent exactly when every element of `G` fixes as many cosets of `H` as of `H'`. -/
 theorem isGassmannEquivalent_iff_natCard_fixedBy [Finite G] {H H' : Subgroup G} :
     IsGassmannEquivalent H H' ↔
       ∀ y : G, Nat.card (fixedBy (G ⧸ H) y) = Nat.card (fixedBy (G ⧸ H') y) := by
@@ -840,9 +844,11 @@ theorem nonempty_framedPair_iff (a : X.FramedPair n K) (hY : ∀ y : Y, Nonempty
     exact ⟨⟨a.obj, a.degree_obj, l ≫ a.frame⟩⟩
 
 /-- **Same character exactly when Gassmann equivalent** (the paragraph after Definition "Framed
-fibres and characters"): two groupoids over `B` with one class each, of one degree `n` and over
-`K`, have the same character exactly when the framed images of their groups are Gassmann
-equivalent in `Aut(K)`. -/
+fibres and characters"): two groupoids over `B` with one class each in all, every object being
+isomorphic to the object of one framed pair of degree `n` by `K`, have the same characters, at
+every degree and every object of `B`, exactly when the framed images of their groups are Gassmann
+equivalent in `Aut(K)`. The form at one degree and one object is
+`character_eq_iff_isGassmannEquivalent`. -/
 theorem character_eq_iff_isGassmannEquivalent_of_oneClass [∀ K K' : B, Finite (K ⟶ K')]
     {W' : Type w'} {Y' : Type u''} [Groupoid.{v''} Y'] (X' : GroupoidOver B W' Y')
     (a : X.FramedPair n K) (a' : X'.FramedPair n K) (hY : ∀ y : Y, Nonempty (y ⟶ a.obj))
