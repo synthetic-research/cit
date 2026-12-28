@@ -676,7 +676,8 @@ the fresh variables of the contexts.
   \cdots \omega'_n}(y'))$, for the variables $y, y'$ of the last
   instance, with the sign $-$.
 \item The link between the two occurrences of one instance of a tile is
-  not solvable. So every programme with a tile violates \textup{(H)}.
+  not solvable. So every programme with a tile on a symbol of $R$ violates
+  \textup{(H)}.
 \end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
@@ -1330,8 +1331,8 @@ an inner partner set.
   whether $P$ satisfies \textup{(H)} on $R$ is decidable, and $P$
   satisfies it exactly when it satisfies $\Hd{d +
   2\size{P^{\mathrm{dec}}}}$, where $P^{\mathrm{dec}}$ is the finite
-  programme of the decorations of tree components with one or two exposed
-  occurrences.
+  programme of the joint decorations of one or two marked exposed
+  occurrences of any tree component.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_gadgets.py, check_H_marked.py
@@ -2600,9 +2601,11 @@ s) \ge 1 + \eta(\Omega, s)$.
 
 A \emph{check-and-double flow} of depth $r$ is a machine flow whose
 doubles are at one or more slots $o_i$ of $t'$, each with a pair
-slot $c_i$ of $t$ holding $(y_i, y'_i)$ or $(y'_i, y_i)$ and a whole slot
-$e_i$ of $t$ holding $y_i$, where $t'$ has $(y'_i, y'_i)$ at $o_i$, the slots $c_i$ and $e_i$ are all different, and $y_i$ and $y'_i$ occur
-nowhere else; every other slot of $t$ holds a variable with one place in
+slot $c_i$ of $t$ holding $(y_i, y'_i)$ or $(y'_i, y_i)$, for two different
+variables $y_i$ and $y'_i$, and a whole slot $e_i$ of $t$ holding $y_i$,
+where $t'$ has $(y'_i, y'_i)$ at $o_i$, the slots $c_i$ and $e_i$ are all
+different, and $y_i$ and $y'_i$ occur nowhere else; every other slot of
+$t$ holds a variable with one place in
 $t$, which occurs in $t'$ at most once, as a slot; and every other slot of
 $t'$ holds a variable that occurs nowhere else. The flow \emph{checks} $y_i$
 at $c_i$ against $e_i$, \emph{doubles} the other half into $o_i$, and moves
