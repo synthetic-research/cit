@@ -3,21 +3,21 @@ import TranscendentalSyntaxMathlib.ContractionSystems.Classes
 /-!
 # Regimes, exact conditions and the laws of staging
 
-Paper II (Algebra) at e8453b24, Section 5, in a linear contraction system (Definition 3.1,
+Paper II (Algebra) at main c21fa109, Section 5, in a linear contraction system (Definition 3.1,
 ALG-013), on its configuration algebra `Λ(𝕂)`: the formal combinations of the classes of
 configurations under transport (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`).
 
 * `IsEdge`, `Covering`, `Full`: the contraction graph `G_B` and the covering and full regimes
   (Definition 5.2, ALG-043).
-* `classExpectation_mem_image`, `classExpectation_eq_self_iff` (**Theorem 5.12(1)**, ALG-053):
+* `classExpectation_mem_image`, `classExpectation_eq_self_iff` (**Theorem 5.14(1)**, ALG-053):
   `E_{B,R}` takes its values in `Img_{B,R}`; and, under (C2) and (R), `E_{B,R}` fixes
   `Img_{B,R} ∩ Λ_L` exactly when `L` is in the covering regime for `B` and `R`. Sufficiency uses no
   axiom.
-* `FreeSymbol`, `CoveredSymbol`: the sets `Sym_free` and `Sym_cov` of Corollary 5.8 (ALG-049).
-* `classMultiplicityExpectation_eq_iff` (**Corollary 5.8(1)**, ALG-049): on `Λ_L`, `E_{m,R}` and
+* `FreeSymbol`, `CoveredSymbol`: the sets `Sym_free` and `Sym_cov` of Corollary 5.9 (ALG-049).
+* `classMultiplicityExpectation_eq_iff` (**Corollary 5.9(1)**, ALG-049): on `Λ_L`, `E_{m,R}` and
   `E_{m',R}` agree when `m` and `m'` agree on `Sym_free` and have the same support in `Sym_cov`;
   under (C2) and (R), only then. Sufficiency uses (C1) alone.
-* `classExpectation_tower_iff` (**Corollary 5.8(3)**, ALG-049), *the tower*: on `Λ_L`,
+* `classExpectation_tower_iff` (**Corollary 5.9(3)**, ALG-049), *the tower*: on `Λ_L`,
   `E_{B',R} E_{B,R} = E_{B ∪ B',R}` exactly when `L` is in the covering regime for `B ∩ B'` and
   `R`, under (C1), (C2), (C4) and (R); sufficiency does not use (R).
 
@@ -166,9 +166,9 @@ theorem pairs_eq_singleton {C : Conf} {p q : Pos} (hpq : p ≠ q) (hC : K.positi
       · exact K.compl_symm hc
       · exact absurd rfl hxy
 
-/-- The witness of a free edge (proofs of Theorem 5.12 and Corollary 5.8, ALG-053 and ALG-049): on
-a configuration `C` on two positions `p` and `q` of complementary types outside `R`, on the symbol
-`f`, `E_{(τ,B),R} C = C + τ_f C/{p,q}`. -/
+/-- The witness of a free edge (proofs of Theorem 5.14, ALG-053, and of Theorem 5.6(3), ALG-340,
+which Corollary 5.9 cites): on a configuration `C` on two positions `p` and `q` of complementary
+types outside `R`, on the symbol `f`, `E_{(τ,B),R} C = C + τ_f C/{p,q}`. -/
 theorem expectation_single_of_free_pair {C : Conf} {p q : Pos} (hpq : p ≠ q)
     (hC : K.positions C = {p, q}) (hc : K.Compl (K.typ C p) (K.typ C q)) {R : Set Ty}
     (hp : K.typ C p ∉ R) (hq : K.typ C q ∉ R) {f : Sym} (hf : K.sym (K.typ C p) = some f)
@@ -272,13 +272,13 @@ theorem classExpectation_single_mk (h2 : K.Natural) (R : Set Ty) (τ : Sym → k
       toOrbits (K.expectation R τ B (Finsupp.single C 1)) := by
   rw [← toOrbits_single, classExpectation, descend_toOrbits (K.expectation_equivariant h2 R τ B)]
 
-/-- `E_{B,R} = cp_{B,R} e^{D_B}` (Definition 3.3, ALG-015): the expectation for the indicator of
+/-- `E_{B,R} = cp_{B,R} e^{D_B}` (Definition 3.7, ALG-015): the expectation for the indicator of
 `B`. -/
 theorem expectation_indicator (R : Set Ty) (B : Set Sym) :
     K.expectation R (B.indicator 1) B = K.project R B * locExp (K.contraction B) := by
   rw [expectation, K.contraction_eq_forced_add_free R B]
 
-/-! ## Theorem 5.12(1) -/
+/-! ## Theorem 5.14(1) -/
 
 theorem project_mem_supported (R : Set Ty) (B : Set Sym) (v : Conf →₀ k) :
     K.project R B v ∈ Finsupp.supported k k {D | K.Kept R B D} := by
@@ -290,8 +290,8 @@ theorem project_mem_supported (R : Set Ty) (B : Set Sym) (v : Conf →₀ k) :
   · rw [K.project_single_of_not_kept h]
     exact Submodule.zero_mem _
 
-/-- **Theorem 5.12(1), image** (Paper II at e8453b24, ALG-053): `E_{(τ,B),R}` takes its values in
-`Img_{B,R}`, the combinations of the classes with no position required on `B`. No axiom is used. -/
+/-- **Theorem 5.14(1), image** (Paper II at main c21fa109, ALG-053): `E_{(τ,B),R}` takes its values
+in `Img_{B,R}`, the combinations of classes with no position required on `B`. No axiom is used. -/
 theorem classExpectation_mem_image (R : Set Ty) (τ : Sym → k) (B : Set Sym)
     (g : Orbits (Equiv.Perm Pos) Conf →₀ k) :
     K.classExpectation R τ B g ∈ Finsupp.supported k k {c | K.Kept R B c.out} := by
@@ -342,7 +342,7 @@ theorem expectation_single_of_covering {L : Set Ty} {B : Set Sym} {R : Set Ty}
     locExp_apply_of_apply_eq_zero (K.locallyNilpotent_weighted _) hzero,
     K.project_single_of_kept hk]
 
-/-- **Theorem 5.12(1), sufficiency** (Paper II at e8453b24, ALG-053): if `L` is in the covering
+/-- **Theorem 5.14(1), sufficiency** (Paper II at main c21fa109, ALG-053): if `L` is in the covering
 regime for `B` and `R`, then `E_{B,R}` fixes every element of `Img_{B,R} ∩ Λ_L`. No axiom is used. -/
 theorem classExpectation_eq_self_of_covering {L : Set Ty} {B : Set Sym} {R : Set Ty}
     (hL : K.Covering L B R) {g : Orbits (Equiv.Perm Pos) Conf →₀ k}
@@ -363,7 +363,7 @@ theorem positions_eq_empty_of_two_positions {C : Conf} {p q : Pos} (hpq : p ≠ 
   rw [K.positions_of_mem_support hP hD, hC, Sym2.toFinset_mk_eq, sdiff_self]
   rfl
 
-/-- **Theorem 5.12(1), necessity** (Paper II at e8453b24, ALG-053): under (C2) and (R), if
+/-- **Theorem 5.14(1), necessity** (Paper II at main c21fa109, ALG-053): under (C2) and (R), if
 `E_{B,R}` fixes every element of `Img_{B,R} ∩ Λ_L`, then `L` is in the covering regime for `B` and
 `R`. -/
 theorem covering_of_classExpectation_eq_self (h2 : K.Natural) (hR : K.Realised) {L : Set Ty}
@@ -398,7 +398,7 @@ theorem covering_of_classExpectation_eq_self (h2 : K.Natural) (hR : K.Realised) 
     add_eq_left] at hfix
   exact K.toOrbits_ne_zero hne (fun D hD => K.positions_eq_empty_of_two_positions hpq hC hc hD) hfix
 
-/-- **Theorem 5.12(1)** (Paper II at e8453b24, ALG-053), *exact conditions, image*: in a linear
+/-- **Theorem 5.14(1)** (Paper II at main c21fa109, ALG-053), *exact conditions, image*: in a linear
 contraction system that satisfies (C2) and (R), `E_{B,R}` fixes every element of
 `Img_{B,R} ∩ Λ_L` exactly when `L` is in the covering regime for `B` and `R`. -/
 theorem classExpectation_eq_self_iff (h2 : K.Natural) (hR : K.Realised) {L : Set Ty}
@@ -409,13 +409,13 @@ theorem classExpectation_eq_self_iff (h2 : K.Natural) (hR : K.Realised) {L : Set
   ⟨K.covering_of_classExpectation_eq_self h2 hR,
     fun hL _ hg => K.classExpectation_eq_self_of_covering hL hg⟩
 
-/-! ## Corollary 5.8(1) -/
+/-! ## Corollary 5.9(1) -/
 
-/-- `f ∈ Sym_free` (Corollary 5.8, ALG-049): the graph `G_{f}[L]` has a free edge. -/
+/-- `f ∈ Sym_free` (Corollary 5.9, ALG-049): the graph `G_{f}[L]` has a free edge. -/
 def FreeSymbol (L R : Set Ty) (f : Sym) : Prop :=
   ∃ a b, a ∈ L ∧ b ∈ L ∧ K.Compl a b ∧ K.sym a = some f ∧ a ∉ R ∧ b ∉ R
 
-/-- `f ∈ Sym_cov` (Corollary 5.8, ALG-049): `f` is not in `Sym_free`, and is the symbol of a type
+/-- `f ∈ Sym_cov` (Corollary 5.9, ALG-049): `f` is not in `Sym_free`, and is the symbol of a type
 in `L ∩ R`. -/
 def CoveredSymbol (L R : Set Ty) (f : Sym) : Prop :=
   ¬ K.FreeSymbol L R f ∧ ∃ a ∈ L, a ∈ R ∧ K.sym a = some f
@@ -602,7 +602,7 @@ theorem weight_eq_of_symbols {L R : Set Ty} {m m' : Sym → ℕ}
     have hnf : ¬ IsFree R (K.edge C s(p, q)) := fun h => h _ ha haR
     simp [hnf, hiff]
 
-/-- **Corollary 5.8(1), sufficiency** (Paper II at e8453b24, ALG-049): in a linear contraction
+/-- **Corollary 5.9(1), sufficiency** (Paper II at main c21fa109, ALG-049): in a linear contraction
 system that satisfies (C1), if `m_f = m'_f` for every `f ∈ Sym_free` and `|m|` and `|m'|` have the
 same symbols in `Sym_cov`, then `E_{m,R} = E_{m',R}` on `Λ_L`. Neither (C2) nor (C4) is used. -/
 theorem classMultiplicityExpectation_eq_of (h1 : K.TypesKept) {L R : Set Ty} {m m' : Sym → ℕ}
@@ -623,9 +623,9 @@ theorem classMultiplicityExpectation_eq_of (h1 : K.TypesKept) {L R : Set Ty} {m 
   rw [K.expectation_eq_of_mem_supported h1 (fun C hC P hP => K.weight_eq_of_symbols hfree hs hC hP)
     (fun C hC => K.kept_iff_of_symbols hs hC) (Finsupp.single_mem_supported k 1 (hg hc))]
 
-/-- **Corollary 5.8(1), necessity** (Paper II at e8453b24, ALG-049): in a linear contraction system
-that satisfies (C2) and (R), over a field of characteristic `0`, if `E_{m,R} = E_{m',R}` on `Λ_L`,
-then `m_f = m'_f` for every `f ∈ Sym_free`, and `|m|` and `|m'|` have the same symbols in
+/-- **Corollary 5.9(1), necessity** (Paper II at main c21fa109, ALG-049): in a linear contraction
+system that satisfies (C2) and (R), over a field of characteristic `0`, if `E_{m,R} = E_{m',R}` on
+`Λ_L`, then `m_f = m'_f` for every `f ∈ Sym_free`, and `|m|` and `|m'|` have the same symbols in
 `Sym_cov`. -/
 theorem eq_of_classMultiplicityExpectation_eq [CharZero k] (h2 : K.Natural) (hR : K.Realised)
     {L R : Set Ty} {m m' : Sym → ℕ}
@@ -697,7 +697,7 @@ theorem eq_of_classMultiplicityExpectation_eq [CharZero k] (h2 : K.Natural) (hR 
       exact absurd heq.symm hne
     · exact iff_of_false hm hm'
 
-/-- **Corollary 5.8(1)** (Paper II at e8453b24, ALG-049): in a linear contraction system that
+/-- **Corollary 5.9(1)** (Paper II at main c21fa109, ALG-049): in a linear contraction system that
 satisfies (C1), (C2) and (R), over a field of characteristic `0`, `E_{m,R} = E_{m',R}` on `Λ_L`
 exactly when `m_f = m'_f` for every `f ∈ Sym_free` and `|m|` and `|m'|` have the same symbols in
 `Sym_cov`. -/
@@ -710,7 +710,7 @@ theorem classMultiplicityExpectation_eq_iff [CharZero k] (h1 : K.TypesKept) (h2 
   ⟨K.eq_of_classMultiplicityExpectation_eq h2 hR,
     fun h _ hg => K.classMultiplicityExpectation_eq_of h1 h.1 h.2 hg⟩
 
-/-! ## Corollary 5.8(3), the tower -/
+/-! ## Corollary 5.9(3), the tower -/
 
 theorem classMultiplicityExpectation_indicator (R : Set Ty) (B : Set Sym) :
     K.classMultiplicityExpectation R (MultiplicityOperators.indicator B) =
@@ -744,7 +744,7 @@ theorem indicator_add_eq_zero_iff (B B' : Set Sym) (f : Sym) :
   by_cases hB : f ∈ B <;> by_cases hB' : f ∈ B' <;>
     simp [MultiplicityOperators.indicator, hB, hB']
 
-/-- **Corollary 5.8(3), sufficiency** (Paper II at e8453b24, ALG-049), *the tower*: in a linear
+/-- **Corollary 5.9(3), sufficiency** (Paper II at main c21fa109, ALG-049), *the tower*: in a linear
 contraction system that satisfies (C1), (C2) and (C4), over a field of characteristic `0`,
 `E_{B',R} E_{B,R} = E_{B ∪ B',R}` on `Λ_L` if `L` is in the covering regime for `B ∩ B'` and
 `R`. -/
@@ -760,7 +760,7 @@ theorem classExpectation_tower [CharZero k] (h1 : K.TypesKept) (h2 : K.Natural) 
     (fun f _ => indicator_add_eq_zero_iff B B' f) hg
   exact (indicator_add_eq_iff B B' f).2 fun hfB => (K.covering_iff L _ R).1 hL f hfB hf
 
-/-- **Corollary 5.8(3)** (Paper II at e8453b24, ALG-049), *the tower*: in a linear contraction
+/-- **Corollary 5.9(3)** (Paper II at main c21fa109, ALG-049), *the tower*: in a linear contraction
 system that satisfies (C1), (C2), (C4) and (R), over a field of characteristic `0`,
 `E_{B',R} E_{B,R} = E_{B ∪ B',R}` on `Λ_L` exactly when `L` is in the covering regime for `B ∩ B'`
 and `R`. -/

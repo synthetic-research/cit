@@ -9458,7 +9458,7 @@ Paragraphs that carry a status comment but are not numbered. They have no id; th
 
 ### sections/s1-problem.tex:313
 
-- [sections/s1-problem.tex:313–318](../sections/s1-problem.tex#L313); Section A (Proofs).
+- [sections/s1-problem.tex:313–318](../sections/s1-problem.tex#L313); Section 1.1 (Four losses).
 - Status: Lean Examples.Consumed.closed_sameResolvents, Examples.Consumed.closed_not_sameCounts, Examples.DropOut.closed_sameResolvents, Examples.DropOut.closed_sameCounts, Examples.Eligibility.direct_closed, Examples.Eligibility.staged_closed, at main 8438f77d
 - Lean: [`Examples.Consumed.closed_sameResolvents`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/ClosedConsumption.lean#L145), [`Examples.Consumed.closed_not_sameCounts`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/ClosedConsumption.lean#L153), [`Examples.DropOut.closed_sameResolvents`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/ClosedDropOut.lean#L259), [`Examples.DropOut.closed_sameCounts`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/ClosedDropOut.lean#L241), [`Examples.Eligibility.direct_closed`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Eligibility.lean#L443), [`Examples.Eligibility.staged_closed`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Eligibility.lean#L572).
 - Fingerprint `432220dcefd1f6bf`.
@@ -9474,7 +9474,7 @@ $\emptyconf$ against two direct ones.
 
 ### sections/s1-problem.tex:325
 
-- [sections/s1-problem.tex:325–329](../sections/s1-problem.tex#L325); Section A (Proofs).
+- [sections/s1-problem.tex:325–329](../sections/s1-problem.tex#L325); Section 1.1 (Four losses).
 - Status: by hand, proof in the paper
 - Fingerprint `c7f9c8a0244880a9`.
 
@@ -9488,7 +9488,7 @@ sides are those of the example.
 
 ### sections/s4-staging.tex:1302
 
-- [sections/s4-staging.tex:1302–1304](../sections/s4-staging.tex#L1302); Section A (Proofs).
+- [sections/s4-staging.tex:1302–1304](../sections/s4-staging.tex#L1302); Section 4.4 (Corollaries for programmes).
 - Status: partly Lean: for programmes whose clauses carry no groups, with every requirement, Programme.labelsNotRequired_hide, Programme.LabelsNotRequired.union, Programme.required_or_iff, Programme.admissible_or_iff, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 0e8f3800; by hand: clauses with groups, in the paragraph above
 - Lean: [`Programme.labelsNotRequired_hide`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L105), [`Programme.LabelsNotRequired.union`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L115), [`Programme.required_or_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L130), [`Programme.admissible_or_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L141), [`Programme.accepted_or_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L161), [`Contraction.accepted_union_hide_or_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L63).
 - Fingerprint `518db11b480b64e0`.
@@ -9501,7 +9501,7 @@ clauses carry no groups, Lean checks these statements
 
 ### sections/s5-polynomial.tex:401
 
-- [sections/s5-polynomial.tex:401–408](../sections/s5-polynomial.tex#L401); Section A (Proofs).
+- [sections/s5-polynomial.tex:401–408](../sections/s5-polynomial.tex#L401); Section 5.1 (Polynomials over groupoids).
 - Status: partly Lean: the middle square is a pullback, Contraction.GroupoidPolynomial.Pullback, Contraction.GroupoidPolynomial.toPullback, Contraction.GroupoidPolynomial.CartesianMorphism.bijective_toPullback_obj and Contraction.GroupoidPolynomial.CartesianMorphism.fullyFaithfulToPullback, at main 5a29b7ab; cited: that these are the cartesian morphisms of Gambino and Kock, with the strong natural transformations they induce, and the statement of Kock. There the pullback of α and polsh is the category of the pairs (b', u) with α b' = polsh(u) and the pairs (β', μ) with αβ' = polsh(μ), an equality of morphisms between equal objects; and that the square is a pullback is read as: the functor u' ↦ (polsh'(u'), α̂(u')) to it is bijective on objects and fully faithful, an isomorphism of categories
 - Lean: [`Contraction.GroupoidPolynomial.Pullback`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean#L153), [`Contraction.GroupoidPolynomial.toPullback`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean#L191), [`Contraction.GroupoidPolynomial.CartesianMorphism.bijective_toPullback_obj`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean#L307), [`Contraction.GroupoidPolynomial.CartesianMorphism.fullyFaithfulToPullback`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean#L331).
 - Fingerprint `85c33ee4eb8fe0c3`.
@@ -9519,7 +9519,7 @@ need only that the induced maps are maps, natural in $X$.
 
 ### sections/s7-plain.tex:404
 
-- [sections/s7-plain.tex:404–418](../sections/s7-plain.tex#L404); Section A (Proofs).
+- [sections/s7-plain.tex:404–418](../sections/s7-plain.tex#L404); Section 7.2 (Under completeness).
 - Status: by hand, proof in the paper
 - Fingerprint `1619756b11293006`.
 
@@ -9543,7 +9543,7 @@ otherwise.
 
 ### sections/s7-plain.tex:514
 
-- [sections/s7-plain.tex:514–527](../sections/s7-plain.tex#L514); Section A (Proofs).
+- [sections/s7-plain.tex:514–527](../sections/s7-plain.tex#L514); Section 7.3 (Under structural maximality).
 - Status: by hand, proof in the paper
 - Fingerprint `db88cff2a0a5caea`.
 
@@ -9566,7 +9566,7 @@ Corollary~\ref{cor:surjection}). Each of them is needed among the four.
 
 ### sections/s7-plain.tex:587
 
-- [sections/s7-plain.tex:587–609](../sections/s7-plain.tex#L587); Section A (Proofs).
+- [sections/s7-plain.tex:587–609](../sections/s7-plain.tex#L587); Section 7.3 (Under structural maximality).
 - Status: by hand, proof in the paper
 - Fingerprint `e4e55a2487024c6a`.
 
@@ -9598,7 +9598,7 @@ staging agrees with the direct execution on sets
 
 ### sections/s7-plain.tex:993
 
-- [sections/s7-plain.tex:993–1010](../sections/s7-plain.tex#L993); Section A (Proofs).
+- [sections/s7-plain.tex:993–1010](../sections/s7-plain.tex#L993); Section 7.5 (Limits of plain representations).
 - Status: by hand, proof in the paper
 - Fingerprint `e9f6d833a8b80ef6`.
 
@@ -9625,7 +9625,7 @@ unifier, diverge, and a plain programme records only values.
 
 ### sections/s7-plain.tex:1411
 
-- [sections/s7-plain.tex:1411–1419](../sections/s7-plain.tex#L1411); Section A (Proofs).
+- [sections/s7-plain.tex:1411–1419](../sections/s7-plain.tex#L1411); Section 7.6 (What must be remembered).
 - Status: open
 - Fingerprint `4f5cfc38f180278b`.
 
@@ -9643,7 +9643,7 @@ the compositional statements of Eng and Seiller in this light.
 
 ### sections/s8-sources.tex:407
 
-- [sections/s8-sources.tex:407–411](../sections/s8-sources.tex#L407); Section A (Proofs).
+- [sections/s8-sources.tex:407–411](../sections/s8-sources.tex#L407); Section 8.3 (Staging by parts under structural maximality).
 - Status: Lean Staging.finiteClasses_iff_maximal, Staging.bijective_of_finiteClasses_maximal, at main 8438f77d
 - Lean: [`Staging.finiteClasses_iff_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L391), [`Staging.bijective_of_finiteClasses_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L401).
 - Fingerprint `3d5404a5056458f5`.
@@ -9658,7 +9658,7 @@ classes on both sides.
 
 ### sections/s8-sources.tex:455
 
-- [sections/s8-sources.tex:455–456](../sections/s8-sources.tex#L455); Section A (Proofs).
+- [sections/s8-sources.tex:455–456](../sections/s8-sources.tex#L455); Section 8.3 (Staging by parts under structural maximality).
 - Status: Lean Staging.VariablesSeparated.sameResolvents, at main 8438f77d
 - Lean: [`Staging.VariablesSeparated.sameResolvents`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L213).
 - Fingerprint `582cb255c6237e7c`.
@@ -9670,7 +9670,7 @@ $\Res(\Dir) = \Res(\St)$ \cite[\S8]{MaximalitySupplement}.
 
 ### sections/s8-sources.tex:552
 
-- [sections/s8-sources.tex:552–568](../sections/s8-sources.tex#L552); Section A (Proofs).
+- [sections/s8-sources.tex:552–568](../sections/s8-sources.tex#L552); Section 8.3 (Staging by parts under structural maximality).
 - Status: Lean LocatedLinear.conditionsHold, LocatedLinear.bracketing, Staging.sameResolvents_bracketings_of_locatedLinear, Staging.sameCounts_bracketings_of_locatedLinear, Orthogonal.trefoil_finiteResolvents_of_locatedLinear, Orthogonal.trefoil_oneResolvent_of_locatedLinear, Orthogonal.trefoil_finiteClasses_of_locatedLinear, Orthogonal.trefoil_oneClass_of_locatedLinear, Orthogonal.adjunction_finiteResolvents_of_locatedLinear, Orthogonal.adjunction_oneResolvent_of_locatedLinear, Orthogonal.adjunction_finiteClasses_of_locatedLinear, Orthogonal.adjunction_oneClass_of_locatedLinear, Staging.AtMostOnePartner.separated, Located.keepsEachPartner, Located.everyClauseInClass, at main 8438f77d
 - Lean: [`LocatedLinear.conditionsHold`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L648), [`LocatedLinear.bracketing`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L660), [`Staging.sameResolvents_bracketings_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L679), [`Staging.sameCounts_bracketings_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L689), [`Orthogonal.trefoil_finiteResolvents_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L173), [`Orthogonal.trefoil_oneResolvent_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L180), [`Orthogonal.trefoil_finiteClasses_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L187), [`Orthogonal.trefoil_oneClass_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L195), [`Orthogonal.adjunction_finiteResolvents_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L203), [`Orthogonal.adjunction_oneResolvent_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L210), [`Orthogonal.adjunction_finiteClasses_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L217), [`Orthogonal.adjunction_oneClass_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L225), [`Staging.AtMostOnePartner.separated`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Associativity.lean#L146), [`Located.keepsEachPartner`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L318), [`Located.everyClauseInClass`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L503).
 - Fingerprint `f9ebcf71b794084a`.
@@ -9697,7 +9697,7 @@ still fails, because it is not located.
 
 ### sections/s8-sources.tex:583
 
-- [sections/s8-sources.tex:583–594](../sections/s8-sources.tex#L583); Section A (Proofs).
+- [sections/s8-sources.tex:583–594](../sections/s8-sources.tex#L583); Section 8.3 (Staging by parts under structural maximality).
 - Status: by hand, proof in the supplement
 - Fingerprint `a8c483668fc80625`.
 
