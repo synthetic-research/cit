@@ -1,5 +1,5 @@
 import Mathlib.CategoryTheory.Sums.Associator
-import TranscendentalSyntaxMathlib.Algebra.ContextCounts
+import TranscendentalSyntaxMathlib.Algebra.GroupoidSums
 
 /-!
 # Maps of sums over a groupoid
@@ -12,16 +12,20 @@ beside the context `V + W`.
 * `MapOver.sum`: the sum `G ⊕ G'` of two maps over `B`, with their natural isomorphisms; it keeps
   weights and degrees when both maps do (`MapOver.sum_keeps`), and its functor reaches every object
   up to isomorphism when both functors do (`MapOver.essImage_sum`).
+* `MapOver.isEquivalence_sum`: **sums respect equivalence over `B`**, as the paragraph after
+  Definition "Equivalence over `R_c`" says: the functor of the sum of two maps over `B` whose
+  functors are equivalences is an equivalence, through the sums of faithful and of full functors
+  (`faithful_sum`, `full_sum`) and `MapOver.essImage_sum`; the functor of the identity map over
+  `B` is an equivalence (`MapOver.isEquivalence_id`).
 * `MapOver.sumAssoc`: the associativity `(X + Y) + Z → X + (Y + Z)` over the identity of `B`, an
   equivalence that keeps weights and degrees (`MapOver.sumAssoc_keeps`);
   `GroupoidOver.Bundled.sumAssoc`, the same for bundled groupoids over `B`.
 
 The package declarations used are `GroupoidOver`, `MapOver` with its fields `functor` and `iso`,
-`MapOver.Keeps` with its fields `weight` and `degree`, and `GroupoidOver.Bundled` with its field
-`over` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
-`GroupoidOver.sum` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`); and
-`GroupoidOver.Bundled.sum` (`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`). No core
-declaration is used.
+`MapOver.id`, `MapOver.Keeps` with its fields `weight` and `degree`, and `GroupoidOver.Bundled`
+with its field `over` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); and
+`faithful_sum`, `full_sum`, `GroupoidOver.sum` and `GroupoidOver.Bundled.sum`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`). No core declaration is used.
 -/
 
 open CategoryTheory
@@ -60,6 +64,19 @@ theorem essImage_sum {φ : MapOver X X'} {ψ : MapOver V V'} (h : ∀ y, φ.func
     exact ⟨Sum.inl y₀, ⟨(Sum.inl_ Y' Z').mapIso i⟩⟩
   · obtain ⟨z₀, ⟨i⟩⟩ := h' z
     exact ⟨Sum.inr z₀, ⟨(Sum.inr_ Y' Z').mapIso i⟩⟩
+
+/-- The functor of the identity map over `B` is an equivalence. -/
+instance isEquivalence_id : (MapOver.id X).functor.IsEquivalence :=
+  inferInstanceAs (𝟭 Y).IsEquivalence
+
+/-- **Sums of equivalences**: the functor of the sum of two maps over `B` whose functors are
+equivalences is an equivalence. -/
+instance isEquivalence_sum {φ : MapOver X X'} {ψ : MapOver V V'} [φ.functor.IsEquivalence]
+    [ψ.functor.IsEquivalence] : (φ.sum ψ).functor.IsEquivalence where
+  faithful := faithful_sum φ.functor ψ.functor
+  full := full_sum φ.functor ψ.functor
+  essSurj := ⟨essImage_sum (fun y => Functor.EssSurj.mem_essImage φ.functor y)
+    fun z => Functor.EssSurj.mem_essImage ψ.functor z⟩
 
 /-! ## Associativity -/
 

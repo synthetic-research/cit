@@ -13,13 +13,11 @@ by degree, for every groupoid `Z` over `I`, finite in each degree or not. Its pa
 here for one stage, beside a context finite in each degree; the stages are formed in
 `TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean`.
 
-* `full_sum`: the sum of two full functors is full.
 * `GroupoidOver.comap`: a groupoid over `B` read along a functor; `GroupoidOver.restrict`: the
   full subgroupoid on the objects with a property `P`, with the functor, weights and degrees of
   the groupoid; for `P` the property of lying in a class of a set `S`, the `W|_S` of the proof of
   the corollary, here `Z|_S`, with finitely many classes when `S` is finite
-  (`GroupoidOver.finite_isoClasses_restrict`). `GroupoidOver.Bundled.sum`: the sum of two bundled
-  groupoids over `B`.
+  (`GroupoidOver.finite_isoClasses_restrict`).
 * `GroupoidOver.finite_setOf_degree_sum`: a sum of groupoids finite in each degree is finite in
   each degree.
 * `GroupoidOver.sumComapMap`, `GroupoidOver.sumComapMap_keeps`: the map `X + Z' → X + Z` over `B`
@@ -80,9 +78,9 @@ The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `
 `nonempty_hom_out`, `ValuedGroupoid.classMap`, `ValuedGroupoid.classMap_isoClass` and
 `ValuedGroupoid.classMap_injective` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`);
 `GroupoidOver` with its fields `proj`, `weight`, `degree`, `weight_eq_of_hom` and
-`degree_eq_of_hom`, `GroupoidOver.Bundled` with its fields `Obj`, `finiteHom` and `over`,
-`MapOver` with its fields `functor` and `iso`, and `MapOver.Keeps` with its fields `weight` and
-`degree` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `finite_hom_sum` and
+`degree_eq_of_hom`, `MapOver` with its fields `functor` and `iso`, and `MapOver.Keeps` with its
+fields `weight` and `degree` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
+`full_sum` and
 `GroupoidOver.sum` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`); `FullSubgroupoid`
 and `FullSubgroupoid.incl` (`TranscendentalSyntaxMathlib/Algebra/FullSubgroupoids.lean`);
 `GroupoidOver.FramedPair` with its fields `obj` and `degree_obj`, `GroupoidOver.classesOver`,
@@ -113,26 +111,6 @@ open CategoryTheory
 universe u v u' v' u'' v'' u''' v''' w
 
 namespace Contraction
-
-/-! ## Sums of functors -/
-
-section SumFunctor
-
-variable {A : Type u} [Category.{v} A] {A' : Type u'} [Category.{v'} A'] {C : Type u''}
-  [Category.{v''} C] {C' : Type u'''} [Category.{v'''} C']
-
-/-- The sum `F ⊕ G : A ⊕ C ⥤ A' ⊕ C'` of two full functors is full. -/
-instance full_sum (F : A ⥤ A') (G : C ⥤ C') [F.Full] [G.Full] : (F.sum G).Full where
-  map_surjective {a b} f := by
-    rcases a with a | a <;> rcases b with b | b
-    · obtain ⟨g, hg⟩ := F.map_surjective (ULift.down f)
-      exact ⟨ULift.up g, congrArg ULift.up hg⟩
-    · exact (hom_inl_inr_false _ _ f).elim
-    · exact (hom_inr_inl_false _ _ f).elim
-    · obtain ⟨g, hg⟩ := G.map_surjective (ULift.down f)
-      exact ⟨ULift.up g, congrArg ULift.up hg⟩
-
-end SumFunctor
 
 /-! ## Groupoids over `B`: restrictions, sums and classes over `K` -/
 
@@ -168,14 +146,6 @@ theorem finite_isoClasses_restrict {S : Set (IsoClasses Q)} (hS : S.Finite) :
   exact κ.out.2
 
 end Restrict
-
-/-- **The sum of two bundled groupoids over `B`**: the sum of the groupoids over `B`, whose
-hom-sets are finite. -/
-noncomputable def Bundled.sum (X X' : Bundled.{u, v, u', v', w} B W) :
-    Bundled.{u, v, u', v', w} B W where
-  Obj := X.Obj ⊕ X'.Obj
-  finiteHom := finite_hom_sum X.Obj X'.Obj
-  «over» := X.over.sum X'.over
 
 variable {Y : Type u'} [Groupoid.{v'} Y] {Y' : Type u''} [Groupoid.{v''} Y']
 
