@@ -3,10 +3,10 @@ import TranscendentalSyntaxMathlib.Lists.ModuloTheories.Unifiers
 /-!
 # Pins and half-pins
 
-Paper II (Algebra) at main c21fa109, Appendix A: Lemma A.12 (*Pinning*, ALG-199) and part (1) of
-Lemma A.13 (*Half-pins*, ALG-203), for a linear contraction system `K` with the types,
-configurations, transports and products of ranked lists modulo `E`
-(`LinearContractionSystem.OnRankedLists`) that contracts by unifiers (`Unifiers.lean`).
+Paper II (Algebra) at main c21fa109, Appendix A: Lemma A.12 (*Pinning*, ALG-199) and Lemma A.13
+(*Half-pins*, ALG-203), for a linear contraction system `K` with the types, configurations,
+transports and products of ranked lists modulo `E` (`LinearContractionSystem.OnRankedLists`)
+that contracts by unifiers (`Unifiers.lean`).
 
 * `contract_pin`: Lemma A.12. A pair whose literals have ground arguments `g` and `g'` contracts to
   the configuration `[L]` of the other positions if `g =_E g'`, and to `0` otherwise. The second
@@ -20,6 +20,16 @@ configurations, transports and products of ranked lists modulo `E`
   contraction by unifiers, (C3), (C4) and (H1).
 * `contract_eq_mapDomain_halfPin`: Lemma A.13(1), `C/N = δ(C_z/N)`, for the list `C_z` of `C` with
   a half-pin `f^+(z)` at a new position `r`; it holds for every symbol `f` and every variable `z`.
+* `contract_mul_groundPin`: the step of Lemma A.13(2) that contracts the pair of a half-pin
+  `f^+(u)` and a literal `f^-(κ)` in a product, `u` and `κ` ground, by Lemma A.12: it keeps the
+  configuration without the half-pin if `u =_E κ`, and gives `0` otherwise.
+* `contract_inst_sdiff_halfPin`: for a list `L` with a half-pin `f^+(z)` at a position `r` outside
+  a matching `N`, with a ground argument at `r` in every configuration of `[L]/N` (`GroundAt`), and
+  a ground term `κ`, `[(L without r){z ↦ κ}]/N` is the image under `δ` of the part of `[L]/N`
+  whose argument at `r` is `κ` modulo `E` (`ArgEqvAt`). It uses the contraction by unifiers, (C3),
+  (C4), (H1) and (H2), the last through Lemma A.12.
+* `contract_inst_eq_mapDomain_halfPin`: Lemma A.13(2), the same for the list `C_z`, as `C` is `C_z`
+  without `r`; it holds for every symbol `f` and every variable `z`.
 
 Paper II takes a symbol that occurs nowhere in the list for the pair `Q` of Lemma A.12, and for the
 half-pin and the pair `F` of Lemma A.13, and so asks for infinitely many symbols. Here a matching is
@@ -33,22 +43,24 @@ package: from `ContractionSystems/ContractionSystem.lean`, `LinearContractionSys
 `IsPair`, `IsMatching` with `isMatching_singleton`, `Local` and `Staged`, and `pairSupport` with
 `mem_pairSupport`; from `EquationalTheories/Terms.lean`, `vars` with `vars_var`, `subst_congr`
 and `subst_var_self`; from `EquationalTheories/Theories.lean`, `EquationalTheory`, and `Eqv` with
-`Eqv.refl`; from `EquationalTheories/Elimination.lean`, `RankedSubst.single` with
-`single_apply_self` and `subst_single_of_notMem`; from `RankedLists.lean`, `RankedItem` with
-`head` and `arg`, and `RankedList` with `positions`, `item`, `vars` with `vars_subset`, `bound`
-with `lt_bound`, `subst` with `positions_subst`, `sdiff` with `positions_sdiff`, `extend` with
-`positions_extend`, `item_extend_self` and `item_extend_of_ne`, `glue` with `positions_glue`,
-`item_glue_of_mem` and `item_glue_of_not_mem`, `Apart`, and `Ranked` with `Ranked.sdiff`,
-`Ranked.extend` and `Ranked.glue`; from `Configurations.lean`, `RankedConfiguration` with `mk`,
-`mk_eq_mk`, `mk_eq_mk_of_eqv`, `mk_eq_mk_of_eqOn`, `mk_mul_mk_of_apart`, `positions` with
-`positions_mk`, `typ_mk_of_mem`, `sdiff` and `inst`; from `Unifiers.lean`, in
+`Eqv.refl`, `Eqv.symm` and `Eqv.trans`; from `EquationalTheories/Elimination.lean`,
+`RankedSubst.single` with `single_apply_self` and `subst_single_of_notMem`; from
+`RankedLists.lean`, `RankedItem` with `head` and `arg`, and `RankedList` with `positions`,
+`item`, `vars` with `vars_subset`, `bound` with `lt_bound`, `subst` with `positions_subst`,
+`sdiff` with `positions_sdiff`, `extend` with `positions_extend`, `item_extend_self` and
+`item_extend_of_ne`, `glue` with `positions_glue`, `item_glue_of_mem` and
+`item_glue_of_not_mem`, `Apart`, and `Ranked` with `Ranked.sdiff`, `Ranked.extend` and
+`Ranked.glue`; from `Configurations.lean`, `RankedConfiguration` with `mk`, `mk_eq_mk`,
+`mk_eq_mk_of_eqv`, `mk_eq_mk_of_eqOn`, `mk_mul_mk_of_apart`, `positions` with `positions_mk`
+and `positions_inst`, `typ` with `typ_mk_of_mem` and `typ_inst`, `sdiff` with `sdiff_mk`, and
+`inst`; from `Unifiers.lean`, in
 `LinearContractionSystem`, `OnRankedLists` with `OnRankedLists.positions_eq`,
 `OnRankedLists.typ_eq`, `OnRankedLists.mul_eq`, `OnRankedLists.isPair` and
 `OnRankedLists.isPair_of_typ`, `ContractsByUnifiers`, `EliminatesRanked`, `DeletesRanked` and
 `exists_inst_of_mem_support`.
 
 From Mathlib, the main notions only: `Infinite.exists_notMem_finset`, `Finsupp.sum_single_index`,
-`Finsupp.sum_mapDomain_index` and `Finsupp.mapDomain`.
+`Finsupp.sum_mapDomain_index`, `Finsupp.mapDomain` and `Finsupp.filter`.
 -/
 
 namespace Contraction
@@ -548,6 +560,322 @@ theorem contract_eq_mapDomain_halfPin [Infinite Pos] (hK : K.OnRankedLists)
   rw [RankedList.positions_sdiff, RankedList.positions_extend,
     Finset.insert_sdiff_of_mem _ (Finset.mem_singleton_self r), Finset.sdiff_singleton_eq_erase,
     Finset.erase_eq_self.2 hr]
+
+end LinearContractionSystem
+
+/-! ## Half-pins with ground arguments -/
+
+namespace RankedConfiguration
+
+/-- The argument at `r` of a configuration is ground: a list of the configuration has a ground
+argument at `r`. -/
+def GroundAt (r : Pos) (D : RankedConfiguration E Pos) : Prop :=
+  ∃ (L : RankedList Symbol Pos) (hL : L.Ranked ar), D = mk L hL ∧ r ∈ L.positions ∧
+    RankedTerm.vars (L.item r).arg = ∅
+
+/-- The argument at `r` of a configuration is `κ` modulo `E`: a list of the configuration has, at
+`r`, an argument equal to `κ` modulo `E`. -/
+def ArgEqvAt (r : Pos) (κ : RankedTerm Symbol) (D : RankedConfiguration E Pos) : Prop :=
+  ∃ (L : RankedList Symbol Pos) (hL : L.Ranked ar), D = mk L hL ∧ r ∈ L.positions ∧
+    E.Eqv (L.item r).arg κ
+
+/-- If a list of a configuration has a ground argument at `r`, the argument of the configuration
+at `r` is `κ` modulo `E` exactly when that argument is: every list of the configuration has there
+an argument equal to it modulo `E`, as renaming fixes ground terms. -/
+theorem argEqvAt_mk_iff {L : RankedList Symbol Pos} {hL : L.Ranked ar} {r : Pos}
+    (hr : r ∈ L.positions) (hg : RankedTerm.vars (L.item r).arg = ∅) (κ : RankedTerm Symbol) :
+    (mk L hL : RankedConfiguration E Pos).ArgEqvAt r κ ↔ E.Eqv (L.item r).arg κ := by
+  refine ⟨fun ⟨L', hL', h, _, h'⟩ => ?_, fun h => ⟨L, hL, rfl, hr, h⟩⟩
+  obtain ⟨-, σ, hσ⟩ := mk_eq_mk.1 h
+  have h₁ := (hσ r hr).2
+  rw [subst_of_vars_eq_empty hg] at h₁
+  exact h₁.symm.trans h'
+
+end RankedConfiguration
+
+/-- The image under `g` of the part of a finite combination where `P` holds, as one sum over
+the combination. -/
+theorem mapDomain_filter_eq_sum {α β M : Type*} [AddCommMonoid M] (g : α → β) (P : α → Prop)
+    [DecidablePred P] (c : α →₀ M) :
+    Finsupp.mapDomain g (c.filter P) =
+      c.sum fun a m => if P a then Finsupp.single (g a) m else 0 := by
+  rw [Finsupp.filter_eq_sum, Finsupp.mapDomain_finsetSum, Finset.sum_filter]
+  exact Finset.sum_congr rfl fun a _ => by simp only [Finsupp.mapDomain_single]
+
+
+namespace LinearContractionSystem
+
+variable [DecidableEq Pos]
+  {K : LinearContractionSystem k Symbol (Option (Sign × Symbol)) Pos (RankedConfiguration E Pos)}
+
+/-- **Pinning a half-pin** (Paper II at main c21fa109, the proof of Lemma A.13(2), ALG-203): take
+the product of a configuration `D` with a half-pin `f^+(u)` at `r`, `u` ground, and of a literal
+`f^-(κ)` at a new position `r'`, `κ` ground. Contracting the pair `F` of the two gives `D` without
+`r` when `u =_E κ`, and `0` otherwise, by Lemma A.12. -/
+theorem contract_mul_groundPin [Infinite Pos] (hK : K.OnRankedLists) (hU : K.ContractsByUnifiers)
+    (h4 : K.Staged) (hH1 : K.EliminatesRanked) (hH2 : K.DeletesRanked)
+    {D : RankedConfiguration E Pos} {r r' : Pos} (hD : D.GroundAt r) (hr' : r' ∉ D.positions)
+    {f : Symbol} (hf : D.typ r = some (.pos, f)) {κ : RankedTerm Symbol}
+    (hκ : RespectsArity ar κ) (hκg : RankedTerm.vars κ = ∅) [Decidable (D.ArgEqvAt r κ)] :
+    K.contract (K.mul D (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩)
+        (RankedList.ranked_single r' hκ))) {s(r', r)} =
+      if D.ArgEqvAt r κ then Finsupp.single (D.sdiff {r}) 1 else 0 := by
+  classical
+  obtain ⟨L, hL, rfl, hr, hg⟩ := hD
+  have hr'L : r' ∉ L.positions := by rwa [positions_mk] at hr'
+  have hrr' : r' ≠ r := fun e => hr'L (e ▸ hr)
+  have hS : (RankedList.single r' (⟨some (.neg, f), κ⟩ : RankedItem Symbol)).Ranked ar :=
+    RankedList.ranked_single r' hκ
+  have hapart : L.Apart (RankedList.single r' ⟨some (.neg, f), κ⟩) := by
+    rw [RankedList.Apart, RankedList.vars_single, hκg]
+    exact Finset.disjoint_empty_right _
+  have hdisj : Disjoint (RankedConfiguration.mk L hL : RankedConfiguration E Pos).positions
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hS :
+        RankedConfiguration E Pos).positions := by
+    rw [positions_mk, positions_mk, RankedList.positions_single]
+    exact Finset.disjoint_singleton_right.2 hr'L
+  rw [hK.mul_eq _ _ hdisj, mk_mul_mk_of_apart (hL := hL) (hL' := hS) hapart]
+  have hhead : (L.item r).head = some (.pos, f) := by rwa [typ_mk_of_mem hr] at hf
+  have hu : (L.glue (RankedList.single r' ⟨some (.neg, f), κ⟩)).item r =
+      ⟨some (Sign.neg.flip, f), (L.item r).arg⟩ := by
+    rw [RankedList.item_glue_of_mem hr]
+    show L.item r = ⟨some (.pos, f), (L.item r).arg⟩
+    rw [← hhead]
+  rw [contract_pin hK hU h4 hH1 hH2 (hL.glue hS)
+    (Finset.mem_union_right _ (Finset.mem_singleton_self r')) (Finset.mem_union_left _ hr) hrr'
+    (by rw [RankedList.item_glue_of_not_mem hr'L, RankedList.item_single]) hu hκg hg]
+  have hsd : (RankedConfiguration.mk
+      ((L.glue (RankedList.single r' ⟨some (.neg, f), κ⟩)).sdiff {r', r})
+      ((hL.glue hS).sdiff _) : RankedConfiguration E Pos) =
+      (RankedConfiguration.mk L hL : RankedConfiguration E Pos).sdiff {r} := by
+    rw [sdiff_mk]
+    refine mk_eq_mk_of_eqOn ?_ fun o ho => ?_
+    · ext o
+      simp only [RankedList.positions_sdiff, RankedList.positions_glue,
+        RankedList.positions_single, Finset.mem_sdiff, Finset.mem_union, Finset.mem_insert,
+        Finset.mem_singleton]
+      constructor
+      · rintro ⟨h₁ | h₁, h₂⟩
+        · exact ⟨h₁, fun e => h₂ (Or.inr e)⟩
+        · exact absurd (Or.inl h₁) h₂
+      · rintro ⟨h₁, h₂⟩
+        exact ⟨Or.inl h₁, fun h₃ => h₃.elim (fun e => hr'L (e ▸ h₁)) h₂⟩
+    · have hoL : o ∈ L.positions := by
+        simp only [RankedList.positions_sdiff, RankedList.positions_glue,
+          RankedList.positions_single, Finset.mem_sdiff, Finset.mem_union, Finset.mem_insert,
+          Finset.mem_singleton] at ho
+        rcases ho with ⟨h₁ | h₁, h₂⟩
+        · exact h₁
+        · exact absurd (Or.inl h₁) h₂
+      show L.item o = (L.glue _).item o
+      rw [RankedList.item_glue_of_mem hoL]
+  by_cases h : E.Eqv κ (L.item r).arg
+  · rw [ite_eq_left h, ite_eq_left ((argEqvAt_mk_iff (hL := hL) hr hg κ).2 h.symm), hsd]
+  · rw [ite_eq_right h, ite_eq_right fun h' => h ((argEqvAt_mk_iff (hL := hL) hr hg κ).1 h').symm]
+
+/-- **Specialising a half-pin after a matching** (Paper II at main c21fa109, the proof of Lemma
+A.13(2), ALG-203): for a ranked list `L` with a half-pin `f^+(z)`, `z` a variable, at a position
+`r` outside the pairs of a matching `N`, if the argument at `r` is ground in every configuration of
+`[L]/N`, then, for every ground term `κ`, `[(L without r){z ↦ κ}]/N` is the image under the
+deletion `δ` of `r` of the part of `[L]/N` made of the configurations whose argument at `r` is `κ`
+modulo `E`. Take a literal `f^-(κ)` at a new position `r'`, and contract the product of `[L]` and
+`[f^-(κ)]` along `N` and the pair `F` on `r'` and `r`. Contracting `F` first gives
+`[(L without r){z ↦ κ}]`, by (H1), and then its contraction along `N`. Contracting `N` first gives
+`([L]/N) [f^-(κ)]`, by (C3); in each of its configurations `F` is a pair of ground terms, and
+contracting it keeps the configuration, without `r`, when its argument at `r` is `κ` modulo `E`,
+and drops it otherwise (`contract_mul_groundPin`, by Lemma A.12, which uses (H2)). By (C4) the two
+orders agree. -/
+theorem contract_inst_sdiff_halfPin [Infinite Pos] (hK : K.OnRankedLists)
+    (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
+    (hH2 : K.DeletesRanked) {L : RankedList Symbol Pos} (hL : L.Ranked ar)
+    {N : Finset (Sym2 Pos)} (hN : K.IsMatching (RankedConfiguration.mk L hL) N) {r : Pos}
+    (hr : r ∈ L.positions) (hrN : ∀ P ∈ N, r ∉ P) {f : Symbol} {z : ℕ}
+    (hf : L.item r = ⟨some (.pos, f), .var z⟩)
+    (hground : ∀ D ∈ (K.contract (RankedConfiguration.mk L hL) N).support, D.GroundAt r)
+    {κ : RankedTerm Symbol} (hκ : RespectsArity ar κ) (hκg : RankedTerm.vars κ = ∅)
+    [DecidablePred fun D : RankedConfiguration E Pos => D.ArgEqvAt r κ] :
+    K.contract (inst (L.sdiff {r}) (hL.sdiff _) (RankedSubst.single z κ hκ)) N =
+      Finsupp.mapDomain (fun D => D.sdiff {r})
+        ((K.contract (RankedConfiguration.mk L hL) N).filter fun D => D.ArgEqvAt r κ) := by
+  -- a new position `r'` for the literal `f^-(κ)`
+  obtain ⟨r', hr'⟩ := Infinite.exists_notMem_finset L.positions
+  have hrr' : r' ≠ r := fun e => hr' (e ▸ hr)
+  have hF : (RankedList.single r' (⟨some (.neg, f), κ⟩ : RankedItem Symbol)).Ranked ar :=
+    RankedList.ranked_single r' hκ
+  have hdisj : Disjoint (K.positions (RankedConfiguration.mk L hL))
+      (K.positions (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF)) := by
+    rw [hK.positions_eq, hK.positions_eq, positions_mk, positions_mk, RankedList.positions_single]
+    exact Finset.disjoint_singleton_right.2 hr'
+  have hNL : ∀ P ∈ N, ∀ o ∈ P, o ∈ L.positions := fun P hP o ho => by
+    have h := (hN.1 P hP).2.1 o ho
+    rwa [hK.positions_eq, positions_mk] at h
+  -- `N` with the pair `F = {r', r}` is a matching of the product
+  have hNX : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF)) N :=
+    hN.mono (by rw [K.positions_mul hdisj]; exact Finset.subset_union_left)
+      fun o ho => K.typ_mul_left hdisj ho
+  have hr'X : r' ∈ K.positions
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF) := by
+    rw [hK.positions_eq, positions_mk, RankedList.positions_single]
+    exact Finset.mem_singleton_self r'
+  have hrX : r ∈ K.positions (RankedConfiguration.mk L hL) := by
+    rw [hK.positions_eq, positions_mk]
+    exact hr
+  have hFX : K.IsPair (K.mul (RankedConfiguration.mk L hL)
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF)) s(r', r) :=
+    hK.isPair_of_typ (s := .neg) (a := f)
+      (by rw [K.positions_mul hdisj]; exact Finset.mem_union_right _ hr'X)
+      (by rw [K.positions_mul hdisj]; exact Finset.mem_union_left _ hrX) hrr'
+      (by
+        rw [K.typ_mul_right hdisj hr'X, hK.typ_eq _ _ (Finset.mem_singleton_self r'),
+          typ_mk_of_mem (Finset.mem_singleton_self r')]
+        rfl)
+      (by rw [K.typ_mul_left hdisj hrX, hK.typ_eq _ _ hr, typ_mk_of_mem hr, hf]; rfl)
+  have hFN : s(r', r) ∉ N := fun h => hr' (hNL _ h r' (Sym2.mem_mk_left _ _))
+  have hmatch : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF))
+      (insert s(r', r) N) :=
+    hNX.insert hFX fun Q hQ => by
+      rw [Finset.disjoint_left]
+      intro o ho ho'
+      have hoQ := Sym2.mem_toFinset.1 ho'
+      rcases Sym2.mem_iff.1 (Sym2.mem_toFinset.1 ho) with rfl | rfl
+      · exact hr' (hNL Q hQ _ hoQ)
+      · exact hrN Q hQ hoQ
+  have hm₁ : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF))
+      ({s(r', r)} ∪ N) := by
+    rw [← Finset.insert_eq]
+    exact hmatch
+  have hm₂ : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF))
+      (N ∪ {s(r', r)}) := by
+    rw [Finset.union_comm]
+    exact hm₁
+  have hFirst := h4.2 (Finset.disjoint_singleton_left.2 hFN) hm₁
+  have hLast := h4.2 (Finset.disjoint_singleton_right.2 hFN) hm₂
+  rw [Finset.union_comm] at hLast
+  -- `F` first, by (H1): the variable `z` takes the value `κ`, and `F` goes
+  have hapart : L.Apart (RankedList.single r' ⟨some (.neg, f), κ⟩) := by
+    rw [RankedList.Apart, RankedList.vars_single, hκg]
+    exact Finset.disjoint_empty_right _
+  have hdisj' : Disjoint (RankedConfiguration.mk L hL : RankedConfiguration E Pos).positions
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF :
+        RankedConfiguration E Pos).positions := by
+    rw [positions_mk, positions_mk, RankedList.positions_single]
+    exact Finset.disjoint_singleton_right.2 hr'
+  have hFz : K.contract (K.mul (RankedConfiguration.mk L hL)
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF)) {s(r', r)} =
+      Finsupp.single (inst (L.sdiff {r}) (hL.sdiff _) (RankedSubst.single z κ hκ)) 1 := by
+    have hzr : (L.glue (RankedList.single r' ⟨some (.neg, f), κ⟩)).item r =
+        ⟨some (.pos, f), .var z⟩ := by
+      rw [RankedList.item_glue_of_mem hr, hf]
+    have hκr' : (L.glue (RankedList.single r' ⟨some (.neg, f), κ⟩)).item r' =
+        ⟨some (.neg, f), κ⟩ := by
+      rw [RankedList.item_glue_of_not_mem hr', RankedList.item_single]
+    rw [hK.mul_eq _ _ hdisj', mk_mul_mk_of_apart (hL := hL) (hL' := hF) hapart, Sym2.eq_swap,
+      hH1 (hL.glue hF) hκ (Finset.mem_union_left _ hr)
+        (Finset.mem_union_right _ (Finset.mem_singleton_self r')) hrr'.symm hzr hκr'
+        (by rw [hκg]; exact Finset.notMem_empty z)]
+    congr 1
+    refine mk_eq_mk_of_eqOn ?_ fun o ho => ?_
+    · ext o
+      simp only [RankedList.positions_subst, RankedList.positions_sdiff,
+        RankedList.positions_glue, RankedList.positions_single, Finset.mem_sdiff,
+        Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
+      constructor
+      · rintro ⟨h₁ | h₁, h₂⟩
+        · exact ⟨h₁, fun e => h₂ (Or.inl e)⟩
+        · exact absurd (Or.inr h₁) h₂
+      · rintro ⟨h₁, h₂⟩
+        exact ⟨Or.inl h₁, fun h₃ => h₃.elim h₂ fun e => hr' (e ▸ h₁)⟩
+    · have hoL : o ∈ L.positions := by
+        simp only [RankedList.positions_subst, RankedList.positions_sdiff,
+          RankedList.positions_glue, RankedList.positions_single, Finset.mem_sdiff,
+          Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at ho
+        rcases ho with ⟨h₁ | h₁, h₂⟩
+        · exact h₁
+        · exact absurd (Or.inr h₁) h₂
+      show (⟨(L.item o).head, subst (RankedSubst.single z κ hκ) (L.item o).arg⟩ :
+          RankedItem Symbol) =
+        ⟨((L.glue _).item o).head, subst (RankedSubst.single z κ hκ) ((L.glue _).item o).arg⟩
+      rw [RankedList.item_glue_of_mem hoL]
+  rw [hFz, Finsupp.sum_single_index (h := fun D c => c • K.contract D N) (zero_smul _ _),
+    one_smul] at hFirst
+  -- `N` first, by (C3)
+  rw [h3 hdisj hN, Finsupp.sum_mapDomain_index
+    (h := fun D c => c • K.contract D {s(r', r)}) (fun _ => zero_smul _ _)
+    (fun _ _ _ => add_smul _ _ _)] at hLast
+  rw [← hFirst, hLast, mapDomain_filter_eq_sum]
+  refine Finsupp.sum_congr fun D hD => ?_
+  obtain ⟨θ, -, hDθ⟩ := exists_inst_of_mem_support hK hU h4 hL hN hD
+  have hrD : r ∈ (L.sdiff (pairSupport N)).positions :=
+    Finset.mem_sdiff.2 ⟨hr, fun h => by
+      obtain ⟨P, hP, hrP⟩ := mem_pairSupport.1 h
+      exact hrN P hP hrP⟩
+  have hr'D : r' ∉ D.positions := by
+    rw [hDθ, positions_inst]
+    exact fun h => hr' (Finset.mem_sdiff.1 h).1
+  have hfD : D.typ r = some (.pos, f) := by
+    rw [hDθ, typ_inst, typ_mk_of_mem hrD]
+    show (L.item r).head = some (.pos, f)
+    rw [hf]
+  rw [contract_mul_groundPin hK hU h4 hH1 hH2 (hground D hD) hr'D hfD hκ hκg]
+  split_ifs
+  · exact Finsupp.smul_single_one _ _
+  · exact smul_zero _
+
+/-- **Half-pins, part (2)** (Paper II at main c21fa109, Lemma A.13(2), ALG-203): for a matching `N`
+of a ranked list `C`, the list `C_z` of `C` with a half-pin `f^+(z)` at a new position `r`, and the
+deletion `δ` of `r`, extended linearly: if the argument at `r` is ground in every configuration of
+`C_z/N`, then, for every ground term `κ`, `C{z ↦ κ}/N` is the image under `δ` of the part of
+`C_z/N` made of the configurations whose argument at `r` is `κ` modulo `E`
+(`contract_inst_sdiff_halfPin`, as `C` is `C_z` without `r`). It uses (C3), (C4), (H1) and (H2), the
+last through Lemma A.12. Paper II takes `z` a variable of `C`, `f` a symbol that does not occur in
+`C`, and infinitely many symbols; here `f` and `z` are any, and new positions, of which there
+are infinitely many, take the place of new symbols. -/
+theorem contract_inst_eq_mapDomain_halfPin [Infinite Pos] (hK : K.OnRankedLists)
+    (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
+    (hH2 : K.DeletesRanked) {C : RankedList Symbol Pos} (hC : C.Ranked ar)
+    {N : Finset (Sym2 Pos)} (hN : K.IsMatching (RankedConfiguration.mk C hC) N) {r : Pos}
+    (hr : r ∉ C.positions) (f : Symbol) (z : ℕ)
+    (hground : ∀ D ∈ (K.contract (RankedConfiguration.mk (C.extend r ⟨some (.pos, f), .var z⟩)
+      (hC.extend r trivial)) N).support, D.GroundAt r)
+    {κ : RankedTerm Symbol} (hκ : RespectsArity ar κ) (hκg : RankedTerm.vars κ = ∅)
+    [DecidablePred fun D : RankedConfiguration E Pos => D.ArgEqvAt r κ] :
+    K.contract (inst C hC (RankedSubst.single z κ hκ)) N =
+      Finsupp.mapDomain (fun D => D.sdiff {r})
+        ((K.contract (RankedConfiguration.mk (C.extend r ⟨some (.pos, f), .var z⟩)
+          (hC.extend r trivial)) N).filter fun D => D.ArgEqvAt r κ) := by
+  have hNz : K.IsMatching (RankedConfiguration.mk (C.extend r ⟨some (.pos, f), .var z⟩)
+      (hC.extend r trivial)) N :=
+    hN.mono (by
+      rw [hK.positions_eq, hK.positions_eq, positions_mk, positions_mk,
+        RankedList.positions_extend]
+      exact Finset.subset_insert _ _)
+      fun o ho => by
+        rw [hK.positions_eq, positions_mk] at ho
+        have hor : o ≠ r := fun e => hr (e ▸ ho)
+        rw [hK.typ_eq _ _ (Finset.mem_insert_of_mem ho), hK.typ_eq _ _ ho,
+          typ_mk_of_mem (Finset.mem_insert_of_mem ho), typ_mk_of_mem ho,
+          RankedList.item_extend_of_ne _ _ hor]
+  have hrN : ∀ P ∈ N, r ∉ P := fun P hP hrP => by
+    have h := (hN.1 P hP).2.1 r hrP
+    rw [hK.positions_eq, positions_mk] at h
+    exact hr h
+  rw [← contract_inst_sdiff_halfPin hK hU h3 h4 hH1 hH2
+    (hC.extend r (e := ⟨some (.pos, f), .var z⟩) trivial) hNz
+    (Finset.mem_insert_self _ _) hrN (RankedList.item_extend_self _ _ _) hground hκ hκg]
+  congr 1
+  refine mk_eq_mk_of_eqOn ?_ fun o ho => ?_
+  · rw [RankedList.positions_subst, RankedList.positions_subst, RankedList.positions_sdiff,
+      RankedList.positions_extend, Finset.insert_sdiff_of_mem _ (Finset.mem_singleton_self r),
+      Finset.sdiff_singleton_eq_erase, Finset.erase_eq_self.2 hr]
+  · have hor : o ≠ r := fun e => hr (e ▸ ho)
+    show (⟨((C.extend r _).item o).head,
+        subst (RankedSubst.single z κ hκ) ((C.extend r _).item o).arg⟩ : RankedItem Symbol) =
+      ⟨(C.item o).head, subst (RankedSubst.single z κ hκ) (C.item o).arg⟩
+    rw [RankedList.item_extend_of_ne _ _ hor]
 
 end LinearContractionSystem
 

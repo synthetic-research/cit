@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 212 numbered environments: 36 Corollary, 31 Definition, 20 Example, 1 Fact, 32 Lemma, 2 Observation, 45 Proposition, 13 Remark, 32 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 43 Lean, 83 by hand, 1 cited, 19 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 44 Lean, 82 by hand, 1 cited, 19 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.4](#alg-005).
 
@@ -71,20 +71,20 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-200](#alg-200) | Theorem 3.43 | Decomposable theories | Lean | 4 | [sections/s3-contraction.tex:2499](../sections/s3-contraction.tex#L2499) |
 | [ALG-193](#alg-193) | Theorem 3.44 | Lists modulo a permutation theory | by hand |  | [sections/s3-contraction.tex:2533](../sections/s3-contraction.tex#L2533) |
 | [ALG-201](#alg-201) | Proposition 3.45 | Idempotency and commutativity with a unit | by hand |  | [sections/s3-contraction.tex:2603](../sections/s3-contraction.tex#L2603) |
-| [ALG-204](#alg-204) | Theorem 3.46 | Idempotency and units | by hand |  | [sections/s3-contraction.tex:2660](../sections/s3-contraction.tex#L2660) |
-| [ALG-194](#alg-194) | Proposition 3.47 | Associativity | by hand |  | [sections/s3-contraction.tex:2697](../sections/s3-contraction.tex#L2697) |
-| [ALG-205](#alg-205) | Theorem 3.48 | Associativity, with weights that read the list | by hand |  | [sections/s3-contraction.tex:2782](../sections/s3-contraction.tex#L2782) |
-| [ALG-195](#alg-195) | Proposition 3.49 | Associativity and commutativity | by hand |  | [sections/s3-contraction.tex:2820](../sections/s3-contraction.tex#L2820) |
-| [ALG-215](#alg-215) | Remark 3.50 | No staged contraction on flat lists | by hand |  | [sections/s3-contraction.tex:2876](../sections/s3-contraction.tex#L2876) |
-| [ALG-216](#alg-216) | Proposition 3.51 | A unit, up to mutual instance | by hand |  | [sections/s3-contraction.tex:2958](../sections/s3-contraction.tex#L2958) |
-| [ALG-202](#alg-202) | Remark 3.52 | Variable summands | by hand |  | [sections/s3-contraction.tex:3034](../sections/s3-contraction.tex#L3034) |
-| [ALG-206](#alg-206) | Proposition 3.53 | Single and sum variables | by hand |  | [sections/s3-contraction.tex:3099](../sections/s3-contraction.tex#L3099) |
-| [ALG-196](#alg-196) | Corollary 3.54 | Property (F) and the kinds of unification | partly Lean | 3 | [sections/s3-contraction.tex:3160](../sections/s3-contraction.tex#L3160) |
-| [ALG-207](#alg-207) | Theorem 3.55 | Left distributivity | by hand |  | [sections/s3-contraction.tex:3220](../sections/s3-contraction.tex#L3220) |
-| [ALG-217](#alg-217) | Proposition 3.56 | Runs of the procedure | by hand |  | [sections/s3-contraction.tex:3278](../sections/s3-contraction.tex#L3278) |
-| [ALG-208](#alg-208) | Proposition 3.57 | Denominators | by hand |  | [sections/s3-contraction.tex:3315](../sections/s3-contraction.tex#L3315) |
-| [ALG-209](#alg-209) | Remark 3.58 | Undecidable unification, left commutativity | by hand |  | [sections/s3-contraction.tex:3353](../sections/s3-contraction.tex#L3353) |
-| [ALG-220](#alg-220) | Observation 3.59 | Further separating instances | other |  | [sections/s3-contraction.tex:3397](../sections/s3-contraction.tex#L3397) |
+| [ALG-204](#alg-204) | Theorem 3.46 | Idempotency and units | partly Lean | 10 | [sections/s3-contraction.tex:2660](../sections/s3-contraction.tex#L2660) |
+| [ALG-194](#alg-194) | Proposition 3.47 | Associativity | by hand |  | [sections/s3-contraction.tex:2723](../sections/s3-contraction.tex#L2723) |
+| [ALG-205](#alg-205) | Theorem 3.48 | Associativity, with weights that read the list | by hand |  | [sections/s3-contraction.tex:2808](../sections/s3-contraction.tex#L2808) |
+| [ALG-195](#alg-195) | Proposition 3.49 | Associativity and commutativity | by hand |  | [sections/s3-contraction.tex:2846](../sections/s3-contraction.tex#L2846) |
+| [ALG-215](#alg-215) | Remark 3.50 | No staged contraction on flat lists | by hand |  | [sections/s3-contraction.tex:2902](../sections/s3-contraction.tex#L2902) |
+| [ALG-216](#alg-216) | Proposition 3.51 | A unit, up to mutual instance | by hand |  | [sections/s3-contraction.tex:2984](../sections/s3-contraction.tex#L2984) |
+| [ALG-202](#alg-202) | Remark 3.52 | Variable summands | by hand |  | [sections/s3-contraction.tex:3060](../sections/s3-contraction.tex#L3060) |
+| [ALG-206](#alg-206) | Proposition 3.53 | Single and sum variables | by hand |  | [sections/s3-contraction.tex:3125](../sections/s3-contraction.tex#L3125) |
+| [ALG-196](#alg-196) | Corollary 3.54 | Property (F) and the kinds of unification | partly Lean | 3 | [sections/s3-contraction.tex:3186](../sections/s3-contraction.tex#L3186) |
+| [ALG-207](#alg-207) | Theorem 3.55 | Left distributivity | by hand |  | [sections/s3-contraction.tex:3246](../sections/s3-contraction.tex#L3246) |
+| [ALG-217](#alg-217) | Proposition 3.56 | Runs of the procedure | by hand |  | [sections/s3-contraction.tex:3304](../sections/s3-contraction.tex#L3304) |
+| [ALG-208](#alg-208) | Proposition 3.57 | Denominators | by hand |  | [sections/s3-contraction.tex:3341](../sections/s3-contraction.tex#L3341) |
+| [ALG-209](#alg-209) | Remark 3.58 | Undecidable unification, left commutativity | by hand |  | [sections/s3-contraction.tex:3379](../sections/s3-contraction.tex#L3379) |
+| [ALG-220](#alg-220) | Observation 3.59 | Further separating instances | other |  | [sections/s3-contraction.tex:3423](../sections/s3-contraction.tex#L3423) |
 | [ALG-027](#alg-027) | Definition 4.1 | Expectation and execution |  |  | [sections/s4-execution.tex:99](../sections/s4-execution.tex#L99) |
 | [ALG-028](#alg-028) | Proposition 4.2 | Expectation of a configuration | partly Lean | 5 | [sections/s4-execution.tex:148](../sections/s4-execution.tex#L148) |
 | [ALG-029](#alg-029) | Corollary 4.3 | Completeness forgets labels | Lean | 7 | [sections/s4-execution.tex:202](../sections/s4-execution.tex#L202) |
@@ -219,7 +219,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-197](#alg-197) | Lemma A.10 | Cone counts are independent | Lean | 2 | [sections/app-proofs-contraction.tex:2644](../sections/app-proofs-contraction.tex#L2644) |
 | [ALG-198](#alg-198) | Lemma A.11 | Composition | Lean | 3 | [sections/app-proofs-contraction.tex:2683](../sections/app-proofs-contraction.tex#L2683) |
 | [ALG-199](#alg-199) | Lemma A.12 | Pinning | Lean | 5 | [sections/app-proofs-contraction.tex:2718](../sections/app-proofs-contraction.tex#L2718) |
-| [ALG-203](#alg-203) | Lemma A.13 | Half-pins | partly Lean | 4 | [sections/app-proofs-contraction.tex:2755](../sections/app-proofs-contraction.tex#L2755) |
+| [ALG-203](#alg-203) | Lemma A.13 | Half-pins | Lean | 7 | [sections/app-proofs-contraction.tex:2755](../sections/app-proofs-contraction.tex#L2755) |
 | [ALG-119](#alg-119) | Lemma A.14 | The cycle-index ring | by hand |  | [sections/app-proofs-coefficients.tex:583](../sections/app-proofs-coefficients.tex#L583) |
 | [ALG-120](#alg-120) | Lemma A.15 |  | by hand |  | [sections/app-proofs-classical.tex:63](../sections/app-proofs-classical.tex#L63) |
 | [ALG-121](#alg-121) | Lemma A.16 |  | by hand |  | [sections/app-proofs-classical.tex:148](../sections/app-proofs-classical.tex#L148) |
@@ -1881,9 +1881,9 @@ $R^V_{s,t}$.
 <a id="alg-192"></a>
 
 - Label `thm:contraction-indicator`; [sections/s3-contraction.tex:2375–2403](../sections/s3-contraction.tex#L2375); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:2810–2950](../sections/app-proofs-contraction.tex#L2810).
+- Proofs: [sections/app-proofs-contraction.tex:2815–2955](../sections/app-proofs-contraction.tex#L2815).
 - Status: Lean: for a linear contraction system on ranked lists modulo E, Contraction.LinearContractionSystem.OnRankedLists, that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2): (1), Contraction.LinearContractionSystem.contract_of_groundMatchingPairs, and (A3), Contraction.EquationalTheory.groundMatchingFinite_of_contractsByUnifiers; (2), Contraction.LinearContractionSystem.indicator_of_contractsByUnifiers, and (F), Contraction.EquationalTheory.propertyF_of_contractsByUnifiers; (3), with the types of Proposition prop:contraction-stellar(2), the setting of the paper, Contraction.LinearContractionSystem.OnRankedLists.Exact: that such a contraction exists exactly when E has property (F), Contraction.LinearContractionSystem.exists_contractsByUnifiers_iff_propertyF, the indicator system being one, Contraction.indicatorSystem; that it is unique, Contraction.LinearContractionSystem.contract_eq_of_contractsByUnifiers, and is the indicator system's, Contraction.LinearContractionSystem.contract_eq_indicatorContract; that it is the indicator rule, Contraction.LinearContractionSystem.contractsByRule_of_isIndicatorRule; and that it satisfies (C1), (C2) and (R), Contraction.LinearContractionSystem.typesKept_of_contractsByUnifiers, Contraction.LinearContractionSystem.natural_of_contractsByUnifiers and Contraction.LinearContractionSystem.realised_of_contractsByUnifiers; equalities, one line each: (1) and (2) are equalities of finite combinations of configurations; in (2), chi_R is the indicator function as a function to the field; in (3), uniqueness is equality of the contractions along every matching; departures, one line each: positions are infinitely many, a reading: new positions for new symbols; weaker hypotheses: the symbols need not be infinitely many; weaker hypotheses: (1) and (2) over any field, not only of characteristic 0; weaker hypotheses: (1) and (2) need only OnRankedLists, not its Exact form; weaker hypotheses: in (1), a pair may take either sign first; a reading: in (1), all the variables of the list occur in t_1, ..., t_n; weaker hypotheses: (2) for any ranked list with the pair, b_i^+(x_i) and more; weaker hypotheses: in (2), any heads in place of the distinct b_i^+; a reading: R is a combination of renaming classes, unique by the b_i^+(x_i); weaker hypotheses: in (2), R = R^V_{s,t} for any rule, staged or not; weaker hypotheses: in (3), uniqueness, the rule, (C1), (C2), (R) omit (A3); ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E
-- Lean: [`Contraction.LinearContractionSystem.OnRankedLists`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean#L82), [`Contraction.LinearContractionSystem.contract_of_groundMatchingPairs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/GroundMatching.lean#L308), [`Contraction.EquationalTheory.groundMatchingFinite_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/GroundMatching.lean#L529), [`Contraction.LinearContractionSystem.indicator_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L449), [`Contraction.EquationalTheory.propertyF_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L530), [`Contraction.LinearContractionSystem.OnRankedLists.Exact`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L586), [`Contraction.LinearContractionSystem.exists_contractsByUnifiers_iff_propertyF`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L75), [`Contraction.indicatorSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorSystem.lean#L413), [`Contraction.LinearContractionSystem.contract_eq_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L690), [`Contraction.LinearContractionSystem.contract_eq_indicatorContract`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L99), [`Contraction.LinearContractionSystem.contractsByRule_of_isIndicatorRule`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L618), [`Contraction.LinearContractionSystem.typesKept_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L119), [`Contraction.LinearContractionSystem.natural_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L137), [`Contraction.LinearContractionSystem.realised_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L157).
+- Lean: [`Contraction.LinearContractionSystem.OnRankedLists`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean#L82), [`Contraction.LinearContractionSystem.contract_of_groundMatchingPairs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/GroundMatching.lean#L308), [`Contraction.EquationalTheory.groundMatchingFinite_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/GroundMatching.lean#L529), [`Contraction.LinearContractionSystem.indicator_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L456), [`Contraction.EquationalTheory.propertyF_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L537), [`Contraction.LinearContractionSystem.OnRankedLists.Exact`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L593), [`Contraction.LinearContractionSystem.exists_contractsByUnifiers_iff_propertyF`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L101), [`Contraction.indicatorSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorSystem.lean#L413), [`Contraction.LinearContractionSystem.contract_eq_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L768), [`Contraction.LinearContractionSystem.contract_eq_indicatorContract`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L140), [`Contraction.LinearContractionSystem.contractsByRule_of_isIndicatorRule`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L710), [`Contraction.LinearContractionSystem.typesKept_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L170), [`Contraction.LinearContractionSystem.natural_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L200), [`Contraction.LinearContractionSystem.realised_of_contractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L255).
 - Cites: [Lemma A.12](#alg-199), [Lemma A.13](#alg-203), [Lemma A.10](#alg-197), [Lemma A.11](#alg-198), [Lemma 3.2](#alg-014).
 - Cited by: [Theorem 3.44](#alg-193), [Proposition 3.45](#alg-201), [Theorem 3.46](#alg-204), [Proposition 3.47](#alg-194), [Proposition 3.49](#alg-195).
 - Fingerprint `d8d085d0f3659a78`, proofs `46f862556a4f3104`.
@@ -1923,7 +1923,7 @@ $E$ satisfy \textup{(C3)}, \textup{(C4)}, \textup{(H1)} and \textup{(H2)}.
 <a id="alg-200"></a>
 
 - Label `thm:contraction-decomposable`; [sections/s3-contraction.tex:2499–2505](../sections/s3-contraction.tex#L2499); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:2952–2994](../sections/app-proofs-contraction.tex#L2952).
+- Proofs: [sections/app-proofs-contraction.tex:2957–2999](../sections/app-proofs-contraction.tex#L2957).
 - Status: Lean: Contraction.EquationalTheory.exists_solvedCombination, and property (F) over every ring, Contraction.EquationalTheory.propertyF_of_decomposable; as E is regular, every member of a class has the counts of the member it is read on, Contraction.EquationalTheory.chi_out; computed for idempotency and for commutativity with a unit, check U1 of the checks appendix; equalities, one line each: the indicator function is chi_R as a function to the integers; departures, one line each: weaker hypotheses: any size of equations, Paper II's Contraction.eqnTupleSize; ranked terms are the core's trees RankedTerm, arguments in a list; finite sets of equations, among them the sets F_j, are lists; substitutions map all variables to ranked terms, read on V and modulo E; the counts of a class are read on one chosen member; a class is solved when one of its members is solved and unifies S; departures from the printed proof: the second induction is on the multiset of the sizes, in the Dershowitz-Manna order, and splits any equation
 - Lean: [`Contraction.EquationalTheory.exists_solvedCombination`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Decomposable.lean#L293), [`Contraction.EquationalTheory.propertyF_of_decomposable`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Decomposable.lean#L413), [`Contraction.EquationalTheory.chi_out`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Counts.lean#L252), [`Contraction.eqnTupleSize`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Decomposable.lean#L70).
 - Cited by: [Theorem 3.44](#alg-193), [Proposition 3.45](#alg-201), [Theorem 3.46](#alg-204), [Remark 3.52](#alg-202), [Theorem 3.55](#alg-207), [Proposition 3.57](#alg-208).
@@ -1942,7 +1942,7 @@ unifiers of $S$ on $V$. In particular, $E$ has property~\textup{(F)}.
 <a id="alg-193"></a>
 
 - Label `thm:contraction-permutation-lists`; [sections/s3-contraction.tex:2533–2552](../sections/s3-contraction.tex#L2533); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:2996–3057](../sections/app-proofs-contraction.tex#L2996).
+- Proofs: [sections/app-proofs-contraction.tex:3001–3062](../sections/app-proofs-contraction.tex#L3001).
 - Status: by hand, proof in the paper
 - Cites: [Remark 3.21](#alg-124), [Theorem 3.43](#alg-200), [Theorem 3.42](#alg-192).
 - Cited by: [Remark 3.52](#alg-202).
@@ -1973,7 +1973,7 @@ with $\theta_1$ and $\theta_2$ as in Remark~\ref{rem:contraction-lists}.
 <a id="alg-201"></a>
 
 - Label `prop:contraction-idempotent`; [sections/s3-contraction.tex:2603–2616](../sections/s3-contraction.tex#L2603); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:3059–3149](../sections/app-proofs-contraction.tex#L3059).
+- Proofs: [sections/app-proofs-contraction.tex:3064–3154](../sections/app-proofs-contraction.tex#L3064).
 - Status: by hand, proof in the paper; computed, check U1 of the checks appendix
 - Cites: [Lemma A.10](#alg-197), [Theorem 3.43](#alg-200), [Theorem 3.42](#alg-192).
 - Cited by: [Theorem 3.46](#alg-204).
@@ -1998,8 +1998,9 @@ $R^V_{s,t}$ gives a staged substitution rule, which satisfies
 <a id="alg-204"></a>
 
 - Label `thm:contraction-collapsing`; [sections/s3-contraction.tex:2660–2678](../sections/s3-contraction.tex#L2660); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:3151–3279](../sections/app-proofs-contraction.tex#L3151).
-- Status: by hand, proof in the paper
+- Proofs: [sections/app-proofs-contraction.tex:3156–3284](../sections/app-proofs-contraction.tex#L3156).
+- Status: partly Lean: (1), for a count-faithful theory E with (A2), Contraction.EquationalTheory.CountFaithful, over any field, and a linear contraction system with the types of ranked lists modulo E exactly, Contraction.LinearContractionSystem.OnRankedLists.Exact, that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2): that, under (A3), such a contraction exists exactly when E has property (F), Contraction.LinearContractionSystem.exists_iff_propertyF_of_countFaithful, the indicator system being one, Contraction.indicatorSystem; that it is unique, Contraction.LinearContractionSystem.contract_eq_of_countFaithful, and is the indicator system's, Contraction.LinearContractionSystem.contract_eq_indicator_of_countFaithful; that it is the indicator rule, Contraction.LinearContractionSystem.contractsByRule_of_countFaithful; and that it satisfies (C1), (C2) and (R), Contraction.LinearContractionSystem.typesKept_of_countFaithful, Contraction.LinearContractionSystem.natural_of_countFaithful and Contraction.LinearContractionSystem.realised_of_countFaithful; equalities, one line each: in (1), uniqueness is equality of the contractions along every matching; departures, one line each: positions are infinitely many, a reading: new positions for new symbols; weaker hypotheses: the symbols need not be infinitely many; weaker hypotheses: (1) over any field, E count-faithful over it; weaker hypotheses: in (1), uniqueness, the rule, (C1), (C2), (R) omit (A3); ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: (2) and the closing sentence, proof in the paper
+- Lean: [`Contraction.EquationalTheory.CountFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Counts.lean#L126), [`Contraction.LinearContractionSystem.OnRankedLists.Exact`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L593), [`Contraction.LinearContractionSystem.exists_iff_propertyF_of_countFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L81), [`Contraction.indicatorSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorSystem.lean#L413), [`Contraction.LinearContractionSystem.contract_eq_of_countFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L723), [`Contraction.LinearContractionSystem.contract_eq_indicator_of_countFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L119), [`Contraction.LinearContractionSystem.contractsByRule_of_countFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean#L638), [`Contraction.LinearContractionSystem.typesKept_of_countFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L153), [`Contraction.LinearContractionSystem.natural_of_countFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L182), [`Contraction.LinearContractionSystem.realised_of_countFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean#L212).
 - Cites: [Theorem 3.42](#alg-192), [Lemma A.10](#alg-197), [Lemma A.12](#alg-199), [Lemma A.11](#alg-198), [Proposition 3.45](#alg-201), [Theorem 3.43](#alg-200).
 - Fingerprint `553a167d63d0f4a5`, proofs `7db685aee8cad594`.
 
@@ -2027,8 +2028,8 @@ on solved unifiers, and which satisfies \textup{(C1)}--\textup{(C4)} and
 
 <a id="alg-194"></a>
 
-- Label `prop:contraction-associative`; [sections/s3-contraction.tex:2697–2737](../sections/s3-contraction.tex#L2697); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:3281–3439](../sections/app-proofs-contraction.tex#L3281).
+- Label `prop:contraction-associative`; [sections/s3-contraction.tex:2723–2763](../sections/s3-contraction.tex#L2723); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:3286–3444](../sections/app-proofs-contraction.tex#L3286).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.42](#alg-192), [Lemma A.12](#alg-199), [Lemma A.10](#alg-197).
 - Cited by: [Theorem 3.48](#alg-205), [Remark 3.52](#alg-202).
@@ -2080,8 +2081,8 @@ associativity are the nonempty words over variables and constants.
 
 <a id="alg-205"></a>
 
-- Label `thm:contraction-associative-list`; [sections/s3-contraction.tex:2782–2803](../sections/s3-contraction.tex#L2782); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:3441–3504](../sections/app-proofs-contraction.tex#L3441).
+- Label `thm:contraction-associative-list`; [sections/s3-contraction.tex:2808–2829](../sections/s3-contraction.tex#L2808); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:3446–3509](../sections/app-proofs-contraction.tex#L3446).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.47](#alg-194), [Lemma A.12](#alg-199).
 - Fingerprint `23a04fa6793ffba8`, proofs `1f7bed8d3107a89c`.
@@ -2112,8 +2113,8 @@ every $n \ge m$.
 
 <a id="alg-195"></a>
 
-- Label `prop:contraction-ac`; [sections/s3-contraction.tex:2820–2831](../sections/s3-contraction.tex#L2820); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:3506–3600](../sections/app-proofs-contraction.tex#L3506).
+- Label `prop:contraction-ac`; [sections/s3-contraction.tex:2846–2857](../sections/s3-contraction.tex#L2846); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:3511–3605](../sections/app-proofs-contraction.tex#L3511).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.42](#alg-192).
 - Cited by: [Remark 3.52](#alg-202).
@@ -2135,7 +2136,7 @@ contraction by unifiers satisfy \textup{(C3)}, \textup{(C4)},
 
 <a id="alg-215"></a>
 
-- Label `rem:contraction-ac-lists`; [sections/s3-contraction.tex:2876–2942](../sections/s3-contraction.tex#L2876); Section 3.6 (Separating instances).
+- Label `rem:contraction-ac-lists`; [sections/s3-contraction.tex:2902–2968](../sections/s3-contraction.tex#L2902); Section 3.6 (Separating instances).
 - Status: by hand, proof in the remark
 - Cited by: [Proposition 3.51](#alg-216), [Remark 3.52](#alg-202).
 - Fingerprint `42fc89040aed183e`.
@@ -2211,8 +2212,8 @@ a contradiction.
 
 <a id="alg-216"></a>
 
-- Label `prop:contraction-acu`; [sections/s3-contraction.tex:2958–2993](../sections/s3-contraction.tex#L2958); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:3602–3751](../sections/app-proofs-contraction.tex#L3602).
+- Label `prop:contraction-acu`; [sections/s3-contraction.tex:2984–3019](../sections/s3-contraction.tex#L2984); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:3607–3756](../sections/app-proofs-contraction.tex#L3607).
 - Status: by hand, proof in the paper
 - Cites: [Remark 3.50](#alg-215).
 - Fingerprint `34982ca3286f3548`, proofs `b925744aabc7d50e`.
@@ -2257,7 +2258,7 @@ instance of the other.
 
 <a id="alg-202"></a>
 
-- Label `rem:contraction-summands`; [sections/s3-contraction.tex:3034–3059](../sections/s3-contraction.tex#L3034); Section 3.6 (Separating instances).
+- Label `rem:contraction-summands`; [sections/s3-contraction.tex:3060–3085](../sections/s3-contraction.tex#L3060); Section 3.6 (Separating instances).
 - Status: by hand, proof in the remark
 - Cites: [Proposition 3.47](#alg-194), [Remark 3.50](#alg-215), [Theorem 3.43](#alg-200), [Theorem 3.44](#alg-193), [Proposition 3.23](#alg-126), [Proposition 3.49](#alg-195).
 - Fingerprint `7424f10d160ce10e`.
@@ -2293,8 +2294,8 @@ unitary.
 
 <a id="alg-206"></a>
 
-- Label `prop:contraction-single-sum`; [sections/s3-contraction.tex:3099–3139](../sections/s3-contraction.tex#L3099); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:3777–3916](../sections/app-proofs-contraction.tex#L3777).
+- Label `prop:contraction-single-sum`; [sections/s3-contraction.tex:3125–3165](../sections/s3-contraction.tex#L3125); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:3782–3921](../sections/app-proofs-contraction.tex#L3782).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.22](#alg-125), [Proposition 3.23](#alg-126).
 - Fingerprint `014091835ddd14a3`, proofs `d9887ea515165d56`.
@@ -2344,8 +2345,8 @@ unitary.
 
 <a id="alg-196"></a>
 
-- Label `cor:contraction-property-f`; [sections/s3-contraction.tex:3160–3173](../sections/s3-contraction.tex#L3160); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:3918–3940](../sections/app-proofs-contraction.tex#L3918).
+- Label `cor:contraction-property-f`; [sections/s3-contraction.tex:3186–3199](../sections/s3-contraction.tex#L3186); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:3923–3945](../sections/app-proofs-contraction.tex#L3923).
 - Status: partly Lean: (1), under (A1), that the unifiers with a nonzero weight in the indicator rule are a finite complete set of unifiers, Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce, and, under (A1)-(A4), that the indicator rule is the sum over the set, Contraction.EquationalTheory.isIndicatorRule_eq_sum; departures, one line each: weaker hypotheses: (1) assumes only (A1), over any field; weaker hypotheses: in (2), property (F) assumes only (A2), over any field; weaker hypotheses: in (2), only ground unifiers need factor in one way; a reading: unifiers are renaming classes, instances read on representatives; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: the last sentence of (2), on the free theory, as the library has no free theory with (A1)-(A4), does not relate the core's principal solutions to unifiers modulo E, and builds the system of Proposition prop:contraction-stellar(2) on the core's Term; proof in the paper
 - Lean: [`Contraction.EquationalTheory.isCompleteSet_support`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean#L151), [`Contraction.EquationalTheory.propertyF_of_factorsOnce`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean#L193), [`Contraction.EquationalTheory.isIndicatorRule_eq_sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean#L212).
 - Cites: [Proposition 3.17](#alg-023), [Lemma A.10](#alg-197).
@@ -2369,8 +2370,8 @@ Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
 
 <a id="alg-207"></a>
 
-- Label `thm:contraction-distributive`; [sections/s3-contraction.tex:3220–3235](../sections/s3-contraction.tex#L3220); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:3942–4057](../sections/app-proofs-contraction.tex#L3942).
+- Label `thm:contraction-distributive`; [sections/s3-contraction.tex:3246–3261](../sections/s3-contraction.tex#L3246); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:3947–4062](../sections/app-proofs-contraction.tex#L3947).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.10](#alg-197), [Theorem 3.43](#alg-200).
 - Fingerprint `93c28ab1ffef5946`, proofs `718230f8038654a9`.
@@ -2396,8 +2397,8 @@ and no renaming of it is solved.
 
 <a id="alg-217"></a>
 
-- Label `prop:contraction-distributive-runs`; [sections/s3-contraction.tex:3278–3291](../sections/s3-contraction.tex#L3278); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:4059–4090](../sections/app-proofs-contraction.tex#L4059).
+- Label `prop:contraction-distributive-runs`; [sections/s3-contraction.tex:3304–3317](../sections/s3-contraction.tex#L3304); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:4064–4095](../sections/app-proofs-contraction.tex#L4064).
 - Status: by hand, proof in the paper
 - Fingerprint `b97f5e6f3089eb99`, proofs `fea8123a14f0343b`.
 
@@ -2419,8 +2420,8 @@ Let the procedure run with or without the positional occurs check.
 
 <a id="alg-208"></a>
 
-- Label `prop:contraction-denominators`; [sections/s3-contraction.tex:3315–3339](../sections/s3-contraction.tex#L3315); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:4092–4183](../sections/app-proofs-contraction.tex#L4092).
+- Label `prop:contraction-denominators`; [sections/s3-contraction.tex:3341–3365](../sections/s3-contraction.tex#L3341); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:4097–4188](../sections/app-proofs-contraction.tex#L4097).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.10](#alg-197), [Theorem 3.43](#alg-200), [Lemma A.11](#alg-198).
 - Fingerprint `94fcbc8863921ff6`, proofs `5de20837db6b0201`.
@@ -2455,7 +2456,7 @@ indicator rule of an equation on $V$.
 
 <a id="alg-209"></a>
 
-- Label `rem:contraction-other-theories`; [sections/s3-contraction.tex:3353–3390](../sections/s3-contraction.tex#L3353); Section 3.6 (Separating instances).
+- Label `rem:contraction-other-theories`; [sections/s3-contraction.tex:3379–3416](../sections/s3-contraction.tex#L3379); Section 3.6 (Separating instances).
 - Status: by hand, proof in the remark
 - Fingerprint `1e29314245f8a831`.
 
@@ -2501,7 +2502,7 @@ the indicator count.
 
 <a id="alg-220"></a>
 
-- Label `obs:contraction-separating`; [sections/s3-contraction.tex:3397–3411](../sections/s3-contraction.tex#L3397); Section 3.6 (Separating instances).
+- Label `obs:contraction-separating`; [sections/s3-contraction.tex:3423–3437](../sections/s3-contraction.tex#L3423); Section 3.6 (Separating instances).
 - Status: computed, brute force against the operator on small configurations; not among the checks of the checks appendix; the failures of (C4) in (1) and of (C3) in (2) by hand, in the text
 - Cites: [Theorem 5.7](#alg-047).
 - Fingerprint `4918a7e9442e5f72`.
@@ -6524,7 +6525,7 @@ over the factorisations $\gamma$ of $\eta$ through $\rho$.
 - Label `lem:contraction-pinning`; [sections/app-proofs-contraction.tex:2718–2725](../sections/app-proofs-contraction.tex#L2718); Section A.1 (Proofs for Sections~\ref{sec:configurations} and~\ref{sec:contraction}).
 - Proofs: [sections/app-proofs-contraction.tex:2743–2753](../sections/app-proofs-contraction.tex#L2743).
 - Status: Lean: Contraction.LinearContractionSystem.contract_pin, for a linear contraction system on ranked lists modulo E, Contraction.LinearContractionSystem.OnRankedLists, that contracts by unifiers, Contraction.LinearContractionSystem.ContractsByUnifiers; the case g =_E g' is Contraction.LinearContractionSystem.contract_pin_of_eqv, the other Contraction.LinearContractionSystem.contract_pin_of_not_eqv; equalities, one line each: the contraction is an equality of finite combinations of configurations; departures, one line each: weaker hypotheses: the case g =_E g' holds for any arguments equal modulo E; weaker hypotheses: the case g =_E g' needs only (C4), (H1) and (H2); weaker hypotheses: the other case uses the contraction by unifiers alone; weaker hypotheses: the symbols need not be infinitely many, nor e fresh; positions are infinitely many, a reading: lists take new positions, as Q; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E
-- Lean: [`Contraction.LinearContractionSystem.contract_pin`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L334), [`Contraction.LinearContractionSystem.OnRankedLists`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean#L82), [`Contraction.LinearContractionSystem.ContractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean#L98), [`Contraction.LinearContractionSystem.contract_pin_of_eqv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L164), [`Contraction.LinearContractionSystem.contract_pin_of_not_eqv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L143).
+- Lean: [`Contraction.LinearContractionSystem.contract_pin`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L346), [`Contraction.LinearContractionSystem.OnRankedLists`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean#L82), [`Contraction.LinearContractionSystem.ContractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean#L98), [`Contraction.LinearContractionSystem.contract_pin_of_eqv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L176), [`Contraction.LinearContractionSystem.contract_pin_of_not_eqv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L155).
 - Cited by: [Theorem 3.42](#alg-192), [Theorem 3.46](#alg-204), [Proposition 3.47](#alg-194), [Theorem 3.48](#alg-205), [Lemma A.13](#alg-203).
 - Fingerprint `e968d87d8b9d51fc`, proofs `c198e2097f870eda`.
 
@@ -6542,9 +6543,9 @@ to $[L]$ if $g =_E g'$, and to $\zs$ otherwise.
 <a id="alg-203"></a>
 
 - Label `lem:contraction-half-pins`; [sections/app-proofs-contraction.tex:2755–2771](../sections/app-proofs-contraction.tex#L2755); Section A.1 (Proofs for Sections~\ref{sec:configurations} and~\ref{sec:contraction}).
-- Proofs: [sections/app-proofs-contraction.tex:2789–2808](../sections/app-proofs-contraction.tex#L2789).
-- Status: partly Lean: (1), Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin, for a linear contraction system on ranked lists modulo E, Contraction.LinearContractionSystem.OnRankedLists, that contracts by unifiers, Contraction.LinearContractionSystem.ContractsByUnifiers, through the deletion of a half-pin outside a matching, Contraction.LinearContractionSystem.contract_sdiff_halfPin; equalities, one line each: (1) is an equality of finite combinations of configurations; departures, one line each: weaker hypotheses: (1) uses (C3), (C4) and (H1); (H2) is not used; weaker hypotheses: in (1), any symbol f and any variable z; positions are infinitely many, a reading: lists take new positions; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: (2), proof in the paper
-- Lean: [`Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L518), [`Contraction.LinearContractionSystem.OnRankedLists`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean#L82), [`Contraction.LinearContractionSystem.ContractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean#L98), [`Contraction.LinearContractionSystem.contract_sdiff_halfPin`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L421).
+- Proofs: [sections/app-proofs-contraction.tex:2794–2813](../sections/app-proofs-contraction.tex#L2794).
+- Status: Lean: for a linear contraction system on ranked lists modulo E, Contraction.LinearContractionSystem.OnRankedLists, that contracts by unifiers, Contraction.LinearContractionSystem.ContractsByUnifiers: (1), Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin, through the deletion of a half-pin outside a matching, Contraction.LinearContractionSystem.contract_sdiff_halfPin; (2), Contraction.LinearContractionSystem.contract_inst_eq_mapDomain_halfPin, through the same with a ground value for z, Contraction.LinearContractionSystem.contract_inst_sdiff_halfPin, where the pair F contracts by Lemma lem:contraction-pinning, Contraction.LinearContractionSystem.contract_mul_groundPin; equalities, one line each: (1) and (2) are equalities of finite combinations of configurations; departures, one line each: weaker hypotheses: (1) uses (C3), (C4) and (H1); (H2) is not used; weaker hypotheses: in (1) and (2), any symbol f and any variable z; weaker hypotheses: in (2), the symbols need not be infinitely many; positions are infinitely many, a reading: lists take new positions; a reading: in (2), the argument of a configuration is read in some list; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E
+- Lean: [`Contraction.LinearContractionSystem.OnRankedLists`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean#L82), [`Contraction.LinearContractionSystem.ContractsByUnifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean#L98), [`Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L530), [`Contraction.LinearContractionSystem.contract_sdiff_halfPin`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L433), [`Contraction.LinearContractionSystem.contract_inst_eq_mapDomain_halfPin`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L837), [`Contraction.LinearContractionSystem.contract_inst_sdiff_halfPin`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L688), [`Contraction.LinearContractionSystem.contract_mul_groundPin`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean#L615).
 - Cites: [Lemma A.12](#alg-199).
 - Cited by: [Theorem 3.42](#alg-192).
 - Fingerprint `a6dc52e42c3761de`, proofs `d32d95f9ed4ff6ba`.

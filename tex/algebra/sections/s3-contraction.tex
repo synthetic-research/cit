@@ -2676,7 +2676,33 @@ and \textup{(H2)}: the indicator rule, whose coefficients are integers,
 on solved unifiers, and which satisfies \textup{(C1)}--\textup{(C4)} and
 \textup{(R)}.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: (1), for a count-faithful theory E with (A2),
+% Contraction.EquationalTheory.CountFaithful, over any field, and a linear
+% contraction system with the types of ranked lists modulo E exactly,
+% Contraction.LinearContractionSystem.OnRankedLists.Exact, that contracts by
+% unifiers and satisfies (C3), (C4), (H1) and (H2): that, under (A3), such a
+% contraction exists exactly when E has property (F),
+% Contraction.LinearContractionSystem.exists_iff_propertyF_of_countFaithful,
+% the indicator system being one, Contraction.indicatorSystem; that it is
+% unique, Contraction.LinearContractionSystem.contract_eq_of_countFaithful,
+% and is the indicator system's,
+% Contraction.LinearContractionSystem.contract_eq_indicator_of_countFaithful;
+% that it is the indicator rule,
+% Contraction.LinearContractionSystem.contractsByRule_of_countFaithful;
+% and that it satisfies (C1), (C2) and (R),
+% Contraction.LinearContractionSystem.typesKept_of_countFaithful,
+% Contraction.LinearContractionSystem.natural_of_countFaithful and
+% Contraction.LinearContractionSystem.realised_of_countFaithful;
+% equalities, one line each:
+% in (1), uniqueness is equality of the contractions along every matching;
+% departures, one line each:
+% positions are infinitely many, a reading: new positions for new symbols;
+% weaker hypotheses: the symbols need not be infinitely many;
+% weaker hypotheses: (1) over any field, E count-faithful over it;
+% weaker hypotheses: in (1), uniqueness, the rule, (C1), (C2), (R) omit (A3);
+% ranked terms are the core's trees RankedTerm, arguments in a list;
+% substitutions map all variables to ranked terms, read on V and modulo E;
+% by hand: (2) and the closing sentence, proof in the paper
 
 Count-faithfulness is proved by sorting the factorisations of a ground
 substitution through a unifier by what collapses. With a unit, a
