@@ -3127,7 +3127,7 @@
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1), (2) and the residuals and counts of (3), and the remark of (3) on faithful actions, in the form of the contraction systems: for every contraction system with (C2), with R_k in place of R_c, the groupoids over R_k in place of the programmes, Int_sigma in place of the executions and any selections in place of the pairs (A, R). (1): each stage is finite in each degree, and its character, residuals and counts are determined by chi_X, the W^(i) and the selections, with the count of (1) at each stage, Contraction.ContractionSystem.stages, Contraction.ContractionSystem.finite_stages, Contraction.ContractionSystem.characterSeries_stages_congr, Contraction.ContractionSystem.residuals_stages_congr, Contraction.ContractionSystem.natCard_classesOver_stages and Contraction.ContractionSystem.natCard_classesOver_stages_congr; (2), the counts as cardinals for every selection, the same for X + W and X' + W, Contraction.ContractionSystem.mk_classesOver_int_sum_congr, and in N with infinity Contraction.ContractionSystem.encard_classesOver_int_sum_congr, at main 143f8608. (3) for X = U + V and X' = U' + V, with U and U' the presentations of the index j_0 alone and V any groupoid over R_k: the residuals, in a stronger form, for every map over R_k whose functor reaches every object up to isomorphism, Contraction.ContractionSystem.residuals_int_sum_oneIndex; the counts as cardinals when rho(G) and rho'(G') are Gassmann equivalent, Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr; and the remark, Contraction.GroupoidOver.natCard_eq_of_isGassmannEquivalent and Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff, at main c0bffab5; by hand: the stellar form, for R_c and Paper I's programmes, through Lemma staging:lem:stellar-reading; the completions, through Definition def:completion and Proposition prop:execution-programme, with the requirements of (1), that under completeness the character does not depend on Req(X), and in (2) the same selection for X + W and X' + W from Req(X) = Req(X'); in (3), the identification of X and X' with U + V and U' + V, through Lemma staging:lem:maps(4), until skeletal presentations are formalised, the weights, through Theorem thm:weights(2), and the contextual equivalences, proof in the paper",
+   "status": "partly Lean: (1), (2) and the residuals and counts of (3), and the remark of (3) on faithful actions, in the form of the contraction systems: for every contraction system with (C2), with R_k in place of R_c, the groupoids over R_k in place of the programmes, Int_sigma in place of the executions and any selections in place of the pairs (A, R). (1): each stage is finite in each degree, and its character, residuals and counts are determined by chi_X, the W^(i) and the selections, with the count of (1) at each stage, Contraction.ContractionSystem.stages, Contraction.ContractionSystem.finite_stages, Contraction.ContractionSystem.characterSeries_stages_congr, Contraction.ContractionSystem.residuals_stages_congr, Contraction.ContractionSystem.natCard_classesOver_stages and Contraction.ContractionSystem.natCard_classesOver_stages_congr; (2), the counts as cardinals for every selection, the same for X + W and X' + W, Contraction.ContractionSystem.mk_classesOver_int_sum_congr, and in N with infinity Contraction.ContractionSystem.encard_classesOver_int_sum_congr, at main 143f8608. (3) for X = U + V and X' = U' + V, with U and U' the presentations of the index j_0 alone and V any groupoid over R_k: the residuals, for any groups, weights and degrees at j_0, Contraction.ContractionSystem.residuals_int_sum_oneIndex, from a stronger form for every map over R_k whose functor reaches every object up to isomorphism, Contraction.ContractionSystem.residuals_int_eq_of_essImage; the counts as cardinals when rho(G) and rho'(G') are Gassmann equivalent, Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr; and the remark, Contraction.GroupoidOver.natCard_eq_of_isGassmannEquivalent and Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff, at main c0bffab5; by hand: the stellar form, for R_c and Paper I's programmes, through Lemma staging:lem:stellar-reading; the completions, through Definition def:completion and Proposition prop:execution-programme, with the requirements of (1), that under completeness the character does not depend on Req(X), and in (2) the same selection for X + W and X' + W from Req(X) = Req(X'); in (3), the identification of X and X' with U + V and U' + V, through Lemma staging:lem:maps(4), until skeletal presentations are formalised, the weights, through Theorem thm:weights(2), and the contextual equivalences, proof in the paper",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.stages",
@@ -3173,6 +3173,11 @@
      "name": "Contraction.ContractionSystem.residuals_int_sum_oneIndex",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
      "line": 147
+    },
+    {
+     "name": "Contraction.ContractionSystem.residuals_int_eq_of_essImage",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
+     "line": 130
     },
     {
      "name": "Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr",
@@ -3227,8 +3232,8 @@
    "title": "Full abstraction for counts",
    "label": "thm:full-counts",
    "file": "sections/s5-context.tex",
-   "line": 1090,
-   "end_line": 1112,
+   "line": 1091,
+   "end_line": 1113,
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -3270,8 +3275,8 @@
    "title": "Counts and weights together",
    "label": "cor:counts-weights",
    "file": "sections/s5-context.tex",
-   "line": 1167,
-   "end_line": 1174,
+   "line": 1168,
+   "end_line": 1175,
    "section": "5.6",
    "section_title": "Counts and weights together",
    "status_class": "by hand",
@@ -3280,8 +3285,8 @@
    "proofs": [
     {
      "file": "sections/s5-context.tex",
-     "line": 1177,
-     "end_line": 1185
+     "line": 1178,
+     "end_line": 1186
     }
    ],
    "cites": [
