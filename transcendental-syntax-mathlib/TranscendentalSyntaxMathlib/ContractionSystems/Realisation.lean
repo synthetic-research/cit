@@ -3,7 +3,7 @@ import TranscendentalSyntaxMathlib.ContractionSystems.StagingTheorem
 /-!
 # Realisation in contraction systems
 
-Paper I (Structure) at main 63647c06, Sections 4.1 and 4.4: Definition 4.4 (*Realisation*,
+Paper I (Structure) at main 63647c06, Sections 4.1, 4.3 and 4.4: Definition 4.4 (*Realisation*,
 `def:realisation`, STR-047) for contraction systems, and the converses it gives: the last sentence
 of Proposition 4.20(3) (*Comparing selections*, `staging:prop:compare`, STR-402), and condition (b)
 for the map `Θ` of Theorem 4.24 (*The staging theorem*, `thm:staging`, STR-066).
