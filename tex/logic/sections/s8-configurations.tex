@@ -488,9 +488,9 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
 % convolution in the bimonoid (R, id_R), not the proof's Steps 4 to 6; the
 % first sentence of (2) for the empty interface and the interfaces with one
 % symbol other than b; the first sentence of (3); and, on the objects over
-% interfaces with at most one symbol, the second sentence of (2), for every b
-% not in R, and the cofree commutative comonoids of the second sentence of
-% (3). At main f5f6ab99, for every interface R and Sym infinite: (R, id_R),
+% interfaces with at most one symbol, the second sentence of (2) and the
+% cofree commutative comonoids of the second sentence of (3). At main
+% f5f6ab99, for every interface R and Sym infinite: (R, id_R),
 % with the comonoid (R, [ ], e^{Delta_R}) and chi_1 : (R, id_R) -> (R, chi_1),
 % is a cofree commutative comonoid on (R, chi_1) in Kar(Cfg),
 % Contraction.AtOne.KarCfg.cofreeOneLiteral; the cofree extension of f is the
@@ -539,14 +539,19 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
 % Contraction.AtOne.KarCfg.retractOfAtMostOne, and it has a cofree commutative
 % comonoid, split out of the one on ({b}, chi_1) of (1) by Step 8 with the
 % canonical splitting in Kar(Cfg), Contraction.AtOne.KarCfg.cofree and
-% Contraction.CofreeCommComon.ofRetractKaroubi, for a symbol b not in R. By
-% hand: in (1), that the iterated multiplication is, up to unitors and
+% Contraction.CofreeCommComon.ofRetractKaroubi, for a symbol b not in R. At
+% 4937bb19, for Sym infinite: the wires of a relabelling of the symbols that
+% keeps the signs commute with chi_1,
+% Contraction.AtOne.InterfaceCfg.chiOne_comp_wiresIso_hom, so they give an
+% isomorphism ({b'}, chi_1) -> ({b}, chi_1) of Kar(Cfg) for any two symbols,
+% Contraction.AtOne.KarCfg.codeIso; so an object (R, phi) with at most one
+% symbol in R is a retract of ({b}, chi_1) for every symbol b,
+% Contraction.AtOne.KarCfg.retractCode. By hand: in (1), that the iterated
+% multiplication is, up to unitors and
 % bracketing, the paper's mu_R^{(n)}, which Lean defines only for n <= 2; (4)
 % and (5); the first sentence of (2) for two or more symbols and for R = {b}
-% with either sign; the second sentence of (2) for two or more symbols, and
-% for R = {b} onto ({b}, chi_1) itself, as Lean takes the retract onto
-% ({b'}, chi_1) for a symbol b' != b and the renaming isomorphism between
-% ({b'}, chi_1) and ({b}, chi_1) is missing; the second sentence of (3) for
+% with either sign; the second sentence of (2) for two or more symbols; the
+% second sentence of (3) for
 % two or more symbols, and that Kar(Cfg) is a Lafont category; the closure of
 % Kar(Cfg) that this also uses is Lean at main a5527dd5,
 % Contraction.AtOne.KarCfg.monoidalClosed.
