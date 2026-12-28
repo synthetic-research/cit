@@ -531,6 +531,7 @@ import TranscendentalSyntaxMathlib.Width.OneVariableLinks
 import TranscendentalSyntaxMathlib.Width.OneVariablePumping
 import TranscendentalSyntaxMathlib.Width.OneVariableTerms
 import TranscendentalSyntaxMathlib.Width.OneVariableWords
+import TranscendentalSyntaxMathlib.Width.OrbitPumping
 import TranscendentalSyntaxMathlib.Width.OrderValues
 import TranscendentalSyntaxMathlib.Width.PartnerSetMatchings
 import TranscendentalSyntaxMathlib.Width.PartnerSetPumping
