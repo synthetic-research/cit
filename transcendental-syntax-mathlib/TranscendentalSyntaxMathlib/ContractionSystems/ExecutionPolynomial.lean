@@ -48,7 +48,8 @@ theorem and of the corollary, through Lemma 4.12 (The stellar reading), with
 of Definition 5.10(6).
 
 The package declarations used are those of `Algebra/GroupoidPolynomials.lean`,
-`Algebra/PolynomialExtensions.lean`, `Algebra/GroupoidsOver.lean`, `Algebra/IndexedFamilies.lean`,
+`Algebra/PolynomialExtensions.lean` (among them `GroupoidPolynomial.Extension.finite_hom`, for the
+finite hom-sets of `P_σ(X)`), `Algebra/GroupoidsOver.lean`, `Algebra/IndexedFamilies.lean`,
 `Algebra/FamilyComponents.lean` and `Algebra/Selections.lean`; those of
 `ContractionSystems/PartialSystems.lean`, `ContractionSystems/MarkedMatchings.lean`,
 `ContractionSystems/Families.lean` and `ContractionSystems/ProductsOfFamilies.lean`;
@@ -100,27 +101,6 @@ theorem Hom.mapTo_comp (f : F ⟶ F') (g : F' ⟶ F'') {i : F.Index} {j : F'.Ind
   simp [Hom.mapTo, comp_map, comp_perm]
 
 end IndexedFamily
-
-namespace GroupoidPolynomial.Extension
-
-variable {I : Type*} [Groupoid I] {J : Type*} [Groupoid J] {F : GroupoidPolynomial I J}
-  {Y : Type*} [Groupoid Y] {p : Y ⥤ I}
-
-/-- The extension has finite hom-sets when the shapes and `Y` have. -/
-theorem finite_hom (hY : ∀ y y' : Y, Finite (y ⟶ y')) (hS : ∀ b b' : F.Shape, Finite (b ⟶ b'))
-    (e e' : F.Extension p) : Finite (e ⟶ e') := by
-  have := hS e.shape e'.shape
-  have := hY
-  exact Finite.of_injective (fun f : Hom e e' =>
-      (⟨f.shape, fun s => f.obj s _ rfl⟩ :
-        Σ β : e.shape ⟶ e'.shape, ∀ s, e.obj s ⟶ e'.obj (F.leaves.map β s)))
-    fun f g h => by
-      obtain ⟨β, ξ, c⟩ := f
-      obtain ⟨β', ξ', c'⟩ := g
-      obtain ⟨rfl, h'⟩ := Sigma.mk.inj_iff.1 h
-      exact Hom.ext rfl fun s => congrFun (eq_of_heq h') s
-
-end GroupoidPolynomial.Extension
 
 namespace ContractionSystem
 
