@@ -7,12 +7,13 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.LiteralFree
 Paper III (Logic) at main c21fa109, Section 8.2, the paragraph before Theorem 8.7 (LOG-132), and the
 proof of Theorem 8.7. Facts on series at 1 under the product in one set of symbols, with the
 expectation `E_A` of `Cfg/Expectation.lean`, as in `Cfg/Wires.lean` and `Cfg/Splitting.lean`: what
-executing symbols does to exponentials of wires. `Cfg/Bimonoids.lean` and `Cfg/OneLiteral.lean` use
-them.
+executing symbols does to exponentials of wires. `Cfg/Bimonoids.lean`, `Cfg/OneLiteral.lean` and
+`Cfg/CofreeOneLiteral.lean` use them.
 
-* **Relabelling** keeps exponentials, finite sums and `[ ]`, and moves the ends of wires
-  (`CfgSeries.relabel_exp`, `CfgSeries.relabel_finsetSum`, `CfgSeries.relabel_one`,
-  `CfgSeries.relabel_single_wire`, `CfgSeries.relabel_exp_sum_wire`).
+* **Relabelling** keeps exponentials, finite sums, `0`, sums of two and `[ ]`, and moves the ends
+  of wires (`CfgSeries.relabel_exp`, `CfgSeries.relabel_finsetSum`, `CfgSeries.relabel_zero`,
+  `CfgSeries.relabel_add`, `CfgSeries.relabel_one`, `CfgSeries.relabel_single_wire`,
+  `CfgSeries.relabel_exp_sum_wire`).
 * **The identity law for many wires** (`CfgSeries.expect_mul_exp_sum_wire`): executing the sources
   `a t` beside the exponential of the wires from each `a t` to `b t` relabels each `a t` to `b t`,
   when the literals on `a t` have the sign of its wire.
@@ -145,6 +146,15 @@ theorem relabel_finsetSum {ι : Type*} (ρ : S → S) (s : Finset ι) (f : ι �
   | insert i s hi ih =>
     rw [Finset.sum_insert hi, Finset.sum_insert hi, ← ih]
     exact pushforward_add _ _ _
+
+/-- Relabelling keeps zero. -/
+theorem relabel_zero (ρ : S → S) : relabel ρ (0 : CfgSeries S) = 0 := by
+  simpa only [Finset.sum_empty] using relabel_finsetSum ρ (∅ : Finset Unit) fun _ => 0
+
+/-- Relabelling keeps sums of two. -/
+theorem relabel_add (ρ : S → S) (σ τ : CfgSeries S) :
+    relabel ρ (σ + τ) = relabel ρ σ + relabel ρ τ :=
+  pushforward_add _ _ _
 
 /-- Relabelling the series of one wire relabels its ends. -/
 theorem relabel_single_wire (ρ : S → S) (s : Sign) (a b : S) :
