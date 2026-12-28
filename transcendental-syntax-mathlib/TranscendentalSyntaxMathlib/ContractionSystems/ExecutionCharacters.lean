@@ -60,7 +60,8 @@ Readings of the paper's text, besides those of `ExecutionPolynomial.lean` in thi
   Lemma "The stellar reading", and the last sentence of the corollary, on `X_A` and `X^cp_A` for a
   programme `X`, as for Corollary "Executions as values".
 
-The proof is the paper's: local finiteness, the holonomy around a cycle, Theorem "Counts compose"
+The proof is the paper's, except in one step of local finiteness (see the end of this paragraph).
+It goes through local finiteness, the holonomy around a cycle, Theorem "Counts compose"
 (`GroupoidPolynomial.countsCompose`) for `P_σ(X)`, and Theorem "Execution is a polynomial functor"
 (`polyExtToInt_isEquivalence`, `polyExtToInt_keeps`) with Lemma `lem:character-invariance`(1)
 (STR-190, `GroupoidOver.characterSeries_eq_of_isEquivalence`), which carry the identity to
