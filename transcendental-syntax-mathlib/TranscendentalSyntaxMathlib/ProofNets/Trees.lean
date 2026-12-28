@@ -130,7 +130,8 @@ decreasing_by exact sizeOf_getElem_lt ts i
 
 /-- The leaves of a node, as the sum over its children: the children's leaves, numbered from the
 left, one block after the other. -/
-def sigmaLeaves (ts : List ListTree) : (Σ i : Fin ts.length, Fin ts[i].leaves) ≃ Fin (node ts).leaves :=
+def sigmaLeaves (ts : List ListTree) :
+    (Σ i : Fin ts.length, Fin ts[i].leaves) ≃ Fin (node ts).leaves :=
   finSigmaFinEquiv.trans (finCongr (leavesList_eq_sum ts).symm)
 
 /-- A reordering of `T` onto `T'` (Paper III, Section 8.6): `T` and `T'` are leaves, or lists
