@@ -305,6 +305,15 @@ class PackageTest(unittest.TestCase):
         # The equational theories reach the core's module of ranked terms only.
         self.assertEqual(package_reach("EquationalTheories"),
                          {"EquationalTheories", "core:Sources/RankedTerms"})
+        # Ranked lists modulo a theory reach the equational theories and the configuration
+        # algebra, and through it the contraction systems; no other folder reaches them.
+        self.assertEqual(package_reach("Lists/ModuloTheories"),
+                         {"Lists/ModuloTheories", "EquationalTheories", "core:Sources/RankedTerms",
+                          "Lists/ConfigurationAlgebra", "ContractionSystems", "Algebra",
+                          "core:Interactions", "core:Terms/Unification", "core:Terms"})
+        for folder in PACKAGE_FOLDERS:
+            if folder != "Lists/ModuloTheories":
+                self.assertNotIn("Lists/ModuloTheories", package_reach(folder))
         # Width/ extends the core's Width/Chains/ and Width/Patterns/: it reaches those folders,
         # with what they reach in the core, and the independent unification theory.
         self.assertEqual(package_reach("Unification"),

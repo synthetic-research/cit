@@ -2723,7 +2723,22 @@ whose literals have ground arguments $g$ and $g'$, and the list $L$ of its
 other positions. Then the configuration of the list contracts along $P$
 to $[L]$ if $g =_E g'$, and to $\zs$ otherwise.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean: Contraction.LinearContractionSystem.contract_pin, for a
+% linear contraction system on ranked lists modulo E,
+% Contraction.LinearContractionSystem.OnRankedLists, that contracts by
+% unifiers, Contraction.LinearContractionSystem.ContractsByUnifiers; the case
+% g =_E g' is Contraction.LinearContractionSystem.contract_pin_of_eqv, the
+% other Contraction.LinearContractionSystem.contract_pin_of_not_eqv;
+% equalities, one line each:
+% the contraction is an equality of finite combinations of configurations;
+% departures, one line each:
+% weaker hypotheses: the case g =_E g' holds for any arguments equal modulo E;
+% weaker hypotheses: the case g =_E g' needs only (C4), (H1) and (H2);
+% weaker hypotheses: the other case uses the contraction by unifiers alone;
+% weaker hypotheses: the symbols need not be infinitely many, nor e fresh;
+% positions are infinitely many, a reading: lists take new positions, as Q;
+% ranked terms are the core's trees RankedTerm, arguments in a list;
+% substitutions map all variables to ranked terms, read on V and modulo E
 
 \begin{proof}
 If $g \ne_E g'$, the equation of $P$ has no unifier, and the contraction
@@ -2754,7 +2769,22 @@ configuration, linearly.
   $\kappa$, modulo $E$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: (1),
+% Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin, for a
+% linear contraction system on ranked lists modulo E,
+% Contraction.LinearContractionSystem.OnRankedLists, that contracts by
+% unifiers, Contraction.LinearContractionSystem.ContractsByUnifiers, through
+% the deletion of a half-pin outside a matching,
+% Contraction.LinearContractionSystem.contract_sdiff_halfPin;
+% equalities, one line each:
+% (1) is an equality of finite combinations of configurations;
+% departures, one line each:
+% weaker hypotheses: (1) uses (C3), (C4) and (H1); (H2) is not used;
+% weaker hypotheses: in (1), any symbol f and any variable z;
+% positions are infinitely many, a reading: lists take new positions;
+% ranked terms are the core's trees RankedTerm, arguments in a list;
+% substitutions map all variables to ranked terms, read on V and modulo E;
+% by hand: (2), proof in the paper
 
 \begin{proof}
 (1) Let $w$ be a variable that does not occur in $C$, and contract the
