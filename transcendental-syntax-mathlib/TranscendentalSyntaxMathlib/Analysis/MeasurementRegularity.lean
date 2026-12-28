@@ -24,9 +24,10 @@ above, or bounded below, on
 
 With the converses, (1), (2) and (3) are equivalent (`Words.MergingKeeps.regularity_tfae`), and
 (1) gives (4): `m` restricted to `(0, 1)` is measurable for the Lebesgue measure
-(`Words.exists_nullMeasurable_restrict_of_eq_neg_log`). The converse (4) ⇒ (1) is proved here
-for a Borel measurable set and a Borel measurable restriction only
-(`Words.MergingKeeps.eq_neg_log_of_measurable_restrict`).
+(`Words.exists_nullMeasurable_restrict_of_eq_neg_log`), and conversely (4) gives (1)
+(`Words.MergingKeeps.eq_neg_log_of_nullMeasurable_restrict`), for a Lebesgue measurable set and
+a restriction measurable for the Lebesgue measure, as in the theorem; for a Borel measurable set
+and a Borel measurable restriction also `Words.MergingKeeps.eq_neg_log_of_measurable_restrict`.
 
 Paper II, Theorem 7.24 (*The logarithmic law*, ALG-181), its second sentence: the law holds
 exactly when `m(x) = Λ(-log(1 - x))` on `(0, 1)` for exactly one additive `Λ : ℝ → ℝ`
@@ -728,6 +729,35 @@ theorem exists_nullMeasurable_restrict_of_eq_neg_log {c : ℝ}
     have hEq : m =ᵐ[volume.restrict (Ioo 0 1)] fun x => -c * Real.log (1 - x) :=
       ae_restrict_of_forall_mem measurableSet_Ioo fun x hx => h x hx.1 hx.2
     exact (hg.aemeasurable.congr hEq.symm).nullMeasurable
+
+/-- **Theorem 7.25**, (4) ⇒ (1) (Paper II (Algebra) at main c21fa109, ALG-182), for a Lebesgue
+measurable set and a restriction measurable for the Lebesgue measure: if `m` passes the test and
+is measurable for the Lebesgue measure restricted to a Lebesgue measurable set `E ⊆ (0, 1)` of
+positive measure, then `m(x) = -c log(1 - x)` on `(0, 1)`. The sets `{x ∈ E : m(x) ≤ n}` cover
+`E`, so one of them has positive measure, and (2) ⇒ (1) applies to it. -/
+theorem MergingKeeps.eq_neg_log_of_nullMeasurable_restrict (hm : MergingKeeps m) {E : Set ℝ}
+    (hE : NullMeasurableSet E volume) (hE01 : E ⊆ Ioo 0 1) (hpos : 0 < volume E)
+    (hmeas : NullMeasurable m (volume.restrict E)) :
+    ∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x) := by
+  have hF : ∀ n : ℕ, NullMeasurableSet (m ⁻¹' Iic (n : ℝ) ∩ E) volume := fun n =>
+    (nullMeasurableSet_restrict hE).mp (hmeas measurableSet_Iic)
+  have hcover : E = ⋃ n : ℕ, m ⁻¹' Iic (n : ℝ) ∩ E := by
+    ext x
+    simp only [mem_iUnion, mem_inter_iff, mem_preimage, mem_Iic]
+    constructor
+    · intro hx
+      obtain ⟨n, hn⟩ := exists_nat_ge (m x)
+      exact ⟨n, hn, hx⟩
+    · rintro ⟨n, -, hx⟩
+      exact hx
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, 0 < volume (m ⁻¹' Iic (n : ℝ) ∩ E) := by
+    by_contra! h0
+    have : volume E = 0 := by
+      rw [hcover]
+      exact measure_iUnion_null fun n => nonpos_iff_eq_zero.mp (h0 n)
+    exact hpos.ne' this
+  exact hm.eq_neg_log_of_le_of_measure (hF n) (fun x hx => hE01 hx.2) hn (M := n)
+    fun x hx => hx.1
 
 end Consequences
 

@@ -20,8 +20,11 @@ The theorem as stated:
 - (2), its first sentence: for an additive `A` with (Adm), `m_A(x)` converges absolutely on
   `(0, 1)` (`Words.Admissible.summable_pow`), `m_A` passes the test
   (`Words.Admissible.mergingKeeps_ofGenerator`), and `A_{m_A} = A` on `(0, 1)`
-  (`Words.Admissible.generator_ofGenerator`). The converse, from the convergence of `m_A` and the
-  test to (Adm), is not proved here;
+  (`Words.Admissible.generator_ofGenerator`). Conversely, if the partial sums of `m_A(x)` converge
+  on `(0, 1)` to a function that passes the test, then `A` has (Adm) and `A_{m_A} = A` on `(0, 1)`
+  (`Words.admissible_of_tendsto_of_mergingKeeps`): the terms at `ρ y` tend to `0`, which bounds
+  `A(y ^ N)` (`Words.AdditiveBelowOne.summable_abs_pow_of_tendsto`), and Möbius inversion
+  (`Words.generator_ofGenerator_of_summable`) gives `A_{m_A} = A`;
 - the last sentence: `A ↦ m_A` is linear on the additive maps with (Adm), which form a vector
   space (`Words.ofGenerator_add`, `Words.ofGenerator_const_smul`, `Words.Admissible.add`,
   `Words.Admissible.const_smul`), one to one (`Words.Admissible.ext_of_ofGenerator`), and onto the
@@ -530,6 +533,105 @@ theorem ofGenerator_const_smul (c : ℝ) (A : ℝ → ℝ) (x : ℝ) :
   congr 1
   funext n
   rw [Pi.smul_apply, smul_eq_mul, mul_div_assoc]
+
+/-! ## Theorem 7.20(2), the converse -/
+
+/-- `∑_N |A(y ^ N)| < ∞` on `(0, 1)` once the terms `A(x ^ N) / N` tend to `0` at every
+`x ∈ (0, 1)`: at `x = ρ y`, with `ρ > 1` rational and `ρ y < 1`, the terms are bounded, and
+`A((ρ y) ^ N) = ρ ^ N A(y ^ N)` by homogeneity, so `|A(y ^ N)| ≤ N ρ⁻ᴺ` for large `N`. -/
+theorem AdditiveBelowOne.summable_abs_pow_of_tendsto (hA : AdditiveBelowOne A)
+    (h : ∀ x, 0 < x → x < 1 → Tendsto (fun N : ℕ => A (x ^ N) / N) atTop (𝓝 0)) {y : ℝ}
+    (hy0 : 0 < y) (hy1 : y < 1) : Summable fun N : ℕ => |A (y ^ N)| := by
+  have h1y : 0 < 1 - y := by linarith
+  obtain ⟨s, hs⟩ := exists_nat_gt (y / (1 - y))
+  have hs' : (0 : ℝ) < s := (div_pos hy0 h1y).trans hs
+  have hs0 : 0 < s := by exact_mod_cast hs'
+  set ρ : ℝ := ((s + 1 : ℕ) : ℝ) / (s : ℕ) with hρ
+  have hρ1 : 1 < ρ := by
+    rw [hρ, lt_div_iff₀ hs']
+    push_cast
+    linarith
+  have hρy : ρ * y < 1 := by
+    rw [div_lt_iff₀ h1y] at hs
+    rw [hρ, div_mul_eq_mul_div, div_lt_one hs']
+    push_cast
+    linarith
+  have hb : ∀ᶠ N : ℕ in atTop, |A ((ρ * y) ^ N) / N| ≤ 1 := by
+    have h0 := (h _ (by positivity) hρy).abs
+    rw [abs_zero] at h0
+    exact h0.eventually (ge_mem_nhds one_pos)
+  have hr : ‖ρ⁻¹‖ < 1 := by
+    rw [Real.norm_eq_abs, abs_inv, abs_of_pos (by linarith)]
+    exact inv_lt_one_of_one_lt₀ hρ1
+  refine Summable.of_norm_bounded_eventually (summable_pow_mul_geometric_of_norm_lt_one 1 hr) ?_
+  rw [Nat.cofinite_eq_atTop]
+  filter_upwards [hb, eventually_gt_atTop 0] with N hN hN0
+  rw [Real.norm_eq_abs, abs_abs]
+  have hρN : ρ ^ N = (((s + 1) ^ N : ℕ) : ℝ) / ((s ^ N : ℕ) : ℝ) := by
+    rw [hρ]; push_cast; rw [div_pow]
+  have hyN1 : y ^ N < 1 := pow_lt_one₀ hy0.le hy1 hN0.ne'
+  have hhom : A ((ρ * y) ^ N) = ρ ^ N * A (y ^ N) := by
+    rw [mul_pow, hρN]
+    refine hA.div_mul (by positivity) (by positivity) (pow_pos hy0 N) hyN1 ?_
+    rw [← hρN, ← mul_pow]
+    exact pow_lt_one₀ (by positivity) hρy hN0.ne'
+  have hρpos : 0 < ρ ^ N := by positivity
+  have hN' : (0 : ℝ) < N := by exact_mod_cast hN0
+  rw [hhom, abs_div, abs_mul, abs_of_pos hρpos, Nat.abs_cast, div_le_one hN'] at hN
+  rw [pow_one, inv_pow, ← div_eq_mul_inv, le_div_iff₀ hρpos]
+  linarith [mul_comm (ρ ^ N) |A (y ^ N)|]
+
+/-- `A_{m_A}(y) = A(y)` once `∑_N |A(y ^ N)| < ∞`, by Möbius inversion. -/
+theorem generator_ofGenerator_of_summable {y : ℝ} (hy : Summable fun N : ℕ => |A (y ^ N)|) :
+    generator (ofGenerator A) y = A y := by
+  have h := hasSum_moebius_sum_n (a := fun N => A (y ^ N)) hy
+  simp only [pow_one] at h
+  refine Eq.trans ?_ h.tsum_eq
+  unfold generator
+  congr 1
+  funext d
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · simp
+  rw [ofGenerator, ← tsum_mul_left, ← tsum_div_const]
+  congr 1
+  funext n
+  rw [← pow_mul, mul_comm d n]
+  push_cast
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp
+  have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+  have hd' : (d : ℝ) ≠ 0 := by exact_mod_cast hd.ne'
+  field_simp
+
+/-- **Theorem 7.20(2)**, the converse (Paper II (Algebra) at main c21fa109, ALG-180): let `A` be
+additive. If `m_A(x) = ∑_{n ≥ 1} A(x ^ n) / n` converges, to `m(x)`, for every `x ∈ (0, 1)`, and
+`m` passes the test, then `A` is summable, (Adm), and `A_m = A` on `(0, 1)`. The convergence is
+that of the partial sums; the terms then tend to `0`, which bounds them at `ρ y`. -/
+theorem admissible_of_tendsto_of_mergingKeeps {A : ℝ →+ ℝ} {m : ℝ → ℝ}
+    (hconv : ∀ x, 0 < x → x < 1 →
+      Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, A (x ^ n) / n) atTop (𝓝 (m x)))
+    (hm : MergingKeeps m) : Admissible A ∧ ∀ y, 0 < y → y < 1 → generator m y = A y := by
+  have hA : AdditiveBelowOne A := additiveBelowOne_iff.mpr ⟨A, fun _ _ _ => rfl⟩
+  have hterm : ∀ x, 0 < x → x < 1 → Tendsto (fun N : ℕ => A (x ^ N) / N) atTop (𝓝 0) := by
+    intro x hx0 hx1
+    have h1 := hconv x hx0 hx1
+    have h2 := (h1.comp (tendsto_add_atTop_nat 1)).sub h1
+    rw [sub_self] at h2
+    refine h2.congr fun N => ?_
+    simp [Finset.sum_range_succ]
+  have habs : ∀ y, 0 < y → y < 1 → Summable fun N : ℕ => |A (y ^ N)| := fun y hy0 hy1 =>
+    hA.summable_abs_pow_of_tendsto hterm hy0 hy1
+  have hmA : ∀ x, 0 < x → x < 1 → m x = ofGenerator A x := by
+    intro x hx0 hx1
+    have hs : Summable fun n : ℕ => A (x ^ n) / n :=
+      Summable.of_norm_bounded (habs x hx0 hx1) fun n => by
+        rw [Real.norm_eq_abs, abs_div, Nat.abs_cast]
+        exact div_nat_le_self (abs_nonneg _) n
+    exact tendsto_nhds_unique (hconv x hx0 hx1) hs.hasSum.tendsto_sum_nat
+  have hgen : ∀ y, 0 < y → y < 1 → generator m y = A y := fun y hy0 hy1 => by
+    rw [generator_congr hmA hy0 hy1]
+    exact generator_ofGenerator_of_summable (habs y hy0 hy1)
+  exact ⟨hm.admissible_of_eq_generator fun y hy0 hy1 => (hgen y hy0 hy1).symm, hgen⟩
 
 end Words
 end Contraction
