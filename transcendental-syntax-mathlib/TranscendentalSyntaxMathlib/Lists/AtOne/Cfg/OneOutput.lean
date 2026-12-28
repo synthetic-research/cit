@@ -36,8 +36,8 @@ its morphisms, their tensor product".
   `OneOutputProg Sym`, symmetric monoidal with the structure of `Prog` by Mathlib's instances for
   wide subcategories.
 
-The rest of Lemma 7.7 (1), that `Kc` is cartesian with this structure, and Lemma 7.7 (2) are not
-here.
+The rest of Lemma 7.7 (1), that `Kc` is cartesian with this structure, and Lemma 7.7 (2) are in
+`Lists/AtOne/Cfg/OneOutputCartesian.lean`.
 
 Package declarations used: `Logic.Prog`, `Logic.Prog.Hom.liesOn`, `Logic.Prog.Hom.series`,
 `Logic.Prog.Relabelling`, `Logic.Prog.Relabelling.refl`, `Logic.Prog.Relabelling.symm`,

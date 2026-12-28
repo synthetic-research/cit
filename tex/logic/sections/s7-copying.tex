@@ -355,15 +355,39 @@ interfaces with these morphisms.
   \Kar(\Prog)$ is strict symmetric monoidal.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: the first sentence of (1). At 36b09155, as morphisms of
-% Prog, with one output read in Sym along any placement or in Prog of the
-% calculus (Contraction.AtOne.InterfaceCfg.oneOutput_iff), and Kc the wide
-% subcategory Contraction.AtOne.OneOutputProg of the morphisms
-% Contraction.AtOne.InterfaceProg.oneOutputHoms: a subcategory,
-% Contraction.AtOne.InterfaceProg.oneOutputHoms_isMultiplicative; the wires,
-% Contraction.AtOne.InterfaceProg.oneOutputHoms_wires; and the tensor product,
-% Contraction.AtOne.InterfaceProg.oneOutputHoms_tensorHom. By hand: the rest
-% of (1), that Kc is cartesian with the structure of Prog, and (2).
+% status: Lean: for Sym infinite, as morphisms of Prog. At main c3983416,
+% with one output read in Sym along any placement or in Prog of the calculus
+% (Contraction.AtOne.InterfaceCfg.oneOutput_iff), and Kc the wide subcategory
+% Contraction.AtOne.OneOutputProg of the morphisms
+% Contraction.AtOne.InterfaceProg.oneOutputHoms, the first sentence of (1): a
+% subcategory, Contraction.AtOne.InterfaceProg.oneOutputHoms_isMultiplicative;
+% the wires, Contraction.AtOne.InterfaceProg.oneOutputHoms_wires; and the
+% tensor product, Contraction.AtOne.InterfaceProg.oneOutputHoms_tensorHom. At
+% 334b1deb, the rest of (1): Kc is cartesian, with the symmetric monoidal
+% structure of Prog restricted,
+% Contraction.AtOne.OneOutputProg.cartesianMonoidalCategory; I is terminal,
+% the morphism to it being the empty series,
+% Contraction.AtOne.OneOutputProg.eq_toUnitHom; the projections are the
+% wires of R and of S, Contraction.AtOne.OneOutputProg.fst_hom_hom and
+% Contraction.AtOne.OneOutputProg.snd_hom_hom; the pairing is f + g, placed on
+% the copies of R and of S, then the wires onto R tensor S,
+% Contraction.AtOne.OneOutputProg.cartesianLift_eq,
+% Contraction.AtOne.OneOutputProg.lift_hom,
+% Contraction.AtOne.InterfaceProg.pair_hom and
+% Contraction.Logic.Prog.pair_series; and the symmetry of Prog is the
+% cartesian one, Contraction.AtOne.OneOutputProg.braiding_hom_eq. And (2):
+% Kar(Kc) is cartesian,
+% Contraction.KaroubiCartesian.cartesianMonoidalCategory, with the products
+% (R tensor S, phi tensor psi), Contraction.KaroubiMonoidal.tensor_p, where
+% phi tensor psi is phi + psi read in Sym,
+% Contraction.AtOne.InterfaceProg.toSym_tensorHom, the terminal object (I, 0),
+% Contraction.AtOne.OneOutputProg.karoubi_tensorUnit_p, and the symmetry of
+% Kar(Prog) restricted,
+% Contraction.AtOne.OneOutputProg.karoubi_braiding_hom_eq; so J is strict
+% symmetric monoidal, with identities as structure maps by definition,
+% Contraction.KaroubiCartesian.karoubiInclusionCoreMonoidal, sending the
+% symmetry to the symmetry,
+% Contraction.AtOne.OneOutputProg.karoubiInclusion_map_braiding.
 
 A link on $S$ joins an instance of $f$ to one of $g$, and each instance
 of $f$ has one literal on $S$. So an accepted interaction of $g \circ f$

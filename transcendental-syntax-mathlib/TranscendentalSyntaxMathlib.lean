@@ -22,6 +22,7 @@ import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
 import TranscendentalSyntaxMathlib.Algebra.Holonomy
 import TranscendentalSyntaxMathlib.Algebra.IndexedFamilies
 import TranscendentalSyntaxMathlib.Algebra.KaroubiBimonoids
+import TranscendentalSyntaxMathlib.Algebra.KaroubiCartesian
 import TranscendentalSyntaxMathlib.Algebra.KaroubiCofree
 import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
 import TranscendentalSyntaxMathlib.Algebra.KaroubiRigid
@@ -149,6 +150,7 @@ import TranscendentalSyntaxMathlib.FeynmanCategories.TypedGraphs
 import TranscendentalSyntaxMathlib.ExecutionRules.Category
 import TranscendentalSyntaxMathlib.ExecutionRules.Duality
 import TranscendentalSyntaxMathlib.ExecutionRules.Monoidal
+import TranscendentalSyntaxMathlib.ExecutionRules.Pairing
 import TranscendentalSyntaxMathlib.ExecutionRules.Rules
 import TranscendentalSyntaxMathlib.ExecutionRules.Scalars
 import TranscendentalSyntaxMathlib.ExecutionRules.Subcategories
@@ -341,6 +343,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.WireLinkings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ZeroFocus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneLiteral
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneOutput
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneOutputCartesian
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneOutputExponentials
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Packing
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingEmpty
