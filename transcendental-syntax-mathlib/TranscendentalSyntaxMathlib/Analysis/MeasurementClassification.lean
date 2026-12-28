@@ -47,12 +47,12 @@ The proof:
 Uses `Words.generator`, `Words.generator_congr`, `Words.AdditiveBelowOne`,
 `Words.AdditiveBelowOne.finset_sum`, `Words.AdditiveBelowOne.nat_mul`,
 `Words.AdditiveBelowOne.div_mul`, `Words.MergingKeeps.additiveBelowOne`,
-`Words.MergingKeeps.hasSum_generator`,
-`Words.MergingKeeps.summable_generator_words`, `Words.hasSum_moebius_sum_n`, `Words.tupleSum`,
-`Words.sum_prod_eq_pow` and `Words.div_nat_le_self` of `MeasurementGenerator`, and
-`Words.MergingKeeps`, `Words.wordWeight`, `Words.wordWeight_ofFn`, `Words.wordWeight_pos`,
-`Words.wordWeight_lt_one`, `Words.weight_mem_Ioo`, `Words.lt_one_of_sum_lt_one` and
-`Words.hasSum_cycles_of_hasSum_words` of `MeasurementWords`. No declaration of the core is used.
+`Words.MergingKeeps.hasSum_generator`, `Words.MergingKeeps.summable_generator_words`,
+`Words.hasSum_moebius_sum_n`, `Words.tupleSum`, `Words.sum_prod_eq_pow` and `Words.div_nat_le_self`
+of `MeasurementGenerator`, and `Words.MergingKeeps`, `Words.wordWeight`, `Words.wordWeight_ofFn`,
+`Words.wordWeight_pos`, `Words.wordWeight_lt_one`, `Words.weight_mem_Ioo`,
+`Words.lt_one_of_sum_lt_one` and `Words.hasSum_cycles_of_hasSum_words` of `MeasurementWords`, and
+`Words.PrimitiveCycle` and `Words.weight` of `PrimitiveWords`. No declaration of the core is used.
 -/
 namespace Contraction
 namespace Words

@@ -667,6 +667,8 @@ theorem MergingKeeps.eq_neg_log_of_measurable_restrict (hm : MergingKeeps m) {E 
   · rintro _ ⟨y, hy, rfl⟩
     exact hy
 
+/-- `|-c log(1 - x)| ≤ |c| log 2` for `0 < x < 1/2`: a function `-c log(1 - x)` is bounded on
+`(0, 1/2)`, which gives (1) ⇒ (2) and (1) ⇒ (3) of Theorem 7.25. -/
 theorem abs_neg_mul_log_le {c x : ℝ} (hx0 : 0 < x) (hx : x < 1 / 2) :
     |-c * Real.log (1 - x)| ≤ |c| * Real.log 2 := by
   have h1 : Real.log (1 - x) < 0 := Real.log_neg (by linarith) (by linarith)

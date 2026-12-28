@@ -33,11 +33,13 @@ Additivity below one (`Words.AdditiveBelowOne`) gives finite additivity with mul
 homogeneity for positive rationals (`Words.AdditiveBelowOne.finset_sum`,
 `Words.AdditiveBelowOne.nat_mul`, `Words.AdditiveBelowOne.div_mul`).
 
-Uses `Words.MergingKeeps`, `Words.MergingKeeps.summable_hasSum`,
-`Words.MergingKeeps.summable_length_mul`, `Words.MergingKeeps.summable_pow`, `Words.wordWeight`,
-`Words.hasSum_cycles_of_hasSum_words` and `Words.lt_one_of_sum_lt_one` of `MeasurementWords`,
-and `Words.power`, `Words.length_power`, `Words.take_power`, `Words.power_one`,
-`Words.exists_coe`, `Words.isPrimitiveCycle_coe` and `Words.PrimitiveCycle` of `PrimitiveWords`.
+Uses `Words.MergingKeeps`, `Words.MergingKeeps.cycleSummable`, `Words.MergingKeeps.summable_hasSum`,
+`Words.MergingKeeps.summable_pow`, `Words.CycleSummable`, `Words.CycleSummable.summable_length_mul`,
+`Words.wordWeight`, `Words.wordWeight_pos`, `Words.wordWeight_lt_one`, `Words.wordWeight_ofFn`,
+`Words.wordWeight_power`, `Words.weight_eq_wordWeight`, `Words.hasSum_cycles_of_hasSum_words` and
+`Words.lt_one_of_sum_lt_one` of `MeasurementWords`, and `Words.power`, `Words.length_power`,
+`Words.take_power`, `Words.power_one`, `Words.exists_coe`, `Words.isPrimitiveCycle_coe`,
+`Words.IsPrimitive.ne_nil`, `Words.weight` and `Words.PrimitiveCycle` of `PrimitiveWords`.
 No declaration of the core is used.
 -/
 namespace Contraction
