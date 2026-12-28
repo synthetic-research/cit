@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Terms.Symbols
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ParameterPermutations
 
 /-!
@@ -22,10 +23,10 @@ statements of `HiddenParameters.lean` and `ParameterPermutations.lean`.
 infinite type, `res(Γ)` is read with Lean's principal unifier `θ` of `E(Γ)`
 (`LabelledProgramme.unifier`), a ground solution is kept by its components `σ_v`, and residuals are
 compared by their values at their positions. The constants of a value are the symbols `a` of the
-subterms `.symbol a` of its argument (`Term.constants`). An interaction over `X` is a family with a
-set of links (`LabelledProgramme.IsInteraction`), solvable when its equations have a solution.
-Lean's equations take one equation from every link, the paper's `E(Γ)` only from the links between
-dual values; so flatness quantifies over the interactions admissible on every symbol
+subterms `.symbol a` of its argument (the core's `GroundBasis.symbols`). An interaction over `X` is
+a family with a set of links (`LabelledProgramme.IsInteraction`), solvable when its equations have a
+solution. Lean's equations take one equation from every link, the paper's `E(Γ)` only from the links
+between dual values; so flatness quantifies over the interactions admissible on every symbol
 (`LabelledProgramme.Admissible`), whose equations are the paper's, and this gives the paper's notion
 (`LabelledProgramme.Flat`). `Sol_U(Γ)` is the set of the ground solutions with values in `U`; read
 with values in `Herb`, they are the ground solutions in `Sol(Γ)` with values in `U`
@@ -41,18 +42,19 @@ is an equality of ground solutions, kept by their components.
 
 **Proof route.** The paper's. A constant that a principal unifier `θ` of a list of equations `E`
 gives to a variable occurs in `E` (`Term.mem_constants_of_principal`): otherwise replacing it by a
-variable in every term `x[θ]` gives a unifier of `E` (`Term.replaceConstant_subst`) that does not
-factor through `θ`, since a substitution keeps a constant; the paper's fresh variable can be any
+variable in every term `x[θ]` gives a unifier of `E` (`GroundBasis.replaceSymbol_subst`) that does
+not factor through `θ`, since a substitution keeps a constant; the paper's fresh variable can be any
 variable. The constants of `E(Γ)` are constants of the values of `X`, so they lie in `U`; so, by
 flatness, `θν` maps `Var_Γ` into `U` exactly when `ν` maps `Par(Γ)` into `U`
 (`parametersSubst_mem_iff`). The bijection of Proposition 6.8(1) over `Herb` (`parametersEquiv`)
 then restricts to the maps into `U`, and Proposition 6.8(2), Theorem 6.7(3) and the clause on
-`Sol(h)` follow from their versions over `Herb`, with `U` not empty for "onto". Corollary 6.9(3)
-is Theorem 6.7(1), the isomorphism `∫ Sol_U ≅ Int_{B,R}(X^{gr,U})`, which keeps degrees, with
+`Sol(h)` follow from their versions over `Herb`, with `U` not empty for "onto". Corollary 6.9(3) is
+Theorem 6.7(1), the isomorphism `∫ Sol_U ≅ Int_{B,R}(X^{gr,U})`, which keeps degrees, with
 Theorem 6.7(3) (`degree_residual_grounding_eq`).
 
-* `Term.constants`, `Term.replaceConstant` and `Term.replaceConstant_subst`: the constants of a
-  term, and their replacement; `Term.mem_constants_of_principal`: the fresh-variable argument.
+* `Term.mem_constants_of_principal`: the fresh-variable argument, with the core's
+  `GroundBasis.symbols`, the constants of a term, and `GroundBasis.replaceSymbol`, their
+  replacement.
 * `LabelledProgramme.Flat` and `LabelledProgramme.IsFiniteUniverse`; `Admissible.mono` and
   `admissible_univ`: an accepted interaction is admissible on every symbol;
   `IsFiniteUniverse.symbol_mem_of_unifier`: a constant that `θ` gives to a variable lies in `U`;
@@ -66,16 +68,15 @@ Theorem 6.7(3) (`degree_residual_grounding_eq`).
   `degree_residual_grounding_of_flat`: **Corollary 6.9(3) with `U`**.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
-`Item.rename_of_vars_eq_nil` and `Item.subst_of_vars_eq_nil` (`GroundConfigurations.lean`);
 `groundTerms`, `substOn_of_mem`, `PlacedLabelledList.valueVars`, `groundInstance`, and
-`LabelledProgramme.grounding`, `groundSubsts`, `solutionSubst`, `groundValue`, `groundValue_vars`,
+`LabelledProgramme.grounding`, `groundSubsts`, `solutionSubst`, `groundValue`,
 `value_subst_solutionSubst`, `IsGroundSolution`, `groundSolutions`, `groundFamily`,
 `groundInteractions`, `groundInteractionsInverse` and `groundInteractions_isomorphism_of_subset`
 (`Grounding.lean`); `LabelledProgramme.occurrenceVars`, `mem_occurrenceVars`,
 `pair_mem_occurrenceVars`, `parameters`, `mem_parameters`, `hiddenParameters`,
-`mem_hiddenParameters`, `valueVars_residual_subset`, `parametersSubst`, `solutionOfParameters`,
-`parametersEquiv`, `exists_solutionSubst_eq_subst`, `residualGroundSubst`,
-`residualGroundSubst_item`, `residualGroundSubst_surjective` and
+`valueVars_residual_subset`, `parametersSubst`, `solutionOfParameters`, `parametersEquiv`,
+`exists_solutionSubst_eq_subst`, `residualGroundSubst`, `residualGroundSubst_item`,
+`residualGroundSubst_surjective`, `extensionsEquiv`, `groundResidual_item_of_subset` and
 `groundResidual_item_eq_groundInstance` (`HiddenParameters.lean`); `LabelledProgramme` with
 `toGroupoidOver` and `toProgramme` (`LabelledProgrammes.lean`); `Item.arg` and `Item.arg_subst`
 (`Matching.lean`); `LabelledProgramme.parameterBijection`, `pairs_eq_image` and
@@ -83,23 +84,23 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `PlacedList.item` (`PlacedConfiguration.lean`); `PlacedList.mem_equations` and
 `PlacedList.principal_unifier` (`PlacedContraction.lean`); `Label`, and `PlacedLabelledList` with
 `values` and `label` (`PlacedLabelledConfiguration.lean`); `LabelledProgramme.InteractionGroupoid`,
-`interactions` and `solvable_of_mem` (`ProgrammeExecutions.lean`); and
-`IndexedFamily.instanceCode`, `LabelledProgramme.list`, `value`, `equations`, `Solvable`,
-`IsInteraction`, `Admissible`, `unifier`, `place`, `residual`, `residual_item` and
-`mem_residual_positions` (`ProgrammeInteractions.lean`). From
+`interactions` and `solvable_of_mem` (`ProgrammeExecutions.lean`); and `LabelledProgramme.list`,
+`value`, `equations`, `Solvable`, `IsInteraction`, `Admissible`, `unifier`, `place`, `residual`,
+`residual_item` and `mem_residual_positions` (`ProgrammeInteractions.lean`). From
 `TranscendentalSyntaxMathlib/ContractionSystems/`: `pairSupport` (`ContractionSystem.lean`);
 `GroupoidOver.FamPos` (`PlacedFamilies.lean`); and the field `Programme.toGroupoidOver`
 (`WeightedStaging.lean`). From `TranscendentalSyntaxMathlib/Algebra/`:
 `IndexedFamily.MarkedPairs.pairs` (`FamilyComponents.lean`); `GroupoidOver.degree`
-(`GroupoidsOver.lean`); and `IndexedFamily` with `member` (`IndexedFamilies.lean`).
-The core declarations used are `FiniteUnification.Equation`, `FiniteUnification.Principal`,
-`FiniteUnification.Solves`, `Item`, `Item.rename`, `Item.subst`, `Item.subst_comp`,
-`Item.subst_congr`, `Term`, `Term.pair`, `Term.subst`, `Term.subst_pair`, `Term.subst_symbol`,
-`Term.subst_var`, `Term.symbol`, `Term.var` and `Term.vars`. The lists give the declarations that
-the code writes; the module's terms also contain others, which are not listed: instances, fields
-and constructors that Lean fills in, the core's `Term.brecOn.eq` and `Term.ctorIdx`, which Lean's
-structural recursion and case analysis on terms use, and declarations in the statements of those
-listed or in the definitions that Lean unfolds.
+(`GroupoidsOver.lean`); and `IndexedFamily` with `member` (`IndexedFamilies.lean`). The core
+declarations used are `FiniteUnification.Equation`, `FiniteUnification.Principal`,
+`FiniteUnification.Solves`, `GroundBasis.symbols`, `GroundBasis.symbols_subst_var`,
+`GroundBasis.replaceSymbol`, `GroundBasis.replaceSymbol_subst`, `Item`, `Item.rename`, `Item.subst`,
+`Item.subst_comp`, `Item.subst_congr`, `Term`, `Term.subst`, `Term.subst_symbol`, `Term.subst_var`,
+`Term.symbol`, `Term.var` and `Term.vars`. The lists give the declarations that the code writes; the
+module's terms also contain others, which are not listed: instances, fields and constructors that
+Lean fills in, the core's `Term.brecOn.eq` and `Term.ctorIdx`, which Lean's structural recursion and
+case analysis on terms use, and declarations in the statements of those listed or in the definitions
+that Lean unfolds.
 -/
 
 namespace Contraction
@@ -114,47 +115,6 @@ section Constants
 
 variable {Symbol : Type u}
 
-/-- The constants of a term: the symbols `a` of its subterms `.symbol a`. The core's
-`TranscendentalSyntax.GroundBasis.symbols` (`Ground/Basis.lean`) is the same function; the imports
-of this folder do not reach the core's `Ground` folder. -/
-def Term.constants : Term Symbol → List Symbol
-  | .var _ => []
-  | .symbol a => [a]
-  | .pair t t' => Term.constants t ++ Term.constants t'
-
-/-- Renaming the variables of a term keeps its constants. -/
-theorem Term.constants_subst_var (f : ℕ → ℕ) :
-    ∀ t : Term Symbol, Term.constants (t.subst fun x => .var (f x)) = Term.constants t
-  | .var _ => rfl
-  | .symbol _ => rfl
-  | .pair t t' => by
-    rw [Term.subst_pair, Term.constants, Term.constants, Term.constants_subst_var f t,
-      Term.constants_subst_var f t']
-
-/-- The term with the constant `a` replaced by the term `r`. The package's
-`Contraction.GradedFlows.replaceSymbol` (`Width/WordStates.lean`) is the same function; the
-imports of this folder do not reach the folder `Width`. -/
-def Term.replaceConstant [DecidableEq Symbol] (a : Symbol) (r : Term Symbol) :
-    Term Symbol → Term Symbol
-  | .var x => .var x
-  | .symbol b => if b = a then r else .symbol b
-  | .pair t t' => .pair (Term.replaceConstant a r t) (Term.replaceConstant a r t')
-
-/-- Replacing a constant that a term avoids commutes with substituting into the term: the
-statement of `Contraction.GradedFlows.replaceSymbol_subst`. -/
-theorem Term.replaceConstant_subst [DecidableEq Symbol] (a : Symbol) (r : Term Symbol)
-    (ρ : ℕ → Term Symbol) :
-    ∀ t : Term Symbol, a ∉ Term.constants t →
-      Term.replaceConstant a r (t.subst ρ) = t.subst fun x => Term.replaceConstant a r (ρ x)
-  | .var _, _ => rfl
-  | .symbol b, h => by
-    have hb : b ≠ a := fun e => h (by rw [e, Term.constants]; exact List.mem_singleton_self a)
-    simp only [Term.subst_symbol, Term.replaceConstant, hb, ↓reduceIte]
-  | .pair t t', h => by
-    rw [Term.constants, List.mem_append, not_or] at h
-    rw [Term.subst_pair, Term.subst_pair, Term.replaceConstant,
-      Term.replaceConstant_subst a r ρ t h.1, Term.replaceConstant_subst a r ρ t' h.2]
-
 /-- **The fresh-variable argument** (Paper II, the proof of Proposition 6.12(1)): a constant that a
 principal unifier `θ` of a list of equations gives to a variable occurs in the equations.
 Otherwise `θ` with that constant replaced by a variable in every term `x[θ]` still unifies the
@@ -162,17 +122,17 @@ equations, and it does not factor through `θ`, since a substitution keeps a con
 would not be principal. Any variable will do: the argument needs no fresh one. -/
 theorem Term.mem_constants_of_principal {E : List (Equation Symbol)} {θ : ℕ → Term Symbol}
     (hθ : Principal E θ) {y : ℕ} {a : Symbol} (hy : θ y = .symbol a) :
-    ∃ e ∈ E, a ∈ Term.constants e.1 ∨ a ∈ Term.constants e.2 := by
+    ∃ e ∈ E, a ∈ GroundBasis.symbols e.1 ∨ a ∈ GroundBasis.symbols e.2 := by
   classical
   by_contra h
-  have h' : ∀ e ∈ E, a ∉ Term.constants e.1 ∧ a ∉ Term.constants e.2 := fun e he =>
+  have h' : ∀ e ∈ E, a ∉ GroundBasis.symbols e.1 ∧ a ∉ GroundBasis.symbols e.2 := fun e he =>
     not_or.1 fun h'' => h ⟨e, he, h''⟩
-  have hs : Solves E fun x => Term.replaceConstant a (.var 0) (θ x) := fun e he => by
-    rw [← Term.replaceConstant_subst a _ θ _ (h' e he).1,
-      ← Term.replaceConstant_subst a _ θ _ (h' e he).2, hθ.1 e he]
+  have hs : Solves E fun x => GroundBasis.replaceSymbol a (.var 0) (θ x) := fun e he => by
+    rw [← GroundBasis.replaceSymbol_subst a _ θ _ (h' e he).1,
+      ← GroundBasis.replaceSymbol_subst a _ θ _ (h' e he).2, hθ.1 e he]
   obtain ⟨σ, hσ⟩ := hθ.2 _ hs
-  have hy' : Term.replaceConstant a (.var 0) (θ y) = (θ y).subst σ := hσ y
-  simp only [hy, Term.subst_symbol, Term.replaceConstant, ↓reduceIte] at hy'
+  have hy' : GroundBasis.replaceSymbol a (.var 0) (θ y) = (θ y).subst σ := hσ y
+  simp only [hy, Term.subst_symbol, GroundBasis.replaceSymbol, ↓reduceIte] at hy'
   cases hy'
 
 end Constants
@@ -240,7 +200,7 @@ structure IsFiniteUniverse (U : Set (Term Symbol)) : Prop where
   nonempty : U.Nonempty
   constant : ∀ t ∈ U, ∃ a, t = .symbol a
   symbol_mem : ∀ (x : I), ∀ r ∈ (X.list x).values.positions,
-    ∀ a ∈ Term.constants (Item.arg ((X.list x).values.item r)), (.symbol a : Term Symbol) ∈ U
+    ∀ a ∈ GroundBasis.symbols (Item.arg ((X.list x).values.item r)), (.symbol a : Term Symbol) ∈ U
 
 variable {X} {U : Set (Term Symbol)}
 
@@ -261,11 +221,12 @@ theorem Admissible.mono {B B' : Set Symbol} (hB : B ⊆ B') (h : X.Admissible B 
 of values `e_o`, renamed copies of values of `X`, and renaming keeps constants. -/
 theorem IsFiniteUniverse.symbol_mem_of_mem_equations (hU : X.IsFiniteUniverse U)
     {e : Equation Symbol} (he : e ∈ X.equations F N) {a : Symbol}
-    (ha : a ∈ Term.constants e.1 ∨ a ∈ Term.constants e.2) : (.symbol a : Term Symbol) ∈ U := by
+    (ha : a ∈ GroundBasis.symbols e.1 ∨ a ∈ GroundBasis.symbols e.2) :
+    (.symbol a : Term Symbol) ∈ U := by
   obtain ⟨P, -, rfl⟩ := PlacedList.mem_equations.1 he
-  have hv : ∀ o, a ∈ Term.constants (Item.arg (X.value F o)) → (.symbol a : Term Symbol) ∈ U :=
+  have hv : ∀ o, a ∈ GroundBasis.symbols (Item.arg (X.value F o)) → (.symbol a : Term Symbol) ∈ U :=
     fun o h => by
-      rw [value, Item.rename, Item.arg_subst, Term.constants_subst_var] at h
+      rw [value, Item.rename, Item.arg_subst, GroundBasis.symbols_subst_var] at h
       exact hU.symbol_mem _ _ o.2.2 a h
   rcases ha with ha | ha
   · exact hv _ ha
@@ -452,26 +413,6 @@ theorem residualGroundSubstOfFlat_surjective :
   rw [residualGroundSubstOfFlat_parametersEquivOfFlat]
   exact dite_eq_left w.2
 
-/-- The maps `Par(Γ) → U` that extend a ground substitution `ν'` of `res(Γ)` are the maps on the
-hidden parameters: the construction of `extensionsEquiv` (`HiddenParameters.lean`), which has
-`Herb` in place of `U`. -/
-noncomputable def extensionsEquivOfFlat (ν' : (X.residual F N).valueVars → U) :
-    {ν : X.parameters F N → U //
-      ∀ w : (X.residual F N).valueVars, ν ⟨w, X.valueVars_residual_subset w.2⟩ = ν' w} ≃
-      (X.hiddenParameters F N → U) := by
-  classical
-  exact
-  { toFun := fun ν w => ν.1 ⟨w, (X.mem_hiddenParameters.1 w.2).1⟩
-    invFun := fun μ => ⟨fun w => if h : (w : ℕ) ∈ (X.residual F N).valueVars then ν' ⟨w, h⟩
-        else μ ⟨w, X.mem_hiddenParameters.2 ⟨w.2, h⟩⟩, fun w => dite_eq_left w.2⟩
-    left_inv := fun ν => by
-      refine Subtype.ext (funext fun w => ?_)
-      by_cases h : (w : ℕ) ∈ (X.residual F N).valueVars
-      · exact (dite_eq_left h).trans (ν.2 ⟨w, h⟩).symm
-      · exact dite_eq_right h
-    right_inv := fun μ => funext fun w =>
-      dite_eq_right (X.mem_hiddenParameters.1 w.2).2 }
-
 /-- **Proposition 6.8(2) over a finite universe, its fibres**: the ground solutions `σ ∈ Sol_U(Γ)`
 with `ε_Γ(σ) = ν'` are in bijection with the maps from the hidden parameters to `U`, so with
 `U^{hid(Γ)}`. -/
@@ -479,7 +420,7 @@ noncomputable def residualGroundSubstOfFlatFibreEquiv (ν' : (X.residual F N).va
     {s // residualGroundSubstOfFlat hX hU hI hA hN s = ν'} ≃
       (Fin (X.hiddenParameters F N).card → U) :=
   ((parametersEquivOfFlat hX hU hI hA hN).symm.subtypeEquiv fun _ => funext_iff).trans
-    ((extensionsEquivOfFlat ν').trans
+    ((X.extensionsEquiv ν').trans
       (Equiv.arrowCongr (X.hiddenParameters F N).equivFin (Equiv.refl _)))
 
 /-- **`res(Γ)[ε_Γ(σ)]` has the ground values of `σ`**, over a finite universe, at the positions of
@@ -499,18 +440,6 @@ end FiniteUniverse
 section Residuals
 
 variable [Infinite Pos]
-
-/-- The residual of `Γ^σ`, for `σ` with values in a set `U` of ground terms, has at the position of
-each occurrence `o` the ground value of `σ` at `o`. `groundResidual_item` (`HiddenParameters.lean`)
-is the case `U = Herb`, with the same proof. -/
-theorem groundResidual_item_of_subset (hU : U ⊆ groundTerms Symbol)
-    (s : ∀ v, (X.groundSubsts U).obj (F.member v)) (o : X.toProgramme.toGroupoidOver.FamPos F) :
-    ((X.grounding U).residual (X.groundFamily U F s) N).values.item (X.place F o) =
-      X.groundValue U F s o := by
-  refine (residual_item (X := X.grounding U) (F := X.groundFamily U F s) (N := N) o).trans ?_
-  show ((X.groundValue U F s o).rename (Nat.pair (F.instanceCode o.1))).subst _ = _
-  rw [Item.rename_of_vars_eq_nil (X.groundValue_vars U hU F s o),
-    Item.subst_of_vars_eq_nil (X.groundValue_vars U hU F s o)]
 
 /-- **Theorem 6.7(3) over a finite universe** (Proposition 6.12(1)), for a flat programme, a finite
 universe `U` and a solvable interaction `Γ` admissible on every symbol, read with Lean's principal
@@ -547,14 +476,14 @@ theorem groundInteractions_residuals_of_flat (hX : X.Flat) (hU : X.IsFiniteUnive
           ((X.residual F N).groundInstance U
             (residualGroundSubstOfFlat hX hU hI hA hN s)).values.item q := fun s q hq => by
     obtain ⟨o, ho, rfl⟩ := mem_residual_positions.1 hq
-    rw [groundResidual_item_of_subset hU.subset_groundTerms,
+    rw [X.groundResidual_item_of_subset hU.subset_groundTerms,
       residualGroundSubstOfFlat_item hX hU hI hA hN s ho]
   refine ⟨fun s => ?_, h2, fun ν' => ?_⟩
   · obtain ⟨κ, hκ⟩ := X.exists_solutionSubst_eq_subst hN
       ((isGroundSolution_inclusionSubsts_iff X U hU.subset_groundTerms s.1).2 s.2)
     refine ⟨κ, hκ, rfl, rfl, fun q hq => ?_⟩
     obtain ⟨o, -, rfl⟩ := mem_residual_positions.1 hq
-    rw [groundResidual_item_of_subset hU.subset_groundTerms, residual_item, Item.subst_comp,
+    rw [X.groundResidual_item_of_subset hU.subset_groundTerms, residual_item, Item.subst_comp,
       ← X.value_subst_solutionSubst U F s.1 o]
     exact Item.subst_congr fun x _ => hκ x
   · obtain ⟨s, rfl⟩ := residualGroundSubstOfFlat_surjective hX hU hI hA hN ν'

@@ -87,10 +87,8 @@ a list represents the configuration of `res(Γ)[ν']` when it is isomorphic to `
   ground solutions (`isIsomorphic_elementsMk_iff`), which meet each class in finitely many objects
   of the fibre.
 
-* `Term.eqOn_vars_of_subst_eq`, `Item.eqOn_vars_of_subst_eq`, `Term.vars_eq_nil_of_subst`,
-  `Term.subst_vars_eq_nil`, `Term.mem_vars_rename` and `Item.mem_vars_subst_of_rename`:
-  substitutions that agree on an expression, ground instances, and the variables of an instance
-  under a renaming.
+* `Term.eqOn_vars_of_subst_eq`, `Item.eqOn_vars_of_subst_eq`, `Term.vars_eq_nil_of_subst` and
+  `Term.subst_vars_eq_nil`: substitutions that agree on an expression, and ground instances.
 * `symbolTower`, `symbolTower_injective`, `symbolTower_mem` and `groundTerms_infinite`, with the
   instances `Infinite (groundTerms Symbol)` and `Nonempty (groundTerms Symbol)`: with a symbol,
   `Herb` is infinite.
@@ -109,8 +107,10 @@ a list represents the configuration of `res(Γ)[ν']` when it is isomorphic to `
   `residualGroundSubst_surjective`, `extensionsEquiv` and `residualGroundSubstFibreEquiv`: the map
   `ε_Γ : θν ↦ ν|Par_res(Γ)`, **Proposition 6.8(2)**: onto, with fibres in bijection with
   `Herb^{hid(Γ)}`.
-* `groundResidual_item`, `groundResidual_item_eq_subst`, `groundResidual_item_eq_groundInstance`,
-  `exists_groundResidual` and `groundInteractions_residuals`: **Theorem 6.7(3)**.
+* `groundResidual_item_of_subset` (for ground solutions with values in any set of ground
+  terms), `groundResidual_item`, `groundResidual_item_eq_subst`,
+  `groundResidual_item_eq_groundInstance`, `exists_groundResidual` and
+  `groundInteractions_residuals`: **Theorem 6.7(3)**.
 * `bijective_residualGroundSubst`: with no hidden parameter, `ε_Γ` is a bijection.
 * `residualGroundSubst_map` and `residualGroundSubsts`: the natural transformation
   `ε : Sol ⇒ Gr ∘ res`.
@@ -137,13 +137,14 @@ and `Item.subst_of_vars_eq_nil` (`GroundConfigurations.lean`); `groundTerms`, `s
 `groundValue`, `groundValue_posMap`, `groundValue_vars`, `value_subst_solutionSubst`,
 `IsGroundSolution`, `isGroundSolution_iff`, `groundSolutions`, `groundFamily`,
 `groundInteractions` and `groundInteractionsInverse` (`Grounding.lean`);
-`PlacedLabelledList.Hom`, `Hom.toEquiv`, `Hom.exists_rename` and `Hom.ext`
-(`LabelledLists.lean`); `LabelledProgramme` with `toGroupoidOver` and `toProgramme`, and
+`PlacedLabelledList.Hom` with the fields `toEquiv` and `exists_rename`, and `Hom.ext`
+(`LabelledLists.lean`); `LabelledProgramme` with `toProgramme` and the field `toGroupoidOver`, and
 `LabelledProgramme.FiniteInEachDegree` (`LabelledProgrammes.lean`);
-`Item.arg_subst` (`Matching.lean`); `PlacedList.positions` and `PlacedList.item`
-(`PlacedConfiguration.lean`); `PlacedList.principal_unifier` and `PlacedList.solves_equations_iff`
-(`PlacedContraction.lean`); `Label`, `PlacedLabelledList` with `values` and `label`, and
-`Item.Renaming.refl` (`PlacedLabelledConfiguration.lean`); `LabelledProgramme.InteractionGroupoid`,
+`Item.arg_subst` (`Matching.lean`); the fields `PlacedList.positions` and `PlacedList.item`, and
+`Item.mem_vars_subst_of_rename` (`PlacedConfiguration.lean`); `PlacedList.principal_unifier` and
+`PlacedList.solves_equations_iff` (`PlacedContraction.lean`); `Label`, `PlacedLabelledList` with
+the fields `values` and `label`, and `Item.Renaming.refl` (`PlacedLabelledConfiguration.lean`);
+`LabelledProgramme.InteractionGroupoid`,
 `interactions`, `residualFunctor`, `residualFunctor_map_apply`, `solvable_of_mem`,
 `finite_hom_interactionGroupoid` and `finiteInEachDegree_interactions`
 (`ProgrammeExecutions.lean`); `IndexedFamily.instanceCode`, `LabelledProgramme.list`, `value`,
@@ -155,11 +156,12 @@ field `Programme.toGroupoidOver` (`WeightedStaging.lean`). From
 `TranscendentalSyntaxMathlib/Algebra/`: `IsDiscreteOpfibration`, `IsDiscreteOpfibration.comp`,
 `isDiscreteOpfibration_isoCat`, `isDiscreteOpfibration_mapElements`, `fibreCompEquiv`,
 `fibreMapElementsEquiv`, `autMulAction`, `isIsomorphic_elementsMk_iff` and
-`exists_isIsomorphic_elementsMk` (`CategoriesOfElements.lean`); `IndexedFamily.MarkedPairs.pairs`
-(`FamilyComponents.lean`); `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `nonempty_hom_out`,
-`ValuedGroupoid.classMap`, `classMap_isoClass` and `classMap_injective` (`GroupoidSeries.lean`);
-`GroupoidOver.proj`, `weight`, `degree` and `degree_eq_of_hom` (`GroupoidsOver.lean`); and
-`IndexedFamily` with `Index` and `member` (`IndexedFamilies.lean`).
+`exists_isIsomorphic_elementsMk` (`CategoriesOfElements.lean`); the field
+`IndexedFamily.MarkedPairs.pairs` (`FamilyComponents.lean`); `IsoClasses`, `isoClass`,
+`isoClass_eq_iff`, `nonempty_hom_out`, `ValuedGroupoid.classMap_isoClass` and `classMap_injective`
+(`GroupoidSeries.lean`); the fields `GroupoidOver.proj`, `weight`, `degree` and `degree_eq_of_hom`
+(`GroupoidsOver.lean`); and `IndexedFamily` with the fields `Index` and `member`
+(`IndexedFamilies.lean`).
 The core declarations used are `FiniteUnification.Principal`, `Item`, `Item.literal`,
 `Item.literal.inj`, `Item.mem_vars_subst`, `Item.rename`, `Item.subst`, `Item.subst_comp`,
 `Item.subst_congr`, `Item.term`, `Item.term.inj`, `Item.vars`, `Literal.arg`, `Literal.subst`,
@@ -223,29 +225,6 @@ theorem Term.subst_vars_eq_nil {κ : ℕ → Term Symbol} {t : Term Symbol}
     obtain ⟨w, hw, hyw⟩ := Term.mem_vars_subst.1 hy
     rw [h w hw] at hyw
     exact List.not_mem_nil hyw
-
-/-- The variables of a renamed term are the images of its variables. The core's
-`TranscendentalSyntax.Term.mem_vars_rename` states the same with `y = f x`, in
-`Staging/Locations.lean`, outside the imports that `Lists/ConfigurationAlgebra` may reach. -/
-theorem Term.mem_vars_rename {f : ℕ → ℕ} {t : Term Symbol} {y : ℕ} :
-    y ∈ (t.rename f).vars ↔ ∃ x ∈ t.vars, f x = y := by
-  simp only [TranscendentalSyntax.Term.rename, Term.mem_vars_subst, Term.vars,
-    List.mem_singleton]
-  exact ⟨fun ⟨x, hx, h⟩ => ⟨x, hx, h.symm⟩, fun ⟨x, hx, h⟩ => ⟨x, hx, h.symm⟩⟩
-
-/-- When `θ'` is `θ` followed by a renaming `σ` on the variables of an expression `e`, the
-variables of `e[θ']` are the images under `σ` of those of `e[θ]`. -/
-theorem Item.mem_vars_subst_of_rename {θ θ' : ℕ → Term Symbol} {σ : ℕ → ℕ} {e : Item Symbol}
-    (h : ∀ x ∈ e.vars, θ' x = (θ x).rename σ) {y : ℕ} :
-    y ∈ (e.subst θ').vars ↔ ∃ z ∈ (e.subst θ).vars, σ z = y := by
-  simp only [Item.mem_vars_subst]
-  constructor
-  · rintro ⟨x, hx, hy⟩
-    rw [h x hx, Term.mem_vars_rename] at hy
-    obtain ⟨z, hz, rfl⟩ := hy
-    exact ⟨z, ⟨x, hx, hz⟩, rfl⟩
-  · rintro ⟨z, ⟨x, hx, hz⟩, rfl⟩
-    exact ⟨x, hx, by rw [h x hx, Term.mem_vars_rename]; exact ⟨z, hz, rfl⟩⟩
 
 end Substitutions
 
@@ -668,12 +647,13 @@ theorem residualGroundSubst_surjective [Nonempty Symbol] (hN : X.Solvable F N) :
   rw [X.residualGroundSubst_parametersEquiv]
   exact dite_eq_left w.2
 
-/-- The maps `Par(Γ) → Herb` that extend a ground substitution `ν'` of `res(Γ)` are the maps on
-the hidden parameters. -/
-noncomputable def extensionsEquiv (ν' : (X.residual F N).valueVars → groundTerms Symbol) :
-    {ν : X.parameters F N → groundTerms Symbol //
+/-- The maps `Par(Γ) → A` that extend a map `ν'` on `Par_res(Γ)` are the maps on the hidden
+parameters, for any type `A`: with `A = Herb` here (`residualGroundSubstFibreEquiv`), and with a
+finite universe `A = U` in `FiniteUniverse.lean` (`residualGroundSubstOfFlatFibreEquiv`). -/
+noncomputable def extensionsEquiv {A : Type*} (ν' : (X.residual F N).valueVars → A) :
+    {ν : X.parameters F N → A //
       ∀ w : (X.residual F N).valueVars, ν ⟨w, X.valueVars_residual_subset w.2⟩ = ν' w} ≃
-      (X.hiddenParameters F N → groundTerms Symbol) := by
+      (X.hiddenParameters F N → A) := by
   classical
   exact
   { toFun := fun ν w => ν.1 ⟨w, (X.mem_hiddenParameters.1 w.2).1⟩
@@ -710,20 +690,26 @@ section Residuals
 variable [Infinite Pos] {F : IndexedFamily.{u', 0} I}
   {N : Finset (Sym2 (X.toProgramme.toGroupoidOver.FamPos F))}
 
+/-- The residual of `Γ^σ`, for `σ` with values in a set `U` of ground terms, has at the position of
+each occurrence `o` the ground value of `σ` at `o`: the value of `p(x_v)[σ_v]` there, ground, so
+kept by the renaming `y ↦ y_v` and by the unifier. -/
+theorem groundResidual_item_of_subset {U : Set (Term Symbol)} (hU : U ⊆ groundTerms Symbol)
+    (s : ∀ v, (X.groundSubsts U).obj (F.member v)) (o : X.toProgramme.toGroupoidOver.FamPos F) :
+    ((X.grounding U).residual (X.groundFamily U F s) N).values.item (X.place F o) =
+      X.groundValue U F s o := by
+  refine (residual_item (X := X.grounding U) (F := X.groundFamily U F s) (N := N) o).trans ?_
+  show ((X.groundValue U F s o).rename (Nat.pair (F.instanceCode o.1))).subst _ = _
+  rw [Item.rename_of_vars_eq_nil (X.groundValue_vars U hU F s o),
+    Item.subst_of_vars_eq_nil (X.groundValue_vars U hU F s o)]
+
 /-- The residual of `Γ^σ` has, at the position of each occurrence `o`, the ground value of `σ` at
-`o`: the value of `p(x_v)[σ_v]` there, ground, so kept by the renaming `y ↦ y_v` and by the
-unifier. -/
+`o`: `groundResidual_item_of_subset` with `U = Herb`. -/
 theorem groundResidual_item (s : ∀ v, (X.groundSubsts (groundTerms Symbol)).obj (F.member v))
     (o : X.toProgramme.toGroupoidOver.FamPos F) :
     ((X.grounding (groundTerms Symbol)).residual (X.groundFamily _ F s) N).values.item
         (X.place F o) =
-      X.groundValue (groundTerms Symbol) F s o := by
-  refine (residual_item (X := X.grounding (groundTerms Symbol)) (F := X.groundFamily _ F s)
-    (N := N) o).trans ?_
-  show ((X.groundValue (groundTerms Symbol) F s o).rename
-      (Nat.pair (F.instanceCode o.1))).subst _ = _
-  rw [Item.rename_of_vars_eq_nil (X.groundValue_vars _ Set.Subset.rfl F s o),
-    Item.subst_of_vars_eq_nil (X.groundValue_vars _ Set.Subset.rfl F s o)]
+      X.groundValue (groundTerms Symbol) F s o :=
+  X.groundResidual_item_of_subset Set.Subset.rfl s o
 
 /-- **`res(Γ^σ) = res(Γ)[κ]`, for `σ = θκ`** (Theorem 6.7(3), its first statement): at each
 position of `res(Γ)`, the value of `res(Γ^σ)` is the value of `res(Γ)` under `κ`. -/
