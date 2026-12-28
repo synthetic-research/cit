@@ -440,8 +440,7 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Execution
 import TranscendentalSyntaxMathlib.Lists.Translation.Groupoids
 import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
-import TranscendentalSyntaxMathlib.Lists.ModuloTheories.Pins
-import TranscendentalSyntaxMathlib.Lists.ModuloTheories.Rules
+import TranscendentalSyntaxMathlib.Lists.ModuloTheories.IndicatorRule
 import TranscendentalSyntaxMathlib.EquationalTheories.Decomposable
 import TranscendentalSyntaxMathlib.Unification.CutHeights
 import TranscendentalSyntaxMathlib.Unification.UnifierHeight

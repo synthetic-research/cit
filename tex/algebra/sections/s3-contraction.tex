@@ -2401,7 +2401,40 @@ $E$ satisfy \textup{(C3)}, \textup{(C4)}, \textup{(H1)} and \textup{(H2)}.
   \textup{(C1)}--\textup{(C4)} and \textup{(R)}.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for a linear contraction system on ranked lists
+% modulo E, Contraction.LinearContractionSystem.OnRankedLists, that
+% contracts by unifiers and satisfies (C3), (C4), (H1) and (H2): (1),
+% Contraction.LinearContractionSystem.contract_of_groundMatchingPairs,
+% and (A3),
+% Contraction.EquationalTheory.groundMatchingFinite_of_contractsByUnifiers;
+% (2), Contraction.LinearContractionSystem.indicator_of_contractsByUnifiers,
+% and (F), Contraction.EquationalTheory.propertyF_of_contractsByUnifiers;
+% in (3), under (A1), (A2) and (A4), with the types of Proposition
+% prop:contraction-stellar(2), the setting of the paper,
+% Contraction.LinearContractionSystem.OnRankedLists.Exact: that such a
+% contraction gives (F), by (2); that it is the indicator rule,
+% Contraction.LinearContractionSystem.contractsByRule_of_isIndicatorRule;
+% and that it is unique,
+% Contraction.LinearContractionSystem.contract_eq_of_contractsByUnifiers;
+% equalities, one line each:
+% (1) and (2) are equalities of finite combinations of configurations;
+% in (2), chi_R is the indicator function as a function to the field;
+% departures, one line each:
+% positions are infinitely many, a reading: new positions for new symbols;
+% weaker hypotheses: the symbols need not be infinitely many;
+% weaker hypotheses: (1) and (2) over any field, not only of characteristic 0;
+% weaker hypotheses: (1) and (2) need only OnRankedLists, not its Exact form;
+% weaker hypotheses: in (1), a pair may take either sign first;
+% a reading: in (1), all the variables of the list occur in t_1, ..., t_n;
+% weaker hypotheses: (2) for any ranked list with the pair, b_i^+(x_i) and more;
+% weaker hypotheses: in (2), any heads in place of the distinct b_i^+;
+% a reading: R is a combination of renaming classes, unique by the b_i^+(x_i);
+% weaker hypotheses: in (2), R = R^V_{s,t} for any rule, staged or not;
+% weaker hypotheses: (3) does not assume (A3), which (1) gives;
+% ranked terms are the core's trees RankedTerm, arguments in a list;
+% substitutions map all variables to ranked terms, read on V and modulo E;
+% by hand: in (3), that a contraction exists when E has property (F), and
+% that it satisfies (C1)-(C4) and (R); proof in the paper
 
 So locality decides: the coefficients of a contraction by unifiers may
 read the whole list, yet with (C3), (C4), (H1) and (H2) they count
