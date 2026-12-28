@@ -3,32 +3,37 @@ import TranscendentalSyntaxMathlib.Analysis.SignedMeasurements
 /-!
 # Words over a finite family of weights, and the merging test
 
-The merging test of Paper II (Algebra) at main 1bc4e5e9, Proposition 7.17 (ALG-122), without its
-power bound: merging `k ≥ 2` parallel edges of weights `w_i ∈ (0, 1)` with `∑ w_i < 1` into one
+The test of Paper II (Algebra) at main c21fa109, Section 7.4, the paragraph *Any sign* before
+Theorem 7.20 (ALG-180), which is the hypothesis of Corollary 7.26 (ALG-122) without its power
+bound: merging `k ≥ 2` parallel edges of weights `w_i ∈ (0, 1)` with `∑ w_i < 1` into one
 edge keeps the measurement, with absolute convergence over the primitive words up to rotation
 (`Words.MergingKeeps`). This is, word for word, the hypothesis `h` of
-`Words.measurements_any_sign_real` (`Words.MergingKeeps.eq_neg_log_of_bound`). Theorems G, L and R
-(the general solution, the logarithmic law and regularity), being placed in Paper II Section 7,
-classify its solutions; this module proves the summability steps of the proof of Theorem G:
+`Words.measurements_any_sign_real` (`Words.MergingKeeps.eq_neg_log_of_bound`). Theorems 7.20,
+7.24 and 7.25 (the general solution, the logarithmic law and regularity) classify the functions
+that pass it; this module proves the summability steps of the proof of Theorem 7.20:
 - the test holds for every finite family of positive weights with a sum less than `1`
   (`Words.MergingKeeps.summable_hasSum`);
-- Fact W: a nonempty word is a power of a primitive word, which is a rotation of one primitive
-  word up to rotation (`Words.rotationEquiv`, `Words.powerEquiv`), so a series over words
-  regroups into a series over primitive words up to rotation
+- the regrouping of Appendix A.5: a nonempty word is a power of a primitive word, which is a
+  rotation of one primitive word up to rotation (`Words.rotationEquiv`, `Words.powerEquiv`), so a
+  series over words regroups into a series over primitive words up to rotation
   (`Words.hasSum_cycles_of_hasSum_words`);
-- the doubling lemma: a word with a primitive labelling by two letters is primitive
+- doubling, Lemma A.17 (ALG-188): a word with a primitive labelling by two letters is primitive
   (`Words.IsPrimitive.of_map`), so the words of length `n` on the doubled family carry at least
   `M_2(n)` primitive labellings each, and `∑_u M_2(|u|) |m(w_u)| < ∞` when `2 ∑ w_i < 1`
   (`Words.MergingKeeps.summable_cycleCount_mul`), with `n ≤ M_2(n)` for `n ≥ 16`
   (`Words.le_cycleCount_two`);
-- the block lemma: a word of length `d N + j` with `j ≤ N` is a word of `N` blocks of lengths
-  `d` and `d + 1` (`Words.exists_glue`), which carries the bound from `2 ∑ w_i < 1` to
-  `∑ w_i < 1`: `∑_u |u| |m(w_u)| < ∞` (`Words.MergingKeeps.summable_length_mul`) and
-  `∑_N N |m(y ^ N)| < ∞` on `(0, 1)` (`Words.MergingKeeps.summable_pow`).
+- blocks, as in the proof of Lemma A.18 (ALG-189): a word of length `d N + j` with `j ≤ N` is a
+  word of `N` blocks of lengths `d` and `d + 1` (`Words.exists_glue`), which carries the bound
+  from `2 ∑ w_i < 1` to `∑ w_i < 1`: `∑_u |u| |m(w_u)| < ∞`
+  (`Words.MergingKeeps.summable_length_mul`) and `∑_N N |m(y ^ N)| < ∞` on `(0, 1)`
+  (`Words.MergingKeeps.summable_pow`).
 
-The doubling lemma as stated with Theorem G counts all lifts of a word, at least `2 ^ (N - 1)`;
-counting only the primitive labellings avoids the lifts that are not primitive. The weight `|u|`
-replaces the exponential weight of the block lemma, which Theorem G does not need.
+Lemma A.17 as stated has the weight `2 ^ (N - 1) / N`, from the at least `2 ^ (N - 1)` primitive
+words above each word of length `N`. Counting only the words above it whose labelling is
+primitive gives the weight `M_2(N)` instead, and needs no bound on the words above it that are
+not primitive. The weight `|u|` replaces the exponential weight `ρ ^ M` of Lemma A.18: the
+proofs of Theorems 7.20 and 7.24 in Appendix A.5 use Lemma A.19(2) only through the sums of
+`|A_m(w_u)|` with the weight `1`.
 
 The weight of a primitive word up to rotation lies in `(0, 1)` (`Words.weight_mem_Ioo`).
 
@@ -89,8 +94,9 @@ theorem weight_map_equiv {β : Type*} (e : ι ≃ β) (w : ι → ℝ) (c : Cycl
 
 /-! ## The merging test -/
 
-/-- **The merging test** of Paper II (Algebra), Proposition 7.17 (ALG-122), without the power
-bound: for every `k ≥ 2` and all weights `w₁, …, w_k` in `(0, 1)` with a sum less than `1`, the
+/-- **The test** of Paper II (Algebra) at main c21fa109, the paragraph *Any sign* before
+Theorem 7.20 (ALG-180), the hypothesis of Corollary 7.26 (ALG-122) without its power bound: for
+every `k ≥ 2` and all weights `w₁, …, w_k` in `(0, 1)` with a sum less than `1`, the
 sum of `m` over the primitive words up to rotation, at their weights, converges absolutely and
 equals `m(w₁ + ⋯ + w_k)`. This is the hypothesis `h` of `Words.measurements_any_sign_real`. -/
 def MergingKeeps (m : ℝ → ℝ) : Prop :=
@@ -99,7 +105,7 @@ def MergingKeeps (m : ℝ → ℝ) : Prop :=
       ∑' c : PrimitiveCycle (Fin k), m (weight w c.1) = m (∑ i, w i)
 
 /-- The merging test is the hypothesis `h` of `Words.measurements_any_sign_real`: with a power
-bound near `0`, Paper II (Algebra) at main 1bc4e5e9, Proposition 7.17 (ALG-122). -/
+bound near `0`, Paper II (Algebra) at main c21fa109, Corollary 7.26 (ALG-122). -/
 theorem MergingKeeps.eq_neg_log_of_bound {m : ℝ → ℝ} (hm : MergingKeeps m) {C α x₀ : ℝ}
     (hα : 0 < α) (hx₀ : 0 < x₀) (hD : ∀ x, 0 < x → x ≤ x₀ → |m x| ≤ C * x ^ α) :
     ∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x) :=
@@ -393,9 +399,9 @@ theorem hasSum_primitiveWords_of_hasSum (w : ι → ℝ) (f : ℝ → ℝ) {X : 
   funext ν
   rw [tsum_div_const]
 
-/-- **Fact W** of the record: a sum over all words, each term divided by the length of the word,
-regrouped by primitive roots and by rotation, is a sum over the primitive words up to rotation
-of the series `∑ f(w_ν ^ n) / n`. -/
+/-- **The regrouping** of Appendix A.5, before Lemma A.17 (ALG-188): a sum over all words, each
+term divided by the length of the word, regrouped by primitive roots and by rotation, is a sum
+over the primitive words up to rotation of the series `∑ f(w_ν ^ n) / n`. -/
 theorem hasSum_cycles_of_hasSum_words (w : ι → ℝ) (f : ℝ → ℝ) {X : ℝ}
     (hs : Summable fun u : List ι => |f (wordWeight w u)| / u.length)
     (h : HasSum (fun u : List ι => f (wordWeight w u) / u.length) X) :
@@ -403,7 +409,7 @@ theorem hasSum_cycles_of_hasSum_words (w : ι → ℝ) (f : ℝ → ℝ) {X : �
   hasSum_primitiveCycle_of_hasSum w (fun y => ∑' n : ℕ, f (y ^ (n + 1)) / (n + 1))
     (hasSum_primitiveWords_of_hasSum w f hs h)
 
-/-! ## Doubling: the record's Lemma 1 -/
+/-! ## Doubling: Lemma A.17 -/
 
 /-- `2 ^ t ≥ 4 t + 2` for `t ≥ 8`. -/
 theorem four_mul_add_two_le_two_pow {t : ℕ} (ht : 8 ≤ t) : 4 * t + 2 ≤ 2 ^ t := by
@@ -460,7 +466,7 @@ theorem natCard_fibre_primitive_length (N : ℕ) :
       (fun ℓ : List (Fin 2) => IsPrimitive ℓ) (fun ℓ => N = ℓ.length)).trans
       (Equiv.subtypeEquivRight fun ℓ => by rw [eq_comm]))
 
-/-- **Doubling**, the record's Lemma 1: when `2 (w₁ + ⋯ + w_k) < 1`, the test on the doubled
+/-- **Doubling**, Lemma A.17 (ALG-188): when `2 (w₁ + ⋯ + w_k) < 1`, the test on the doubled
 family, each letter with two labels, counts every word `u` once for each primitive binary
 labelling of the same length, so `∑_u M_2(|u|) |m(w_u)| < ∞`. -/
 theorem CycleSummable.summable_cycleCount_mul {g : ℝ → ℝ} (hg : CycleSummable g) [Fintype ι]
@@ -549,7 +555,7 @@ theorem MergingKeeps.summable_length_mul_of_two_mul {m : ℝ → ℝ} (hm : Merg
     Summable fun u : List ι => (u.length : ℝ) * |m (wordWeight w u)| :=
   hm.cycleSummable.summable_length_mul_of_two_mul w hw hS
 
-/-! ## Blocks: the record's Lemma 2 -/
+/-! ## Blocks: Lemma A.18 with a polynomial weight -/
 
 /-- A block of a word: a word of length `d` or `d + 1`. -/
 abbrev Block (ι : Type*) (d : ℕ) := List.Vector ι d ⊕ List.Vector ι (d + 1)
@@ -614,9 +620,10 @@ theorem sum_vector_wordWeight [Fintype ι] (w : ι → ℝ) (n : ℕ) :
     rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin], Finset.prod_univ_sum,
     Fintype.piFinset_univ]
 
-/-- **Blocks**, the record's Lemma 2 with a polynomial weight: for every family of positive
-weights with a sum less than `1`, `∑_u |u| |m(w_u)| < ∞`. Words of blocks of lengths `d` and
-`d + 1` form a family with a sum `S ^ d + S ^ (d + 1) < 1 / 2`, to which doubling applies. -/
+/-- **Blocks**, Lemma A.18 (ALG-189) with the weight `|u|` in place of `ρ ^ M`: for every family
+of positive weights with a sum less than `1`, `∑_u |u| |m(w_u)| < ∞`. Words of blocks of lengths
+`d` and `d + 1` form a family with a sum `S ^ d + S ^ (d + 1) < 1 / 2`, to which doubling
+applies. -/
 theorem CycleSummable.summable_length_mul {g : ℝ → ℝ} (hg : CycleSummable g) [Fintype ι]
     [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
     Summable fun u : List ι => (u.length : ℝ) * |g (wordWeight w u)| := by
@@ -679,7 +686,7 @@ theorem MergingKeeps.summable_length_mul {m : ℝ → ℝ} (hm : MergingKeeps m)
     Summable fun u : List ι => (u.length : ℝ) * |m (wordWeight w u)| :=
   hm.cycleSummable.summable_length_mul w hw hS
 
-/-- The record's Lemma 2 for one letter: for `0 < y < 1`, `∑_N N |m(y ^ N)| < ∞`. -/
+/-- Lemma A.18 for one letter, with the weight `N`: for `0 < y < 1`, `∑_N N |m(y ^ N)| < ∞`. -/
 theorem CycleSummable.summable_pow {g : ℝ → ℝ} (hg : CycleSummable g) {y : ℝ} (hy0 : 0 < y)
     (hy1 : y < 1) : Summable fun N : ℕ => (N : ℝ) * |g (y ^ N)| := by
   have h := hg.summable_length_mul (ι := Unit) (fun _ => y) (fun _ => hy0) (by simpa using hy1)
