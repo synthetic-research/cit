@@ -72,8 +72,9 @@ along any map over `R_k` whose functor reaches every object up to isomorphism
 (`residuals_int_eq_of_essImage`). So (1) holds for presentations with the same labelled lists
 that differ at any number of indices at once, in their groups, weights and degrees, as both
 receive such a map from the presentation with trivial groups (`Presentation.trivialMap`), and the
-maps to `X` and to `X'` need only reach every object up to isomorphism. One index at a time, with
-finitely many indices and equal degrees, this already follows from the printed (1); what is new is
+maps to `X` and to `X'` need only reach every object up to isomorphism. One index at a time,
+differing at finitely many indices, with equal degrees, this already follows from the printed (1);
+what is new is
 any number of indices at once, any degrees, and any essentially surjective map. The proof goes
 through the polynomial of execution: the extension of such a map along a polynomial reaches every
 object up to isomorphism, so that the extensions have the same residuals
