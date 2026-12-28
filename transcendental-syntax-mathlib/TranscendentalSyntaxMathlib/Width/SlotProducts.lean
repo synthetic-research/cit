@@ -22,7 +22,11 @@ Paper IV (Resources), Section 7.9 ("Two positions per index"), the notation befo
   variables `y_l` numbered `l`, its right tuple being its left one rotated by one (`ofFn_add_one`,
   Mathlib's `List.rotate`). Its instances are the pairs `((x_0, …, x_n), (x_1, …, x_n, x_0))`
   (`instance_rotationFlow_iff`), so every tuple is an instance of each of its two arguments
-  (`instance_rotationFlow_fst`, `instance_rotationFlow_snd`).
+  (`instance_rotationFlow_fst`, `instance_rotationFlow_snd`). The older `C_k` of Lemma 7.22
+  "Shared values" (RES-141), on tuples that end in a designated symbol `nil` (`instance_rotation`,
+  `rotationPath` and `rotationPower` of `Width/SharedValues.lean`, `optRealizes_rotationPower` of
+  `Width/ClosingRotation.lean`), is not reused, as the printed tuples of Theorem 7.20 have no
+  `nil`.
 
 Readings: the paper numbers the slots `1, …, k`, here `0, …, n`, with `k = n + 1`; "renamed
 apart" is read with the renaming `slot l` of slot `l`. These are the slots of a product, which
@@ -104,8 +108,9 @@ theorem atSlot_val {n : Nat} (x : Fin (n + 1) → Term Symbol) (l : Fin (n + 1))
     atSlot x l = x l :=
   dite_eq_left l.isLt
 
-/-- **The substitutions of the slots glued into one**: the variable `slot l x` goes to `ρ l x`,
-and a number that is no slot stays a variable. -/
+/-- **The substitutions of the slots glued into one**: the variable `slot l x` goes to `ρ l x`
+when `l ≤ n`, and to the variable `l` when `l > n`; `0`, the only number that is no slot, stays a
+variable. Only the slots `l ≤ n` occur in a product. -/
 def glueSlots {n : Nat} (ρ : Fin (n + 1) → Nat → Term Symbol) (v : Nat) : Term Symbol :=
   match unslot v with
   | some (l, x) => atSlot (fun l' => ρ l' x) l
