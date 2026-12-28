@@ -47,7 +47,10 @@ Readings.
   two slots; the theorem holds for every `e` onto the indices with positions, so the Lean is more
   general there.
 * **Renamed apart.** The flows of the slots are renamed apart by `slot l`, the renaming of the
-  instances of an interaction (`Width/SlotProducts.lean`).
+  instances of an interaction (`Width/SlotProducts.lean`). Any other renaming apart, or other
+  variables for `C_k`, gives `Q` up to a renaming of the variables of one clause, which changes
+  neither heights (`height_rename`), partners nor (H); so the Lean statement gives the printed one
+  for every choice.
 * **Slots and variables.** The slots are numbered `0, …, n`, and the variables `y_l` of `C_k` are
   the variables numbered `l`.
 * **`Q`.** `Q` is the core's two-literal `programme` of its two flows, `G` at `true` and `C_k` at
@@ -57,7 +60,8 @@ Readings.
   `Fintype ι`.
 
 Uses, from the core: `ResourceInteraction.programme`, `Flow.clause`, `Clause`, `Item` with
-`literal.injEq`, `height_rename`; `Term` with `var`; `ResourcePath.Path.realizes`;
+`literal.injEq`, `height_rename`; `Term` with `var`, `pair` and `rename`; `slot`;
+`ResourcePath.Path.realizes`;
 `GroundBasis.Instance` and `Instance.refl`; `ProtectedFork.height`. From this package:
 `Width/RouteFlows.lean` (`OneSymbol`, `HasPosition`, `OneSymbol.mem`,
 `OneSymbol.satisfiesH_iff_words`, `oneSymbol_flowsOn`, `satisfiesH_flowsOn_iff_words`),
@@ -74,8 +78,8 @@ Uses, from the core: `ResourceInteraction.programme`, `Flow.clause`, `Clause`, `
 `instance_rotationFlow_snd`). From Mathlib: `Equiv.Perm`, `Equiv.subRight`, `Equiv.trans`,
 `Function.minimalPeriod`, `sub_sub`, `sub_neg_eq_add`, `add_sub_cancel_right`, `sub_add_cancel`,
 `add_comm`, `zero_add`. From Lean's library, besides the rules of equality and of the
-connectives: `Fin.induction`, `Fin.succ`, `Fin.castSucc`, `Fin.coeSucc_eq_succ`, `List.replicate`,
-`List.mem_cons`, `List.mem_cons_self`, `List.mem_cons_of_mem`, `List.mem_append`,
+connectives: `Fin.induction`, `Fin.succ`, `Fin.castSucc`, `Fin.val`, `Fin.coeSucc_eq_succ`,
+`List.replicate`, `List.mem_cons`, `List.mem_cons_self`, `List.mem_cons_of_mem`, `List.mem_append`,
 `List.mem_append_left`, `List.mem_append_right`, `List.not_mem_nil`, `List.ne_nil_of_mem`,
 `List.append_assoc`, `List.cons_append`, `List.cons_ne_nil`, `List.exists_cons_of_ne_nil`,
 `Nat.le_trans`, `Nat.le_refl`, `Nat.zero_le`, `Nat.add_le_add_right`, `Nat.le_max_left`,
