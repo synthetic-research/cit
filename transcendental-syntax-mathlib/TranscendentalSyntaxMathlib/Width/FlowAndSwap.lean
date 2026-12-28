@@ -6,8 +6,12 @@ import TranscendentalSyntaxMathlib.Width.TwoClauseCounts
 Corollary 7.21 "One flow and the swap" (RES-137) of Paper IV (Resources), Section 7.9 ("Two
 positions per index"), with its proof (Appendix A.6), for one-symbol programmes. Let `b` be a
 symbol and `S = [b⁻((y, y')), b⁺((y', y))]` the swap, here the rotation `C_2` (`rotationFlow 1`,
-`rotationFlow_one`). For a flow `f = [b⁻(t), b⁺(t')]`, `f + S` is the programme of the two flows
-`f` and `S` (`flowAndSwap`).
+`rotationFlow_one`) with `y = 0` and `y' = 1`: a swap in the sense of `IsSwap`
+(`Width/SlotForms.lean`, a module that this one does not import). For a flow
+`f = [b⁻(t), b⁺(t')]`, `f + S` is the programme of the two flows `f` and `S` (`flowAndSwap`).
+The programme `g + C_k` of Lemma 7.22 "Shared values" (`gcFlows`, `Width/FlowAndRotation.lean`)
+is another encoding of a flow and a rotation, on tuples that end in a designated symbol `nil`; it
+is not reused, as the printed swap has no `nil`.
 
 * **The corollary** (`one_flow_and_swap`): (H) implies `UH` on `R` for every finite one-symbol
   programme on `R`, on the symbol `b`, in which every negative position is a partner of every
@@ -27,16 +31,20 @@ Readings.
 
 * **One symbol.** The corollary speaks of every finite programme and every set `R` such that each
   index has at most two positions on `R`. Proposition 7.19(4) reduces these to the one-symbol
-  programmes on `{b}` in which every negative position is a partner of every positive one. That
-  reduction, with Proposition 7.19(1) for the programmes that are not one-symbol, is by hand, so
-  the corollary is stated here for one-symbol programmes. Their indices form a finite type of the
-  lowest universe, `Type`; the direction "if" holds in any universe.
+  programmes on `{b}` in which every negative position is a partner of every positive one, by
+  hand, with Proposition 7.19(1) for the programmes that are not one-symbol; conversely, a
+  one-symbol programme has at most two positions per index (`OneSymbol.only`). So the corollary
+  is stated here for one-symbol programmes. Their indices form a finite type of the lowest
+  universe, `Type`; the direction "if" holds in any universe.
 * **The set `R`.** The statements hold for every set `R` that contains `b`; the paper's is `{b}`.
+* **The swap.** `S` is read as `C_2`, with the variables `0` and `1`. Any two different variables
+  give `f + S` up to a renaming of the variables of its clause `S`, which changes neither the
+  partners nor (H), and changes the flows of the words only by renamings; this is by hand.
 * **Finitely many flows.** "The flows of its words are finitely many, up to renaming" is read as
   the existence of a list that covers them, up to renaming (`CoversWords`).
 
 Uses, from the core: `Clause`; `Term` with `var` and `pair`; `ResourceInteraction.programme`. From
-this package: `Width/RouteFlows.lean` (`OneSymbol`, `HasPosition`, `OneSymbol.mem`,
+this package: `Width/RouteFlows.lean` (`OneSymbol` with the field `mem`, `HasPosition`,
 `hasPosition_flowsOn`, `oneSymbol_flowsOn`), `Width/WordMatchings.lean` (`flowsOn`),
 `Width/Matchings.lean` (`SatisfiesH`, `UniformHeight`), `Width/ProgrammeWords.lean` (`Partners`,
 `CoversWords`), `Width/SlotProducts.lean` (`rotationFlow`), `Width/TwoClauses.lean`
@@ -58,14 +66,15 @@ universe u v
 
 variable {Symbol : Type v}
 
-/-- **The programme `f + S`** (Corollary 7.21 "One flow and the swap", RES-137): the flow `f` at
-`true`, and the swap `S` at `false`, here the rotation `C_2`. -/
+/-- **The flows of the programme `f + S`** (Corollary 7.21 "One flow and the swap", RES-137): the
+flow `f` at `true`, and the swap `S` at `false`, here the rotation `C_2`. -/
 def flowAndSwap (f : Term Symbol × Term Symbol) : Bool → Term Symbol × Term Symbol
   | true => f
   | false => rotationFlow 1
 
 /-- **The swap** `S = [b⁻((y, y')), b⁺((y', y))]` is the rotation `C_2`, with `y = 0` and
-`y' = 1`. -/
+`y' = 1`: `rotationFlow 1` is a swap in the sense of `IsSwap` (`Width/SlotForms.lean`). The
+programme `g + C_k` of Lemma 7.22 (`gcFlows`) encodes the rotation on tuples that end in `nil`. -/
 theorem rotationFlow_one :
     (rotationFlow 1 : Term Symbol × Term Symbol) =
       (.pair (.var 0) (.var 1), .pair (.var 1) (.var 0)) :=
