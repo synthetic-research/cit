@@ -229,7 +229,12 @@ labels forced at it and the sites at which a label is forced have bounded
 depth. If so, and these depths are at most $n$, then $\Gamma$ has a ground
 unifier under which every argument on $R$ has height at most $n + 1$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean: with the sites on R, Contraction.Matchings.solvable_iff_forced
+% and Contraction.Matchings.exists_ground_unifier_of_forced; with the sites at
+% every position, the variants
+% Contraction.Matchings.solvable_iff_forced_everywhere and
+% Contraction.Matchings.exists_ground_unifier_of_forced_everywhere, at main
+% f25d7c22
 
 \begin{proof}
 Let $\theta$ be a ground unifier. Give a site $(\gamma, r, \omega)$ the
@@ -282,7 +287,15 @@ labelled too and is not $(\gamma_0, r_0, \omega_0)$, then $\Gamma$ also
 realises a run from $((r_0, \omega_0, \frup), \frempty)$ to $((r, \omega,
 \frdown), \frempty)$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean: with the sites on R,
+% Contraction.Matchings.AddressAutomaton.exists_realises_root_of_path and
+% Contraction.Matchings.AddressAutomaton.exists_realises_down_of_path; with the
+% sites at every position, the variants, the first sentence for the paths that
+% end at a position on R,
+% Contraction.Matchings.AddressAutomaton.exists_realises_root_of_path_everywhere
+% and
+% Contraction.Matchings.AddressAutomaton.exists_realises_down_of_path_everywhere
+% at main f25d7c22
 
 \begin{proof}
 Take a shortest such path. Two link moves never follow each other: the
