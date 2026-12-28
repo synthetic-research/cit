@@ -33,6 +33,11 @@ pairs (`length_pairNodes_subst_of_vars`), and the pairs of a system add up over 
 unifier finds (`exists_principal_of_solvable`); the core's `ResourceClosure.principal_exists`
 says the same, but package Unification reaches only core Terms/Unification.
 
+The value of a variable of a term is no higher than the term under the substitution
+(`height_value_le`), and a term gains at most `B` in height when the values of its own variables
+have height at most `B` (`height_subst_le_of`). The slots of Theorem 7.33 and the contraction of
+Proposition 7.15 use them.
+
 Uses, from the core: `Term` with `subst`, `subst_var`, `subst_pair`, `subst_comp`, `Absent`;
 `FiniteUnification.Solves`, `Principal`, `FactorsThrough.subst_eq`, `compose`, `transform`,
 `Principal.compose_append`, `Principal.solvable_append_iff`, `Unused`, `Principal.var_of_unused`,
@@ -73,6 +78,44 @@ theorem height_subst_le_add {σ : Nat → Term Symbol} {B : Nat} (h : ∀ y, hei
     have hb := height_subst_le_add h b
     simp only [Term.subst_pair, height_pair]
     omega
+
+/-- The value of a variable of a term is no higher than the term under the substitution. -/
+theorem height_value_le {σ : Nat → Term Symbol} {y : Nat} :
+    ∀ {t : Term Symbol}, ¬ Term.Absent y t → height (σ y) ≤ height (t.subst σ)
+  | .var x, h => by
+      have hx : x = y := by
+        by_contra hne
+        exact h hne
+      subst hx
+      exact Nat.le_refl _
+  | .symbol _, h => absurd (show Term.Absent y (.symbol _) from trivial) h
+  | .pair a b, h => by
+      show height (σ y) ≤ 1 + max (height (a.subst σ)) (height (b.subst σ))
+      by_cases ha : Term.Absent y a
+      · have hb : ¬ Term.Absent y b := fun hb => h ⟨ha, hb⟩
+        exact Nat.le_trans (height_value_le hb)
+          (Nat.le_trans (Nat.le_max_right _ _) (Nat.le_add_left _ _))
+      · exact Nat.le_trans (height_value_le ha)
+          (Nat.le_trans (Nat.le_max_left _ _) (Nat.le_add_left _ _))
+
+/-- A term under a substitution whose values on its variables have height at most `B` has height
+at most its own height plus `B`. -/
+theorem height_subst_le_of {σ : Nat → Term Symbol} {B : Nat} :
+    ∀ {t : Term Symbol}, (∀ y, ¬ Term.Absent y t → height (σ y) ≤ B) →
+      height (t.subst σ) ≤ height t + B
+  | .var x, h => by
+      have := h x fun hx => hx rfl
+      show height (σ x) ≤ 0 + B
+      omega
+  | .symbol _, _ => Nat.zero_le _
+  | .pair a b, h => by
+      have ha := height_subst_le_of (σ := σ) (t := a) fun y hy => h y fun hab => hy hab.1
+      have hb := height_subst_le_of (σ := σ) (t := b) fun y hy => h y fun hab => hy hab.2
+      show 1 + max (height (a.subst σ)) (height (b.subst σ)) ≤ 1 + max (height a) (height b) + B
+      have hm : max (height (a.subst σ)) (height (b.subst σ)) ≤ max (height a) (height b) + B :=
+        Nat.max_le.mpr ⟨Nat.le_trans ha (Nat.add_le_add_right (Nat.le_max_left _ _) _),
+          Nat.le_trans hb (Nat.add_le_add_right (Nat.le_max_right _ _) _)⟩
+      omega
 
 /-- **Least heights**: under a principal unifier of a system, every term has height at most its
 height under any unifier of the system. -/
