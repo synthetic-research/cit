@@ -19,8 +19,12 @@ polynomial `F` from `I` to `J` and every groupoid `X` over `I`.
   morphism `(β, (id_{x_s})_s)` to it, which lies over `β`. So `toShape` lifts every morphism to
   every object over its source (`Extension.liftsMorphisms_toShape`), as the paper says
   after Lemma "Fibred cardinality".
+* `Extension.fibredCardinality_toShape`: **the extension shape by shape**. Lemma "Fibred
+  cardinality" for `toShape` computes the weighted cardinality of `Ext_F(X)` from the fibres
+  over the shapes, as the paper says after that lemma, when every shape has finitely many
+  automorphisms and `Ext_F(X)` is finite in each degree.
 * `Extension.replace e y h` and `Extension.replaceHom e y h`: for morphisms `h_s : x_s ⟶ y_s`, the
-  object `(b, (y_s, ω_s p(h_s))_s)` and the morphism `(id_b, (h_s)_s)` to it.
+  object `(b, (y_s, p(h_s) ω_s)_s)` and the morphism `(id_b, (h_s)_s)` to it.
 * `Extension.degree_over`, `Extension.degree_obj_le_degree_over`,
   `Extension.card_leaves_le_degree_over` and `Extension.one_le_degree_over`: the degree
   `∑_s n(x_s)` of `(b, x)` bounds the degree of each object at its leaves and, when degrees are at
@@ -49,21 +53,27 @@ Readings of the paper's text:
   `TranscendentalSyntaxMathlib/Algebra/TwistedInertia.lean`. The degrees of `X` are at least `1`,
   as the paper's are; its weights, in a commutative monoid, play no part.
 * The degree of `(b, x)` is `∑_u n(x_u)`, that of `Extension.over`.
+* After Lemma "Fibred cardinality", the weights are those of the paper, in `[0, ∞]` (Mathlib's
+  `ℝ≥0∞`), and the weight of `(b, x)` is `∏_u w(x_u)`, that of `Extension.over`. The paper
+  assumes that every shape has a leaf, and the degrees at least `1` of "finite in each degree";
+  the computation uses neither.
 
 The proof of finiteness is the paper's: an object of degree `m` has at most `m` leaves, each with
 an object of degree at most `m`; its shape lies in one of finitely many classes; lifting moves it
 over the chosen shape of its class (`transport`), and morphisms at the leaves move its objects to
 the chosen objects of their classes (`replace`), with one of finitely many frames.
 
-The package declarations used are `LiftsMorphisms` and `finite_hom_of_finite_aut`
+The package declarations used are `LiftsMorphisms`, `finite_hom_of_finite_aut`,
+`weightedCardinality` and `fibredCardinality_weighted`
 (`TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean`); `IsoClasses`, `isoClass`,
 `isoClass_eq_iff` and `isoClass_out` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`);
 `GroupoidPolynomial` with `leaf`, `liftTo`, `liftTo_comp`, `liftTo_id_self`,
 `input_map_liftTo_id_comp`, `eq_of_map_id` and `leavesEquiv`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean`); `GroupoidPolynomial.Extension`
-with `Extension.Hom`, `Extension.proj`, `Extension.over` and `Extension.finite_hom`
+with its fields `shape`, `obj` and `frame`, `Extension.Hom` with its field `shape`,
+`Extension.proj`, `Extension.over` and `Extension.finite_hom`
 (`TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean`); and `GroupoidOver` with its
-fields `proj`, `degree` and `degree_eq_of_hom`
+fields `proj`, `weight`, `degree`, `weight_eq_of_hom` and `degree_eq_of_hom`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`). No core declaration is used.
 -/
 
@@ -144,7 +154,7 @@ instance liftsMorphisms_toShape : LiftsMorphisms (toShape F p) where
     exact ⟨e.transport β, transportHom e β, Functor.IsHomLift.map (transportHom e β)⟩
 
 /-- **Changing the objects at the leaves** of `e = (b, x)` along morphisms `h_s : x_s ⟶ y_s`: the
-object `(b, (y_s, ω_s p(h_s))_s)`. -/
+object `(b, (y_s, p(h_s) ω_s)_s)`. -/
 def replace (e : F.Extension p) (y : F.leaves.obj e.shape → Y) (h : ∀ s, e.obj s ⟶ y s) :
     F.Extension p :=
   ⟨e.shape, y, fun s => e.frame s ≫ p.map (h s)⟩
@@ -188,6 +198,39 @@ theorem one_le_degree_over (h1 : ∀ x, 1 ≤ X.degree x) (e : F.Extension X.pro
   exact (h1 (e.obj s)).trans (degree_obj_le_degree_over X e s)
 
 end Degrees
+
+section ShapeByShape
+
+open scoped ENNReal
+
+variable (X : GroupoidOver I ℝ≥0∞ Y)
+
+/-- **The extension shape by shape** (Paper I, Section "Execution is a polynomial functor", the
+paragraph after Lemma "Fibred cardinality"): Lemma "Fibred cardinality" for `toShape`, which lifts
+every morphism (`liftsMorphisms_toShape`). When every shape has finitely many automorphisms and
+`Ext_F(X)`, with the degree `∑_s n(x_s)` and the weight `∏_s w(x_s)` of `Extension.over`, has
+finitely many automorphisms of each object and finitely many classes of each degree, every fibre
+of `toShape` is finite in each degree, and in each degree `d`
+`|Ext_F(X)|_{w,d} = ∑_{[b]} |toShape⁻¹(b)|_{w,d}/|Aut b|`, the sum running over the shapes `B(ℓ)`
+chosen in the classes `ℓ`, with finitely many nonzero terms; the identity is read in `[0, ∞]`. -/
+theorem fibredCardinality_toShape [∀ b : F.Shape, Finite (b ⟶ b)]
+    [∀ e : F.Extension X.proj, Finite (e ⟶ e)]
+    (hX : ∀ d, {κ : IsoClasses (F.Extension X.proj) | (over F X).degree κ.out = d}.Finite)
+    (B : IsoClasses F.Shape → F.Shape) (hB : ∀ l, isoClass (B l) = l) :
+    (∀ b : F.Shape, (∀ a a' : (toShape F X.proj).Fiber b, Finite (a ⟶ a')) ∧
+      ∀ d, {μ : IsoClasses ((toShape F X.proj).Fiber b) |
+        (over F X).degree μ.out.1 = d}.Finite) ∧
+    ∀ d, (Function.support fun l : IsoClasses F.Shape =>
+        PowerSeries.coeff d (weightedCardinality
+          (fun a : (toShape F X.proj).Fiber (B l) => (over F X).degree a.1)
+          fun a => (over F X).weight a.1) / (Nat.card (B l ⟶ B l) : ℝ≥0∞)).Finite ∧
+      PowerSeries.coeff d (weightedCardinality (over F X).degree (over F X).weight) =
+        ∑ᶠ l : IsoClasses F.Shape, PowerSeries.coeff d (weightedCardinality
+          (fun a : (toShape F X.proj).Fiber (B l) => (over F X).degree a.1)
+          fun a => (over F X).weight a.1) / (Nat.card (B l ⟶ B l) : ℝ≥0∞) :=
+  fibredCardinality_weighted _ (over F X).degree_eq_of_hom _ (over F X).weight_eq_of_hom hX B hB
+
+end ShapeByShape
 
 end Extension
 
