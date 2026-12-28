@@ -12,7 +12,7 @@ by numbers computed from the clauses of the indices in a list `idx` that holds e
 
 * **Heights after the unifier of a shape** (`height_subst_pieceUnifier_le`,
   `length_systemPairs_equations_le`, `maxHeightOnR_shape_le`): under the principal unifier of a
-  shape, a term gains at most the number of pairs of the shape's equations
+  shape, a term's height grows by at most the number of pairs of the shape's equations
   (`Unifiers.Principal.height_subst_le_pairs`). The equations join the arguments at the ends of
   the links, at most `N M` of them for a bound `N` on the components and a bound `M` on the
   lengths of the clauses (`length_endpoints_le`). So the arguments on `R` of a shape have height
@@ -106,9 +106,10 @@ theorem length_pairNodes_le_of_literal {H : Nat}
   exact Nat.le_trans (Nat.le_of_eq (Unifiers.length_pairNodes_subst_var (slot o.inst) a.arg))
     (hH i o.pos a ((literal_eq_literalAt hi).symm.trans ho))
 
-/-- **Heights after the unifier of a shape**: under the shape's principal unifier, a term gains at
-most the number of pairs of the shape's equations (`Unifiers.Principal.height_subst_le_pairs`);
-when the shape is not solvable, its unifier is the identity. -/
+/-- **Heights after the unifier of a shape**: under the shape's principal unifier, a term's height
+grows by at most the number of pairs of the shape's equations
+(`Unifiers.Principal.height_subst_le_pairs`); when the shape is not solvable, its unifier is the
+identity. -/
 theorem height_subst_pieceUnifier_le [DecidableEq Symbol] (k : Shape P R I) (t : Term Symbol) :
     height (t.subst (Staging.pieceUnifier P Subtype.val k)) ≤
       height t + (Unifiers.systemPairs (k.1.equations P)).length := by
