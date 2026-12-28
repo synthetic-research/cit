@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Algebra.AutomorphismCounts
 import TranscendentalSyntaxMathlib.Algebra.BurnsideCounts
 import TranscendentalSyntaxMathlib.Algebra.CardinalityProducts
 import TranscendentalSyntaxMathlib.Algebra.CategoriesOfElements

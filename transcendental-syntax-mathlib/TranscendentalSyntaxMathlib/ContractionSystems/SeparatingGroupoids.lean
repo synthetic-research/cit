@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Algebra.AutomorphismCounts
 import TranscendentalSyntaxMathlib.Algebra.ContextCardinals
 import TranscendentalSyntaxMathlib.Algebra.OneIndexPresentations
 import TranscendentalSyntaxMathlib.Algebra.Residuals
@@ -7,10 +8,11 @@ import TranscendentalSyntaxMathlib.ContractionSystems.Realisation
 # Groupoids that separate selections
 
 Paper I (Structure) at main 63647c06, Sections 4.3 and 4.4, for contraction systems: Proposition
-4.20(4) (*Comparing selections*, `staging:prop:compare`, STR-402) but the last clause of its second
-sentence, and (ii) of Theorem 4.24 (*The staging theorem*, `thm:staging`, STR-066) as printed on
-main but the last clause of its last sentence, with the proofs of the paper, but a shorter one for
-the first sentence of (4), which needs neither the count of instances and links nor connectedness.
+4.20(4) (*Comparing selections*, `staging:prop:compare`, STR-402), and (ii) of Theorem 4.24 (*The
+staging theorem*, `thm:staging`, STR-066) as printed on main, with the proofs of the paper, but
+shorter ones for the first sentence of (4), which needs neither the count of instances and links
+nor connectedness, and for the last clause of its second sentence, which needs one automorphism
+where the paper takes `j`.
 Realisation provides groupoids with one object on which selections that differ on `L` execute
 differently.
 
@@ -29,8 +31,8 @@ differently.
   require that type and `σ'` does, no map over `R_k` goes from `Int_σ` to `Int_{σ'}` of the point
   at all (`isEmpty_mapOver_int_pointOver`), and the first sentence of (4) follows
   (`exists_mem_required_ne`, `exists_not_isEquivalence_of_required_ne`).
-* **The second sentence of (4) but its last clause.** At the point over a configuration `C` on two
-  positions `r` and `q` that form a pair, with `C/{{r, q}} = E₀` defined: the one instance with
+* **The second sentence of (4), but its last clause.** At the point over a configuration `C` on
+  two positions `r` and `q` that form a pair, with `C/{{r, q}} = E₀` defined: the one instance with
   its pair linked and the mark `m` lies over `E₀`, has degree `1` and gives its link the mark `m`
   (`nonempty_hom_pairExecution`, `degree_pairExecution`, `c_pairExecution_of_mem`); two of them
   are isomorphic only if their marks agree (`eq_of_hom_pairExecution`); and every object of
@@ -41,12 +43,31 @@ differently.
   two sides (`GroupoidOver.classesOverEquiv`, the paper's "an equivalence over `R_k` would induce
   a bijection between these classes"), so none relates two executions that give the pair
   different numbers of marks (`exists_not_keepsDegrees_of_marks_ne`).
-* **(ii) of the theorem but the last clause of its last sentence.** Expand is an equivalence over
-  `R_k` that keeps degrees from the two stages to `Int_σ(X)` for the composite `σ`, so the two
-  invariants above pass between them. If (a) fails, the composite and the direct execution
-  require different types of `L` (`required_inter_ne_of_not_stagingConditionA`); if (b) fails at
-  two types, the composite gives their pair two marks and the direct execution one
-  (`marks_of_not_coveringOn`). Hence the two sentences
+* **The last clause of the second sentence of (4).** Let neither type of the pair be
+  complementary to itself. Every link of an object over `E₀` then joins the position `r` of an
+  instance to the position `q` of an instance, and every position is linked, so the object links
+  `r` of each instance `i` to `q` of an instance `π i`, for a permutation `π` of its instances
+  (`exists_mem_N_of_hom`, `exists_eq_of_mem_N`, `exists_perm_of_hom`). If `σ` gives the pair at
+  most one mark, every mark is `1`, so `π` with identities on the members is an automorphism, the
+  identity only if `π` is; and if `π` is the identity, every link joins two positions of one
+  instance, so connectedness leaves one instance (`subsingleton_index_of_subsingleton_hom`, with
+  `IndexedFamily.eq_of_eqvGen_meets_of_fst_eq`). So an object over `E₀` with a trivial group has
+  degree `1` (`degree_eq_one_of_natCard_hom_self`), and an object of degree `1` has a trivial
+  group for every selection (`natCard_hom_self_of_degree`): if `σ` gives the pair `k ≤ 1` marks,
+  the classes over `E₀` with a trivial group are its `k` classes of degree `1`, and for every `σ'`
+  they include its `k'` classes of degree `1`. An equivalence over `R_k`, keeping degrees or not,
+  is a bijection between the classes over `E₀` with a trivial group on its two sides
+  (`GroupoidOver.classesOverAutEquiv`, the paper's "an equivalence over `R_k` would induce a
+  bijection between the classes over `E₀` that keeps automorphism groups up to isomorphism"), so
+  `k' ≤ k` (`marks_le_of_equiv_classesOverAut`), and none relates the two executions if `k < k'`
+  and `k ≤ 1` (`not_isEquivalence_of_marks_lt`): the last clause of
+  `exists_not_keepsDegrees_of_marks_ne`.
+* **(ii) of the theorem.** Expand is an equivalence over `R_k` that keeps degrees from the two
+  stages to `Int_σ(X)` for the composite `σ`, so the invariants above pass between them. If (a)
+  fails, the composite and the direct execution require different types of `L`
+  (`required_inter_ne_of_not_stagingConditionA`); if (b) fails at two types, the composite gives
+  their pair two marks and the direct execution one (`marks_of_not_coveringOn`), and `1 ≤ 1`
+  (`exists_not_keepsDegrees_of_not_coveringAt`). Hence the two sentences
   (`exists_not_isEquivalence_of_not_stagingConditionA`,
   `exists_not_keepsDegrees_of_not_coveringOn`).
 
@@ -67,11 +88,18 @@ Lean reads the paper's text as follows.
   `σ'.marks s(a, b)`.
 * "If (b) fails" is `¬ CoveringOn L (A ∩ B) R₁`: two complementary types of `L` on `A ∩ B` with no
   end in `R₁`.
+* "The classes over `E₀` with a trivial group" are `GroupoidOver.classesOverAut 1 E₀`, the classes
+  over `E₀` whose objects have one automorphism; "keeps automorphism groups up to isomorphism" is
+  read through the orders of the groups. An execution has an instance (`Execution.connected`), so
+  no object without instances is counted: the counts are `k` and at least `k'`, as printed.
+* "None exists at all" is read as "no equivalence over `R_k` relates", in both directions, and
+  "neither type is complementary to itself" as `¬ Compl a a` and `¬ Compl b b`. "If neither of the
+  two types at which (b) fails is complementary to itself" is read as: (b) fails at two such
+  types.
 
-By hand remain the last clause of the second sentence of (4) ("and none exists at all if
-`min(k, k') ≤ 1` and neither type is complementary to itself") and the last clause of the last
-sentence of (ii) ("and none exists at all if neither of the two types at which (b) fails is
-complementary to itself, as in stellar resolution").
+Lean's proof of the last clause of (4) uses one automorphism, `(π, 1)`, where the paper takes the
+`j` powers of `π`, so it needs neither that `π` is one cycle nor a case `k = 0`: every mark lies
+between `1` and `k ≤ 1`, which for `k = 0` leaves no object over `E₀` at all.
 
 The package declarations used are `Selection` with its fields `marks` and `required`, and
 `IsFree` (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `MapOver` with its field
@@ -81,23 +109,26 @@ The package declarations used are `Selection` with its fields `marks` and `requi
 `isoClass_out` and `nonempty_hom_out` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`);
 `GroupoidOver.classesOver` (`TranscendentalSyntaxMathlib/Algebra/Characters.lean`);
 `GroupoidOver.classesOverEquiv` (`TranscendentalSyntaxMathlib/Algebra/ContextCardinals.lean`);
-`OneIndex`, `OneIndex.star` and `GroupoidOver.Bundled.oneIndex`
-(`TranscendentalSyntaxMathlib/Algebra/OneIndexPresentations.lean`); `GroupoidOver.residuals`,
-`GroupoidOver.residuals_subset` and `GroupoidOver.residuals_eq_of_essImage`
-(`TranscendentalSyntaxMathlib/Algebra/Residuals.lean`); `IndexedFamily` with its fields `Index`
-and `member`, and `IndexedFamily.Hom.mk`
-(`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`); `ContractionSystem` with its fields
+`GroupoidOver.classesOverAut` and `GroupoidOver.classesOverAutEquiv`
+(`TranscendentalSyntaxMathlib/Algebra/AutomorphismCounts.lean`); `OneIndex`, `OneIndex.star` and
+`GroupoidOver.Bundled.oneIndex` (`TranscendentalSyntaxMathlib/Algebra/OneIndexPresentations.lean`);
+`GroupoidOver.residuals`, `GroupoidOver.residuals_subset` and
+`GroupoidOver.residuals_eq_of_essImage` (`TranscendentalSyntaxMathlib/Algebra/Residuals.lean`);
+`IndexedFamily` with its fields `Index` and `member`, and `IndexedFamily.Hom.mk` with its field
+`perm` and `IndexedFamily.Hom.ext'` (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`);
+`ContractionSystem` with its fields
 `Compl`, `typ` and `contract`, `Configurations` with its fields `S` and `C`, `isoMk`, `Unmatched`,
 `Unmatched.emptyEquiv`, `Unmatched.mapEquiv`, `sym2Equiv`, `IsPair`, `Natural`, `TypesKept`,
 `Local`, `Staged`, `ContractionSystem.GroupoidOver` and `ContractionSystem.MapOver`
 (`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`);
 `Marked` with its fields `y`, `N`, `c`, `isMatching`, `complete`, `one_le`, `le_marks` and
-`eq_zero`, `Marked.Hom` with its fields `base`, `map_N` and `map_c`, and `pairTypes`
-(`TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean`); `typ_prod`, `Family`,
-`fam`, `Execution` with its field `toMarked`, and `int`
+`eq_zero`, `Marked.Hom` with its fields `base`, `map_N` and `map_c` and `Marked.Hom.ext`, and
+`pairTypes` (`TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean`); `typ_prod`,
+`Family`, `Family.Pos`, `fam`, `Execution` with its fields `toMarked` and `connected`, and `int`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Families.lean`); `typesOn`, `pairSym_mk_of_compl`,
-`symbolSelection`, `loneFamily`, `loneEquiv`, `transport_loneEquiv` and
-`loneExecutionOfNotRequired` (`TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean`);
+`symbolSelection`, `loneFamily`, `loneEquiv`, `transport_loneEquiv`,
+`loneExecutionOfNotRequired` and `IndexedFamily.eq_of_eqvGen_meets_of_fst_eq`
+(`TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean`);
 `expand` and `expand_keeps`, with the instances that make `expand` an equivalence
 (`TranscendentalSyntaxMathlib/ContractionSystems/TwoStages.lean`); `Selection.support_required`,
 `AgreeOn`, `OverTypes`, `TypesIn` and `pairTypes_fam`
@@ -251,6 +282,18 @@ section Marks
 
 variable (h2 : K.Natural) {σ : Selection ℕ Ty}
 
+/-- **An object of degree `1` has a trivial group** (Paper I, the proof of Proposition 4.20(4)): at
+the point over a configuration, an object of `Int_σ` of degree `1` has one instance, and the point
+has at most one morphism between two objects, so the object has only its identity. -/
+theorem natCard_hom_self_of_degree {E : K.Configurations}
+    (e : (int h2 σ (pointOver.{u, v, w, w', x, x'} K E)).Obj)
+    (hd : (int h2 σ (pointOver K E)).over.degree e = 1) : Nat.card (e ⟶ e) = 1 := by
+  have hcard : Fintype.card e.toMarked.y.Index = 1 := (Finset.card_eq_sum_ones _).trans hd
+  have : Subsingleton e.toMarked.y.Index := Fintype.card_le_one_iff_subsingleton.1 hcard.le
+  refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun f g => Marked.Hom.ext ?_⟩, ⟨𝟙 e⟩⟩
+  exact IndexedFamily.Hom.ext' (Equiv.ext fun _ => Subsingleton.elim _ _) fun _ =>
+    @Subsingleton.elim _ (pointOver_subsingleton_hom E _ _) _ _
+
 section Pair
 
 variable {X : GroupoidOver.{u, v, w, w', x, x'} K} (y : X.Obj) {r q : (X.over.proj.obj y).S}
@@ -305,6 +348,21 @@ variable {C : K.Configurations} {r q : C.S} (hp : K.IsPair C.C s(r, q))
   (hrq : ∀ r', r' = r ∨ r' = q) {D : Conf (Unmatched ({s(r, q)} : Finset (Sym2 C.S)))}
   (hD : K.contract C.C {s(r, q)} = some D)
 
+include hrq in
+/-- At the point over a configuration `C` on two positions `r` and `q`, every position of an object
+of `Int_σ` over `C/{{r, q}}` is linked: `C/{{r, q}}` has no position. -/
+theorem exists_mem_N_of_hom (e : (int h2 σ (pointOver.{u, v, w, w', x, x'} K C)).Obj)
+    (he : Nonempty ((⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations) ⟶
+      (int h2 σ (pointOver K C)).over.proj.obj e)) (p : e.toMarked.y.Pos) :
+    ∃ t ∈ e.toMarked.N, p ∈ t := by
+  obtain ⟨f⟩ := he
+  by_contra hn
+  push Not at hn
+  obtain ⟨r', hr'⟩ := f.toEquiv.symm ⟨p, hn⟩
+  rcases hrq r' with rfl | rfl
+  · exact hr' _ (Finset.mem_singleton_self _) (Sym2.mem_mk_left _ _)
+  · exact hr' _ (Finset.mem_singleton_self _) (Sym2.mem_mk_right _ _)
+
 /-- **An object of degree `1` over `C/{{r, q}}`** at the point over a configuration `C` on two
 positions `r` and `q` that form a pair (Paper I, the proof of Proposition 4.20(4)) is, up to
 isomorphism, the one instance with its pair linked, with a mark between `1` and the marks of the
@@ -317,7 +375,6 @@ theorem exists_hom_pairExecution_of_degree (e : (int h2 σ (pointOver.{u, v, w, 
     ∃ (m : ℕ) (hm : 1 ≤ m) (hσ : m ≤ σ.marks (K.pairTypes C.C s(r, q))),
       Nonempty (pairExecution h2 (pointOver.star C) hp hrq hD hm hσ ⟶ e) := by
   classical
-  obtain ⟨f⟩ := he
   have hcard : Fintype.card e.toMarked.y.Index = 1 :=
     (Finset.card_eq_sum_ones _).trans hd
   obtain ⟨v₀, hv₀⟩ := Fintype.card_eq_one_iff.1 hcard
@@ -327,14 +384,7 @@ theorem exists_hom_pairExecution_of_degree (e : (int h2 σ (pointOver.{u, v, w, 
     rcases hrq s with rfl | rfl
     · exact Or.inl rfl
     · exact Or.inr rfl
-  have hlinked : ∀ p : e.toMarked.y.Pos, ∃ t ∈ e.toMarked.N, p ∈ t := by
-    intro p
-    by_contra hn
-    push Not at hn
-    obtain ⟨r', hr'⟩ := f.toEquiv.symm ⟨p, hn⟩
-    rcases hrq r' with rfl | rfl
-    · exact hr' _ (Finset.mem_singleton_self _) (Sym2.mem_mk_left _ _)
-    · exact hr' _ (Finset.mem_singleton_self _) (Sym2.mem_mk_right _ _)
+  have hlinked := exists_mem_N_of_hom h2 hrq e he
   have hpair : ∀ t ∈ e.toMarked.N, t = s(⟨v₀, r⟩, ⟨v₀, q⟩) := by
     intro t ht
     obtain ⟨p₁, p₂, hne, rfl, -⟩ := e.toMarked.isMatching.1 t ht
@@ -377,12 +427,13 @@ theorem exists_hom_pairExecution_of_degree (e : (int h2 σ (pointOver.{u, v, w, 
 
 include hp hrq hD in
 /-- **The classes of degree `1` over `C/{{r, q}}`** at the point over a configuration `C` on two
-positions `r` and `q` that form a pair (Paper I, the proof of Proposition 4.20(4)): there are as
-many as the marks that `σ` gives the pair, one for each mark. -/
-theorem natCard_classesOver_int_pointOver :
-    Nat.card ((int h2 σ (pointOver.{u, v, w, w', x, x'} K C)).over.classesOver 1
-      (⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations)) =
-      σ.marks (K.pairTypes C.C s(r, q)) := by
+positions `r` and `q` that form a pair (Paper I, the proof of Proposition 4.20(4)), one for each
+mark that `σ` gives the pair: the class of the one instance with its pair linked and the mark
+`i + 1`. -/
+noncomputable def finEquivClassesOver :
+    Fin (σ.marks (K.pairTypes C.C s(r, q))) ≃
+      (int h2 σ (pointOver.{u, v, w, w', x, x'} K C)).over.classesOver 1
+        (⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations) := by
   let std : Fin (σ.marks (K.pairTypes C.C s(r, q))) →
       (int h2 σ (pointOver.{u, v, w, w', x, x'} K C)).Obj := fun i =>
     pairExecution h2 (pointOver.star C) hp hrq hD (m := i.1 + 1) (Nat.le_add_left 1 i.1)
@@ -406,17 +457,211 @@ theorem natCard_classesOver_int_pointOver :
         exists_hom_pairExecution_of_degree h2 hp hrq hD κ.1.out κ.2.1 κ.2.2
       obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by omega⟩
       exact ⟨⟨n, by omega⟩, Subtype.ext ((isoClass_eq_iff.2 ⟨g⟩).trans (isoClass_out κ.1))⟩
-  rw [← Nat.card_congr (Equiv.ofBijective φ hφ), Nat.card_eq_fintype_card, Fintype.card_fin]
+  exact Equiv.ofBijective φ hφ
+
+include hp hrq hD in
+/-- **The classes of degree `1` over `C/{{r, q}}`** at the point over a configuration `C` on two
+positions `r` and `q` that form a pair (Paper I, the proof of Proposition 4.20(4)): there are as
+many as the marks that `σ` gives the pair, one for each mark. -/
+theorem natCard_classesOver_int_pointOver :
+    Nat.card ((int h2 σ (pointOver.{u, v, w, w', x, x'} K C)).over.classesOver 1
+      (⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations)) =
+      σ.marks (K.pairTypes C.C s(r, q)) := by
+  rw [← Nat.card_congr (finEquivClassesOver h2 hp hrq hD), Nat.card_eq_fintype_card,
+    Fintype.card_fin]
+
+include hrq in
+/-- At the point over a configuration `C` on two positions `r` and `q`, neither of whose types is
+complementary to itself, every link of an object of `Int_σ` joins the position `r` of an instance
+to the position `q` of an instance: a link joins two complementary types. -/
+theorem exists_eq_of_mem_N (hr : ¬ K.Compl (K.typ C.C r) (K.typ C.C r))
+    (hq : ¬ K.Compl (K.typ C.C q) (K.typ C.C q))
+    (e : (int h2 σ (pointOver.{u, v, w, w', x, x'} K C)).Obj) {t} (ht : t ∈ e.toMarked.N) :
+    ∃ i i', t = s(⟨i, r⟩, ⟨i', q⟩) := by
+  obtain ⟨⟨i, s⟩, ⟨i', s'⟩, -, rfl, hc⟩ := e.toMarked.isMatching.1 t ht
+  rw [K.typ_prod, K.typ_prod] at hc
+  rcases hrq s with rfl | rfl <;> rcases hrq s' with rfl | rfl
+  · exact absurd hc hr
+  · exact ⟨i, i', rfl⟩
+  · exact ⟨i', i, Sym2.eq_swap⟩
+  · exact absurd hc hq
+
+include hp hrq in
+/-- **The permutation of the instances** (Paper I, the proof of Proposition 4.20(4)): at the point
+over a configuration `C` on two positions `r` and `q` that form a pair, neither of whose types is
+complementary to itself, an object of `Int_σ` over `C/{{r, q}}` links the position `r` of
+each instance `i` to the position `q` of an instance `π i`, for a permutation `π` of its
+instances, and has no other link. -/
+theorem exists_perm_of_hom (hr : ¬ K.Compl (K.typ C.C r) (K.typ C.C r))
+    (hq : ¬ K.Compl (K.typ C.C q) (K.typ C.C q))
+    (e : (int h2 σ (pointOver.{u, v, w, w', x, x'} K C)).Obj)
+    (he : Nonempty ((⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations) ⟶
+      (int h2 σ (pointOver K C)).over.proj.obj e)) :
+    ∃ π : e.toMarked.y.Index ≃ e.toMarked.y.Index,
+      (∀ i, s(⟨i, r⟩, ⟨π i, q⟩) ∈ e.toMarked.N) ∧
+        ∀ t ∈ e.toMarked.N, ∃ i, t = s(⟨i, r⟩, ⟨π i, q⟩) := by
+  have hne : r ≠ q := by
+    rintro rfl
+    obtain ⟨a, b, hab, h, -⟩ := hp
+    rcases Sym2.eq_iff.1 h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> exact hab rfl
+  have hlink : ∀ i, ∃ i', s(⟨i, r⟩, ⟨i', q⟩) ∈ e.toMarked.N := fun i => by
+    obtain ⟨t, ht, hit⟩ := exists_mem_N_of_hom h2 hrq e he ⟨i, r⟩
+    obtain ⟨j, j', rfl⟩ := exists_eq_of_mem_N h2 hrq hr hq e ht
+    rcases Sym2.mem_iff.1 hit with h | h
+    · obtain rfl : i = j := congrArg Sigma.fst h
+      exact ⟨j', ht⟩
+    · exact (hne (eq_of_heq (Sigma.mk.inj_iff.1 h).2)).elim
+  choose π hπ using hlink
+  have huniq : ∀ i i₁ i₂, s(⟨i, r⟩, ⟨i₁, q⟩) ∈ e.toMarked.N →
+      s(⟨i, r⟩, ⟨i₂, q⟩) ∈ e.toMarked.N → i₁ = i₂ := fun i i₁ i₂ h₁ h₂ => by
+    by_contra hi
+    refine e.toMarked.isMatching.2 _ h₁ _ h₂ (fun h => hi ?_) ⟨i, r⟩ (Sym2.mem_mk_left _ _)
+      (Sym2.mem_mk_left _ _)
+    exact congrArg Sigma.fst (Sym2.congr_right.1 h)
+  have hinj : Function.Injective π := fun i₁ i₂ h => by
+    by_contra hi
+    have h₂ := hπ i₂
+    rw [← h] at h₂
+    refine e.toMarked.isMatching.2 _ (hπ i₁) _ h₂ (fun h' => hi ?_) ⟨π i₁, q⟩
+      (Sym2.mem_mk_right _ _) (Sym2.mem_mk_right _ _)
+    exact congrArg Sigma.fst (Sym2.congr_left.1 h')
+  refine ⟨Equiv.ofBijective π ⟨hinj, Finite.surjective_of_injective hinj⟩, hπ, fun t ht => ?_⟩
+  obtain ⟨i, i', rfl⟩ := exists_eq_of_mem_N h2 hrq hr hq e ht
+  exact ⟨i, congrArg (fun j : e.toMarked.y.Index => (s(⟨i, r⟩, ⟨j, q⟩) : Sym2 e.toMarked.y.Pos))
+    (huniq i i' (π i) ht (hπ i))⟩
+
+include hp hrq in
+/-- **An object over `C/{{r, q}}` with only its identity has one instance** (Paper I, the proof of
+Proposition 4.20(4)), at the point over a configuration `C` on two positions `r` and `q` that form
+a pair, neither of whose types is complementary to itself, when `σ` gives the pair at most one
+mark. Every mark is then `1`, so the permutation `π` of the instances, with identities on the
+members, is an automorphism, the identity only if `π` is; and if `π` is the identity, every link
+joins two positions of one instance, so connectedness leaves one instance. -/
+theorem subsingleton_index_of_subsingleton_hom (hk : σ.marks (K.pairTypes C.C s(r, q)) ≤ 1)
+    (hr : ¬ K.Compl (K.typ C.C r) (K.typ C.C r)) (hq : ¬ K.Compl (K.typ C.C q) (K.typ C.C q))
+    (e : (int h2 σ (pointOver.{u, v, w, w', x, x'} K C)).Obj)
+    (he : Nonempty ((⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations) ⟶
+      (int h2 σ (pointOver K C)).over.proj.obj e))
+    (h : Subsingleton (e ⟶ e)) : Subsingleton e.toMarked.y.Index := by
+  obtain ⟨π, hπ, hform⟩ := exists_perm_of_hom h2 hp hrq hr hq e he
+  by_cases hid : π = Equiv.refl _
+  · subst hid
+    refine ⟨fun i i' => IndexedFamily.eq_of_eqvGen_meets_of_fst_eq
+      (fun P hP p hpP p' hp'P => ?_) (e.connected.2 i i')⟩
+    obtain ⟨i₀, rfl⟩ := hform P hP
+    rcases Sym2.mem_iff.1 hpP with rfl | rfl <;> rcases Sym2.mem_iff.1 hp'P with rfl | rfl <;> rfl
+  · let base : e.toMarked.y ⟶ e.toMarked.y := IndexedFamily.Hom.mk π fun _ => 𝟙 _
+    have hmapN : e.toMarked.N.map
+        (sym2Equiv ((fam (pointOver K C)).over.proj.map base).toEquiv).toEmbedding =
+          e.toMarked.N := by
+      refine Finset.eq_of_subset_of_card_le (fun t ht => ?_) (Finset.card_map _).ge
+      obtain ⟨t', ht', rfl⟩ := Finset.mem_map.1 ht
+      obtain ⟨i, rfl⟩ := hform t' ht'
+      exact hπ (π i)
+    have hc1 : ∀ t ∈ e.toMarked.N, e.toMarked.c t = 1 := fun t ht => by
+      have h1 := e.toMarked.one_le t ht
+      have hle := e.toMarked.le_marks t ht
+      obtain ⟨i, rfl⟩ := hform t ht
+      have hty : K.pairTypes ((fam (pointOver K C)).over.proj.obj e.toMarked.y).C
+          s(⟨i, r⟩, ⟨π i, q⟩) = K.pairTypes C.C s(r, q) := pairTypes_fam _ _ _
+      rw [hty] at hle
+      omega
+    have hmapc : ∀ t, e.toMarked.c (Sym2.map ((fam (pointOver K C)).over.proj.map base).toEquiv t) =
+        e.toMarked.c t := fun t => by
+      by_cases ht : t ∈ e.toMarked.N
+      · have ht' : Sym2.map ((fam (pointOver K C)).over.proj.map base).toEquiv t ∈
+            e.toMarked.N := by
+          rw [← hmapN]
+          exact Finset.mem_map_of_mem _ ht
+        rw [hc1 _ ht', hc1 _ ht]
+      · have ht' : Sym2.map ((fam (pointOver K C)).over.proj.map base).toEquiv t ∉
+            e.toMarked.N := by
+          rw [← hmapN]
+          exact fun h' => ht ((Finset.mem_map' _).1 h')
+        rw [e.toMarked.eq_zero _ ht', e.toMarked.eq_zero _ ht]
+    let g : e ⟶ e := (⟨base, hmapN, hmapc⟩ : Marked.Hom e.toMarked e.toMarked)
+    exact (hid (congrArg (fun f : e ⟶ e => IndexedFamily.Hom.perm (Marked.Hom.base f))
+      (Subsingleton.elim g (𝟙 e)))).elim
+
+include hp hrq in
+/-- **An object over `C/{{r, q}}` with a trivial group has degree `1`** (Paper I, the proof of
+Proposition 4.20(4)), at the point over a configuration `C` on two positions `r` and `q` that form
+a pair, neither of whose types is complementary to itself, when `σ` gives the pair at most one
+mark: it has one instance, as it has at least one. -/
+theorem degree_eq_one_of_natCard_hom_self (hk : σ.marks (K.pairTypes C.C s(r, q)) ≤ 1)
+    (hr : ¬ K.Compl (K.typ C.C r) (K.typ C.C r)) (hq : ¬ K.Compl (K.typ C.C q) (K.typ C.C q))
+    (e : (int h2 σ (pointOver.{u, v, w, w', x, x'} K C)).Obj)
+    (he : Nonempty ((⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations) ⟶
+      (int h2 σ (pointOver K C)).over.proj.obj e))
+    (h1 : Nat.card (e ⟶ e) = 1) : (int h2 σ (pointOver K C)).over.degree e = 1 := by
+  have := subsingleton_index_of_subsingleton_hom h2 hp hrq hk hr hq e he
+    (Nat.card_eq_one_iff_unique.1 h1).1
+  have hcard : (int h2 σ (pointOver K C)).over.degree e = Fintype.card e.toMarked.y.Index :=
+    (Finset.card_eq_sum_ones _).symm
+  rw [hcard]
+  exact le_antisymm (Fintype.card_le_one_iff_subsingleton.2 this)
+    (Fintype.card_pos_iff.2 e.connected.1)
+
+include hp hrq hD in
+/-- **The classes over `C/{{r, q}}` with a trivial group** (Paper I, the proof of Proposition
+4.20(4)), at the point over a configuration `C` on two positions `r` and `q` that form a pair,
+neither of whose types is complementary to itself: if `σ` gives the pair `k ≤ 1` marks, they are
+the `k` classes of degree `1`, and for every `σ'` they include the classes of degree `1`; so a
+bijection from those of `σ'` to those of `σ` gives `k' ≤ k`. -/
+theorem marks_le_of_equiv_classesOverAut {σ' : Selection ℕ Ty}
+    (hk : σ.marks (K.pairTypes C.C s(r, q)) ≤ 1)
+    (hr : ¬ K.Compl (K.typ C.C r) (K.typ C.C r)) (hq : ¬ K.Compl (K.typ C.C q) (K.typ C.C q))
+    (ε : (int h2 σ' (pointOver.{u, v, w, w', x, x'} K C)).over.classesOverAut 1
+        (⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations) ≃
+      (int h2 σ (pointOver K C)).over.classesOverAut 1
+        (⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations)) :
+    σ'.marks (K.pairTypes C.C s(r, q)) ≤ σ.marks (K.pairTypes C.C s(r, q)) := by
+  let ι : (int h2 σ' (pointOver.{u, v, w, w', x, x'} K C)).over.classesOver 1
+      (⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations) →
+      (int h2 σ (pointOver K C)).over.classesOver 1
+        (⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations) := fun κ =>
+    ⟨(ε ⟨κ.1, natCard_hom_self_of_degree h2 κ.1.out κ.2.1, κ.2.2⟩).1,
+      degree_eq_one_of_natCard_hom_self h2 hp hrq hk hr hq _ (ε _).2.2 (ε _).2.1, (ε _).2.2⟩
+  have hι : Function.Injective ι := fun κ κ' h => by
+    have h0 : (ε ⟨κ.1, natCard_hom_self_of_degree h2 κ.1.out κ.2.1, κ.2.2⟩).1 =
+        (ε ⟨κ'.1, natCard_hom_self_of_degree h2 κ'.1.out κ'.2.1, κ'.2.2⟩).1 :=
+      Subtype.mk.inj h
+    exact Subtype.ext (Subtype.mk.inj (ε.injective (Subtype.ext h0)))
+  exact ((natCard_classesOver_int_pointOver h2 hp hrq hD).symm.le.trans
+    (@Nat.card_le_card_of_injective _ _ (Finite.of_equiv _ (finEquivClassesOver h2 hp hrq hD)) ι
+      hι)).trans (natCard_classesOver_int_pointOver h2 hp hrq hD).le
+
+include hp hrq hD in
+/-- **The last clause of the second sentence of Proposition 4.20(4)** at the point (Paper I,
+`staging:prop:compare`, STR-402): at the point over a configuration `C` on two positions `r` and
+`q` that form a pair, neither of whose types is complementary to itself, if `σ` gives the pair at
+most one mark and fewer than `σ'`, no equivalence over `R_k` relates `Int_σ` and `Int_{σ'}` of
+the point, keeping degrees or not: it would give a bijection between the classes over
+`C/{{r, q}}` with a trivial group. -/
+theorem not_isEquivalence_of_marks_lt {σ' : Selection ℕ Ty}
+    (hr : ¬ K.Compl (K.typ C.C r) (K.typ C.C r)) (hq : ¬ K.Compl (K.typ C.C q) (K.typ C.C q))
+    (hk : σ.marks (K.pairTypes C.C s(r, q)) ≤ 1)
+    (hlt : σ.marks (K.pairTypes C.C s(r, q)) < σ'.marks (K.pairTypes C.C s(r, q))) :
+    (∀ F : MapOver (int h2 σ (pointOver.{u, v, w, w', x, x'} K C)) (int h2 σ' (pointOver K C)),
+      ¬ F.functor.IsEquivalence) ∧
+      ∀ F : MapOver (int h2 σ' (pointOver.{u, v, w, w', x, x'} K C)) (int h2 σ (pointOver K C)),
+        ¬ F.functor.IsEquivalence :=
+  ⟨fun F _ => (marks_le_of_equiv_classesOverAut h2 hp hrq hD hk hr hq
+      (GroupoidOver.classesOverAutEquiv F 1 _).symm).not_gt hlt,
+    fun F _ => (marks_le_of_equiv_classesOverAut h2 hp hrq hD hk hr hq
+      (GroupoidOver.classesOverAutEquiv F 1 _)).not_gt hlt⟩
 
 end PointPair
 
-/-- **Proposition 4.20(4)**, its second sentence but its last clause (Paper I,
-`staging:prop:compare`, STR-402): if the system satisfies (C2) and (R_L), and `σ` and `σ'` give
-two complementary types `a, b ∈ L` the numbers of marks `k ≠ k'`, there is a groupoid `X` over
-`R_k^L` with one object and one morphism, and its object of degree `1`, for which no equivalence
-over `R_k` that keeps degrees relates `Int_σ(X)` and `Int_{σ'}(X)`: the point over a
-configuration `C` on two positions, of types `a` and `b`, that contracts along its pair to `E₀`;
-the two executions have `k` and `k'` classes of degree `1` over `E₀`. -/
+/-- **Proposition 4.20(4)**, its second sentence (Paper I, `staging:prop:compare`, STR-402): if
+the system satisfies (C2) and (R_L), and `σ` and `σ'` give two complementary types `a, b ∈ L` the
+numbers of marks `k ≠ k'`, there is a groupoid `X` over `R_k^L` with one object and one morphism,
+and its object of degree `1`, for which no equivalence over `R_k` that keeps degrees relates
+`Int_σ(X)` and `Int_{σ'}(X)`; and none at all if `min(k, k') ≤ 1` and neither type is
+complementary to itself. `X` is the point over a configuration `C` on two positions, of types `a`
+and `b`, that contracts along its pair to `E₀`: the two executions have `k` and `k'` classes of
+degree `1` over `E₀`, and under the last condition `k` and at least `k'`, say, with a trivial
+group. -/
 theorem exists_not_keepsDegrees_of_marks_ne {L : Set Ty} (hR : K.RealisedOn L)
     {σ' : Selection ℕ Ty} {a b : Ty} (ha : a ∈ L) (hb : b ∈ L) (hab : K.Compl a b)
     (hk : σ.marks s(a, b) ≠ σ'.marks s(a, b)) :
@@ -424,8 +669,11 @@ theorem exists_not_keepsDegrees_of_marks_ne {L : Set Ty} (hR : K.RealisedOn L)
       (∀ z z' : X.Obj, Subsingleton (z ⟶ z')) ∧ (∀ z, X.over.degree z = 1) ∧
       (∀ F : MapOver (int h2 σ X) (int h2 σ' X), F.functor.IsEquivalence →
         ¬ ∀ e, (int h2 σ' X).over.degree (F.functor.obj e) = (int h2 σ X).over.degree e) ∧
-      ∀ F : MapOver (int h2 σ' X) (int h2 σ X), F.functor.IsEquivalence →
-        ¬ ∀ e, (int h2 σ X).over.degree (F.functor.obj e) = (int h2 σ' X).over.degree e := by
+      (∀ F : MapOver (int h2 σ' X) (int h2 σ X), F.functor.IsEquivalence →
+        ¬ ∀ e, (int h2 σ X).over.degree (F.functor.obj e) = (int h2 σ' X).over.degree e) ∧
+      (min (σ.marks s(a, b)) (σ'.marks s(a, b)) ≤ 1 → ¬ K.Compl a a → ¬ K.Compl b b →
+        (∀ F : MapOver (int h2 σ X) (int h2 σ' X), ¬ F.functor.IsEquivalence) ∧
+          ∀ F : MapOver (int h2 σ' X) (int h2 σ X), ¬ F.functor.IsEquivalence) := by
   obtain ⟨C, r, q, hne, hrq, hr, hq, D, hD⟩ := hR.2 a ha b hb hab
   have hp : K.IsPair C.C s(r, q) := ⟨r, q, hne, rfl, by rw [hr, hq]; exact hab⟩
   have htypes : K.pairTypes C.C s(r, q) = s(a, b) := by
@@ -436,7 +684,8 @@ theorem exists_not_keepsDegrees_of_marks_ne {L : Set Ty} (hR : K.RealisedOn L)
         (⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations)) = τ.marks s(a, b) :=
     fun τ => (natCard_classesOver_int_pointOver h2 hp hrq hD).trans (congrArg τ.marks htypes)
   refine ⟨pointOver K C, overTypes_pointOver fun r' => ?_, pointOver_unique C,
-    pointOver_subsingleton_hom C, fun _ => rfl, fun F hF hd => ?_, fun F hF hd => ?_⟩
+    pointOver_subsingleton_hom C, fun _ => rfl, fun F hF hd => ?_, fun F hF hd => ?_,
+    fun hmin haa hbb => ?_⟩
   · rcases hrq r' with rfl | rfl
     · rw [hr]; exact ha
     · rw [hq]; exact hb
@@ -444,6 +693,14 @@ theorem exists_not_keepsDegrees_of_marks_ne {L : Set Ty} (hR : K.RealisedOn L)
       (GroupoidOver.classesOverEquiv F hd 1 _)).trans (hcount σ')))
   · exact hk ((hcount σ).symm.trans ((Nat.card_congr
       (GroupoidOver.classesOverEquiv F hd 1 _)).symm.trans (hcount σ')))
+  · have hr' : ¬ K.Compl (K.typ C.C r) (K.typ C.C r) := by rw [hr]; exact haa
+    have hq' : ¬ K.Compl (K.typ C.C q) (K.typ C.C q) := by rw [hq]; exact hbb
+    rw [← htypes] at hk hmin
+    rcases lt_or_gt_of_ne hk with hlt | hlt
+    · exact not_isEquivalence_of_marks_lt h2 hp hrq hD hr' hq'
+        (by rwa [min_eq_left hlt.le] at hmin) hlt
+    · exact (not_isEquivalence_of_marks_lt h2 hp hrq hD hr' hq'
+        (by rwa [min_eq_right hlt.le] at hmin) hlt).symm
 
 end Marks
 
@@ -523,29 +780,35 @@ theorem exists_not_isEquivalence_of_not_stagingConditionA (hR : K.RealisedZeroOn
         E).symm.trans (hiff _))))
 
 include h1 h3 h4 in
-/-- **Theorem 4.24(ii)** as printed on main, its sentence on (b) but its last clause (Paper I,
-`thm:staging`, STR-066): if (b) fails and the system satisfies (C1)–(C4) and (R_L), there is a
-groupoid `X` over `R_k^L` with one object and one morphism, and its object of degree `1`, for which
-no equivalence over `R_k` that keeps degrees relates the two stages
-`Int_{(B, R₂)}(Int_{(A, R₁)}(X))` and the direct execution `Int_{(A ∪ B, R₂)}(X)`. Expand relates
+/-- **(b) fails at two types** (Paper I, the proof of Theorem 4.24(ii), `thm:staging`, STR-066):
+if the system satisfies (C1)–(C4) and (R_L), and two complementary types `a, b ∈ L`, `a` on
+`A ∩ B`, have no end in `R₁`, there is a groupoid `X` over `R_k^L` with one object and one
+morphism, and its object of degree `1`, for which no equivalence over `R_k` that keeps degrees
+relates the two stages `Int_{(B, R₂)}(Int_{(A, R₁)}(X))` and the direct execution
+`Int_{(A ∪ B, R₂)}(X)`; and none at all if neither type is complementary to itself. Expand relates
 the two stages and `Int_σ(X)` for the composite `σ`, keeping degrees, and the composite gives the
-pair at which (b) fails two marks, the direct execution one. -/
-theorem exists_not_keepsDegrees_of_not_coveringOn (hR : K.RealisedOn L)
-    (hb : ¬ K.CoveringOn L (A ∩ B) R₁) :
+pair two marks, the direct execution one. -/
+theorem exists_not_keepsDegrees_of_not_coveringAt (hR : K.RealisedOn L) {a b : Ty} (ha : a ∈ L)
+    (hbL : b ∈ L) (hab : K.Compl a b) (haAB : a ∈ K.typesOn (A ∩ B)) (haR : a ∉ R₁)
+    (hbR : b ∉ R₁) :
     ∃ X : GroupoidOver.{u, v, w, w', x, x'} K, OverTypes L X ∧ Nonempty (Unique X.Obj) ∧
       (∀ z z' : X.Obj, Subsingleton (z ⟶ z')) ∧ (∀ z, X.over.degree z = 1) ∧
       (∀ F : MapOver (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X))
         (int h2 (K.symbolSelection R₂ (A ∪ B)) X), F.functor.IsEquivalence →
           ¬ ∀ e, (int h2 (K.symbolSelection R₂ (A ∪ B)) X).over.degree (F.functor.obj e) =
             (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)).over.degree e) ∧
-      ∀ F : MapOver (int h2 (K.symbolSelection R₂ (A ∪ B)) X)
+      (∀ F : MapOver (int h2 (K.symbolSelection R₂ (A ∪ B)) X)
         (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)),
           F.functor.IsEquivalence →
             ¬ ∀ e, (int h2 (K.symbolSelection R₂ B)
               (int h2 (K.symbolSelection R₁ A) X)).over.degree (F.functor.obj e) =
-                (int h2 (K.symbolSelection R₂ (A ∪ B)) X).over.degree e := by
-  simp only [CoveringOn, not_forall, not_or] at hb
-  obtain ⟨a, ha, b, hbL, hab, haAB, haR, hbR⟩ := hb
+                (int h2 (K.symbolSelection R₂ (A ∪ B)) X).over.degree e) ∧
+      (¬ K.Compl a a → ¬ K.Compl b b →
+        (∀ F : MapOver (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X))
+          (int h2 (K.symbolSelection R₂ (A ∪ B)) X), ¬ F.functor.IsEquivalence) ∧
+        ∀ F : MapOver (int h2 (K.symbolSelection R₂ (A ∪ B)) X)
+          (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)),
+            ¬ F.functor.IsEquivalence) := by
   obtain ⟨h2m, h1m⟩ := marks_of_not_coveringOn (R₂ := R₂) hab haAB haR hbR
   obtain ⟨C, r, q, hne, hrq, hr, hq, D, hD⟩ := hR.2 a ha b hbL hab
   have hp : K.IsPair C.C s(r, q) := ⟨r, q, hne, rfl, by rw [hr, hq]; exact hab⟩
@@ -562,7 +825,8 @@ theorem exists_not_keepsDegrees_of_not_coveringOn (hR : K.RealisedOn L)
         (⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations))).trans
           ((hcount _).trans h2m)
   refine ⟨pointOver K C, overTypes_pointOver fun r' => ?_, pointOver_unique C,
-    pointOver_subsingleton_hom C, fun _ => rfl, fun F hF hd => ?_, fun F hF hd => ?_⟩
+    pointOver_subsingleton_hom C, fun _ => rfl, fun F hF hd => ?_, fun F hF hd => ?_,
+    fun haa hbb => ?_⟩
   · rcases hrq r' with rfl | rfl
     · rw [hr]; exact ha
     · rw [hq]; exact hbL
@@ -572,6 +836,64 @@ theorem exists_not_keepsDegrees_of_not_coveringOn (hR : K.RealisedOn L)
   · have := ((Nat.card_congr (GroupoidOver.classesOverEquiv F hd 1 _)).trans hT).symm.trans
       ((hcount _).trans h1m)
     omega
+  · have hr' : ¬ K.Compl (K.typ C.C r) (K.typ C.C r) := by rw [hr]; exact haa
+    have hq' : ¬ K.Compl (K.typ C.C q) (K.typ C.C q) := by rw [hq]; exact hbb
+    have hd₁ := congrArg (K.symbolSelection R₂ (A ∪ B)).marks htypes
+    have hd₂ := congrArg (K.symbolSelection R₁ A * K.symbolSelection R₂ B).marks htypes
+    have hk : (K.symbolSelection R₂ (A ∪ B)).marks (K.pairTypes C.C s(r, q)) ≤ 1 := by omega
+    have hlt : (K.symbolSelection R₂ (A ∪ B)).marks (K.pairTypes C.C s(r, q)) <
+        (K.symbolSelection R₁ A * K.symbolSelection R₂ B).marks (K.pairTypes C.C s(r, q)) := by
+      omega
+    have hE := GroupoidOver.classesOverAutEquiv (expand h1 h2 h3 h4
+      (σ := K.symbolSelection R₁ A) (σ' := K.symbolSelection R₂ B)
+        (X := pointOver.{u, v, w, w', x, x'} K C)) 1
+          (⟨Unmatched ({s(r, q)} : Finset (Sym2 C.S)), D⟩ : K.Configurations)
+    exact ⟨fun F _ => (marks_le_of_equiv_classesOverAut h2 hp hrq hD hk hr' hq'
+        (hE.symm.trans (GroupoidOver.classesOverAutEquiv F 1 _))).not_gt hlt,
+      fun F _ => (marks_le_of_equiv_classesOverAut h2 hp hrq hD hk hr' hq'
+        (hE.symm.trans (GroupoidOver.classesOverAutEquiv F 1 _).symm)).not_gt hlt⟩
+
+include h1 h3 h4 in
+/-- **Theorem 4.24(ii)** as printed on main, its sentence on (b) (Paper I, `thm:staging`,
+STR-066): if (b) fails and the system satisfies (C1)–(C4) and (R_L), there is a groupoid `X` over
+`R_k^L` with one object and one morphism, and its object of degree `1`, for which no equivalence
+over `R_k` that keeps degrees relates the two stages `Int_{(B, R₂)}(Int_{(A, R₁)}(X))` and the
+direct execution `Int_{(A ∪ B, R₂)}(X)`; and none at all if (b) fails at two types neither of
+which is complementary to itself. `X` is the point of `exists_not_keepsDegrees_of_not_coveringAt`
+at two types at which (b) fails, chosen with neither complementary to itself when there are such
+types. -/
+theorem exists_not_keepsDegrees_of_not_coveringOn (hR : K.RealisedOn L)
+    (hb : ¬ K.CoveringOn L (A ∩ B) R₁) :
+    ∃ X : GroupoidOver.{u, v, w, w', x, x'} K, OverTypes L X ∧ Nonempty (Unique X.Obj) ∧
+      (∀ z z' : X.Obj, Subsingleton (z ⟶ z')) ∧ (∀ z, X.over.degree z = 1) ∧
+      (∀ F : MapOver (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X))
+        (int h2 (K.symbolSelection R₂ (A ∪ B)) X), F.functor.IsEquivalence →
+          ¬ ∀ e, (int h2 (K.symbolSelection R₂ (A ∪ B)) X).over.degree (F.functor.obj e) =
+            (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)).over.degree e) ∧
+      (∀ F : MapOver (int h2 (K.symbolSelection R₂ (A ∪ B)) X)
+        (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)),
+          F.functor.IsEquivalence →
+            ¬ ∀ e, (int h2 (K.symbolSelection R₂ B)
+              (int h2 (K.symbolSelection R₁ A) X)).over.degree (F.functor.obj e) =
+                (int h2 (K.symbolSelection R₂ (A ∪ B)) X).over.degree e) ∧
+      ((∃ a ∈ L, ∃ b ∈ L, K.Compl a b ∧ a ∈ K.typesOn (A ∩ B) ∧ a ∉ R₁ ∧ b ∉ R₁ ∧
+          ¬ K.Compl a a ∧ ¬ K.Compl b b) →
+        (∀ F : MapOver (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X))
+          (int h2 (K.symbolSelection R₂ (A ∪ B)) X), ¬ F.functor.IsEquivalence) ∧
+        ∀ F : MapOver (int h2 (K.symbolSelection R₂ (A ∪ B)) X)
+          (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)),
+            ¬ F.functor.IsEquivalence) := by
+  by_cases hgood : ∃ a ∈ L, ∃ b ∈ L, K.Compl a b ∧ a ∈ K.typesOn (A ∩ B) ∧ a ∉ R₁ ∧ b ∉ R₁ ∧
+      ¬ K.Compl a a ∧ ¬ K.Compl b b
+  · obtain ⟨a, ha, b, hbL, hab, haAB, haR, hbR, haa, hbb⟩ := hgood
+    obtain ⟨X, hX₁, hX₂, hX₃, hX₄, hX₅, hX₆, hX₇⟩ :=
+      exists_not_keepsDegrees_of_not_coveringAt h1 h2 h3 h4 (R₂ := R₂) hR ha hbL hab haAB haR hbR
+    exact ⟨X, hX₁, hX₂, hX₃, hX₄, hX₅, hX₆, fun _ => hX₇ haa hbb⟩
+  · simp only [CoveringOn, not_forall, not_or] at hb
+    obtain ⟨a, ha, b, hbL, hab, haAB, haR, hbR⟩ := hb
+    obtain ⟨X, hX₁, hX₂, hX₃, hX₄, hX₅, hX₆, -⟩ :=
+      exists_not_keepsDegrees_of_not_coveringAt h1 h2 h3 h4 (R₂ := R₂) hR ha hbL hab haAB haR hbR
+    exact ⟨X, hX₁, hX₂, hX₃, hX₄, hX₅, hX₆, fun h => absurd h hgood⟩
 
 end Staging
 
