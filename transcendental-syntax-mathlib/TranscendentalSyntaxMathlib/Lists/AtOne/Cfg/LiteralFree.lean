@@ -11,6 +11,10 @@ proof of Theorem 8.29 (LOG-468), item (4), uses (`app-proofs-configurations.tex`
   read under the product. It is multiplicative (`CfgSeries.literalFree_mul`), and relabellings
   along bijections fix it (`CfgSeries.literalFree_relabel_equiv`). A product of series is `0` only
   when a factor is (`CfgSeries.instNoZeroDivisors`), as the weights are in `[0, ∞]`.
+* **No complementary literals on `A`** (`expectCount_of_oneSignOn`): when the literals of a
+  configuration have one sign at each symbol of `A`, its count on `A` is the configuration, once,
+  when it has no literal on `A`, and nothing otherwise; `expectCount_of_oneSign` asks for one sign
+  at every symbol.
 * **The vacuum under the product** (`CfgSeries.expect_eq_literalFree`): when every literal of `x`
   has its symbol in `R` and the sign `t` of its symbol, `E_R[x] = x₀`. No two literals of a
   configuration of `x` are complementary, so a matching has no pair (`expectCount_of_oneSign`).
@@ -64,11 +68,11 @@ theorem expectCount_of_free {A : Set S} {C : Configuration S} (hC : C.Free A) :
   exact expectationMap_of_mem_free (single_mem_freeSubmodule hC)
 
 open Classical in
-/-- **No complementary literals**: when the literals of a configuration have one sign at each
-symbol, no matching on `A` has a pair, so the count on `A` is the configuration, once, when it has
-no literal on `A`, and nothing otherwise. -/
-theorem expectCount_of_oneSign {A : Set S} {C : Configuration S}
-    (h : ∀ p ∈ C.heads, ∀ p' ∈ C.heads, p.2 = p'.2 → p.1 = p'.1) :
+/-- **No complementary literals on `A`**: when the literals of a configuration have one sign at
+each symbol of `A`, no matching on `A` has a pair, so the count on `A` is the configuration, once,
+when it has no literal on `A`, and nothing otherwise. -/
+theorem expectCount_of_oneSignOn {A : Set S} {C : Configuration S}
+    (h : ∀ f ∈ A, ∀ s s', (s, f) ∈ C.heads → (s', f) ∈ C.heads → s = s') :
     expectCount A C = if C.Free A then Finsupp.single C 1 else 0 := by
   classical
   split_ifs with hC
@@ -81,14 +85,23 @@ theorem expectCount_of_oneSign {A : Set S} {C : Configuration S}
       rw [← Configuration.ofFamily_family C, Configuration.heads_ofFamily]
       exact ⟨i, hi⟩
     have hM0 : M = ∅ := Finset.eq_empty_of_forall_notMem fun P hP => by
-      obtain ⟨f, -, h₁, h₂⟩ := (mem_solvableMatchings.1 hM).1.isPair P hP
-      have := h _ (hheads h₁) _ (hheads h₂) rfl
-      simp at this
+      obtain ⟨f, hf, h₁, h₂⟩ := (mem_solvableMatchings.1 hM).1.isPair P hP
+      exact absurd (h f hf _ _ (hheads h₁) (hheads h₂)) (by decide)
     rw [← Configuration.ofFamily_family C, Configuration.free_ofFamily]
     intro i hi
     obtain ⟨P, hP, -⟩ := mem_support.1 (hcl i hi)
     rw [hM0] at hP
     simp at hP
+
+open Classical in
+/-- **No complementary literals**: when the literals of a configuration have one sign at each
+symbol, no matching on `A` has a pair, so the count on `A` is the configuration, once, when it has
+no literal on `A`, and nothing otherwise; the case of `expectCount_of_oneSignOn` for every
+symbol. -/
+theorem expectCount_of_oneSign {A : Set S} {C : Configuration S}
+    (h : ∀ p ∈ C.heads, ∀ p' ∈ C.heads, p.2 = p'.2 → p.1 = p'.1) :
+    expectCount A C = if C.Free A then Finsupp.single C 1 else 0 :=
+  expectCount_of_oneSignOn fun _ _ _ _ hs hs' => h _ hs _ hs' rfl
 
 namespace CfgSeries
 

@@ -4,8 +4,8 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ContractionOrderTwo
 /-!
 # The fusion bracket as a derivation
 
-Paper II (Algebra) at main 1bc4e5e9, Proposition 3.7(2) (ALG-019), *Contraction is of order two*,
-in the terms of Mathlib's `Derivation`: the fusion bracket of Definition 3.5 (ALG-017) is a
+Paper II (Algebra) at main c21fa109, Proposition 3.11(2) (ALG-019), *Contraction is of order two*,
+in the terms of Mathlib's `Derivation`: the fusion bracket of Definition 3.9 (ALG-017) is a
 derivation in each argument.
 
 * `OrderAtMostTwo.fusionDerivation` and `OrderAtMostTwo.fusionDerivationLeft`: for a linear
@@ -20,7 +20,7 @@ derivation in each argument.
   (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/OrderTwo.lean`).
 * `LinearContractionSystem.fusionDerivation`: under (C2) and (C3), on the configuration algebra
   `Λ(𝕂)` (the paragraph after Lemma 3.2, ALG-014) of a linear contraction system (Definition 3.1,
-  ALG-013), the bracket `{x, ·}_B` of the contraction operator `D_B` (Definition 3.3, ALG-015) is
+  ALG-013), the bracket `{x, ·}_B` of the contraction operator `D_B` (Definition 3.7, ALG-015) is
   a derivation of `Λ(𝕂)`.
 
 The package declarations used are `fusionBracket`, `fusionBracket_comm`, `fusionBracket_add_left`,
@@ -40,7 +40,7 @@ section Operators
 variable {k : Type*} [Field k] {A : Type*} [CommRing A] [Algebra k A] {T : Module.End k A}
 
 /-- The fusion bracket `{x, ·}` of an operator of order at most two, a derivation of `A`
-(Proposition 3.7(2), Paper II (Algebra) at main 1bc4e5e9, ALG-019). -/
+(Proposition 3.11(2), Paper II (Algebra) at main c21fa109, ALG-019). -/
 def OrderAtMostTwo.fusionDerivation (h : OrderAtMostTwo T) (x : A) : Derivation k A A where
   toFun y := fusionBracket T x y
   map_add' y y' := fusionBracket_add_right T x y y'
@@ -58,7 +58,7 @@ def OrderAtMostTwo.fusionDerivation (h : OrderAtMostTwo T) (x : A) : Derivation 
   rfl
 
 /-- The fusion bracket `{·, x}` of an operator of order at most two, a derivation of `A`
-(Proposition 3.7(2), Paper II (Algebra) at main 1bc4e5e9, ALG-019). -/
+(Proposition 3.11(2), Paper II (Algebra) at main c21fa109, ALG-019). -/
 def OrderAtMostTwo.fusionDerivationLeft (h : OrderAtMostTwo T) (x : A) : Derivation k A A where
   toFun y := fusionBracket T y x
   map_add' y y' := fusionBracket_add_left T y y' x
@@ -119,7 +119,7 @@ namespace LinearContractionSystem
 variable {k : Type*} [Field k] {Sym Ty Pos Conf : Type*} [DecidableEq Pos]
   [MulAction (Equiv.Perm Pos) Conf] (K : LinearContractionSystem k Sym Ty Pos Conf) [Infinite Pos]
 
-/-- **Proposition 3.7(2)** (Paper II (Algebra) at main 1bc4e5e9, ALG-019) as a Mathlib derivation:
+/-- **Proposition 3.11(2)** (Paper II (Algebra) at main c21fa109, ALG-019) as a Mathlib derivation:
 under (C2) and (C3), the fusion bracket `{x, ·}_B` of `D_B` is a derivation of `Λ(𝕂)`. -/
 noncomputable def fusionDerivation (h2 : K.Natural) (h3 : K.Local) (B : Set Sym)
     (x : K.ClassAlgebra) : Derivation k K.ClassAlgebra K.ClassAlgebra :=

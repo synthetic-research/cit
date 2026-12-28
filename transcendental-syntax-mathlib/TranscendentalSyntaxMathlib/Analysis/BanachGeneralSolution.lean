@@ -4,29 +4,29 @@ import TranscendentalSyntaxMathlib.Analysis.MeasurementClassification
 /-!
 # The general solution with values in a real Banach space
 
-Theorem "The general solution", being placed in Paper II Section 7.4, for values in a real Banach
-space `E`, as Remark "Values in a Banach space", being placed there too, states it: merging keeps
-`m : ℝ → E`, with the test read in norm (`Words.MergingKeepsIn`), exactly when
+Theorem 7.20 (*The general solution*, ALG-180) of Paper II (Algebra) at main c21fa109, for values
+in a real Banach space `E`, as Remark 7.31 (*Values in a Banach space*, ALG-187) states it:
+`m : ℝ → E` passes the test read in norm (`Words.MergingKeepsIn`) exactly when
 `m(x) = ∑_{n ≥ 1} A(x ^ n) / n` on `(0, 1)` (`Words.ofGeneratorIn`) for an additive map
-`A : ℝ → E` with (Adm) in norm (`Words.AdmissibleIn`) (`Words.mergingKeepsIn_iff_additive`);
-and then `A(y) = ∑_d μ(d) m(y ^ d) / d` on `(0, 1)` (`Words.generatorIn`,
-`Words.eq_generatorIn_of_eq_ofGeneratorIn`). These generalise Theorem "The general solution" for
-real values (`Words.mergingKeeps_iff_additive`), on Paper II (Algebra) at main 1bc4e5e9,
-Proposition 7.17 (ALG-122).
+`A : ℝ → E` that is summable in norm, condition (Adm) in norm (`Words.AdmissibleIn`)
+(`Words.mergingKeepsIn_iff_additive`); and then `A(y) = ∑_d μ(d) m(y ^ d) / d` on `(0, 1)`
+(`Words.generatorIn`, `Words.eq_generatorIn_of_eq_ofGeneratorIn`). These generalise the real
+case (`Words.mergingKeeps_iff_additive`).
 
 The proof reads the remark's "since their proofs use only sums that converge absolutely" in two
 parts.
 
 - The decay along words uses only the summability half of the test, so it holds for the norm of
-  `m`: the lemmas of doubling, of blocks and Lemma 3′ are restated for a real function `g`
-  whose absolute values are summable over the primitive words up to rotation
-  (`Words.CycleSummable`), which both `m` for real values (`Words.MergingKeeps.cycleSummable`)
-  and `‖m‖` (`Words.MergingKeepsIn.cycleSummable_norm`) are. The proofs are those of
-  `MeasurementWords` and `MeasurementGenerator` for `MergingKeeps`, word for word.
-- The identities (Möbius inversion, additivity of the generator, Lemma 3, the test for `m_A`)
-  pass to `E` through the continuous linear functionals, which commute with the absolutely
-  convergent sums and separate the points of `E` (Hahn-Banach). The additive extension of a map
-  additive below one is built by the formula of `MeasurementClassification`
+  `m`: Lemmas A.17 (doubling) and A.18 (blocks), in the forms of `MeasurementWords`, and Lemma
+  A.19(2) with the weight `1` are restated for a real function `g` whose absolute values are
+  summable over the primitive words up to rotation (`Words.CycleSummable`), which both `m` for
+  real values (`Words.MergingKeeps.cycleSummable`) and `‖m‖`
+  (`Words.MergingKeepsIn.cycleSummable_norm`) are. The proofs are those of `MeasurementWords`
+  and `MeasurementGenerator` for `MergingKeeps`, word for word.
+- The identities (Möbius inversion, additivity of the generator, Lemma A.19(1), the test for
+  `m_A`) pass to `E` through the continuous linear functionals, which commute with the
+  absolutely convergent sums and separate the points of `E` (Hahn-Banach). The additive
+  extension of a map additive below one is built by the formula of `MeasurementClassification`
   (`Words.additiveExtensionIn`).
 
 Uses `Words.MergingKeepsIn`, `Words.MergingKeepsIn.comp` of `BanachMeasurements`;
@@ -153,8 +153,8 @@ theorem AdmissibleIn.dual_ofGeneratorIn [CompleteSpace E] (hadm : AdmissibleIn A
   funext n
   rw [map_smul, smul_eq_mul, inv_mul_eq_div]
 
-/-- **Theorem "The general solution"** in a real Banach space, the converse: for an additive
-`A : ℝ → E` with (Adm) in norm, merging keeps `m_A`. -/
+/-- **Theorem 7.20**(2) in a real Banach space, as Remark 7.31 reads it: for an additive
+`A : ℝ → E` with (Adm) in norm, `m_A` passes the test in norm. -/
 theorem AdmissibleIn.mergingKeepsIn [CompleteSpace E] {A : ℝ →+ E} (hadm : AdmissibleIn A) :
     MergingKeepsIn (ofGeneratorIn A) := by
   intro k hk w hw hS
@@ -235,8 +235,8 @@ theorem MergingKeepsIn.dual_generatorIn [CompleteSpace E] (hm : MergingKeepsIn m
   rw [map_smul, smul_eq_mul]
   ring
 
-/-- **Theorem "The general solution"** in a real Banach space, additivity: the generator is
-additive on positive weights with a sum less than `1`. -/
+/-- **Theorem 7.20**(1) in a real Banach space, as Remark 7.31 reads it, additivity: the
+generator is additive on positive weights with a sum less than `1`. -/
 theorem MergingKeepsIn.generatorIn_add [CompleteSpace E] (hm : MergingKeepsIn m) {a b : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hab : a + b < 1) :
     generatorIn m (a + b) = generatorIn m a + generatorIn m b := by
@@ -271,7 +271,8 @@ theorem exists_additive_of_add (hA : ∀ a b : ℝ, 0 < a → 0 < b → a + b < 
     rw [AddMonoidHom.mk'_apply, dual_additiveExtensionIn]
     exact (hφ φ).additiveExtension_eq_self hy0 hy1
 
-/-- **Lemma 3′** in norm: the generator of a solution has (Adm) in norm, with weight `1`. -/
+/-- **Lemma A.19(2)** in norm, with the weight `1` in place of `ρ' ^ M`: the generator of a
+solution has (Adm) in norm. -/
 theorem MergingKeepsIn.summable_generatorIn_words (hm : MergingKeepsIn m) {ι : Type*} [Fintype ι]
     [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
     Summable fun u : List ι => ‖generatorIn m (wordWeight w u)‖ := by
@@ -283,8 +284,8 @@ theorem MergingKeepsIn.summable_generatorIn_words (hm : MergingKeepsIn m) {ι : 
   have hu : u.1 ≠ [] := Set.mem_compl_singleton_iff.mp u.2
   exact hm.norm_generatorIn_le (wordWeight_pos hw u.1) (wordWeight_lt_one hw hw1 hu)
 
-/-- **Lemma 3** in norm: `m(y) = ∑_{n ≥ 1} A_m(y ^ n) / n` on `(0, 1)`, for a generator `B` that
-agrees with `A_m` on `(0, 1)`. -/
+/-- **Lemma A.19(1)** in norm: `m(y) = ∑_{n ≥ 1} A_m(y ^ n) / n` on `(0, 1)`, for a generator `B`
+that agrees with `A_m` on `(0, 1)`. -/
 theorem MergingKeepsIn.eq_ofGeneratorIn [CompleteSpace E] (hm : MergingKeepsIn m) {B : ℝ → E}
     (hB : AdmissibleIn B) (hBA : ∀ y, 0 < y → y < 1 → B y = generatorIn m y) {x : ℝ}
     (hx0 : 0 < x) (hx1 : x < 1) :
@@ -301,10 +302,10 @@ theorem MergingKeepsIn.eq_ofGeneratorIn [CompleteSpace E] (hm : MergingKeepsIn m
   have hxn1 : x ^ n < 1 := pow_lt_one₀ hx0.le hx1 hn.ne'
   rw [hBA _ hxn0 hxn1, hm.dual_generatorIn φ hxn0 hxn1]
 
-/-- **Theorem "The general solution"** in a real Banach space, being placed in Paper II
-Section 7.4 with Remark "Values in a Banach space": merging keeps `m : ℝ → E`, with the test in
-norm, exactly when `m(x) = ∑_{n ≥ 1} A(x ^ n) / n` on `(0, 1)` for an additive map `A : ℝ → E`
-with (Adm) in norm. -/
+/-- **Theorem 7.20** in a real Banach space, Paper II (Algebra) at main c21fa109, as Remark 7.31
+(ALG-187) reads it: `m : ℝ → E` passes the test in norm exactly when
+`m(x) = ∑_{n ≥ 1} A(x ^ n) / n` on `(0, 1)` for an additive map `A : ℝ → E` with (Adm) in
+norm. -/
 theorem mergingKeepsIn_iff_additive [CompleteSpace E] :
     MergingKeepsIn m ↔ ∃ A : ℝ →+ E, AdmissibleIn A ∧
       ∀ x, 0 < x → x < 1 → m x = ofGeneratorIn A x := by
@@ -326,8 +327,8 @@ theorem mergingKeepsIn_iff_additive [CompleteSpace E] :
   · rintro ⟨A, hadm, h⟩
     exact hadm.mergingKeepsIn.congr fun x hx0 hx1 => (h x hx0 hx1).symm
 
-/-- **Theorem "The general solution"** in a real Banach space, uniqueness: the generator is
-determined by the measurement, `A(y) = ∑_d μ(d) m(y ^ d) / d` on `(0, 1)`. -/
+/-- **Theorem 7.20** in a real Banach space, as Remark 7.31 reads it, uniqueness: the generator
+is determined by the measurement, `A(y) = ∑_d μ(d) m(y ^ d) / d` on `(0, 1)`. -/
 theorem eq_generatorIn_of_eq_ofGeneratorIn [CompleteSpace E] (A : ℝ →+ E) (hadm : AdmissibleIn A)
     (h : ∀ x, 0 < x → x < 1 → m x = ofGeneratorIn A x) {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
     A y = generatorIn m y := by

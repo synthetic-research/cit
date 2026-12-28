@@ -8,19 +8,19 @@ import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 /-!
 # Sums over primitive words up to rotation, and the logarithm they force
 
-The last step of the proofs of Paper II (Algebra) at main 02a3ca34, Proposition 7.16 (ALG-111),
-*The determinant is forced*, and of Paper II (Algebra), Proposition 7.17 (ALG-122), *Measurements
-of any sign*, at 3944f494: on `k` edges of weight `x / k`, merging gives
-`m(x) = ∑_{n ≥ 1} M_k(n) m((x / k) ^ n)`, and Tannery's theorem passes the limit `k → ∞` under
-the sum (`Words.eq_neg_log_smul`). The limit of the term of `n` uses `n M_k(n) / k ^ n → 1`
-(`Words.tendsto_cycleCount_ratio`), from the bounds `k ^ n - n k ^ (n / 2) ≤ n M_k(n) ≤ k ^ n`
-of the proof of Proposition 7.16.
+The last step of the proof of Paper II (Algebra) at main c21fa109, Proposition 7.19 (ALG-111),
+*The determinant is forced*, and, in place of a bound through `sup_{t ≤ y} |g(t)| / t`, of the
+second proof of Corollary 7.26 (ALG-122), *Measurements of any sign*, in Appendix A.5: on `k`
+edges of weight `x / k`, merging gives `m(x) = ∑_{n ≥ 1} M_k(n) m((x / k) ^ n)`, and Tannery's
+theorem passes the limit `k → ∞` under the sum (`Words.eq_neg_log_smul`). The limit of the term
+of `n` uses `n M_k(n) / k ^ n → 1` (`Words.tendsto_cycleCount_ratio`), from the bounds
+`k ^ n - n k ^ (n / 2) ≤ n M_k(n) ≤ k ^ n` of the proof of Proposition 7.19.
 
 The identity of merging is a sum over the primitive words up to rotation; regrouped by length
 (`Words.tsum_by_length` in `[0, ∞]`, `Words.hasSum_by_length` in a Banach space), the term of
 `n` is `M_k(n)` times the measurement of the common weight, and regrouped by letter counts
 (`Words.hasSum_by_letterCounts`) the term of `(i, j)` is `L(i, j) m(a ^ i b ^ j)`, as in the
-proofs of Propositions 7.16 and 7.17.
+proof of Proposition 7.19 and the second proof of Corollary 7.26.
 
 Uses `Words.PrimitiveCycle`, `Words.cycleCount`, `Words.binaryCycleCount`,
 `Words.letterCounts`, the fibre cardinalities `Words.natCard_length_fibre` and
@@ -120,11 +120,12 @@ theorem hasSum_pow_div_nat {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) :
   rw [← hasSum_nat_add_iff' 1]
   simpa [Nat.cast_add_one] using h
 
-/-- The logarithm, the last step of the proofs of Paper II (Algebra) at main 02a3ca34,
-Proposition 7.16 (ALG-111), and of Paper II (Algebra), Proposition 7.17 (ALG-122),
-at 3944f494: Tannery's theorem passes the limit `k → ∞` under the sum of the identity of `k`
-edges of weight `x / k`. Here `m` has values in a real Banach space, the identity is assumed
-only for infinitely many `k`, and the bound and the derivative at `0` only near `0`. -/
+/-- The logarithm, the last step of the proof of Paper II (Algebra) at main c21fa109,
+Proposition 7.19 (ALG-111), and, in place of a bound through `sup_{t ≤ y} |g(t)| / t`, of the
+second proof of Corollary 7.26 (ALG-122): Tannery's theorem passes the limit `k → ∞` under the
+sum of the identity of `k` edges of weight `x / k`. Here `m` has values in a real Banach space,
+the identity is assumed only for infinitely many `k`, and the bound and the derivative at `0`
+only near `0`. -/
 theorem eq_neg_log_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (m : ℝ → E) {v : E} {K x₁ : ℝ} (hx₁ : 0 < x₁)
     (hbound : ∀ y, 0 < y → y ≤ x₁ → ‖m y‖ ≤ K * y)
