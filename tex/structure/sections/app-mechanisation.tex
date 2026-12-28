@@ -35,8 +35,8 @@ commit \texttt{f2f38184} for Lemmas~\ref{lem:fibred-cardinality},
 \texttt{428daba6} for the first claim of Theorem~\ref{thm:counts-compose}
 and at commit \texttt{e6feedd8} for the rest of it, and at commit
 \texttt{7f7513c5} for Corollary~\ref{cor:characters-executions}, and at
-commit \texttt{143f8608} for Corollary~\ref{cor:factoring}, and at commit
-\texttt{c0bffab5} for Corollary~\ref{thm:gassmann},
+commit \texttt{143f8608} for Corollary~\ref{cor:factoring}, and at commits
+\texttt{c0bffab5} and \texttt{c11c43bd} for Corollary~\ref{thm:gassmann},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -59,7 +59,8 @@ of interactions along renamings of their lists, the merging of indices,
 and the labels at required positions and under completeness; and the
 framed fibres and characters of groupoids over $\Rc$, with Gassmann
 equivalence, the cardinality of groupoids with degrees and the twisted
-inertia groupoids.
+inertia groupoids, and the presentations of groupoids over a groupoid,
+with the skeletal ones.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -324,13 +325,12 @@ Corollary~\ref{cor:factoring} & package &
   hand \\
 Corollary~\ref{thm:gassmann} & package &
   for every contraction system with \textup{(C2)}, with $\Rk$ in place of
-  $\Rc$ and a selection in place of $B$ and the requirement, with $X$ and
-  $X'$ read as the sums $U + V$ and $U' + V$ to which they are equivalent;
-  (1) along every map over $\Rk$ whose functor is essentially surjective;
-  (2) with the counts as cardinals; the remark of (3); the identification
-  of $X$ and $X'$ with these sums (Lemma~\ref{lem:A2}), (3) itself, the
-  stellar form, the completions and the contextual equivalences are by
-  hand \\
+  $\Rc$ and a selection in place of $B$ and the requirement, for $X$ and
+  $X'$ equivalent over $\Rk$ to presentations with the same labelled lists,
+  as every programme is to its skeletal presentations; (1) along every map
+  over $\Rk$ whose functor is essentially surjective; (2) with the counts
+  as cardinals; the remark of (3); (3) itself, the stellar form, the
+  completions and the contextual equivalences are by hand \\
 \midrule
 Examples~\ref{ex:competition}, \ref{ex:eligibility}, \ref{ex:symmetry}
   and~\ref{ex:tripleA}; Proposition~\ref{prop:irredundance} &

@@ -1790,17 +1790,17 @@ symbols $H$, $X \cxc{H} X'$ under the hypothesis of (2), and
 $X \simeq^H_\mu X'$ under that of (3).
 \end{corollary}
 % status: partly Lean: in every contraction system with (C2), over R_k,
-% for any selection, with X and X' read as sums U + V and U' + V, to
-% which they are equivalent, U and U' presentations of j_0 alone: (1),
-% along every essentially surjective map,
-% Contraction.ContractionSystem.residuals_int_sum_oneIndex,
-% Contraction.ContractionSystem.residuals_int_eq_of_essImage; (2), counts
-% as cardinals, degrees at least 1,
-% Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr;
-% the remark of (3),
-% Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff; at main
-% c0bffab5; by hand: the identification of X and X' with these sums,
-% through Lemma lem:A2, (3) itself, the stellar form, the completions and
+% for any selection, for X and X' with equivalences over R_k, keeping
+% weights and degrees, from presentations P and P' on the same labelled
+% lists, as programmes have from their skeletal presentations,
+% Contraction.GroupoidOver.isEquivalence_skeletalMap: (1), for maps from
+% P and P' whose functors reach every object up to isomorphism,
+% Contraction.ContractionSystem.residuals_int_sum_presentation; (2), P
+% and P' equal off j_0, counts as cardinals, degrees at least 1,
+% Contraction.ContractionSystem.mk_classesOver_int_sum_presentation_congr,
+% at main c11c43bd; the remark of (3),
+% Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff, at main
+% c0bffab5; by hand: (3) itself, the stellar form, the completions and
 % the contextual equivalences
 
 Indeed, the interactions over $X + W$ and $X' + W$ are the same, accepted

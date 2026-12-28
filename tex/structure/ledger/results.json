@@ -6707,42 +6707,42 @@
     {
      "name": "Contraction.ContractionSystem.stages",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 167
+     "line": 168
     },
     {
      "name": "Contraction.ContractionSystem.finite_stages",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 178
+     "line": 179
     },
     {
      "name": "Contraction.ContractionSystem.characterSeries_stages_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 204
+     "line": 205
     },
     {
      "name": "Contraction.ContractionSystem.residuals_stages_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 246
+     "line": 247
     },
     {
      "name": "Contraction.ContractionSystem.natCard_classesOver_stages_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 225
+     "line": 226
     },
     {
      "name": "Contraction.ContractionSystem.natCard_classesOver_stages",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 192
+     "line": 193
     },
     {
      "name": "Contraction.ContractionSystem.mk_classesOver_int_sum_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 283
+     "line": 284
     },
     {
      "name": "Contraction.ContractionSystem.encard_classesOver_int_sum_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 306
+     "line": 307
     },
     {
      "name": "Contraction.LabelledLists.natCard_classesOver_eq",
@@ -6829,27 +6829,27 @@
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "partly Lean",
-   "status": "partly Lean: in every contraction system with (C2), over R_k, for any selection, with X and X' read as sums U + V and U' + V, to which they are equivalent, U and U' presentations of j_0 alone: (1), along every essentially surjective map, Contraction.ContractionSystem.residuals_int_sum_oneIndex, Contraction.ContractionSystem.residuals_int_eq_of_essImage; (2), counts as cardinals, degrees at least 1, Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr; the remark of (3), Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff; at main c0bffab5; by hand: the identification of X and X' with these sums, through Lemma lem:A2, (3) itself, the stellar form, the completions and the contextual equivalences",
+   "status": "partly Lean: in every contraction system with (C2), over R_k, for any selection, for X and X' with equivalences over R_k, keeping weights and degrees, from presentations P and P' on the same labelled lists, as programmes have from their skeletal presentations, Contraction.GroupoidOver.isEquivalence_skeletalMap: (1), for maps from P and P' whose functors reach every object up to isomorphism, Contraction.ContractionSystem.residuals_int_sum_presentation; (2), P and P' equal off j_0, counts as cardinals, degrees at least 1, Contraction.ContractionSystem.mk_classesOver_int_sum_presentation_congr, at main c11c43bd; the remark of (3), Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff, at main c0bffab5; by hand: (3) itself, the stellar form, the completions and the contextual equivalences",
    "lean": [
     {
-     "name": "Contraction.ContractionSystem.residuals_int_sum_oneIndex",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
-     "line": 147
+     "name": "Contraction.GroupoidOver.isEquivalence_skeletalMap",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Presentations.lean",
+     "line": 318
     },
     {
-     "name": "Contraction.ContractionSystem.residuals_int_eq_of_essImage",
+     "name": "Contraction.ContractionSystem.residuals_int_sum_presentation",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
-     "line": 130
+     "line": 235
     },
     {
-     "name": "Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr",
+     "name": "Contraction.ContractionSystem.mk_classesOver_int_sum_presentation_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
-     "line": 171
+     "line": 259
     },
     {
      "name": "Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
-     "line": 202
+     "line": 215
     }
    ],
    "proofs": [
