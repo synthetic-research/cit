@@ -288,10 +288,12 @@ class PackageTest(unittest.TestCase):
                         self.assertNotIn(folder, package_reach(target))
 
     def test_what_the_graph_guarantees(self):
-        # Outside Lists/, Width/ and Unification/, no folder reaches the list model,
-        # and the only core module reached is the one of signs, from ExecutionRules/ and ProofNets/.
+        # Outside Lists/, Width/, Unification/ and EquationalTheories/, no folder reaches the list
+        # model, and the only core module reached is the one of signs, from ExecutionRules/ and
+        # ProofNets/.
         for folder in PACKAGE_FOLDERS:
-            if folder.startswith("Lists/") or folder in {"Width", "Unification"}:
+            if folder.startswith("Lists/") or folder in {"Width", "Unification",
+                                                         "EquationalTheories"}:
                 continue
             with self.subTest(folder=folder):
                 reached = package_reach(folder)
@@ -300,6 +302,9 @@ class PackageTest(unittest.TestCase):
                                      {"core:Interactions/Sign"})
         self.assertEqual(package_reach("ExecutionRules"),
                          {"ExecutionRules", "core:Interactions/Sign"})
+        # The equational theories reach the core's module of ranked terms only.
+        self.assertEqual(package_reach("EquationalTheories"),
+                         {"EquationalTheories", "core:Sources/RankedTerms"})
         # Width/ extends the core's Width/Chains/ and Width/Patterns/: it reaches those folders,
         # with what they reach in the core, and the independent unification theory.
         self.assertEqual(package_reach("Unification"),
