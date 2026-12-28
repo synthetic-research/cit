@@ -429,6 +429,8 @@ import TranscendentalSyntaxMathlib.Width.GradedRounds
 import TranscendentalSyntaxMathlib.Width.GradedUnifiers
 import TranscendentalSyntaxMathlib.Width.GroundRoutes
 import TranscendentalSyntaxMathlib.Width.HeightDecision
+import TranscendentalSyntaxMathlib.Width.InnerComponentDecision
+import TranscendentalSyntaxMathlib.Width.InnerComponents
 import TranscendentalSyntaxMathlib.Width.LargestResiduals
 import TranscendentalSyntaxMathlib.Width.LinearArguments
 import TranscendentalSyntaxMathlib.Width.LinearArgumentsDecision
