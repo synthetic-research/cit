@@ -6723,36 +6723,84 @@ $\mu((X + Y)_A) = \mu(X_A + Y)$ when $Y$ satisfies (P1) and (P2), in
 particular when $Y$ is free of $A$.
 ```
 
-### sections/s6-coefficients.tex:694
+### sections/s6-coefficients.tex:675
 
-- [sections/s6-coefficients.tex:694–696](../sections/s6-coefficients.tex#L694); Section 6.2 (Grounding).
+- [sections/s6-coefficients.tex:675–696](../sections/s6-coefficients.tex#L675); Section 6.2 (Grounding).
 - Status: partly Lean: the last sentence, with Burnside's lemma for the maps Y -> U: a map is fixed by g exactly when it is constant on the cycles of g, Contraction.mapsFixedByEquiv, so g fixes |U|^c(g) maps, Contraction.card_fixedBy_maps, and G has Pol_{G,Y}(|U|) orbits on them, Contraction.card_orbits_maps, with c(g), Contraction.cycleNumber, and Pol_{G,Y}, Contraction.orbitPolynomial, at main 889b9f09; equalities, one line each: the fixed maps are in bijection with the maps from the cycles of g; the number of orbits is Pol_{G,Y}(|U|) as a rational number; departures, one line each: a generalisation: U any finite type, not only a finite universe; by hand: the first sentence, over Herb: over a class, the ground classes with a given residual are infinitely many exactly when the class has a hidden parameter; the second sentence, which Example coefficients:ex-same-hid shows; and the sufficient condition for flatness, "This holds, for instance, when ...", proof in the paper
 - Lean: [`Contraction.mapsFixedByEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean#L127), [`Contraction.card_fixedBy_maps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean#L138), [`Contraction.card_orbits_maps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean#L167), [`Contraction.cycleNumber`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean#L67), [`Contraction.orbitPolynomial`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean#L151).
-- Fingerprint `47344fc7528da92c`.
+- Fingerprint `46479f4344bf4e17`.
 
 ```latex
+Over $\Herb$ the number $\hid$ says enough about counts too: over a class,
+the ground classes with a given residual are infinitely many exactly when
+the class has a hidden parameter. Over a finite set of values it does not,
+and the action on the hidden parameters enters. Call $X$ \emph{flat} when
+every principal unifier of the equations of a solvable interaction over $X$
+sends each variable to a variable or a constant. This holds, for instance,
+when the argument of every literal among the values of $X$ is a variable, a
+constant or a tuple of variables and constants, and the arguments of the
+literals on one symbol are all tuples of one length, or all variables and
+constants: the equation of a link then splits into equations between variables
+and constants, and solving these identifies variables with each other and with
+constants. A \emph{finite universe} for $X$ is a finite nonempty set $U$ of
+$q$ constants that contains the constants of its values. Grounding over $U$
+uses the ground substitutions with values in $U$: they give $\Gr_U(L)$,
+$X^{\gr,U}$, $K^{\gr,U}$ and the ground solutions $\Sol_U(\Gamma)$. For a
+finite group $G$ acting on a finite set $Y$, let
+\begin{leftdisplay}
+\Pol_{G, Y}(q) := \frac{1}{\lvert G \rvert} \sum_{g \in G} q^{c(g)},
+\end{leftdisplay}
 where $c(g)$ is the number of cycles of $g$ on $Y$; by Burnside's lemma it
 is the number of orbits of $G$ on the maps $Y \to U$, since a map is fixed
 by $g$ exactly when it is constant on the cycles of $g$.
 ```
 
-### sections/s6-coefficients.tex:1287
+### sections/s6-coefficients.tex:1267
 
-- [sections/s6-coefficients.tex:1287–1286](../sections/s6-coefficients.tex#L1287); Section 6.3 (The cycle-index form).
+- [sections/s6-coefficients.tex:1267–1286](../sections/s6-coefficients.tex#L1267); Section 6.3 (The cycle-index form).
 - Status: by hand, proof in the paper
-- Fingerprint `e3b0c44298fc1c14`.
+- Fingerprint `22ebf10d688c5473`.
 
 ```latex
-
+\paragraph{Counts and weights.}
+Let $\eta \colon \series{\Zring} \to \series{\Lam}$ be the linear map that
+keeps the identity classes: $\eta[L; 1] := K$, the labelled configuration
+of $L$, and $\eta[L; h] := 0$ for $h \neq 1$. Then:
+\begin{enumerate}
+\item $\eta$ is an algebra homomorphism, $\eta \iota_1 = \mathrm{id}$, and
+  $\eta \psi_k [L; h] = 0$ for $k \geq 2$ unless $L$ is empty. For $h \neq
+  1$, $\eta \Et_{B,R}[L; h]$ is the sum of the labelled configurations of
+  the $\ctr{L}{M}$ over the matchings $M$ of
+  Definition~\ref{def:twisted-expectation} with $h_M = 1$.
+\item For a programme $X$ finite in each degree, with a skeletal
+  presentation,
+  \begin{leftdisplay}
+  \eta Z(X) - \mu(X) = \sum_j \frac{\lvert \ker p_j \rvert - w_j}{\lvert
+    G_j \rvert} \, z^{n_j} K_j.
+  \end{leftdisplay}
+\item If moreover $X$ has weights $1$, then $\eta Z(X_B) - \mu(X_B)$ has
+  nonnegative coefficients, and it vanishes exactly when every class of
+  $\Int_B(X)$ acts faithfully on its residual.
+\end{enumerate}
 ```
 
-### sections/s7-classical.tex:2424
+### sections/s7-classical.tex:2414
 
-- [sections/s7-classical.tex:2424–2442](../sections/s7-classical.tex#L2424); Section 7.5 (The loop expansion).
+- [sections/s7-classical.tex:2414–2442](../sections/s7-classical.tex#L2414); Section 7.5 (The loop expansion).
 - Status: by hand, the count in the paper
-- Fingerprint `f3764c821a30ef29`.
+- Fingerprint `5a4bf55ecbf92a28`.
 
 ```latex
+\paragraph{Genus.}
+Getzler and Kapranov keep the same parameter, in their (2.9) and in the
+proof of their Theorem~8.13 \cite{GetzlerKapranov1998}. There a vertex of
+genus $g$ carries $\hbar^{g-1}$, each edge introduced by the exponential
+of their operator $\Delta$ carries $\hbar$, and after their logarithm a
+connected graph $G$ carries the power $\hbar^{g(G) - 1}$, where
+\begin{leftdisplay}
+g(G) = \sum_v g(v) + b_1(G) = \sum_v \bigl(g(v) - 1\bigr)
+  + \lvert\operatorname{Edge}(G)\rvert + 1.
+\end{leftdisplay}
 The proof of Proposition~\ref{prop:loop-expansion} is this count for
 interactions, up to the factor $\hbar$ in front of the logarithm: dividing
 by $\hbar$ gives each instance the factor $\hbar^{-1}$, each link carries

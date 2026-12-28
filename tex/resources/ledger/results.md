@@ -8201,23 +8201,50 @@ double at the slot $j$ of $t'$; and $S$ gives an edge of weight $0$ to
 $(\Phi_S(\Omega), \bar s)$.
 ```
 
-### sections/s8-types.tex:367
+### sections/s8-types.tex:357
 
-- [sections/s8-types.tex:367–366](../sections/s8-types.tex#L367); Section 8.4 (Finite presentations under tensor).
+- [sections/s8-types.tex:357–366](../sections/s8-types.tex#L357); Section 8.4 (Finite presentations under tensor).
 - Status: cited, [III] Corollary "Finite tests at F_[ ]"
-- Fingerprint `e3b0c44298fc1c14`.
+- Fingerprint `3336db08bb7a070c`.
 
 ```latex
-
+When are finitely many tests enough? The finite tests of \compIII\ give
+finite test numbers. At $\Fe$, take a sequent with $n \ge 1$ leaves that
+are atoms, $n$ that are duals and $p$ pars. By Corollary ``Finite tests at
+$\Fe$'' of \compIII, the series of its proof nets are the points of the
+\tgt\ type $\ival{\pol(X)}{\pol(X)}$, for a set $X$ of at most $3n + 9 +
+2^p$ tests: the tests of Proposition ``Finite tests for proof nets'' of
+\compIII\ and the switching tests of the switchings of the sequent. So
+\begin{leftdisplay}
+\tn_{\Fe}\bigl(\pol_{\Fe}(X)\bigr) &\le 3n + 9 + 2^p.
+\end{leftdisplay}
 ```
 
-### sections/s8-types.tex:1581
+### sections/s8-types.tex:1563
 
-- [sections/s8-types.tex:1581–1599](../sections/s8-types.tex#L1581); Section 8.7 (Test bases at the other foci).
+- [sections/s8-types.tex:1563–1599](../sections/s8-types.tex#L1563); Section 8.7 (Test bases at the other foci).
 - Status: computed, Appendix \ref{app:checks}: exclusion.py, census.py; the lower bounds lb(E) and the construction by hand (Propositions types:prop-lower-bound and types:prop-small-relations), the exclusions by the program; the values for paths and cycles from these exclusions with Propositions types:prop-lower-bound(2) and types:prop-small-relations(2); the value for Y_7 also by hand (Proposition types:prop-assignment-numbers(1))
-- Fingerprint `feee990ca4871b36`.
+- Fingerprint `b4ba700973e3db67`.
 
 ```latex
+A program applies these rules to every placement on a given number of
+tests (Appendix~\ref{app:checks}); on this tree it finds the same eight
+placements on four tests and excludes each of them. On other relations
+its verdicts are computed values, which rest on the program as well as on
+the lemmas. Up to permutations of the rows and of the columns and
+transposition, which amounts to exchanging the symbols $\sy a$ and $\sy
+b$ and the signs and so keeps the test number, there are $68$ connected
+relations with at most seven pairs. On each of them the construction of
+Proposition~\ref{types:prop-small-relations} has at most $\mathrm{lb}(E)
++ 1$ tests, so the test number is $\mathrm{lb}(E)$ or $\mathrm{lb}(E) +
+1$, and it has $\mathrm{lb}(E)$ tests on $36$ of them. On $10$ of the other
+$32$ the program excludes every placement on $\mathrm{lb}(E) = 4$ tests,
+so the test number is $5$: on the hexagon, the paths of six and of seven
+pairs, this tree, and six other relations of seven pairs. For one of
+these six, the tree
+\begin{leftdisplay}
+Y_7 := \{(1, 1), (1, 2), (1, 3), (2, 1), (2, 4), (3, 1), (4, 2)\},
+\end{leftdisplay}
 the rules of the proof of Proposition~\ref{types:prop-lower-bound}(1)
 leave no placement at all on four tests, and its test number $5$ is also
 proved by hand (Proposition~\ref{types:prop-assignment-numbers}(1)). On
