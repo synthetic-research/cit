@@ -5,9 +5,10 @@ import TranscendentalSyntaxMathlib.Lists.ModuloTheories.Rules
 # The indicator rule is forced
 
 Paper II (Algebra) at main c21fa109, Theorem 3.42(2) and the direction of Theorem 3.42(3) from a
-contraction to the rule (*The indicator rule*, ALG-192), under (A2), for a linear contraction
-system on ranked lists modulo `E` (`LinearContractionSystem.OnRankedLists`) with infinitely many
-positions that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2).
+contraction to the rule (*The indicator rule*, ALG-192), and the same direction of Theorem 3.46(1)
+(*Idempotency and units*, ALG-204), under (A2), for a linear contraction system on ranked lists
+modulo `E` (`LinearContractionSystem.OnRankedLists`) with infinitely many positions that contracts
+by unifiers and satisfies (C3), (C4), (H1) and (H2).
 
 * `indicator_of_contractsByUnifiers`: Theorem 3.42(2), for a ranked list `C` with a pair of
   literals and, for each variable `x` of `V`, a position with the argument `x`, whatever its head,
@@ -24,14 +25,20 @@ positions that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2).
 * `OnRankedLists.Exact`: the types of Proposition 3.17(2) (ALG-023), the signed symbols `f^s`, with
   `f^s` and `f^{s̄}` complementary, and one more type, complementary to none, for the plain terms.
   It is the setting of Paper II for ranked lists modulo `E`, not an extra hypothesis.
-* `contractsByRule_of_isIndicatorRule`: under (A1), (A2) and (A4), with these types, the system
-  contracts by every indicator rule. (A3) is not assumed: Theorem 3.42(1) gives it, and with it
-  count-faithfulness (Lemma A.10, `EquationalTheory.countFaithful`).
-* `contract_eq_of_contractsByUnifiers`: two such systems have the same contraction along every
-  matching, so the contraction is unique.
+* `contractsByRule_of_countFaithful`: Theorem 3.46(1) for this direction: for a count-faithful
+  theory under (A2), over any field, with these types, the system contracts by every indicator
+  rule.
+* `EquationalTheory.countFaithful_of_contractsByUnifiers`: under (A1), (A2) and (A4), over a field
+  of characteristic `0`, such a system makes `E` count-faithful: Theorem 3.42(1) gives (A3), and
+  Lemma A.10 (`EquationalTheory.countFaithful`) applies.
+* `contractsByRule_of_isIndicatorRule`: so, under (A1), (A2) and (A4), with these types, the system
+  contracts by every indicator rule; (A3) is not assumed.
+* `contract_eq_of_countFaithful` and `contract_eq_of_contractsByUnifiers`: two such systems have
+  the same contraction along every matching, so the contraction is unique, for a count-faithful
+  theory and under (A1), (A2) and (A4).
 
-The converse direction of Theorem 3.42(3) is in `IndicatorTheorem.lean`, and (C1)-(C4) and (R)
-for the indicator rule are in `IndicatorAxioms.lean` and `IndicatorTheorem.lean`.
+The converse direction of Theorems 3.42(3) and 3.46(1) is in `IndicatorTheorem.lean`, and
+(C1)-(C4) and (R) for the indicator rule are in `IndicatorAxioms.lean` and `IndicatorTheorem.lean`.
 
 Uses, from the core: from `Interactions/Sign.lean`, `Sign` with `pos`, `neg` and `flip`; from
 `Sources/RankedTerms.lean`, `RankedTerm.var`, `RankedTerm.app`, `subst` and `subst_var`. From this
@@ -605,24 +612,35 @@ theorem OnRankedLists.Exact.isPair
   rw [hK'.typ_eq _ _ (hmem o ho), hK'.typ_eq _ _ (hmem o' ho'), hK'.compl_iff]
   exact h
 
-/-- **The indicator rule is forced** (Paper II at main c21fa109, Theorem 3.42(3), ALG-192, the
-direction from a contraction to the rule): under (A1), (A2) and (A4), a linear contraction system
-with the types of ranked lists modulo `E` exactly and infinitely many positions, that contracts by
-unifiers and satisfies (C3), (C4), (H1) and (H2), contracts by every indicator rule. (A3) is not
-assumed: Theorem 3.42(1) gives it.
+/-- **Count-faithfulness from a contraction** (Paper II at main c21fa109, Lemma A.10, ALG-197,
+with Theorem 3.42(1), ALG-192): under (A1), (A2) and (A4), over a field of characteristic `0`, if
+a linear contraction system on ranked lists modulo `E` with infinitely many positions contracts by
+unifiers and satisfies (C3), (C4), (H1) and (H2), then `E` is count-faithful: Theorem 3.42(1)
+gives (A3), and Lemma A.10 applies. This is the only use of (A1), (A4) and the characteristic in
+the proof of Theorem 3.42(3), as Paper II notes before Theorem 3.46. -/
+theorem _root_.Contraction.EquationalTheory.countFaithful_of_contractsByUnifiers [Infinite Pos]
+    [CharZero k] (h1 : E.FreshConstants) (hE : E.Regular) (h4E : E.RenamingsOfEquivalent)
+    (hK : K.OnRankedLists) (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged)
+    (hH1 : K.EliminatesRanked) (hH2 : K.DeletesRanked) : E.CountFaithful k :=
+  EquationalTheory.countFaithful h1
+    (EquationalTheory.groundMatchingFinite_of_contractsByUnifiers hE hK hU h3 h4 hH1 hH2) h4E k
+
+/-- **The indicator rule is forced, for count-faithful theories** (Paper II at main c21fa109,
+Theorem 3.46(1), ALG-204, with Theorem 3.42(3), ALG-192, the direction from a contraction to the
+rule): for a count-faithful theory `E` under (A2), over any field, a linear contraction system with
+the types of ranked lists modulo `E` exactly and infinitely many positions, that contracts by
+unifiers and satisfies (C3), (C4), (H1) and (H2), contracts by every indicator rule.
 
 For a ranked list `M` with a pair `{p, q}`, add half-pins: by Theorem 3.42(2), the coefficients `R`
 of the contraction have the count of the indicator function, and so are those of the indicator
-rule, by count-faithfulness (Lemma A.10); deleting the half-pins, by Lemma A.13(1), gives the
-contraction of `M`. -/
-theorem contractsByRule_of_isIndicatorRule [Infinite Pos] [CharZero k] (h1 : E.FreshConstants)
-    (hE : E.Regular) (h4E : E.RenamingsOfEquivalent) (hK : OnRankedLists.Exact K)
-    (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
-    (hH2 : K.DeletesRanked) {I : E.Rule k} (hI : I.IsIndicatorRule) : K.ContractsByRule I := by
+rule, by count-faithfulness; deleting the half-pins, by Lemma A.13(1), gives the contraction of
+`M`. -/
+theorem contractsByRule_of_countFaithful [Infinite Pos] (hc : E.CountFaithful k) (hE : E.Regular)
+    (hK : OnRankedLists.Exact K) (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged)
+    (hH1 : K.EliminatesRanked) (hH2 : K.DeletesRanked) {I : E.Rule k} (hI : I.IsIndicatorRule) :
+    K.ContractsByRule I := by
   classical
   have hK' := hK.toOnRankedLists
-  have hc : E.CountFaithful k := EquationalTheory.countFaithful h1
-    (EquationalTheory.groundMatchingFinite_of_contractsByUnifiers hE hK' hU h3 h4 hH1 hH2) h4E k
   intro M hM p q hP V hV
   obtain ⟨hdiag, hpos, hcompl⟩ := hP
   have hmem : ∀ o ∈ s(p, q), o ∈ M.positions := fun o ho => by
@@ -682,13 +700,27 @@ theorem contractsByRule_of_isIndicatorRule [Infinite Pos] [CharZero k] (h1 : E.F
   obtain ⟨θ, rfl⟩ := Quot.exists_rep c
   exact inst_glue_sdiff hM hH hdM {p, q} θ
 
-/-- **The contraction is unique** (Paper II at main c21fa109, Theorem 3.42(3), ALG-192): under
-(A1), (A2) and (A4), two linear contraction systems with the types of ranked lists modulo `E`
-exactly and infinitely many positions, that contract by unifiers and satisfy (C3), (C4), (H1) and
-(H2), have the same contraction along every matching: both contract each pair by the indicator
-rule, and (C4) gives the rest. -/
-theorem contract_eq_of_contractsByUnifiers [Infinite Pos] [CharZero k] (h1 : E.FreshConstants)
-    (hE : E.Regular) (h4E : E.RenamingsOfEquivalent)
+/-- **The indicator rule is forced** (Paper II at main c21fa109, Theorem 3.42(3), ALG-192, the
+direction from a contraction to the rule): under (A1), (A2) and (A4), over a field of
+characteristic `0`, a linear contraction system with the types of ranked lists modulo `E` exactly
+and infinitely many positions, that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2),
+contracts by every indicator rule. (A3) is not assumed: Theorem 3.42(1) gives it, and with it
+count-faithfulness (`EquationalTheory.countFaithful_of_contractsByUnifiers`), so that
+`contractsByRule_of_countFaithful` applies. -/
+theorem contractsByRule_of_isIndicatorRule [Infinite Pos] [CharZero k] (h1 : E.FreshConstants)
+    (hE : E.Regular) (h4E : E.RenamingsOfEquivalent) (hK : OnRankedLists.Exact K)
+    (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
+    (hH2 : K.DeletesRanked) {I : E.Rule k} (hI : I.IsIndicatorRule) : K.ContractsByRule I :=
+  contractsByRule_of_countFaithful (EquationalTheory.countFaithful_of_contractsByUnifiers h1 hE h4E
+    hK.toOnRankedLists hU h3 h4 hH1 hH2) hE hK hU h3 h4 hH1 hH2 hI
+
+/-- **The contraction is unique, for count-faithful theories** (Paper II at main c21fa109, Theorem
+3.46(1), ALG-204, with Theorem 3.42(3), ALG-192): for a count-faithful theory `E` under (A2), over
+any field, two linear contraction systems with the types of ranked lists modulo `E` exactly and
+infinitely many positions, that contract by unifiers and satisfy (C3), (C4), (H1) and (H2), have
+the same contraction along every matching: both contract each pair by the indicator rule, and (C4)
+gives the rest. -/
+theorem contract_eq_of_countFaithful [Infinite Pos] (hc : E.CountFaithful k) (hE : E.Regular)
     {K' : LinearContractionSystem k Symbol (Option (Sign × Symbol)) Pos (RankedConfiguration E Pos)}
     (hK : OnRankedLists.Exact K) (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged)
     (hH1 : K.EliminatesRanked) (hH2 : K.DeletesRanked) (hK' : OnRankedLists.Exact K')
@@ -699,8 +731,8 @@ theorem contract_eq_of_contractsByUnifiers [Infinite Pos] [CharZero k] (h1 : E.F
   obtain ⟨I, hI⟩ := EquationalTheory.exists_isIndicatorRule
     (EquationalTheory.propertyF_of_contractsByUnifiers (k := k) hE hK.toOnRankedLists hU h3 h4
       hH1 hH2)
-  have hR := contractsByRule_of_isIndicatorRule h1 hE h4E hK hU h3 h4 hH1 hH2 hI
-  have hR' := contractsByRule_of_isIndicatorRule h1 hE h4E hK' hU' h3' h4' hH1' hH2' hI
+  have hR := contractsByRule_of_countFaithful hc hE hK hU h3 h4 hH1 hH2 hI
+  have hR' := contractsByRule_of_countFaithful hc hE hK' hU' h3' h4' hH1' hH2' hI
   induction C using RankedConfiguration.ind with
   | h M hM =>
   induction N using Finset.induction_on with
@@ -727,6 +759,22 @@ theorem contract_eq_of_contractsByUnifiers [Infinite Pos] [CharZero k] (h1 : E.F
     congr 1
     exact (hR hL hpair (Finset.Subset.refl _)).trans
       (hR' hL (hK.isPair hK' hpair) (Finset.Subset.refl _)).symm
+
+/-- **The contraction is unique** (Paper II at main c21fa109, Theorem 3.42(3), ALG-192): under
+(A1), (A2) and (A4), over a field of characteristic `0`, two linear contraction systems with the
+types of ranked lists modulo `E` exactly and infinitely many positions, that contract by unifiers
+and satisfy (C3), (C4), (H1) and (H2), have the same contraction along every matching
+(`contract_eq_of_countFaithful`, by `EquationalTheory.countFaithful_of_contractsByUnifiers`). -/
+theorem contract_eq_of_contractsByUnifiers [Infinite Pos] [CharZero k] (h1 : E.FreshConstants)
+    (hE : E.Regular) (h4E : E.RenamingsOfEquivalent)
+    {K' : LinearContractionSystem k Symbol (Option (Sign × Symbol)) Pos (RankedConfiguration E Pos)}
+    (hK : OnRankedLists.Exact K) (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged)
+    (hH1 : K.EliminatesRanked) (hH2 : K.DeletesRanked) (hK' : OnRankedLists.Exact K')
+    (hU' : K'.ContractsByUnifiers) (h3' : K'.Local) (h4' : K'.Staged)
+    (hH1' : K'.EliminatesRanked) (hH2' : K'.DeletesRanked) {C : RankedConfiguration E Pos}
+    {N : Finset (Sym2 Pos)} (hN : K.IsMatching C N) : K.contract C N = K'.contract C N :=
+  contract_eq_of_countFaithful (EquationalTheory.countFaithful_of_contractsByUnifiers h1 hE h4E
+    hK.toOnRankedLists hU h3 h4 hH1 hH2) hE hK hU h3 h4 hH1 hH2 hK' hU' h3' h4' hH1' hH2' hN
 
 end LinearContractionSystem
 

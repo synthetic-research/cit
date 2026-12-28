@@ -2513,22 +2513,22 @@
     {
      "name": "Contraction.LinearContractionSystem.indicator_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean",
-     "line": 449
+     "line": 456
     },
     {
      "name": "Contraction.EquationalTheory.propertyF_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean",
-     "line": 530
+     "line": 537
     },
     {
      "name": "Contraction.LinearContractionSystem.OnRankedLists.Exact",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean",
-     "line": 586
+     "line": 593
     },
     {
      "name": "Contraction.LinearContractionSystem.exists_contractsByUnifiers_iff_propertyF",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 75
+     "line": 101
     },
     {
      "name": "Contraction.indicatorSystem",
@@ -2538,39 +2538,39 @@
     {
      "name": "Contraction.LinearContractionSystem.contract_eq_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean",
-     "line": 690
+     "line": 768
     },
     {
      "name": "Contraction.LinearContractionSystem.contract_eq_indicatorContract",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 99
+     "line": 140
     },
     {
      "name": "Contraction.LinearContractionSystem.contractsByRule_of_isIndicatorRule",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean",
-     "line": 618
+     "line": 710
     },
     {
      "name": "Contraction.LinearContractionSystem.typesKept_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 119
+     "line": 170
     },
     {
      "name": "Contraction.LinearContractionSystem.natural_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 137
+     "line": 200
     },
     {
      "name": "Contraction.LinearContractionSystem.realised_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 157
+     "line": 255
     }
    ],
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2810,
-     "end_line": 2950
+     "line": 2815,
+     "end_line": 2955
     }
    ],
    "cites": [
@@ -2632,8 +2632,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2952,
-     "end_line": 2994
+     "line": 2957,
+     "end_line": 2999
     }
    ],
    "cites": [],
@@ -2669,8 +2669,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2996,
-     "end_line": 3057
+     "line": 3001,
+     "end_line": 3062
     }
    ],
    "cites": [
@@ -2705,8 +2705,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3059,
-     "end_line": 3149
+     "line": 3064,
+     "end_line": 3154
     }
    ],
    "cites": [
@@ -2735,14 +2735,65 @@
    "end_line": 2678,
    "section": "3.6",
    "section_title": "Separating instances",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: (1), for a count-faithful theory E with (A2), Contraction.EquationalTheory.CountFaithful, over any field, and a linear contraction system with the types of ranked lists modulo E exactly, Contraction.LinearContractionSystem.OnRankedLists.Exact, that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2): that, under (A3), such a contraction exists exactly when E has property (F), Contraction.LinearContractionSystem.exists_iff_propertyF_of_countFaithful, the indicator system being one, Contraction.indicatorSystem; that it is unique, Contraction.LinearContractionSystem.contract_eq_of_countFaithful, and is the indicator system's, Contraction.LinearContractionSystem.contract_eq_indicator_of_countFaithful; that it is the indicator rule, Contraction.LinearContractionSystem.contractsByRule_of_countFaithful; and that it satisfies (C1), (C2) and (R), Contraction.LinearContractionSystem.typesKept_of_countFaithful, Contraction.LinearContractionSystem.natural_of_countFaithful and Contraction.LinearContractionSystem.realised_of_countFaithful; equalities, one line each: in (1), uniqueness is equality of the contractions along every matching; departures, one line each: positions are infinitely many, a reading: new positions for new symbols; weaker hypotheses: the symbols need not be infinitely many; weaker hypotheses: (1) over any field, E count-faithful over it; weaker hypotheses: in (1), uniqueness, the rule, (C1), (C2), (R) omit (A3); ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: (2) and the closing sentence, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.EquationalTheory.CountFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Counts.lean",
+     "line": 126
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.OnRankedLists.Exact",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean",
+     "line": 593
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.exists_iff_propertyF_of_countFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
+     "line": 81
+    },
+    {
+     "name": "Contraction.indicatorSystem",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorSystem.lean",
+     "line": 413
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.contract_eq_of_countFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean",
+     "line": 723
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.contract_eq_indicator_of_countFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
+     "line": 119
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.contractsByRule_of_countFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorRule.lean",
+     "line": 638
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.typesKept_of_countFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
+     "line": 153
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.natural_of_countFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
+     "line": 182
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.realised_of_countFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
+     "line": 212
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3151,
-     "end_line": 3279
+     "line": 3156,
+     "end_line": 3284
     }
    ],
    "cites": [
@@ -2768,8 +2819,8 @@
    "title": "Associativity",
    "label": "prop:contraction-associative",
    "file": "sections/s3-contraction.tex",
-   "line": 2697,
-   "end_line": 2737,
+   "line": 2723,
+   "end_line": 2763,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2778,8 +2829,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3281,
-     "end_line": 3439
+     "line": 3286,
+     "end_line": 3444
     }
    ],
    "cites": [
@@ -2805,8 +2856,8 @@
    "title": "Associativity, with weights that read the list",
    "label": "thm:contraction-associative-list",
    "file": "sections/s3-contraction.tex",
-   "line": 2782,
-   "end_line": 2803,
+   "line": 2808,
+   "end_line": 2829,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2815,8 +2866,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3441,
-     "end_line": 3504
+     "line": 3446,
+     "end_line": 3509
     }
    ],
    "cites": [
@@ -2838,8 +2889,8 @@
    "title": "Associativity and commutativity",
    "label": "prop:contraction-ac",
    "file": "sections/s3-contraction.tex",
-   "line": 2820,
-   "end_line": 2831,
+   "line": 2846,
+   "end_line": 2857,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2848,8 +2899,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3506,
-     "end_line": 3600
+     "line": 3511,
+     "end_line": 3605
     }
    ],
    "cites": [
@@ -2872,8 +2923,8 @@
    "title": "No staged contraction on flat lists",
    "label": "rem:contraction-ac-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 2876,
-   "end_line": 2942,
+   "line": 2902,
+   "end_line": 2968,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2899,8 +2950,8 @@
    "title": "A unit, up to mutual instance",
    "label": "prop:contraction-acu",
    "file": "sections/s3-contraction.tex",
-   "line": 2958,
-   "end_line": 2993,
+   "line": 2984,
+   "end_line": 3019,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2909,8 +2960,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3602,
-     "end_line": 3751
+     "line": 3607,
+     "end_line": 3756
     }
    ],
    "cites": [
@@ -2931,8 +2982,8 @@
    "title": "Variable summands",
    "label": "rem:contraction-summands",
    "file": "sections/s3-contraction.tex",
-   "line": 3034,
-   "end_line": 3059,
+   "line": 3060,
+   "end_line": 3085,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2962,8 +3013,8 @@
    "title": "Single and sum variables",
    "label": "prop:contraction-single-sum",
    "file": "sections/s3-contraction.tex",
-   "line": 3099,
-   "end_line": 3139,
+   "line": 3125,
+   "end_line": 3165,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2972,8 +3023,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3777,
-     "end_line": 3916
+     "line": 3782,
+     "end_line": 3921
     }
    ],
    "cites": [
@@ -2995,8 +3046,8 @@
    "title": "Property (F) and the kinds of unification",
    "label": "cor:contraction-property-f",
    "file": "sections/s3-contraction.tex",
-   "line": 3160,
-   "end_line": 3173,
+   "line": 3186,
+   "end_line": 3199,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
@@ -3021,8 +3072,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3918,
-     "end_line": 3940
+     "line": 3923,
+     "end_line": 3945
     }
    ],
    "cites": [
@@ -3044,8 +3095,8 @@
    "title": "Left distributivity",
    "label": "thm:contraction-distributive",
    "file": "sections/s3-contraction.tex",
-   "line": 3220,
-   "end_line": 3235,
+   "line": 3246,
+   "end_line": 3261,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3054,8 +3105,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3942,
-     "end_line": 4057
+     "line": 3947,
+     "end_line": 4062
     }
    ],
    "cites": [
@@ -3077,8 +3128,8 @@
    "title": "Runs of the procedure",
    "label": "prop:contraction-distributive-runs",
    "file": "sections/s3-contraction.tex",
-   "line": 3278,
-   "end_line": 3291,
+   "line": 3304,
+   "end_line": 3317,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3087,8 +3138,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 4059,
-     "end_line": 4090
+     "line": 4064,
+     "end_line": 4095
     }
    ],
    "cites": [],
@@ -3107,8 +3158,8 @@
    "title": "Denominators",
    "label": "prop:contraction-denominators",
    "file": "sections/s3-contraction.tex",
-   "line": 3315,
-   "end_line": 3339,
+   "line": 3341,
+   "end_line": 3365,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3117,8 +3168,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 4092,
-     "end_line": 4183
+     "line": 4097,
+     "end_line": 4188
     }
    ],
    "cites": [
@@ -3141,8 +3192,8 @@
    "title": "Undecidable unification, left commutativity",
    "label": "rem:contraction-other-theories",
    "file": "sections/s3-contraction.tex",
-   "line": 3353,
-   "end_line": 3390,
+   "line": 3379,
+   "end_line": 3416,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3165,8 +3216,8 @@
    "title": "Further separating instances",
    "label": "obs:contraction-separating",
    "file": "sections/s3-contraction.tex",
-   "line": 3397,
-   "end_line": 3411,
+   "line": 3423,
+   "end_line": 3437,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
@@ -10387,7 +10438,7 @@
     {
      "name": "Contraction.LinearContractionSystem.contract_pin",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 334
+     "line": 345
     },
     {
      "name": "Contraction.LinearContractionSystem.OnRankedLists",
@@ -10402,12 +10453,12 @@
     {
      "name": "Contraction.LinearContractionSystem.contract_pin_of_eqv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 164
+     "line": 175
     },
     {
      "name": "Contraction.LinearContractionSystem.contract_pin_of_not_eqv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 143
+     "line": 154
     }
    ],
    "proofs": [
@@ -10443,14 +10494,9 @@
    "end_line": 2771,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
-   "status_class": "partly Lean",
-   "status": "partly Lean: (1), Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin, for a linear contraction system on ranked lists modulo E, Contraction.LinearContractionSystem.OnRankedLists, that contracts by unifiers, Contraction.LinearContractionSystem.ContractsByUnifiers, through the deletion of a half-pin outside a matching, Contraction.LinearContractionSystem.contract_sdiff_halfPin; equalities, one line each: (1) is an equality of finite combinations of configurations; departures, one line each: weaker hypotheses: (1) uses (C3), (C4) and (H1); (H2) is not used; weaker hypotheses: in (1), any symbol f and any variable z; positions are infinitely many, a reading: lists take new positions; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: (2), proof in the paper",
+   "status_class": "Lean",
+   "status": "Lean: for a linear contraction system on ranked lists modulo E, Contraction.LinearContractionSystem.OnRankedLists, that contracts by unifiers, Contraction.LinearContractionSystem.ContractsByUnifiers: (1), Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin, through the deletion of a half-pin outside a matching, Contraction.LinearContractionSystem.contract_sdiff_halfPin; (2), Contraction.LinearContractionSystem.contract_inst_eq_mapDomain_halfPin, through the same with a ground value for z, Contraction.LinearContractionSystem.contract_inst_sdiff_halfPin, where the pair F contracts by Lemma lem:contraction-pinning, Contraction.LinearContractionSystem.contract_mul_groundPin; equalities, one line each: (1) and (2) are equalities of finite combinations of configurations; departures, one line each: weaker hypotheses: (1) uses (C3), (C4) and (H1); (H2) is not used; weaker hypotheses: in (1) and (2), any symbol f and any variable z; weaker hypotheses: in (2), the symbols need not be infinitely many; positions are infinitely many, a reading: lists take new positions; a reading: in (2), the argument of a configuration is read in some list; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E",
    "lean": [
-    {
-     "name": "Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 518
-    },
     {
      "name": "Contraction.LinearContractionSystem.OnRankedLists",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean",
@@ -10462,16 +10508,36 @@
      "line": 98
     },
     {
+     "name": "Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
+     "line": 548
+    },
+    {
      "name": "Contraction.LinearContractionSystem.contract_sdiff_halfPin",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 421
+     "line": 511
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.contract_inst_eq_mapDomain_halfPin",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
+     "line": 798
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.contract_inst_sdiff_halfPin",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
+     "line": 705
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.contract_mul_groundPin",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
+     "line": 632
     }
    ],
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2789,
-     "end_line": 2808
+     "line": 2794,
+     "end_line": 2813
     }
    ],
    "cites": [
