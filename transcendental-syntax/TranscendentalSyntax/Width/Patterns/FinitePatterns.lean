@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Ground.Basis
 import TranscendentalSyntax.Width.Patterns.Alphabet
 import TranscendentalSyntax.Width.BinaryClauses.Size
 
