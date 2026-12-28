@@ -55,6 +55,7 @@ import TranscendentalSyntaxMathlib.Algebra.OneIndexPresentations
 import TranscendentalSyntaxMathlib.Algebra.PolynomialDerivatives
 import TranscendentalSyntaxMathlib.Algebra.PolynomialMorphisms
 import TranscendentalSyntaxMathlib.Algebra.PolynomialSubstitution
+import TranscendentalSyntaxMathlib.Algebra.Presentations
 import TranscendentalSyntaxMathlib.Algebra.Residuals
 import TranscendentalSyntaxMathlib.Algebra.Selections
 import TranscendentalSyntaxMathlib.Algebra.TwistedInertia
