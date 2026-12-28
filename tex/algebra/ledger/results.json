@@ -187,7 +187,7 @@
     {
      "name": "Contraction.PlacedLabelledConfiguration.map_values_contract",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedLabelledConfiguration.lean",
-     "line": 530
+     "line": 533
     }
    ],
    "proofs": [
@@ -3544,7 +3544,7 @@
     {
      "name": "Contraction.LabelledProgramme.AcceptedOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 234
+     "line": 237
     },
     {
      "name": "Contraction.LabelledProgramme.InteractionGroupoid",
@@ -3564,7 +3564,7 @@
     {
      "name": "Contraction.LabelledProgramme.residual",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 383
+     "line": 386
     },
     {
      "name": "Contraction.LabelledProgramme.finiteInEachDegree_interactions",
@@ -3609,12 +3609,12 @@
     {
      "name": "Contraction.LabelledProgramme.acceptedOn_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 531
+     "line": 534
     },
     {
      "name": "Contraction.LabelledProgramme.famResidual_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 511
+     "line": 514
     },
     {
      "name": "Contraction.LabelledProgramme.toAccepted",
@@ -4638,12 +4638,12 @@
     {
      "name": "Contraction.MultiplicityOperators.multiplicityExpectation_add",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 214
+     "line": 225
     },
     {
      "name": "Contraction.MultiplicityOperators.multiplicityExpectation_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 224
+     "line": 235
     },
     {
      "name": "Contraction.LinearContractionSystem.classOperators",
@@ -4697,12 +4697,12 @@
     {
      "name": "Contraction.LinearContractionSystem.algebraMultiplicityExecution_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 422
+     "line": 425
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraMultiplicityExecution_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 431
+     "line": 434
     },
     {
      "name": "Contraction.labelledSystem_algebraMultiplicityExecution_comp",
@@ -4712,62 +4712,62 @@
     {
      "name": "Contraction.LinearContractionSystem.foldl_algebraExecution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 455
+     "line": 458
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraExecution_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 466
+     "line": 469
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraExecution_algebraExecution_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 478
+     "line": 481
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraOperators",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 336
+     "line": 339
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 310
+     "line": 321
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 318
+     "line": 329
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_stages",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 341
+     "line": 352
     },
     {
      "name": "Contraction.MultiplicityOperators.foldl_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 329
+     "line": 340
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 349
+     "line": 360
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_execution_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 358
+     "line": 369
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraExecution_algebraExecution_eq_classContraction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 493
+     "line": 496
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraOperators_operator_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 353
+     "line": 356
     }
    ],
    "proofs": [
@@ -5043,27 +5043,27 @@
     {
      "name": "Contraction.LinearContractionSystem.multiplicitySelection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 183
+     "line": 186
     },
     {
      "name": "Contraction.LinearContractionSystem.multiplicitySelection_marks",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 227
+     "line": 230
     },
     {
      "name": "Contraction.LinearContractionSystem.matchingFactor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 221
+     "line": 224
     },
     {
      "name": "Contraction.LinearContractionSystem.locExp_classWeighted_multiplicitySelection_single",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 280
+     "line": 283
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraMultiplicityExpectation_single",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 296
+     "line": 299
     },
     {
      "name": "Contraction.labelledSystem_contract_eq_zero",
@@ -5157,7 +5157,7 @@
     {
      "name": "Contraction.LinearContractionSystem.multiplicitySelection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 183
+     "line": 186
     },
     {
      "name": "Contraction.LinearContractionSystem.natMultiplicitySelection",
@@ -5761,7 +5761,7 @@
     {
      "name": "Contraction.LinearContractionSystem.algebraExecution_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 466
+     "line": 469
     },
     {
      "name": "Contraction.labelledSystem_algebraExecution_empty",
@@ -6692,62 +6692,62 @@
     {
      "name": "Contraction.LabelledProgramme.groundInteractions_isomorphism",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean",
-     "line": 759
+     "line": 761
     },
     {
      "name": "Contraction.LabelledProgramme.groundInteractions_classes",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean",
-     "line": 907
+     "line": 909
     },
     {
      "name": "Contraction.LabelledProgramme.groundClassesEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean",
-     "line": 854
+     "line": 856
     },
     {
      "name": "Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean",
-     "line": 737
+     "line": 739
     },
     {
      "name": "Contraction.LabelledProgramme.groundInteractions_classes_of_subset",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean",
-     "line": 883
+     "line": 885
     },
     {
      "name": "Contraction.LabelledProgramme.groundInteractions_residuals",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 777
+     "line": 763
     },
     {
      "name": "Contraction.LabelledProgramme.residualGrounding_discreteOpfibration",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 1052
+     "line": 1038
     },
     {
      "name": "Contraction.LabelledProgramme.not_full_of_hiddenParameter",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 1179
+     "line": 1165
     },
     {
      "name": "Contraction.LabelledProgramme.groundings_not_equivalent",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 1216
+     "line": 1202
     },
     {
      "name": "Contraction.LabelledProgramme.unifier",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 376
+     "line": 379
     },
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_of_principal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 436
+     "line": 415
     },
     {
      "name": "Contraction.LabelledProgramme.residualTransportIso",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 918
+     "line": 904
     },
     {
      "name": "Contraction.IsDiscreteOpfibration",
@@ -6799,72 +6799,72 @@
     {
      "name": "Contraction.LabelledProgramme.unifier",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 376
+     "line": 379
     },
     {
      "name": "Contraction.LabelledProgramme.parametersEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 582
+     "line": 561
     },
     {
      "name": "Contraction.LabelledProgramme.valueVars_residual_subset",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 423
+     "line": 402
     },
     {
      "name": "Contraction.LabelledProgramme.residualGroundSubst_surjective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 661
+     "line": 640
     },
     {
      "name": "Contraction.LabelledProgramme.residualGroundSubstFibreEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 696
+     "line": 676
     },
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_of_principal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 436
+     "line": 415
     },
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_eq_of_image",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 549
+     "line": 550
     },
     {
      "name": "Contraction.LabelledProgramme.unifier_variableMap_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 422
+     "line": 423
     },
     {
      "name": "Contraction.LabelledProgramme.parameterBijection_apply",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 410
+     "line": 411
     },
     {
      "name": "Contraction.LabelledProgramme.valueVars_residual_eq_map",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 515
+     "line": 516
     },
     {
      "name": "Contraction.LabelledProgramme.hiddenParameters_eq_map",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 538
+     "line": 539
     },
     {
      "name": "Contraction.LabelledProgramme.parameterBijection_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 470
+     "line": 471
     },
     {
      "name": "Contraction.LabelledProgramme.valuesMap_solutionOfParameters",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 481
+     "line": 482
     },
     {
      "name": "Contraction.LabelledProgramme.parameterBijection_spec",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 615
+     "line": 616
     }
    ],
    "proofs": [
@@ -6908,7 +6908,7 @@
     {
      "name": "Contraction.LabelledProgramme.degree_residual_grounding",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 655
+     "line": 584
     },
     {
      "name": "Contraction.LabelledProgramme.interactions",
@@ -6918,7 +6918,7 @@
     {
      "name": "Contraction.PlacedLabelledList.onPositions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 189
+     "line": 149
     }
    ],
    "proofs": [
@@ -7013,162 +7013,162 @@
     {
      "name": "Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean",
-     "line": 737
+     "line": 739
     },
     {
      "name": "Contraction.LabelledProgramme.groundInteractions_classes_of_subset",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean",
-     "line": 883
+     "line": 885
     },
     {
      "name": "Contraction.LabelledProgramme.groundClassesEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean",
-     "line": 854
+     "line": 856
     },
     {
      "name": "Contraction.LabelledProgramme.Flat",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 231
+     "line": 191
     },
     {
      "name": "Contraction.LabelledProgramme.IsFiniteUniverse",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 238
+     "line": 198
     },
     {
      "name": "Contraction.LabelledProgramme.unifier",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 376
+     "line": 379
     },
     {
      "name": "Contraction.LabelledProgramme.parametersSubst_mem_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 289
+     "line": 250
     },
     {
      "name": "Contraction.Term.mem_constants_of_principal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 163
+     "line": 123
     },
     {
      "name": "Contraction.LabelledProgramme.parametersEquivOfFlat",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 376
+     "line": 337
     },
     {
      "name": "Contraction.LabelledProgramme.residualGroundSubstOfFlat_surjective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 444
+     "line": 405
     },
     {
      "name": "Contraction.LabelledProgramme.residualGroundSubstOfFlatFibreEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 478
+     "line": 419
     },
     {
      "name": "Contraction.LabelledProgramme.groundSolutions_map_parametersEquivOfFlat",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 590
+     "line": 519
     },
     {
      "name": "Contraction.LabelledProgramme.groundInteractions_residuals_of_flat",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 523
+     "line": 452
     },
     {
      "name": "Contraction.LabelledProgramme.degree_residual_grounding_of_flat",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean",
-     "line": 673
+     "line": 602
     },
     {
      "name": "Contraction.LabelledProgramme.residualGroundSubstsOfFlat",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
-     "line": 183
+     "line": 190
     },
     {
      "name": "Contraction.LabelledProgramme.valueVars_residual_subset",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 423
+     "line": 402
     },
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_of_principal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 436
+     "line": 415
     },
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_eq_of_image",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 549
+     "line": 550
     },
     {
      "name": "Contraction.LabelledProgramme.parameterBijection_spec",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 615
+     "line": 616
     },
     {
      "name": "Contraction.LabelledProgramme.card_groundClasses_residual",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
-     "line": 419
+     "line": 433
     },
     {
      "name": "Contraction.LabelledProgramme.card_groundClasses_residual_eq_pow_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
-     "line": 440
+     "line": 454
     },
     {
      "name": "Contraction.LabelledProgramme.card_groundClasses_residual_eq_card_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
-     "line": 463
+     "line": 477
     },
     {
      "name": "Contraction.LabelledProgramme.residualVariants",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
-     "line": 213
+     "line": 220
     },
     {
      "name": "Contraction.LabelledProgramme.hiddenPerm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
-     "line": 133
+     "line": 135
     },
     {
      "name": "Contraction.LabelledProgramme.finiteInEachDegree_grounding_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseDegrees.lean",
-     "line": 332
+     "line": 305
     },
     {
      "name": "Contraction.LabelledProgramme.card_groundClasses_degree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseDegrees.lean",
-     "line": 352
+     "line": 325
     },
     {
      "name": "Contraction.LabelledProgramme.sum_weight_groundClasses_degree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseDegrees.lean",
-     "line": 381
+     "line": 354
     },
     {
      "name": "Contraction.LabelledProgramme.classPolynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseDegrees.lean",
-     "line": 312
+     "line": 285
     },
     {
      "name": "Contraction.LabelledProgramme.weightPolynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseDegrees.lean",
-     "line": 321
+     "line": 294
     },
     {
      "name": "Contraction.LabelledProgramme.classPolynomial_eval_one",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseDegrees.lean",
-     "line": 410
+     "line": 383
     },
     {
      "name": "Contraction.LabelledProgramme.weightPolynomial_eval_one",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseDegrees.lean",
-     "line": 429
+     "line": 402
     },
     {
      "name": "Contraction.LabelledProgramme.forgetGround_bijective_singleton",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseDegrees.lean",
-     "line": 490
+     "line": 463
     }
    ],
    "proofs": [
@@ -7252,12 +7252,12 @@
     {
      "name": "Contraction.PlacedLabelledConfiguration.hiddenCount_union",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ConfigurationHiddenParameters.lean",
-     "line": 596
+     "line": 533
     },
     {
      "name": "Contraction.PlacedConfiguration.hiddenCount_mk_of_principal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ConfigurationHiddenParameters.lean",
-     "line": 379
+     "line": 316
     },
     {
      "name": "Contraction.LabelledProgramme.map_algebraExecution_hiddenWeightSystem",
@@ -10600,8 +10600,8 @@
    "file": "sections/s3-contraction.tex",
    "line": 2081,
    "end_line": 2085,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "3.6",
+   "section_title": "Separating instances",
    "status_class": "other",
    "status": "computed against the definitions; not among the checks of the checks appendix",
    "lean": [],
@@ -10612,8 +10612,8 @@
    "file": "sections/s5-composition.tex",
    "line": 1447,
    "end_line": 1454,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "5.7",
+   "section_title": "Weighted staging of programmes",
    "status_class": "Lean",
    "status": "Lean: for programmes over Rcat, whose hom-sets are finite, finite in each degree, with infinitely many positions over a characteristic-zero field: the first sentence for the Lean proof of Theorem thm:weighted-staging, an identity of series with no rigidity hypothesis and no hypothesis that A is a subset of B, which uses no regime on A cap B but the covering regime, given by (P1) and the representation invariant, Contraction.LinearContractionSystem.covering_union_of_disjoint, at main 88f78d3d; staging, Contraction.LabelledProgramme.series_execution_execution, with mu(X_emptyset) = mu(X), Contraction.LabelledProgramme.series_execution_empty, and the module law under (P1) and (P2), the case B = emptyset, Contraction.LabelledProgramme.series_execution_sum, from Theorem thm:weighted-staging for these programmes, Contraction.LabelledProgramme.series_execution_sum_execution, in particular for Y free of A, Contraction.LabelledProgramme.FreeOf, which satisfies (P1) and (P2), Contraction.LabelledProgramme.FreeOf.toPrivate, since a literal on A has a partner on A, Contraction.labelledSystem_exists_compl_mem_typesOn, at main baa9cfd6, and the module law then, Contraction.LabelledProgramme.series_execution_sum_of_freeOf, at main baa9cfd6; with X_A finite in each degree, Contraction.LabelledProgramme.finiteInEachDegree_interactions, and the series of each execution the execution of its series, by Theorem thm:correspondence, Contraction.LabelledProgramme.series_execution, at main 27a6d138, and X and Y read over R_k of stellar resolution, Contraction.LabelledProgramme.toProgramme, with Lambda(K) as Lambda, Contraction.LabelledProgramme.series_eq_map and Contraction.map_algebraExecution, at main 27cd76cd; staging proved on the series, not as the case Y = emptyset, since the empty programme is not defined over Rcat: from staging on the series of the class algebra in the covering regime, Contraction.LinearContractionSystem.algebraExecution_algebraExecution, at main ff654fc4, which the representation invariant gives, Contraction.LinearContractionSystem.full_of_presented_subset, at main 88f78d3d, and mu(X_emptyset) = mu(X) from Contraction.LinearContractionSystem.algebraExecution_empty, at main ff654fc4; also, for programmes over R_k of a linear contraction system that satisfies (C1) to (C4) and (U), with infinitely many positions over a characteristic-zero field, with finite hom-sets and finite in each degree, staging, Contraction.LinearContractionSystem.Programme.series_execution_execution, with mu(X_emptyset) = mu(X), Contraction.LinearContractionSystem.Programme.series_execution_empty, and the module law under (P1) and (P2), Contraction.LinearContractionSystem.Programme.series_execution_sum; in stellar resolution, Contraction.labelledSystem_series_execution_execution and Contraction.labelledSystem_series_execution_sum, at main 6bd1db5a; and staging for weighted plain programmes under completeness with the labels forgotten, Contraction.Family.weightedExecution_staged, at main 5614c167",
    "lean": [
@@ -10740,8 +10740,8 @@
    "file": "sections/s6-coefficients.tex",
    "line": 694,
    "end_line": 696,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "6.2",
+   "section_title": "Grounding",
    "status_class": "partly Lean",
    "status": "partly Lean: the last sentence, with Burnside's lemma for the maps Y -> U: a map is fixed by g exactly when it is constant on the cycles of g, Contraction.mapsFixedByEquiv, so g fixes |U|^c(g) maps, Contraction.card_fixedBy_maps, and G has Pol_{G,Y}(|U|) orbits on them, Contraction.card_orbits_maps, with c(g), Contraction.cycleNumber, and Pol_{G,Y}, Contraction.orbitPolynomial, at main 889b9f09; equalities, one line each: the fixed maps are in bijection with the maps from the cycles of g; the number of orbits is Pol_{G,Y}(|U|) as a rational number; departures, one line each: a generalisation: U any finite type, not only a finite universe; by hand: the first sentence, over Herb: over a class, the ground classes with a given residual are infinitely many exactly when the class has a hidden parameter; the second sentence, which Example coefficients:ex-same-hid shows; and the sufficient condition for flatness, \"This holds, for instance, when ...\", proof in the paper",
    "lean": [
@@ -10778,8 +10778,8 @@
    "file": "sections/s6-coefficients.tex",
    "line": 1287,
    "end_line": 1286,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "6.3",
+   "section_title": "The cycle-index form",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
@@ -10790,8 +10790,8 @@
    "file": "sections/s7-classical.tex",
    "line": 2421,
    "end_line": 2439,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "7.5",
+   "section_title": "The loop expansion",
    "status_class": "by hand",
    "status": "by hand, the count in the paper",
    "lean": [],
