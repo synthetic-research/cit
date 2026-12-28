@@ -5,11 +5,11 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Relabelling
 # Splitting and merging at 1
 
 Paper III (Logic) at main c21fa109, Section 8, the proof of Theorem 8.7 (LOG-132),
-`app-proofs-configurations.tex`, Steps 1 to 3, for an interface `R = {a}` with one symbol and its
-copies: the parts `χ_n` of the identity, splitting (F1), merging (F2), and the identities (F4) and
-(F5). Everything is about series at 1 under the product in one set of symbols, with the
-expectation `E_A` of `Cfg/Expectation.lean`, as in `Cfg/Wires.lean`. The morphisms of Kar(Cfg)
-and the comonoid `(R, [ ], e^{Δ_R})` of (F3) are not read here.
+`app-proofs-configurations.tex`, Steps 1 to 3 except (F3), for an interface `R = {a}` with one
+symbol and its copies: the parts `χ_n` of the identity, splitting (F1), merging (F2), the identity
+(F4), and (F5) for one configuration. Everything is about series at 1 under the product in one set
+of symbols, with the expectation `E_A` of `Cfg/Expectation.lean`, as in `Cfg/Wires.lean`. The
+morphisms of Kar(Cfg) and the comonoid `(R, [ ], e^{Δ_R})` of (F3) are not read here.
 
 * **Gadgets with one template each** (`CfgWires.ofFamily_templateGadgets`,
   `CfgSeries.expectCount_ofFamily_mul_prod_gadget`): beside a product of gadgets
@@ -25,7 +25,10 @@ and the comonoid `(R, [ ], e^{Δ_R})` of (F3) are not read here.
   listed first, as `CfgSeries.exists_literals_first` lists them.
 * **(F2) for literals listed first** (`CfgSeries.expect_ofFamily_mul_exp_sum_wire_copies`):
   merging copies with one literal each relabels those literals, by
-  `CfgSeries.expect_single_mul_prod_exp_wire`.
+  `CfgSeries.expect_single_mul_prod_exp_wire`. For every interface and any configuration whose
+  literals on the copies have the signs of their wires, (F2) is
+  `CfgSeries.expect_single_mul_prod_exp_wire` with `CfgSeries.exp_sum`, at main c21fa109; the
+  form here, with the literals listed first, is the one that (F5) uses.
 * **The parts `χ_n = w^n / n!`** (`CfgSeries.chiSeries`): they add up to the identity `e^w`
   (`CfgSeries.tsum_chiSeries`); executing `a` beside `χ_n` keeps the configurations with exactly
   `n` literals on `a`, relabelled (`CfgSeries.expect_mul_chiSeries`, from the power test
@@ -35,21 +38,24 @@ and the comonoid `(R, [ ], e^{Δ_R})` of (F3) are not read here.
   keeps the configurations with exactly one literal on each
   (`CfgSeries.expect_single_mul_prod_chiSeries_one`).
 * **(F4)** (`CfgSeries.expect_merge_chi_one_split`): splitting into `n` copies, keeping one literal
-  on each copy by `χ_1`, and merging the copies gives `n! χ_n`.
-* **(F5)** (`CfgSeries.expect_split_merge`): for a configuration with one literal on each copy,
-  merging the copies and then splitting into two copies `b'` and `b''` is the sum, over the sets
-  `A` of copies, of merging those in `A` into `b'` and the others into `b''`.
+  on each copy by `χ_1`, and merging the copies gives `n! χ_n`, with no count (see its proof).
+* **(F5) for one configuration** (`CfgSeries.expect_split_merge`): for a configuration with
+  exactly one literal on each copy, listed in copy order, merging the copies and then splitting
+  into two copies `b'` and `b''` is the sum, over the sets `A` of copies, of merging those in `A`
+  into `b'` and the others into `b''`. The paper's (F5) composes this with `χ_1^{⊗n}`; that
+  composite, which needs Step 1 for several copies, a listing of the literals of several copies
+  and linearity, is not proved here.
 
 Package declarations used: `CfgSeries.expect`, `CfgSeries.expectHom`, `CfgSeries.expect_empty`,
 `CfgSeries.expect_expect`, `CfgSeries.expect_mul_of_supportedOn`, `CfgSeries.expect_single`,
-`CfgSeries.expect_smul`, `CfgSeries.expect_tsum`, `CfgSeries.expect_zero`, `CfgSeries.ofCount`,
+`CfgSeries.expect_smul`, `CfgSeries.expect_tsum`, `CfgSeries.expect_zero`,
 `CfgSeries.ofCount_single`, `expectCount`, `Configuration.heads_ofFamily` (from
 `Lists/AtOne/Cfg/Expectation.lean`); `CfgSeries`, `CfgSeries.SupportedOn`, `CfgSeries.exp`,
 `CfgSeries.exp_single`, `CfgSeries.exp_sum`, `CfgSeries.mul_smul'`, `CfgSeries.mul_tsum`,
-`CfgSeries.pushforward`, `CfgSeries.pushforward_single`, `CfgSeries.pushforward_smul`,
-`CfgSeries.pushforward_tsum`, `CfgSeries.single`, `CfgSeries.single_mul_single`,
-`CfgSeries.smul_mul'`, `CfgSeries.supportedOn_single`, `CfgSeries.tsum_mul`, `CfgSeries.tsum_single`
-(from `Lists/AtOne/Cfg/Product.lean`); `CfgSeries.prod_single_one` (from
+`CfgSeries.pushforward_single`, `CfgSeries.pushforward_smul`, `CfgSeries.pushforward_tsum`,
+`CfgSeries.single`, `CfgSeries.single_mul_single`, `CfgSeries.smul_mul'`,
+`CfgSeries.supportedOn_single`, `CfgSeries.tsum_mul`, `CfgSeries.tsum_single` (from
+`Lists/AtOne/Cfg/Product.lean`); `CfgSeries.prod_single_one` (from
 `Lists/AtOne/Cfg/Recorders.lean`); `CfgSeries.relabel` (from `Lists/AtOne/Cfg/Relabelling.lean`);
 `CfgSeries.exists_literals_first`, `CfgSeries.expect_single_mul_prod_exp_wire`,
 `CfgWires.card_equiv_eq`, `CfgWires.expectCount_family`, `CfgWires.family`,
@@ -66,16 +72,18 @@ Package declarations used: `CfgSeries.expect`, `CfgSeries.expectHom`, `CfgSeries
 `Configuration.literalCount`, `Configuration.literalCount_mk`, `Configuration.literalCount_pow`,
 `countAt`, `literalAt`, `literalAt_literal` (from `Lists/AtOne/Series.lean`); `Configuration.Free`,
 `Configuration.free_one`, `IsLiteralOn` (from `Lists/ConfigurationAlgebra/Algebra.lean`);
-`Configuration`, `Configuration.FVarOf`, `Configuration.ind`, `Configuration.mk`,
-`Configuration.mk_perm`, `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`,
-`Configuration.ofFamily_sum_elim`, `Configuration.ofMultiset`, `Configuration.ofMultiset_coe` (from
-`Lists/ConfigurationAlgebra/Configuration.lean`); `Item.head`, `Item.subst_eq_self`,
-`isLiteralOn_iff_head` (from `Lists/ConfigurationAlgebra/Matching.lean`).
+`Configuration`, `Configuration.FVarOf`, `Configuration.ind`, `Configuration.mk_perm`,
+`Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`, `Configuration.ofFamily_sum_elim`,
+`Configuration.ofMultiset_coe` (from `Lists/ConfigurationAlgebra/Configuration.lean`); `Item.head`,
+`Item.subst_eq_self`, `isLiteralOn_iff_head` (from `Lists/ConfigurationAlgebra/Matching.lean`).
 
-Core declarations used: `GroundSemantics.relabel`, `GroundSemantics.relabelClause`,
-`GroundSemantics.relabelItem`, `Item`, `Item.literal`, `Item.subst`, `Item.term`, `Item.vars`,
-`Literal`, `Literal.arg`, `Literal.sign`, `Literal.symbol`, `Sign`, `Sign.flip`, `Sign.flip_flip`,
-`Term`, `Term.subst`, `Term.subst_var`, `Term.var`, `Term.vars`.
+Core declarations used: `GroundSemantics.relabelItem`, `Item`, `Item.literal`, `Item.subst`,
+`Item.vars`, the field `Literal.symbol`, `Sign`, `Sign.flip`, `Sign.flip_flip`, `Term`,
+`Term.subst`, `Term.subst_var`, `Term.var`, `Term.vars`.
+
+The lists give the declarations that the code writes; the module's terms also contain others, which
+are not listed: instances, fields and constructors that Lean fills in, and declarations in the
+statements of those listed or in the definitions that Lean unfolds.
 -/
 
 namespace Contraction
@@ -664,9 +672,11 @@ theorem expect_single_mul_prod_chiSeries_one [DecidableEq S] {T : Type*} (b b' :
 /-! ## (F4) and (F5) -/
 
 /-- **(F4)**: splitting `x` into the copies `b j`, keeping one literal on each copy by `χ_1` from
-`b j` to `b' j`, and merging the copies `b' j` into `y` gives `n! χ_n` from `x` to `y`. The
-configurations of the splitting with one literal on each copy are the products of one wire to
-each copy, of the weight `1`; merging them gives `w^n = n! χ_n`. -/
+`b j` to `b' j`, and merging the copies `b' j` into `y` gives `n! χ_n` from `x` to `y`. The proof
+needs no count: `χ_1` on the copies is the single configuration `∏ j W(b j → b' j)` of the wires;
+the wires of the splitting, read backwards, relabel its ends `b j` to `x`, and the wires of the
+merging relabel its ends `b' j` to `y`, each by `expect_single_mul_prod_exp_wire`; this leaves
+`W(x → y)^n = w^n = n! χ_n`. -/
 theorem expect_merge_chi_one_split {n : ℕ} {x y : S} {b b' : Fin n → S}
     (s : Sign) (hb : Function.Injective b) (hb' : Function.Injective b')
     (hbb' : ∀ j j', b j ≠ b' j') (hxb : ∀ j, x ≠ b j) (hxb' : ∀ j, x ≠ b' j)
@@ -716,10 +726,12 @@ theorem expect_merge_chi_one_split {n : ℕ} {x y : S} {b b' : Fin n → S}
   rw [e₁, exp_sum, h₂, chiSeries, smul_smul, ENNReal.mul_inv_cancel
     (by exact_mod_cast n.factorial_ne_zero) (ENNReal.natCast_ne_top _), one_smul, Fin.prod_const]
 
-/-- **(F5)**: for a configuration with one literal `c_l^s(t l)` on each copy `c l`, merging the
-copies into `y` and splitting `y` into the copies `b'` and `b''` is the sum, over the sets `A` of
-copies, of merging the copies in `A` into `b'` and the others into `b''`: by (F2) and (F1), both
-are the sum of the `2^n` relabellings of the literals to `b'` and `b''`. -/
+/-- **(F5) for one configuration**: for a configuration with exactly one literal `c_l^s(t l)` on
+each copy `c l`, listed in copy order, merging the copies into `y` and splitting `y` into the
+copies `b'` and `b''` is the sum, over the sets `A` of copies, of merging the copies in `A` into
+`b'` and the others into `b''`: by (F2) and (F1), both are the sum of the `2^n` relabellings of
+the literals to `b'` and `b''`. The paper's (F5) composes this with `χ_1^{⊗n}`, which is not
+done here. -/
 theorem expect_split_merge {n p : ℕ} {c : Fin n → S} {y b' b'' : S} (s : Sign)
     (hc : Function.Injective c) (hcy : ∀ l, y ≠ c l) (hcb' : ∀ l, b' ≠ c l)
     (hcb'' : ∀ l, b'' ≠ c l) (hb'y : b' ≠ y) (hb''y : b'' ≠ y) (t : Fin n → Term S)
