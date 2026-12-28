@@ -27,11 +27,11 @@ matchings `G_n` are made of, and their solutions, are in `Width/ContextChains.le
   of `n + 1` copies of `C`. So Proposition 7.19 "Route flows" (2) (RES-130), on flows
   (`powers_cover`), gives one finite list that covers, up to renaming, the pairs `μ_n` of all
   numbers of copies (`exists_coversCopies`).
-* **Periodicity**, the first part of the proof (`exists_copyValues_period`): for a list `M` that
+* **Periodicity**, as in the proof (`exists_copyValues_period`): for a list `M` that
   covers them, the values at the ends of two numbers of copies among `1, …, |M| + 1` are the same
   relation, by the pigeonhole principle (`exists_eq_of_cover`), and from there on the relations
   repeat (`copyValues_period`).
-* **Solvability**, the second part (`period_le_of_coversCopies`): the solvability of `G_n`
+* **Solvability**, as in the proof (`period_le_of_coversCopies`): the solvability of `G_n`
   depends on `n` only through the values at the ends of `n` copies, so it repeats too, with
   `n₀ + p ≤ |M| + 1`.
 
@@ -60,7 +60,8 @@ matchings `G_n` are made of, and their solutions, are in `Width/ContextChains.le
   pairs `μ_i` up to renaming plays its part (`CoversCopies`), and `powers_cover` gives one.
 * That `n₀`, `p` and the bound are computed from `A`, `B` and `C` is not formalised: the theorems
   state their existence, with `n₀ + p ≤ |M| + 1` for a list `M` that covers the pairs `μ_i`. The
-  second claim, on the least heights of the solvable `G_n`, is not formalised here.
+  second claim, on the least heights of the solvable `G_n`, is in
+  `Width/RepeatingContextHeights.lean`.
 
 Uses, from the core: `Interaction` with `instances`, `links`, `endpoints`, `literal`, `argument`,
 `equations`, `Solvable`, `mem_endpoints`, `argument_eq_some`, `inst_lt_of_literal_eq_some` and
