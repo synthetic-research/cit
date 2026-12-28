@@ -6504,7 +6504,7 @@
     {
      "name": "Contraction.GradedFlows.slots_coversProducts",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SlotHeights.lean",
-     "line": 737
+     "line": 701
     },
     {
      "name": "Contraction.Matchings.SlotsOn.word_flows_cover",
@@ -6514,7 +6514,7 @@
     {
      "name": "Contraction.GradedFlows.slots_word_heights_le",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SlotHeights.lean",
-     "line": 645
+     "line": 609
     },
     {
      "name": "Contraction.Matchings.SlotsOn.isGreatest_wordSizes",
