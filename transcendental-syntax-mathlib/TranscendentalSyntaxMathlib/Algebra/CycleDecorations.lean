@@ -21,8 +21,7 @@ polynomial `F` from `I` to `J`, a groupoid `X` over `I` and an automorphism `β`
   and essentially surjective (`Decoration.essSurj_toCycles`).
 * `cyclesSeries`: the series `∏_c χ_X(polin(u_c); hol_c(β))(z^{|c|})`.
 * `cardinality_decoration`: **the cardinality of the decorations of `β` is `cyclesSeries X β`**.
-* `Decoration.eqToHom_comp_xi`, `Decoration.xi_app_of_eq`: `ξ` and the condition on the morphisms
-  read along equalities of leaves.
+* `Decoration.xi_app_of_eq`: the condition on the morphisms read along equalities of leaves.
 
 Readings of the paper's text:
 * The fibre over `(b, ψ, β)` of Step 3 has the families `(x_u, ω_u, ξ_u)_u` as objects and the
@@ -60,7 +59,7 @@ and `GroupoidOver.twistedInertia` (`TranscendentalSyntaxMathlib/Algebra/TwistedI
 `GroupoidOver` with its fields `proj`, `degree` and `degree_eq_of_hom`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `cardinality`
 (`TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean`); `cardinality_eq_of_fullyFaithful`,
-`cardinality_pi` and `cardinality_mul_degree`
+`cardinality_pi`, `cardinality_mul_degree` and `expand_congr`
 (`TranscendentalSyntaxMathlib/Algebra/CardinalityProducts.lean`); `IsoClasses` and `isoClass_out`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`). No core declaration is used.
 -/
@@ -75,6 +74,11 @@ namespace GroupoidPolynomial
 
 variable {I : Type u₁} [Groupoid.{v₁} I] {J : Type u₂} [Groupoid.{v₂} J]
   {F : GroupoidPolynomial.{u, v, w} I J} {b : F.Shape}
+
+/-- The inputs of two morphisms of leaves with the same morphism of shapes are equal. -/
+theorem input_map_eq {x x' : F.leaves.Elements} (f g : x ⟶ x') (h : f.hom = g.hom) :
+    F.input.map f = F.input.map g := by
+  rw [Functor.Elements.hom_ext h]
 
 /-! ### Positions on a cycle -/
 
@@ -202,12 +206,6 @@ the product running over the cycles `c` of `β`, `f(z^l)` read as Mathlib's
 noncomputable def cyclesSeries : PowerSeries ℚ :=
   ∏ᶠ γ : F.Cycles β, PowerSeries.expand γ.length γ.length_pos.ne'
     (PowerSeries.map (Nat.castRingHom ℚ) (Cycles.characterSeries X γ))
-
-/-- `expand` with equal exponents. -/
-theorem expand_congr {R : Type*} [CommRing R] {p q : ℕ} (e : p = q) (hp : p ≠ 0) (hq : q ≠ 0)
-    (f : PowerSeries R) : PowerSeries.expand p hp f = PowerSeries.expand q hq f := by
-  subst e
-  rfl
 
 /-- `cyclesSeries`, read at the leaves `γ.out`. -/
 theorem cyclesSeries_eq [Fintype (F.Cycles β)] :
@@ -380,13 +378,6 @@ theorem app_eq {d d' : Decoration X β} (f : d ⟶ d') (n : ℕ) {s t : F.leaves
     (h : F.leaves.map (homPow β n) s = t) :
     f.app t = inv (d.path n s t h) ≫ f.app s ≫ d'.path n s t h := by
   rw [← path_app, IsIso.inv_hom_id_assoc]
-
-/-- `ξ` read along an equality of leaves. -/
-theorem eqToHom_comp_xi (d : Decoration X β) {s s' t : F.leaves.obj b} (hs : s = s')
-    (h : F.leaves.map β s' = t) :
-    eqToHom (congrArg d.obj hs) ≫ d.xi s' t h = d.xi s t (hs ▸ h) := by
-  subst hs
-  rw [eqToHom_refl, Category.id_comp]
 
 /-- `ζ_t ξ_s = ξ'_s ζ_s`, read along equalities of leaves. -/
 theorem xi_app_of_eq {d d' : Decoration X β} (f : d ⟶ d') {s s₁ t t₁ : F.leaves.obj b}
@@ -594,11 +585,6 @@ noncomputable def fullyFaithful_toCycles : (toCycles X β).FullyFaithful where
     exact (app_eq f _ _).symm
 
 /-! #### Essential surjectivity -/
-
-/-- The inputs of two morphisms of leaves with the same morphism of shapes are equal. -/
-theorem input_map_eq {x x' : F.leaves.Elements} (f g : x ⟶ x') (h : f.hom = g.hom) :
-    F.input.map f = F.input.map g := by
-  rw [Functor.Elements.hom_ext h]
 
 section Standard
 
