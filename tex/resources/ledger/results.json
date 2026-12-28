@@ -5575,7 +5575,7 @@
     "frag:prop-ring-heights"
    ],
    "fingerprint": "000c7b4ff8c3a5ae",
-   "proof_fingerprint": "32090b77ec784431",
+   "proof_fingerprint": "90691eb142b44382",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to $7$ and $9$ to $21$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
    "checks": []
   },
@@ -6444,7 +6444,7 @@
     "frag:prop-counters"
    ],
    "fingerprint": "1a90f38c3605664c",
-   "proof_fingerprint": "02706137bbab068b",
+   "proof_fingerprint": "fce6c389b5b9ca2a",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is\nshift-graded. Let $h := \\hgt(P)$, let $c$ be the largest of the numbers\n$\\lvert \\frsh(E_j) \\rvert$ over the indices $j$ whose flows $E_j$ are not\ndisjoint, or $0$ if there is none, and let $\\nu$ be the number of the\ntriples $(u, Y, j)$ of a term $u$ of height at most $h$ whose symbols\noccur in the arguments on $R$, a set $Y$ of variables of $u$, and an index\n$j$ with a position on $R$, counted up to renamings of the variables.\n\\begin{enumerate}\n\\item If the flow of every closed route of $P$ that is defined closes, as\n  when $P$ satisfies \\textup{(H)} on $R$, the flow of every word of $P$\n  that is defined has arguments of height at most $h + c\\nu$, and these\n  flows are finitely many, up to renaming.\n\\item If $P$ satisfies \\textup{(H)} on $R$, it satisfies $\\Hd{d}$ on $R$ for\n  $d := h + c\\nu$, and the least such $d$ is the largest height of an\n  argument of the flow of a word. So $P$ satisfies \\textup{(H)} on $R$\n  exactly when it satisfies $\\Hd{h + c\\nu}$, and whether it does is\n  decidable.\n\\end{enumerate}",
    "checks": []
   },

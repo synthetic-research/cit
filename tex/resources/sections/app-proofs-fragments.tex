@@ -666,8 +666,8 @@ b^-(A_2), \sy b^+(B_2)]$, on different variables, and $\sigma$ a
 principal unifier of $B_1 \eqd A_2$.
 The term $B_1[\sigma]$ is $A_2$ when $B_1$ is a variable, $B_1$ when $A_2$
 is one, and otherwise shallow as in the third case above. So, under (H),
-the flows of the words are defined, and their arguments and these terms
-are shallow, of height at most $h$ once their variables are sent to
+the flows of the words that are routes are defined, and their arguments and
+these terms are shallow, of height at most $h$ once their variables are sent to
 $\nil$. By Lemma~\ref{frag:lem-word-heights}, (H) implies $\Hd{h}$; the
 converse holds by definition; and no smaller bound can serve, as an
 argument of height $h$ counts in a matching of one instance.
@@ -1191,10 +1191,10 @@ of their flows exchanged. So $\hgt(R_w) \le h + c\nu$ too. These flows
 have arguments of bounded height whose symbols occur in $P$, so they are
 finitely many, up to renaming.
 
-(2) Let $P$ satisfy (H). The flow of every word is defined, as its path is
-a tree matching, and the flow of every closed route is defined and closes,
-as its matching is solvable; so by (1) the arguments of the flows of the
-words have height at most $h + c\nu$, and we let $M$ be the largest of
+(2) Let $P$ satisfy (H). The flow of every word that is a route is defined, as
+its path is a tree matching, and the flow of every closed route is defined and
+closes, as its matching is solvable; so by (1) the arguments of the flows of
+the words have height at most $h + c\nu$, and we let $M$ be the largest of
 these heights.
 
 \emph{Unification at one depth.} Let $a$ and $a'$ be terms with no common
