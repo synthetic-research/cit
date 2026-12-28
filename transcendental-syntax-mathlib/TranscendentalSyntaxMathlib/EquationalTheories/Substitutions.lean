@@ -33,11 +33,11 @@ renaming relation identifies two substitutions whose values on `V` are related, 
 above read `θ` on `V` only. Under (A2) the new variables of the renaming `θπ` are the images of
 those of `θ` (`newVars_eq_image`).
 
-Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var`, `Equation`, `subst`,
-`RespectsArity` and `respectsArity_subst`. From this package: from `Terms.lean`, `vars` with
-`vars_var` and `mem_vars_subst`, `symbols`, `subst_subst`, `subst_congr` and `subst_var_self`;
-from `Theories.lean`, `EquationalTheory` with `axioms`, `Regular`, `Eqv` with `Eqv.refl`,
-`Eqv.symm`, `Eqv.trans` and `Eqv.vars_eq`, and `eqv_subst`.
+Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var`, `Equation`, `subst`
+with `subst_var`, and `RespectsArity` with `respectsArity_subst`. From this package: from
+`Terms.lean`, `vars` with `vars_var` and `mem_vars_subst`, `symbols`, `subst_subst`,
+`subst_congr` and `subst_var_self`; from `Theories.lean`, `EquationalTheory` with `axioms`,
+`Regular`, `Eqv` with `Eqv.refl`, `Eqv.symm`, `Eqv.trans` and `Eqv.vars_eq`, and `eqv_subst`.
 
 From Mathlib, the main notions only: `Finset`, `Set.InjOn`, `Function.invFunOn`, `Quot`,
 `Quotient`, `Setoid` and `Relation.EqvGen`.

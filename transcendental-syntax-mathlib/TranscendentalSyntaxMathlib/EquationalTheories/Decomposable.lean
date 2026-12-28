@@ -37,9 +37,9 @@ Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var`, `Equa
 `RespectsArity` and `respectsArity_subst`. From this package: from `Terms.lean`, `size`,
 `tupleSize`, and `vars` with `vars_var`; from `Theories.lean`, `EquationalTheory`, `Regular`,
 `Eqv` with `Eqv.refl` and `Eqv.symm`, and `eqv_subst`; from `Substitutions.lean`, `RankedSubst`
-with `id`, `andThen`, `newVars` and `mem_newVars`, and, in `EquationalTheory`, `Ground`, `rep`
-with `eqv_rep_rep_iff`, `Unifies`, `Sol`, `Solved`, `Renaming` and `RenamingClass`; from
-`Counts.lean`, `Factorises`, `chi` with `chi_out`, `chiComb` with `chiComb_apply`,
+with `id` and `coe_id`, `respectsArity`, `andThen`, `newVars` and `mem_newVars`, and, in
+`EquationalTheory`, `Ground`, `rep` with `eqv_rep_rep_iff`, `Unifies`, `Sol`, `Solved` and
+`RenamingClass`; from `Counts.lean`, `chi` with `chi_out`, `chiComb` with `chiComb_apply`,
 `chiComb_single`, `chiComb_mapDomain` and `chiComb_intCast`, and `PropertyF`; from
 `Elimination.lean`, `substEquations`, `RankedSubst.single`, `vars_subst_single_subset`,
 `unifies_cons`, `unifies_append`, `mem_sol_append`, `sol_eq_of_unifies_iff`,

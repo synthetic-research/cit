@@ -35,17 +35,17 @@ representative `Quot.out`, and the new variables are those of the chosen values.
 new variables do not depend on the values modulo `E` (`EquationalTheory.Eqv.vars_eq`) and every
 member of a class has the counts of its representative (`chi_out`).
 
-Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var` and `app`, `Equation`,
-`subst`, `RespectsArity` and `respectsArity_subst`. From this package: from `Terms.lean`, `vars`,
-`mem_vars_subst`, `symbols` with `finite_symbols`, `subst_subst`, `subst_congr`,
-`subst_var_self`, `respectsArity_app_iff`, and `replace` with `replace_app_of_eq_some`,
-`replace_subst` and `respectsArity_replace`; from `Theories.lean`, `EquationalTheory` with
-`axioms`, `Regular`, `Eqv` with `Eqv.symm` and `Eqv.trans`, `eqv_subst`, `eqv_subst_of_vars` and
-`eqv_replace`; from `Substitutions.lean`, `RankedSubst` with `andThen`, `andThen_apply`,
-`newVars`, `mem_newVars` and `vars_subset_newVars`, `GroundRankedTerm`, and, in
-`EquationalTheory`, `Ground` with `groundSetoid` and `groundMk`, `rep` with `rep_of_mem`,
-`rep_of_not_mem`, `vars_rep`, `vars_subst_rep` and `eqv_rep_iff`, `Unifies`, `Sol`, `IsInstance`
-with `IsInstance.trans`, `Renaming`, `RenamingClass`, `newVars_eq_image`, `FreshConstants`,
+Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var` and `app`, `subst`
+with `subst_var`, and `RespectsArity` with `respectsArity_subst`. From this package: from
+`Terms.lean`, `vars`, `mem_vars_subst`, `symbols` with `finite_symbols`, `subst_subst`,
+`subst_congr`, `subst_var_self`, `respectsArity_app_iff`, and `replace` with
+`replace_app_of_eq_some`, `replace_subst` and `respectsArity_replace`; from `Theories.lean`,
+`EquationalTheory` with `axioms`, `Regular`, `Eqv` with `Eqv.symm` and `Eqv.trans`, `eqv_subst`,
+`eqv_subst_of_vars` and `eqv_replace`; from `Substitutions.lean`, `RankedSubst` with
+`respectsArity`, `andThen`, `andThen_apply`, `newVars`, `mem_newVars` and `vars_subset_newVars`,
+and, in `EquationalTheory`, `Ground` with `groundMk`, `rep` with `rep_of_mem`, `rep_of_not_mem`,
+`vars_rep`, `vars_subst_rep` and `eqv_rep_iff`, `Unifies`, `Sol`, `IsInstance` with
+`IsInstance.trans`, `Renaming`, `RenamingClass`, `newVars_eq_image`, `FreshConstants`,
 `GroundMatchingFinite` and `RenamingsOfEquivalent`.
 
 From Mathlib, the main notions only: `Nat.card` with `Nat.card_congr`, `Nat.card_pos_iff` and

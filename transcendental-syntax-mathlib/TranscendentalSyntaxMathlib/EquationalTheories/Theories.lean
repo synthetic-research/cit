@@ -29,7 +29,7 @@ that holds every instance of an axiom under a substitution.
 
 Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var` and `app`, `Equation`,
 `subst` with `subst_app`, `RespectsArity` and `respectsArity_subst`. From this package,
-`Terms.lean`: `RankedTerm.induction`, `vars` with `vars_var`, `mem_vars_app` and `vars_subst`,
+`Terms.lean`: `RankedTerm.induction`, `vars` with `mem_vars_app` and `vars_subst`,
 `symbols`, `subst_subst`, `respectsArity_app_iff`, and `replace` with `replace_app_of_eq_none`,
 `replace_app_of_eq_some`, `replace_subst` and `respectsArity_replace`.
 

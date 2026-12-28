@@ -27,8 +27,8 @@ Definition 3.41, ALG-191). The terms are the core's `RankedTerm`, ES2022's terms
   symbol occurs (`replace_subst`). The proof of Lemma A.10 (ALG-197) replaces fresh constants by
   variables in this way.
 
-Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var`, `app` and its
-recursor, `subst` with `subst_app`, and `RespectsArity` with `RespectsArityList` and
+Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var`, `app`, `app.injEq`
+and its recursor `rec`, `subst` with `subst_app`, and `RespectsArity` with
 `respectsArityList_iff`.
 
 From Mathlib, the main notions only: `Finset`, `Finset.biUnion` and `Set.Finite`.

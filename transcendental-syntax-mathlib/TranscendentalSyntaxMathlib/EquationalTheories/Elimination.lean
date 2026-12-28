@@ -27,10 +27,11 @@ Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var`, `Equa
 with `subst_var`, and `RespectsArity`. From this package: from `Terms.lean`, `vars` with
 `vars_var` and `mem_vars_subst`, `subst_subst`, `subst_congr` and `subst_var_self`; from
 `Theories.lean`, `EquationalTheory`, `Eqv` with `Eqv.refl`, `Eqv.symm` and `Eqv.trans`, and
-`eqv_subst_of_vars`; from `Substitutions.lean`, `RankedSubst` with `andThen`, `andThen_apply`,
-`newVars` and `mem_newVars`, `GroundRankedTerm`, and, in `EquationalTheory`, `Ground` with
-`groundSetoid`, `rep` with `rep_of_mem`, `Unifies`, `Sol`, `Solved`, `Renaming` and
-`RenamingClass`; from `Counts.lean`, `Factorises`, `chi` with `chi_eq_zero`, and `rep_eq_rep`.
+`eqv_subst_of_vars`; from `Substitutions.lean`, `RankedSubst` with its fields `toFun` and
+`respectsArity`, `andThen`, `andThen_apply`, `newVars` and `mem_newVars`, and, in
+`EquationalTheory`, `Ground`, `rep` with `rep_of_mem`, `Unifies`, `Sol`, `Solved`, `Renaming`
+and `RenamingClass`; from `Counts.lean`, `Factorises`, `chi` with `chi_eq_zero`, and
+`rep_eq_rep`.
 
 From Mathlib, the main notions only: `Finset.restrict₂`, `Nat.card_congr`,
 `Equiv.subtypeEquivRight` and `Quot.map`.
