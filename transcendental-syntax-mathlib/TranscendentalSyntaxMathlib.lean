@@ -399,6 +399,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NetPoints
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.OneSetModel
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PartWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgClosedPredicates
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgFoci
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
@@ -420,6 +421,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.WireSums
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.DisjointInterfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Evaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.FullAbstractionWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InnerColours
