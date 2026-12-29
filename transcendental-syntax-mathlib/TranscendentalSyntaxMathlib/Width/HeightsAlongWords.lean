@@ -9,11 +9,11 @@ import TranscendentalSyntaxMathlib.Width.RouteHeights
 
 Lemma A.34 "Heights along words" (RES-303) of Paper IV (Resources), Appendix A.6 ("Two positions
 per index"), for the one-symbol programmes of `Width/RouteFlows.lean`: "P satisfies H_d on R
-exactly when the flow of every word is defined and its arguments have height at most d once
-their variables are sent to nil, and so has the term B_1[σ] for every word w_1 w_2 made of two
-words, with flows [b⁻(A_1), b⁺(B_1)] and [b⁻(A_2), b⁺(B_2)] renamed apart, and a principal
-unifier σ of B_1 ≐ A_2" (`OneSymbol.satisfiesHeight_iff_heights_along_words`). Its two parts are
-the lemma's two conditions, on the words and on the links between two words.
+exactly when the flow of every word that is a route is defined and its arguments have height at
+most d once their variables are sent to nil, and so has the term B_1[σ] for every word w_1 w_2
+made of two words, with flows [b⁻(A_1), b⁺(B_1)] and [b⁻(A_2), b⁺(B_2)] renamed apart, and a
+principal unifier σ of B_1 ≐ A_2" (`OneSymbol.satisfiesHeight_iff_heights_along_words`). Its two
+parts are the lemma's two conditions, on the routes and on the links between two words.
 
 * **The words, under `H_d`**: a route has ground values within height `d` along it
   (`OneSymbol.satisfiesHeight_iff_routeValues`), which its path realizes
@@ -31,11 +31,10 @@ the lemma's two conditions, on the words and on the links between two words.
   of the principal one. Sending every variable to `b` makes these values ground.
 
 Readings:
-* (R1) "Word" is read as a route of indices with a position on `R`, a word each of whose indices
-  is followed by a partner (`IsRoute`, `Partners`): Section 7.9 reads a word "as the route of the
-  steps from the negative position to the positive one, when it is a route" (s7-fragments.tex
-  1524). A word that is not a route has no flow (`isRoute_of_realizes`), so "the flow of every
-  word is defined" is read over the routes.
+* (R1) The words are those of indices with a position on `R`, and a route is a word each of whose
+  indices is followed by a partner (`IsRoute`, `Partners`). The lemma's first condition is on the
+  words that are routes, as the paper states it; a word that is not a route has no flow
+  (`isRoute_of_realizes`).
 * (R2) "Once their variables are sent to nil": Lean's `height` counts a variable as `0`, as it
   counts a symbol, so it is the height once every variable is sent to a symbol
   (`Unifiers.height_subst_symbol`); `b` plays `nil`.
