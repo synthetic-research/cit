@@ -320,6 +320,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Bimonoids
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Category
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CodeEncoders
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Codes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CofreeComonoids
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CofreeOneLiteral
