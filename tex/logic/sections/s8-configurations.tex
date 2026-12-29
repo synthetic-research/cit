@@ -2317,14 +2317,20 @@ give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
 % their permutations of the leaves,
 % TranscendentalSyntax.ProofNets.ListTree.Reorder and
 % TranscendentalSyntax.ProofNets.ListTree.Reorder.perm, and the groups G_T,
-% TranscendentalSyntax.ProofNets.ListTree.reorderGroup. At 040bc4e4, for
-% B = (R, chi_1): J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies for
-% the cofree comonoid (R, id_R) of Theorem 8.7 (1),
+% TranscendentalSyntax.ProofNets.ListTree.reorderGroup. At e191d4ca: the trees
+% of depth j of ListTree are those of DepthTree j, with the same numbers of
+% leaves, Contraction.DepthTree.equivListTree and
+% Contraction.DepthTree.leaves_toListTree; and J_{T'} Q_{T'} = J_T Q_T for
+% every reordering T' of T, the consequence of J_{T'} = J_T pi and
+% Q_{T'} = pi^{-1} Q_T, proved directly by induction on the depth from the
+% invariance of J_k and Q_k under the symmetries,
+% Contraction.AtOne.KarCfg.treeSplit_comp_treeMerge_of_reorder. At 040bc4e4,
+% for B = (R, chi_1): J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies
+% for the cofree comonoid (R, id_R) of Theorem 8.7 (1),
 % Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, moves to any other
 % cofree comonoid on B, Contraction.AtOne.KarCfg.IsMerging.retract, and is the
 % only such family, so it is J^B_n, Contraction.AtOne.KarCfg.IsMerging.unique.
-% By hand: that mu_R^{(n)} merges n configurations; that the trees of depth j
-% of ListTree are those of DepthTree j; J_{T'} = J_T pi and
+% By hand: that mu_R^{(n)} merges n configurations; J_{T'} = J_T pi and
 % Q_{T'} = pi^{-1} Q_T; that the object and the point of a tree are
 % A^{tensor |T|} and u^{tensor |T|} up to unitors and bracketing; and the last
 % sentence, Lemma 8.35.

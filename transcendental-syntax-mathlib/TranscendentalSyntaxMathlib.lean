@@ -10,6 +10,7 @@ import TranscendentalSyntaxMathlib.Algebra.CofreeCopies
 import TranscendentalSyntaxMathlib.Algebra.ContextCardinals
 import TranscendentalSyntaxMathlib.Algebra.ContextCounts
 import TranscendentalSyntaxMathlib.Algebra.Convolution
+import TranscendentalSyntaxMathlib.Algebra.CopySymmetries
 import TranscendentalSyntaxMathlib.Algebra.CountsCompose
 import TranscendentalSyntaxMathlib.Algebra.CycleDecorations
 import TranscendentalSyntaxMathlib.Algebra.DepthTrees
@@ -347,6 +348,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.Rescaling
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackInterpretations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.StarAutonomy
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.TreeShapes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.WireLinkings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ZeroFocus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.MergingCopies

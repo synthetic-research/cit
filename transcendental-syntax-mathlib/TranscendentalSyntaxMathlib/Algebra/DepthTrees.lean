@@ -8,8 +8,8 @@ monoidal category: a tree of depth `0` is a leaf, and a tree of depth `j + 1` is
 `T = (T_1, ..., T_k)`, `k ≥ 0`, of trees of depth `j` (`DepthTree`), here a family indexed by
 `Fin k`. These are the trees of depth `j` of `ProofNets/Trees.lean` (`ListTree`, with its
 reorderings and the groups `G_T`), formalised a second time with the depth in the type, on
-which the tensors below recurse; that the two agree is not proved here. This module has no
-model.
+which the tensors below recurse; the two agree, with the same numbers of leaves, by
+`Lists/AtOne/Cfg/Logic/TreeShapes.lean`. This module has no model.
 
 * **Tensors of families** (`Comonoids.finTensor`): `Y_0 ⊗ ... ⊗ Y_{k-1}` as
   `(... (I ⊗ Y_0) ⊗ ...) ⊗ Y_{k-1}`, from the unit and bracketed to the left as the tensor powers
@@ -103,7 +103,8 @@ end Comonoids
 /-- **Trees of depth `j`** (Paper III, Section 8.6): a leaf at depth `0`; at depth `j + 1`, a
 list `(T_1, ..., T_k)`, `k ≥ 0`, of trees of depth `j`, as a family indexed by `Fin k`. These are
 the trees of depth `j` of `ListTree` (`ProofNets/Trees.lean`), formalised a second time with the
-depth in the type; the link between the two is not proved here. -/
+depth in the type; the two agree by `DepthTree.equivListTree`
+(`Lists/AtOne/Cfg/Logic/TreeShapes.lean`). -/
 def DepthTree : ℕ → Type
   | 0 => Unit
   | j + 1 => (k : ℕ) × (Fin k → DepthTree j)
