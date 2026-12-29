@@ -38,20 +38,20 @@ characteristic `0` and with infinitely many positions. From (A1)–(A4)
 (U) is not here.
 
 Uses, from the core: from `Interactions/Sign.lean`, `Sign` with `flip`; from
-`Sources/RankedTerms.lean`, `RankedTerm` with `app`, `subst`, `subst_app`, `subst_var` and `var`.
-From this package: from `ContractionSystems/ContractionSystem.lean`, `pairSupport`, and
-`LinearContractionSystem` with `IsMatching`, `Local`, `Natural`, `Realised`, `Staged`, `TypesKept`,
-`contract` and `isMatching_singleton`; from `ContractionSystems/TypedSets.lean`,
-`pairSupport_singleton`; from `RankedLists.lean`, `RankedList` with `Ranked`, `Ranked.sdiff`,
-`item`, `positions`, `sdiff`, `vars`, `vars_sdiff_subset` and `vars_subset`; from
-`Configurations.lean`, `RankedConfiguration` with `inst`, `instClass` and `mk`; from
-`GroundMatching.lean`, in `EquationalTheory`, `SolPairs`; from `Unifiers.lean`, in
-`LinearContractionSystem`, `ContractsByUnifiers`, `DeletesRanked`, `EliminatesRanked` and
-`OnRankedLists.isPair`; from `Rules.lean`, in `EquationalTheory`, `Rule` and `Rule.IsIndicatorRule`,
-and, in `LinearContractionSystem`, `ContractsByRule`; from `IndicatorCombinations.lean`, in
-`EquationalTheory`, `indicatorComb_pair_or_swap`; from `IndicatorRule.lean`, in
-`LinearContractionSystem`, `OnRankedLists.Exact` with `toOnRankedLists`, and
-`contractsByRule_of_isIndicatorRule`; from `IndicatorSystem.lean`, in `RankedConfiguration`,
+`Sources/RankedTerms.lean`, `RankedTerm` with `app`, `app.inj`, `subst`, `subst_app`, `subst_var`,
+`var` and `var.inj`. From this package: from `ContractionSystems/ContractionSystem.lean`,
+`pairSupport`, and `LinearContractionSystem` with `IsMatching`, `Local`, `Natural`, `Realised`,
+`Staged`, `TypesKept`, `contract` and `isMatching_singleton`; from
+`ContractionSystems/TypedSets.lean`, `pairSupport_singleton`; from `RankedLists.lean`, `RankedList`
+with `Ranked`, `Ranked.sdiff`, `item`, `positions`, `sdiff`, `vars`, `vars_sdiff_subset` and
+`vars_subset`, and, in `RankedItem`, `arg`; from `Configurations.lean`, `RankedConfiguration` with
+`inst`, `instClass` and `mk`; from `GroundMatching.lean`, in `EquationalTheory`, `SolPairs`; from
+`Unifiers.lean`, in `LinearContractionSystem`, `ContractsByUnifiers`, `DeletesRanked`,
+`EliminatesRanked` and `OnRankedLists.isPair`; from `Rules.lean`, in `EquationalTheory`, `Rule` and
+`Rule.IsIndicatorRule`, and, in `LinearContractionSystem`, `ContractsByRule`; from
+`IndicatorCombinations.lean`, in `EquationalTheory`, `indicatorComb_pair_or_swap`; from
+`IndicatorRule.lean`, in `LinearContractionSystem`, `OnRankedLists.Exact` with `toOnRankedLists`,
+and `contractsByRule_of_isIndicatorRule`; from `IndicatorSystem.lean`, in `RankedConfiguration`,
 `indicatorContract` and `indicatorContract_mk`, and, in `RankedList`, `indicatorContract` and
 `instClass_congr`; from `IndicatorAxioms.lean`, in `RankedList`, `unifiesPairs_singleton_iff`; from
 `IndicatorTheorem.lean`, in `LinearContractionSystem`, `exists_contractsByUnifiers_iff_propertyF`,
