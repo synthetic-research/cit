@@ -21,7 +21,9 @@ Definition 3.41, ALG-191). The terms are the core's `RankedTerm`, ES2022's terms
   equations by the printed size;
 * substitution: its composition (`subst_subst`), its dependence on the variables of the term
   only (`subst_congr`), the identity (`subst_var_self`) and the variables of an instance
-  (`mem_vars_subst`, `vars_subst`);
+  (`mem_vars_subst`, `vars_subst`); two substitutions with the same instance of a term agree
+  at its variables (`eq_on_vars_of_subst_eq`), and an instance that respects arities has
+  values that do at the variables of the term (`respectsArity_of_respectsArity_subst`);
 * the replacement of symbols by variables (`replace`), which keeps arities
   (`respectsArity_replace`) and commutes with substitution into a term in which no replaced
   symbol occurs (`replace_subst`). The proof of Lemma A.10 (ALG-197) replaces fresh constants by
@@ -321,6 +323,34 @@ theorem replace_subst {k : Symbol → Option ℕ} {σ : ℕ → RankedTerm Symbo
     simp only [RankedTerm.app.injEq, true_and]
     exact List.map_congr_left fun t ht =>
       ih t ht fun c hc => h c (mem_symbols_app.2 (Or.inr ⟨t, ht, hc⟩))
+
+/-- Two substitutions that give a term the same instance agree at the variables of the term. -/
+theorem eq_on_vars_of_subst_eq {σ τ : ℕ → RankedTerm Symbol} {t : RankedTerm Symbol}
+    (h : subst σ t = subst τ t) {x : ℕ} (hx : x ∈ vars t) : σ x = τ x := by
+  induction t using induction with
+  | var y =>
+    rw [vars_var, Finset.mem_singleton] at hx
+    subst hx
+    simpa using h
+  | app f ts ih =>
+    obtain ⟨u, hu, hxu⟩ := mem_vars_app.1 hx
+    simp only [subst_app, RankedTerm.app.injEq, true_and, List.map_inj_left] at h
+    exact ih u hu (h u hu) hxu
+
+/-- A substitution that gives a term an instance that respects arities gives every variable of
+the term a value that respects arities. -/
+theorem respectsArity_of_respectsArity_subst {ar : Symbol → ℕ} {σ : ℕ → RankedTerm Symbol}
+    {t : RankedTerm Symbol} (h : RespectsArity ar (subst σ t)) {x : ℕ} (hx : x ∈ vars t) :
+    RespectsArity ar (σ x) := by
+  induction t using induction with
+  | var y =>
+    rw [vars_var, Finset.mem_singleton] at hx
+    subst hx
+    simpa using h
+  | app f ts ih =>
+    obtain ⟨u, hu, hxu⟩ := mem_vars_app.1 hx
+    rw [subst_app, respectsArity_app_iff] at h
+    exact ih u hu (h.2 _ (List.mem_map.2 ⟨u, hu, rfl⟩)) hxu
 
 end RankedTerm
 end TranscendentalSyntax

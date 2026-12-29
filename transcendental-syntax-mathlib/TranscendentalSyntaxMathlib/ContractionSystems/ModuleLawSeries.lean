@@ -32,9 +32,10 @@ classes is the class of the product of such representatives, and `E_{B,R}` keeps
 labels, is `listSystem_axioms`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean`).
 
-The package declarations used are `LinearContractionSystem` with `TypesKept`, `Natural`, `Local`
-and `Realised` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
-`mem_pairs`, `positions_of_mem_support`, `Kept` and `expectation`
+The package declarations used are `LinearContractionSystem` with `TypesKept`, `Natural`, `Local`,
+`Realised` and `mem_positions_smul`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `mem_pairs`,
+`positions_of_mem_support`, `Kept` and `expectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `kept_smul_iff`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `Covering`, `Full`, `TypesIn`,
 `typesIn_smul_iff`, `out_mk_iff`, `expectation_indicator`, `classExpectation_mem_image`,
@@ -42,9 +43,9 @@ and `Realised` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSyste
 (`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `mulRight`,
 `mulRight_single`, `NoPositionOn`, `ProductsRealised`, `locExp_weighted_mem_supported_of`,
 `expectation_mulRight_of_noPositionOn`, `expectation_mulRight_of_full` and
-`full_of_toOrbits_expectation_mul` (`TranscendentalSyntaxMathlib/ContractionSystems/ModuleLaw.lean`);
-`classOf`, `classOf_mul_classOf`, `exists_classOf_eq`, `classOf_rep`, `ClassAlgebra`,
-`toClassAlgebra` and `toClassAlgebra_single`
+`full_of_toOrbits_expectation_mul`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ModuleLaw.lean`); `classOf`, `classOf_mul_classOf`,
+`exists_classOf_eq`, `classOf_rep`, `ClassAlgebra`, `toClassAlgebra` and `toClassAlgebra_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `algebraExpectation`,
 `algebraExpectation_toClassAlgebra` and `toClassAlgebra_mapDomain_mul`
 (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`); and `seriesIn`,
