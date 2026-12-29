@@ -501,7 +501,7 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
 % and the morphisms of comonoids from (Q, id_Q) to (R, id_R) are the e^h for
 % the morphisms h : Q -> R with chi_1 h = h,
 % Contraction.AtOne.KarCfg.eq_exponential_of_isComonHom and
-% Contraction.AtOne.KarCfg.isComonHom_exponential. At c29e97aa, for every
+% Contraction.AtOne.KarCfg.isComonHom_exponential. At main f41a84d7, for every
 % interface and Sym infinite: the morphisms h : Q -> R with chi_1 h = h are
 % those with exactly one literal on R in each configuration, read along any
 % placement, Contraction.AtOne.InterfaceCfg.comp_chiOne_eq_self_iff, that is
@@ -526,9 +526,10 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
 % Step 8 of the proof, Contraction.CofreeCommComon.ofRetract, with the
 % comonoid split out by the idempotent q, Contraction.Comonoids.splitComonObj;
 % and so in Kar(Cfg), for Sym infinite,
-% Contraction.AtOne.KarCfg.nonempty_cofreeCommComon_of_retract. At 797a6826,
-% by Steps 7 (c) and 8 of the proof, for Sym infinite: for R = {a} with either
-% sign and a != b, and for R empty, enc(R) and adec(R) are morphisms of
+% Contraction.AtOne.KarCfg.nonempty_cofreeCommComon_of_retract. At
+% main e7c47a9b, by Steps 7 (c) and 8 of the proof, for Sym infinite:
+% for R = {a} with either sign and a != b, and for R empty,
+% enc(R) and adec(R) are morphisms of
 % Kar(Cfg) between R and ({b}, chi_1), as each of their configurations has
 % exactly one literal on b, Contraction.AtOne.CfgCodes.encSingle_comp_chiOne,
 % Contraction.AtOne.CfgCodes.chiOne_comp_adecSingle,
@@ -540,8 +541,8 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
 % comonoid, split out of the one on ({b}, chi_1) of (1) by Step 8 with the
 % canonical splitting in Kar(Cfg), Contraction.AtOne.KarCfg.cofree and
 % Contraction.CofreeCommComon.ofRetractKaroubi, for a symbol b not in R. At
-% 4937bb19, for Sym infinite: the wires of a relabelling of the symbols that
-% keeps the signs commute with chi_1,
+% main e7c47a9b, for Sym infinite: the wires of a relabelling of the symbols
+% that keeps the signs commute with chi_1,
 % Contraction.AtOne.InterfaceCfg.chiOne_comp_wiresIso_hom, so they give an
 % isomorphism ({b'}, chi_1) -> ({b}, chi_1) of Kar(Cfg) for any two symbols,
 % Contraction.AtOne.KarCfg.codeIso; so an object (R, phi) with at most one
@@ -628,9 +629,9 @@ u^! = u^! \otimes u^!$.
 % Contraction.CofreeCommComon.promotion_counit and
 % Contraction.CofreeCommComon.promotion_comul. At 4166745e, (I, m_I) is a
 % coalgebra, dig m_I = !m_I m_I, the half of the monoidality of dig that does
-% not use m, Contraction.CofreeCommComon.mI_dig. At 797a6826, in Kar(Cfg), for
-% Sym infinite, with the cofree commutative comonoids of Theorem 8.7(3) on the
-% objects over interfaces with at most one symbol,
+% not use m, Contraction.CofreeCommComon.mI_dig. At main e7c47a9b,
+% in Kar(Cfg), for Sym infinite, with the cofree commutative comonoids of
+% Theorem 8.7(3) on the objects over interfaces with at most one symbol,
 % Contraction.AtOne.KarCfg.cofree: these objects hold the unit,
 % Contraction.AtOne.KarCfg.atMostOneSymbol_unit, and are closed under !,
 % Contraction.AtOne.KarCfg.atMostOneSymbol_cofree, so the declarations above
@@ -2240,7 +2241,7 @@ and ${!f} \circ J^B_n = J^C_n \circ f^{\otimes n}$ for every morphism $f
 % status: partly Lean: for Sym infinite, on every (R, chi_1) and its retracts
 % with a cofree commutative comonoid, among them the objects over interfaces
 % with at most one symbol, with Lean's tensor powers, n-fold comultiplication
-% and symmetries, up to unitors and bracketing. At 040bc4e4: a family
+% and symmetries, up to unitors and bracketing. At main 2073b711: a family
 % J_n : B^{tensor n} -> !B merges copies, Contraction.AtOne.KarCfg.IsMerging,
 % if it is invariant under the symmetries, with the sum over n of J_n Q_n the
 % identity, Q_n J_n = P_n and Q_n J_j = 0 for j != n, where
@@ -2250,8 +2251,8 @@ and ${!f} \circ J^B_n = J^C_n \circ f^{\otimes n}$ for every morphism $f
 % Contraction.AtOne.KarCfg.symmetryAverage; on (R, chi_1) with the cofree
 % comonoid (R, id_R), J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies,
 % Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, by another route than
-% the proof's count of distributions: Q_n J_j from the composites at a406e916,
-% Contraction.AtOne.KarCfg.mergeCopies_comp_splitCopies and
+% the proof's count of distributions: Q_n J_j from the composites at
+% main e42bb62e, Contraction.AtOne.KarCfg.mergeCopies_comp_splitCopies and
 % Contraction.AtOne.KarCfg.mergeCopies_comp_splitCopies_of_ne, and the sum
 % over n of J_n Q_n from the sum over n of chi_1^n / n! = id in the
 % convolution monoid of (R, id_R), Contraction.AtOne.KarCfg.convExp_chiOneEnd;
@@ -2304,7 +2305,7 @@ give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
 % the cofree comonoids of Contraction.AtOne.KarCfg.cofree, the trees of depth
 % j as families indexed by Fin k, Contraction.DepthTree, and A^{tensor |T|}
 % and u^{tensor |T|} up to unitors and bracketing, Contraction.DepthTree.obj
-% and Contraction.DepthTree.point. At 50b38ac5: J_T and Q_T,
+% and Contraction.DepthTree.point. At main 668f7c92: J_T and Q_T,
 % Contraction.AtOne.KarCfg.treeMerge and Contraction.AtOne.KarCfg.treeSplit,
 % with the families J^{B_j}_k of Lemma 8.34,
 % Contraction.AtOne.KarCfg.expPowMerge, which merge copies,
@@ -2317,9 +2318,9 @@ give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
 % their permutations of the leaves,
 % TranscendentalSyntax.ProofNets.ListTree.Reorder and
 % TranscendentalSyntax.ProofNets.ListTree.Reorder.perm, and the groups G_T,
-% TranscendentalSyntax.ProofNets.ListTree.reorderGroup. At e191d4ca: the trees
-% of depth j of ListTree are those of DepthTree j, with the same numbers of
-% leaves, Contraction.DepthTree.equivListTree and
+% TranscendentalSyntax.ProofNets.ListTree.reorderGroup. At main 966752fb: the
+% trees of depth j of ListTree are those of DepthTree j, with the same numbers
+% of leaves, Contraction.DepthTree.equivListTree and
 % Contraction.DepthTree.leaves_toListTree. At 7271de0d: for a reordering r of
 % T into T', a morphism pi_r from the object of T' to that of T, built from
 % the symmetries at each node, Contraction.DepthTree.reorderMap;
@@ -2330,7 +2331,8 @@ give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
 % for the reverse reordering r',
 % Contraction.AtOne.KarCfg.treeSplit_eq_comp_reorderMap_symm, and
 % J_{T'} Q_{T'} = J_T pi_r Q_{T'} = J_T Q_T for every reordering T' of T,
-% Contraction.AtOne.KarCfg.treeSplit_comp_treeMerge_of_reorder. At 040bc4e4,
+% Contraction.AtOne.KarCfg.treeSplit_comp_treeMerge_of_reorder. At
+% main 2073b711,
 % for B = (R, chi_1): J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies
 % for the cofree comonoid (R, id_R) of Theorem 8.7 (1),
 % Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, moves to any other
