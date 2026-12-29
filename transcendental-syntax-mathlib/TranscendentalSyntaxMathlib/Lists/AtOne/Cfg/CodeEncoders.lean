@@ -33,9 +33,11 @@ list. In diagrammatic order, `f ≫ g` is the paper's `g ∘ f`.
   decoder is read on the copy through the extension of the copy to a map of the symbols
   (`InterfaceCfg.toSym_eq_relabel`).
 
-Not here: the second half of the first sentence of Theorem 8.7 (2), `enc(R) ∘ adec(R) = symm(R)`
-(Step 7 (b)), for two or more symbols; the interfaces that contain `b`; and the second sentence,
-which needs `χ_1` and Kar(Cfg).
+Not here: Step 7 (b), `enc(R) ∘ adec(R) = symm(R)`, the second half of the first sentence of
+Theorem 8.7 (2), for any interface (`Lists/AtOne/Cfg/Encoders.lean` proves it for at most one
+symbol, for its own `encSingle`, `adecSingle`, `encEmpty` and `adecEmpty`, which are not
+identified here with `CfgCodes.enc` and `CfgCodes.adec`); the interfaces that contain `b`; and
+the second sentence of Theorem 8.7 (2), which needs `χ_1` and Kar(Cfg).
 
 Package declarations used: `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`);
 `CfgCodes.code`, `CfgCodes.code_inj`, `CfgCodes.eq_of_smul_single_ne_zero`,
@@ -232,7 +234,7 @@ noncomputable def numbering (n : ι → ℕ) (p : Place n) : ℕ :=
 theorem numbering_injective (n : ι → ℕ) : Function.Injective (numbering n) :=
   fun _ _ h => (placeEquiv n).injective (Fin.ext h)
 
-/-- The variables of the places are below their number. -/
+/-- The variables of the places are below the number of places. -/
 theorem numbering_lt (n : ι → ℕ) (p : Place n) : numbering n p < Fintype.card (Place n) :=
   (placeEquiv n p).isLt
 
@@ -306,7 +308,7 @@ theorem relabel_adecClause (ρ : Sym → Sym) (b : Sym) (sym : ι → Sym) (sg :
   funext x
   rcases x with p | ⟨⟩ <;> rfl
 
-/-- The variables of an encoder clause are the `v p`. -/
+/-- Every variable of an encoder clause is one of the `v p`. -/
 theorem fVarOf_encClause {b : Sym} {sym : ι → Sym} {sg : ι → Sign} {n : ι → ℕ}
     {v : Place n → ℕ} {x : ℕ} (h : Configuration.FVarOf x (encClause nil b sym sg v)) :
     x ∈ Set.range v := by
@@ -319,7 +321,7 @@ theorem fVarOf_encClause {b : Sym} {sym : ι → Sym} {sg : ι → Sign} {n : ι
     simp only [Term.vars, List.mem_singleton] at hp
     exact ⟨p, hp.symm⟩
 
-/-- The variables of a decoder clause are the `v p`. -/
+/-- Every variable of a decoder clause is one of the `v p`. -/
 theorem fVarOf_adecClause {b : Sym} {sym : ι → Sym} {sg : ι → Sign} {n : ι → ℕ}
     {v : Place n → ℕ} {x : ℕ} (h : Configuration.FVarOf x (adecClause nil b sym sg v)) :
     x ∈ Set.range v := by
@@ -526,8 +528,8 @@ theorem toSym_adec (b : Sym) (R : Interface Sym) (hb : b ∉ R.symbols) :
   congrArg Subtype.val ((InterfaceCfg.homEquiv _ _ _).apply_symm_apply _)
 
 /-- **Theorem 8.7 (2), first half of the first sentence, for every interface without `b`**
-(Paper III at main 3bba7dd3, LOG-132, by Step 7 (a) of the proof): `adec(R) ∘ enc(R) = id_R`,
-that is `enc ≫ adec = 𝟙 R` in diagrammatic order. -/
+(Paper III at main 3bba7dd3, LOG-132, by Step 7 (a) of the proof): for `Sym` infinite,
+`adec(R) ∘ enc(R) = id_R`, that is `enc ≫ adec = 𝟙 R` in diagrammatic order. -/
 theorem enc_comp_adec [Infinite Sym] (b : Sym) (R : Interface Sym) (hb : b ∉ R.symbols) :
     enc nil b R hb ≫ adec nil b R hb = 𝟙 (InterfaceCfg.of R) := by
   classical

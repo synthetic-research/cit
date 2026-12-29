@@ -1562,7 +1562,7 @@ position to its positive one, as $E_j = [\sy b^-(t_j), \sy b^+(t'_j)]$. A
 as the route of the steps from the negative position to the positive one,
 when it is a route; its flow is the principal product of $E_{j_1}, \dots,
 E_{j_n}$. A sequence of indices whose principal product is defined is a
-word, as the right argument of the product of its first $i$ flows is an
+route, as the right argument of the product of its first $i$ flows is an
 instance of $t'_{j_i}$ and unifies with $t_{j_{i+1}}$; so the flows of the
 words, with a zero for the products that are not defined, form a semigroup
 under principal products (Lemma~\ref{flows:stages}). When every negative
@@ -1582,10 +1582,11 @@ index has at most two positions on $R$.
   when $P$ satisfies \textup{(H)} on $R$. Then the flows of the routes $\rho^n := \rho \cdots \rho$, of $n \ge 1$
   copies of $\rho$, are finitely many, up to renaming.
 \item Let $P$ be a one-symbol programme on $R$. Then $P$ satisfies
-  \textup{(H)} on $R$ exactly when the flow of every word is defined and
-  the flow of every closed route closes. When every negative position is
-  a partner of every positive one, every word is a closed route, and this
-  says that the flow of every word is defined and closes.
+  \textup{(H)} on $R$ exactly when the flow of every word that is a route
+  is defined and the flow of every closed route closes. When every
+  negative position is a partner of every positive one, every word is a
+  closed route, and this says that the flow of every word is defined and
+  closes.
 \item Let $\sy b$ be a symbol. If \textup{(H)} implies $\UH$ on $\{\sy b\}$
   for every finite one-symbol programme on $\{\sy b\}$ in which every
   negative position is a partner of every positive one, then \textup{(H)}
@@ -1598,14 +1599,14 @@ index has at most two positions on $R$.
 % Contraction.Matchings.OneSymbol.cycle_height_le, with the bound m - 1 in
 % place of 2m - 1, at main 3735c5e8; (2)
 % Contraction.GradedFlows.powers_cover, for the flows of the steps of the
-% route, at main b0f6ae37; (3)
-% Contraction.Matchings.OneSymbol.satisfiesH_iff_routes and
-% Contraction.Matchings.OneSymbol.satisfiesH_iff_words at main 5078aa28; by
-% hand: the readings of the closed routes as words read from the negative
-% to the positive position (a reversed route has the same matching and the
-% swapped flow) and of the matchings whose graph is a cycle as the
-% connected matchings that link every position on R, (1) for the other
-% programmes, and (4)
+% route, at main b0f6ae37; (3), both sentences: the first, on the words
+% that are routes, Contraction.Matchings.OneSymbol.satisfiesH_iff_routes,
+% and the second, Contraction.Matchings.OneSymbol.satisfiesH_iff_words, at
+% main 5078aa28; by hand: the readings of the closed routes as words read
+% from the negative to the positive position (a reversed route has the same
+% matching and the swapped flow) and of the matchings whose graph is a cycle
+% as the connected matchings that link every position on R, (1) for the
+% other programmes, and (4)
 
 The proof is in Appendix~\ref{frag:app-two-positions}. For (1), a uniform
 height bounds the arguments of every principal unifier, and so of every
@@ -1616,9 +1617,11 @@ terms of sizes at most $m$ has a value of height less than $2m$. For (2), a
 ground unifier of the matching of $\rho$, given to every copy of $\rho$,
 solves the path of $\rho^n$, as in the proof of
 Proposition~\ref{frag:prop-repeat}, and so bounds the heights of its flow.
-Part (3) is Proposition~\ref{frag:prop-low-rank} read on these programmes,
-whose connected matchings of cycle rank at most $1$ are paths of words
-and matchings of closed routes. Part (4) is an induction
+Part (3) is Proposition~\ref{frag:prop-low-rank} read on these programmes.
+A matching without a link has no equation and is solvable; in a connected
+matching with a link, every instance meets a link and so has a position on
+$R$, and the connected matchings of cycle rank at most $1$ with a link are
+paths of words and matchings of closed routes. Part (4) is an induction
 on a set $X$ of steps, as in Kleene's theorem: a route through $X$ that
 uses a step $s \in X$ returns to $s$ along routes through $X \setminus
 \{s\}$, and the flows of these returns, read as clauses on $\sy b$, form a

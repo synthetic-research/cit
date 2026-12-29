@@ -27,6 +27,9 @@ part (2) are in `MarkedMatchings.lean` and `Families.lean`.
   `intMapIso_hom_app_base`, `intMap_isoOverBy`); on families every natural isomorphism `β`
   induces a natural isomorphism, and it is over `R_k` when `β` is.
 * Equivalences: `markedMap_isEquivalence`, `famMap_isEquivalence`, `intMap_isEquivalence`.
+* Full and faithful maps, for Paper I (Structure) at main 2d3b8b5d, Corollary 4.23 (STR-065),
+  *Sums*: `markedMap_faithful`, `markedMap_full`, `famMap_faithful`, `famMap_full`,
+  `intMap_faithful`, `intMap_full`; the induced maps are faithful, or full, when `G` is.
 
 An equivalence over `R_k` is a map over `R_k` whose functor is an equivalence of groupoids, read as
 Mathlib's `Functor.IsEquivalence`: full, faithful and essentially surjective.
@@ -311,6 +314,62 @@ theorem intMap_isEquivalence (F : MapOver X Y) [F.functor.IsEquivalence] :
       eqToIso (congrArg MapOver.functor (intMap_id h2 σ)))
     (eqToIso (congrArg MapOver.functor (intMap_comp h2 σ F' F)).symm ≪≫ intMapIso h2 σ hγ ≪≫
       eqToIso (congrArg MapOver.functor (intMap_id h2 σ)))
+
+/-! ### Full and faithful maps -/
+
+/-- `E_σ(G, a)` is faithful when `G` is: a morphism of `E_σ(X)` is determined by its morphism
+of `X`. -/
+instance markedMap_faithful (F : MapOver X Y) [F.functor.Faithful] :
+    (markedMap h2 σ F).functor.Faithful where
+  map_injective {_ _} {g g'} h := Marked.hom_ext (F.functor.map_injective
+    (congrArg Marked.Hom.base h : F.functor.map (Marked.Hom.base g) =
+      F.functor.map (Marked.Hom.base g')))
+
+/-- `E_σ(G, a)` is full when `G` is: the preimage `b` of the morphism of `Y` of a morphism
+`G z → G z'` of `E_σ(Y)` carries the pairs and the marks of `z` to those of `z'`, since
+`a_{z'} ∘ p(b) = p(G b) ∘ a_z`. -/
+instance markedMap_full (F : MapOver X Y) [F.functor.Full] :
+    (markedMap h2 σ F).functor.Full where
+  map_surjective {z z'} f := by
+    obtain ⟨b, hb⟩ := F.functor.map_surjective (Marked.Hom.base f)
+    have hN := Marked.Hom.map_N f
+    have hc := Marked.Hom.map_c f
+    rw [← hb] at hN hc
+    have e : ∀ t, Sym2.map (F.pos z.y).symm (Sym2.map (F.pos z.y) t) = t := fun t => by
+      rw [Sym2.map_map, Equiv.symm_comp_self, Sym2.map_id, id]
+    refine ⟨⟨b, Finset.map_inj.1 ((map_sym2Equiv_comm _ _ _ _
+      (fun r => F.pos_naturality b r) z.N).symm.trans hN), fun t => ?_⟩, Marked.hom_ext hb⟩
+    have h : z'.c (Sym2.map (F.pos z'.y).symm (Sym2.map
+        (Y.over.proj.map (F.functor.map b)).toEquiv (Sym2.map (F.pos z.y) t))) =
+        z.c (Sym2.map (F.pos z.y).symm (Sym2.map (F.pos z.y) t)) :=
+      hc (Sym2.map (F.pos z.y) t)
+    rw [sym2_map_comm _ _ _ _ (fun r => F.pos_symm_naturality b r), e] at h
+    exact h
+
+/-- `Fam(G, a)` is faithful when `G` is. -/
+instance famMap_faithful (F : MapOver X Y) [F.functor.Faithful] :
+    (famMap F).functor.Faithful :=
+  inferInstanceAs (IndexedFamily.mapFunctor F.functor).Faithful
+
+/-- `Fam(G, a)` is full when `G` is. -/
+instance famMap_full (F : MapOver X Y) [F.functor.Full] : (famMap F).functor.Full :=
+  inferInstanceAs (IndexedFamily.mapFunctor F.functor).Full
+
+/-- `Int_σ(G, a)` is faithful when `G` is, as the restriction of `E_σ(Fam(G, a))`. -/
+instance intMap_faithful (F : MapOver X Y) [F.functor.Faithful] :
+    (intMap F h2 σ).functor.Faithful :=
+  haveI : (famMap F).functor.Faithful := famMap_faithful F
+  haveI : (markedMap h2 σ (famMap F)).functor.Faithful := markedMap_faithful h2 σ (famMap F)
+  ⟨fun {_ _} {_ _} h => (markedMap h2 σ (famMap F)).functor.map_injective h⟩
+
+/-- `Int_σ(G, a)` is full when `G` is, as the restriction of `E_σ(Fam(G, a))` to the full
+subgroupoids of the executions. -/
+instance intMap_full (F : MapOver X Y) [F.functor.Full] : (intMap F h2 σ).functor.Full :=
+  haveI : (famMap F).functor.Full := famMap_full F
+  haveI : (markedMap h2 σ (famMap F)).functor.Full := markedMap_full h2 σ (famMap F)
+  ⟨fun {e e'} f => (markedMap h2 σ (famMap F)).functor.map_surjective
+    (f : (markedMap h2 σ (famMap F)).functor.obj e.toMarked ⟶
+      (markedMap h2 σ (famMap F)).functor.obj e'.toMarked)⟩
 
 end Executions
 
