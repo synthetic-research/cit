@@ -53,9 +53,10 @@ Readings of the paper's text:
   library, with the marks `n = σ.marks`, in `ℕ` as in `Algebra/Selections.lean`, and the
   requirement `Q = σ.required`.
 
-By hand remain, in (2), the groupoid of the pairs `(Γ, ξ)`, equivalent to the discrete groupoid on
-the markings of `Δ`, and `∑_{[Γ]} 1/|Aut(Γ)| = N_σ(Δ)/|Aut(Δ)|`. The converse of (3) under (R_L)
-is in `Realisation.lean`, and (4) in `SeparatingGroupoids.lean`.
+The last sentence of (2), that the groupoid of the pairs `(Γ, ξ)` is equivalent to the discrete
+groupoid on the markings of `Δ` and that `∑_{[Γ]} 1/|Aut(Γ)| = N_σ(Δ)/|Aut(Δ)|`, is in
+`Markings.lean`. The converse of (3) under (R_L) is in `Realisation.lean`, and (4) in
+`SeparatingGroupoids.lean`.
 
 The proofs are the paper's.
 
