@@ -1,5 +1,5 @@
 import TranscendentalSyntaxMathlib.Width.ClosingValues
-import TranscendentalSyntaxMathlib.Width.MachineLeastHeights
+import TranscendentalSyntaxMathlib.Width.GroundRoutes
 import TranscendentalSyntaxMathlib.Width.OrderValues
 import TranscendentalSyntaxMathlib.Width.PathValues
 import TranscendentalSyntaxMathlib.Width.RouteHeights
@@ -9,11 +9,11 @@ import TranscendentalSyntaxMathlib.Width.RouteHeights
 
 Lemma A.34 "Heights along words" (RES-303) of Paper IV (Resources), Appendix A.6 ("Two positions
 per index"), for the one-symbol programmes of `Width/RouteFlows.lean`: "P satisfies H_d on R
-exactly when the flow of every word is defined and its arguments have height at most d once
-their variables are sent to nil, and so has the term B_1[σ] for every word w_1 w_2 made of two
-words, with flows [b⁻(A_1), b⁺(B_1)] and [b⁻(A_2), b⁺(B_2)] renamed apart, and a principal
-unifier σ of B_1 ≐ A_2" (`OneSymbol.satisfiesHeight_iff_heights_along_words`). Its two parts are
-the lemma's two conditions, on the words and on the links between two words.
+exactly when the flow of every word that is a route is defined and its arguments have height at
+most d once their variables are sent to nil, and so has the term B_1[σ] for every word w_1 w_2
+made of two words, with flows [b⁻(A_1), b⁺(B_1)] and [b⁻(A_2), b⁺(B_2)] renamed apart, and a
+principal unifier σ of B_1 ≐ A_2" (`OneSymbol.satisfiesHeight_iff_heights_along_words`). Its two
+parts are the lemma's two conditions, on the routes and on the links between two words.
 
 * **The words, under `H_d`**: a route has ground values within height `d` along it
   (`OneSymbol.satisfiesHeight_iff_routeValues`), which its path realizes
@@ -31,11 +31,10 @@ the lemma's two conditions, on the words and on the links between two words.
   of the principal one. Sending every variable to `b` makes these values ground.
 
 Readings:
-* (R1) "Word" is read as a route of indices with a position on `R`, a word each of whose indices
-  is followed by a partner (`IsRoute`, `Partners`): Section 7.9 reads a word "as the route of the
-  steps from the negative position to the positive one, when it is a route" (s7-fragments.tex
-  1524). A word that is not a route has no flow (`isRoute_of_realizes`), so "the flow of every
-  word is defined" is read over the routes.
+* (R1) The words are those of indices with a position on `R`, and a route is a word each of whose
+  indices is followed by a partner (`IsRoute`, `Partners`). The lemma's first condition is on the
+  words that are routes, as the paper states it; a word that is not a route has no flow
+  (`isRoute_of_realizes`).
 * (R2) "Once their variables are sent to nil": Lean's `height` counts a variable as `0`, as it
   counts a symbol, so it is the height once every variable is sent to a symbol
   (`Unifiers.height_subst_symbol`); `b` plays `nil`.
@@ -59,8 +58,8 @@ and `unslot_slot`. From this package: `Width/RouteFlows.lean` (`OneSymbol`, `One
 `HasPosition`, `hasPosition_wordMatching`), `Width/ClosingValues.lean`
 (`OneSymbol.satisfiesHeight_iff_routeValues`), `Width/RouteHeights.lean`
 (`OneSymbol.route_flows_height_le`), `Width/GroundRoutes.lean` (`valuePairs`, `GroundWithin`,
-`ValueStep`, `valuePairs_of_values`), `Width/MachineLeastHeights.lean` (`realizes_of_valuePairs`,
-`valuePairs_last`), `Width/OrderValues.lean` (`path_values_le_of_links`, `route_of_read`),
+`ValueStep`, `valuePairs_of_values`, `realizes_of_valuePairs`, `valuePairs_last`),
+`Width/OrderValues.lean` (`path_values_le_of_links`, `route_of_read`),
 `Width/PathValues.lean` (`closes_link`, `height_link_le_of_value`, `flowOf_rename_slot`),
 `Width/WordMatchings.lean` (`wordMatching`, `admissible_wordMatching`, `order_wordMatching`,
 `edge_wordMatching_iff`, `wordMatching_getElem?`, `word_of_wordMatching`, `renamed_readPath`,

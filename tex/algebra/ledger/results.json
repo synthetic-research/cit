@@ -2528,7 +2528,7 @@
     {
      "name": "Contraction.LinearContractionSystem.exists_contractsByUnifiers_iff_propertyF",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 101
+     "line": 102
     },
     {
      "name": "Contraction.indicatorSystem",
@@ -2543,7 +2543,7 @@
     {
      "name": "Contraction.LinearContractionSystem.contract_eq_indicatorContract",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 140
+     "line": 141
     },
     {
      "name": "Contraction.LinearContractionSystem.contractsByRule_of_isIndicatorRule",
@@ -2553,17 +2553,17 @@
     {
      "name": "Contraction.LinearContractionSystem.typesKept_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 170
+     "line": 171
     },
     {
      "name": "Contraction.LinearContractionSystem.natural_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 200
+     "line": 201
     },
     {
      "name": "Contraction.LinearContractionSystem.realised_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 255
+     "line": 256
     }
    ],
    "proofs": [
@@ -2751,7 +2751,7 @@
     {
      "name": "Contraction.LinearContractionSystem.exists_iff_propertyF_of_countFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 81
+     "line": 82
     },
     {
      "name": "Contraction.indicatorSystem",
@@ -2766,7 +2766,7 @@
     {
      "name": "Contraction.LinearContractionSystem.contract_eq_indicator_of_countFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 119
+     "line": 120
     },
     {
      "name": "Contraction.LinearContractionSystem.contractsByRule_of_countFaithful",
@@ -2776,17 +2776,17 @@
     {
      "name": "Contraction.LinearContractionSystem.typesKept_of_countFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 153
+     "line": 154
     },
     {
      "name": "Contraction.LinearContractionSystem.natural_of_countFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 182
+     "line": 183
     },
     {
      "name": "Contraction.LinearContractionSystem.realised_of_countFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 212
+     "line": 213
     }
    ],
    "proofs": [
