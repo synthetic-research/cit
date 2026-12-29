@@ -2244,26 +2244,34 @@ and ${!f} \circ J^B_n = J^C_n \circ f^{\otimes n}$ for every morphism $f
 % J_n : B^{tensor n} -> !B merges copies, Contraction.AtOne.KarCfg.IsMerging,
 % if it is invariant under the symmetries, with the sum over n of J_n Q_n the
 % identity, Q_n J_n = P_n and Q_n J_j = 0 for j != n, where
-% Q_n := der^{tensor n} delta^{(n)}, Contraction.CofreeCommComon.splitPow, and
-% P_n is the average of the symmetries,
+% Q_n := der^{tensor n} delta^{(n)}, Contraction.CofreeCommComon.splitPow,
+% with Q_1 read as lambda^{-1} der, Contraction.CofreeCommComon.splitPow_one,
+% and P_n is the average of the symmetries,
 % Contraction.AtOne.KarCfg.symmetryAverage; on (R, chi_1) with the cofree
 % comonoid (R, id_R), J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies,
-% Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, from the composites at
-% a406e916, Contraction.AtOne.KarCfg.mergeCopies_comp_splitCopies and
-% Contraction.AtOne.KarCfg.mergeCopies_comp_splitCopies_of_ne; along a retract
-% (s, p), so does !p J_n s^{tensor n},
+% Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, by another route than
+% the proof's count of distributions: Q_n J_j from the composites at a406e916,
+% Contraction.AtOne.KarCfg.mergeCopies_comp_splitCopies and
+% Contraction.AtOne.KarCfg.mergeCopies_comp_splitCopies_of_ne, and the sum
+% over n of J_n Q_n from the sum over n of chi_1^n / n! = id in the
+% convolution monoid of (R, id_R), Contraction.AtOne.KarCfg.convExp_chiOneEnd;
+% along a retract (s, p), so does !p J_n s^{tensor n},
 % Contraction.AtOne.KarCfg.IsMerging.retract; so every cofree commutative
 % comonoid on a retract of some (R, chi_1), and on an object over at most one
 % symbol, has a family that merges copies,
 % Contraction.AtOne.KarCfg.exists_isMerging_of_retract and
 % Contraction.AtOne.KarCfg.exists_isMerging; u^! is the sum over n of
-% J_n u^{tensor n} for every point u,
+% J_n u^{tensor n} for every point u, with u^{tensor n} read as
+% u^{tensor n} delta^{(n)} for the comonoid structure of the unit I,
 % Contraction.AtOne.KarCfg.IsMerging.promotion_eq_sum, and
 % !f J^B_n = J^C_n f^{tensor n} for every morphism f,
-% Contraction.AtOne.KarCfg.IsMerging.comp_map. By hand: the other objects over
-% two or more symbols, for which Lean has neither the retract of
-% Theorem 8.7 (2) nor the cofree commutative comonoid of Theorem 8.7 (3); and
-% that the symmetries of Lean, Contraction.Comonoids.symmetry, are the
+% Contraction.AtOne.KarCfg.IsMerging.comp_map, so the family is unique,
+% Contraction.AtOne.KarCfg.IsMerging.unique. By hand: the retract onto
+% ({b}, chi_1) of the second sentence of Theorem 8.7 (2) on the objects over
+% two or more symbols, from which the first sentence of Theorem 8.7 (3),
+% Contraction.CofreeCommComon.nonempty_of_retract, and
+% Contraction.AtOne.KarCfg.exists_isMerging_of_retract give the lemma on them;
+% and that the symmetries of Lean, Contraction.Comonoids.symmetry, are the
 % paper's, each once, so that P_n is the paper's P_n.
 
 For $B = (R, \chi_1)$, $J^B_n$ merges $n$ one-literal copies into one
