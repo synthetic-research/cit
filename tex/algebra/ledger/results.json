@@ -3152,7 +3152,7 @@
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "Lean",
-   "status": "Lean: (1), under (A1), that the unifiers with a nonzero weight in the indicator rule are a finite complete set of unifiers, Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce, and, under (A1)-(A4), that the indicator rule is the sum over the set, Contraction.EquationalTheory.isIndicatorRule_eq_sum; the last sentence of (2): the free theory, Contraction.EquationalTheory.free, satisfies (A1)-(A4) over a signature with infinitely many constants, Contraction.EquationalTheory.free_conditions, every ground unifier factors in exactly one way through the set of one principal unifier, Contraction.EquationalTheory.free_factorsOnce, so the free theory has property (F), Contraction.EquationalTheory.free_propertyF, and its indicator rule takes each equation to a principal unifier, or 0, Contraction.EquationalTheory.free_isIndicatorRule, and, on ranked lists, its indicator system contracts to [L theta] for a principal unifier theta, or to 0, Contraction.RankedConfiguration.free_indicatorContract_eq_zero_or_single, which is the contraction of Proposition prop:contraction-stellar(2) on their encodings as lists, Contraction.RankedConfiguration.free_indicatorContract_encode; departures, one line each: weaker hypotheses: (1) assumes only (A1), over any field; weaker hypotheses: in (2), property (F) assumes only (A2), over any field; weaker hypotheses: in (2), only ground unifiers need factor in one way; a reading: unifiers are renaming classes, instances read on representatives; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; a reading: ranked lists are read as lists by an encoding, with a symbol nil",
+   "status": "Lean: (1), under (A1), that the unifiers with a nonzero weight in the indicator rule are a finite complete set of unifiers, Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce, and, under (A1)-(A4), that the indicator rule is the sum over the set, Contraction.EquationalTheory.isIndicatorRule_eq_sum; the last sentence of (2): the free theory, Contraction.EquationalTheory.free, satisfies (A1)-(A4) over a signature with infinitely many constants, Contraction.EquationalTheory.free_conditions, every ground unifier factors in exactly one way through the set of one principal unifier, Contraction.EquationalTheory.free_factorsOnce, so the free theory has property (F), Contraction.EquationalTheory.free_propertyF, and its indicator rule takes each equation to a principal unifier, or 0, Contraction.EquationalTheory.free_isIndicatorRule, and, on ranked lists, its indicator system contracts to [L theta] for a principal unifier theta, or to 0, Contraction.RankedConfiguration.free_indicatorContract_eq_zero_or_single, which is the contraction of Proposition prop:contraction-stellar(2) on their encodings as lists, Contraction.RankedConfiguration.free_indicatorContract_encode; departures, one line each: weaker hypotheses: (1) assumes only (A1), over any field; weaker hypotheses: in (2), property (F) assumes only (A2), over any field; weaker hypotheses: in (2), only ground unifiers need factor in one way; a reading: unifiers are renaming classes, instances read on representatives; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; a reading: ranked lists are read as lists by the core's RankedTerm.encode, for any symbol nil; it writes f as (f, nil) and f(t) as (f, (t, nil)), where Section 3.6 writes f and (f, t)",
    "lean": [
     {
      "name": "Contraction.EquationalTheory.isCompleteSet_support",
@@ -3202,7 +3202,12 @@
     {
      "name": "Contraction.RankedConfiguration.free_indicatorContract_encode",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeListEncoding.lean",
-     "line": 174
+     "line": 180
+    },
+    {
+     "name": "RankedTerm.encode",
+     "path": "transcendental-syntax/TranscendentalSyntax/Sources/RankedTerms.lean",
+     "line": 147
     }
    ],
    "proofs": [
@@ -3231,8 +3236,8 @@
    "title": "Left distributivity",
    "label": "thm:contraction-distributive",
    "file": "sections/s3-contraction.tex",
-   "line": 3299,
-   "end_line": 3314,
+   "line": 3301,
+   "end_line": 3316,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3264,8 +3269,8 @@
    "title": "Runs of the procedure",
    "label": "prop:contraction-distributive-runs",
    "file": "sections/s3-contraction.tex",
-   "line": 3357,
-   "end_line": 3370,
+   "line": 3359,
+   "end_line": 3372,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3294,8 +3299,8 @@
    "title": "Denominators",
    "label": "prop:contraction-denominators",
    "file": "sections/s3-contraction.tex",
-   "line": 3394,
-   "end_line": 3418,
+   "line": 3396,
+   "end_line": 3420,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3328,8 +3333,8 @@
    "title": "Undecidable unification, left commutativity",
    "label": "rem:contraction-other-theories",
    "file": "sections/s3-contraction.tex",
-   "line": 3432,
-   "end_line": 3469,
+   "line": 3434,
+   "end_line": 3471,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3352,8 +3357,8 @@
    "title": "Further separating instances",
    "label": "obs:contraction-separating",
    "file": "sections/s3-contraction.tex",
-   "line": 3476,
-   "end_line": 3490,
+   "line": 3478,
+   "end_line": 3492,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",

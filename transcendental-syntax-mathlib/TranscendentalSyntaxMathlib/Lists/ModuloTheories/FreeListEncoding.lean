@@ -7,9 +7,13 @@ import TranscendentalSyntaxMathlib.Lists.ModuloTheories.FreeLists
 Paper II (Algebra) at main c21fa109 ends Corollary 3.54(2) (*Property (F) and the kinds of
 unification*, ALG-196) with the free theory, whose indicator rule gives, on ranked lists, the
 contraction of Proposition 3.17(2). The library builds that contraction on the core's `Term`
-(`listSystem`), and the indicator system on ranked lists modulo a theory (`FreeLists.lean`). This
-module relates the two by the core's encoding of ranked terms as terms (`RankedTerm.encode`),
-which needs a symbol `nil` for the end of a list of arguments:
+(`listSystem`), and the indicator system on ranked lists modulo a theory
+(`IndicatorSystem.lean`), which `FreeLists.lean` computes for the free theory. This module
+relates the two by the core's encoding of ranked terms as terms (`RankedTerm.encode`), for any
+symbol `nil` at the end of each list of arguments. It writes `f` as `(f, nil)` and `f(t)` as
+`(f, (t, nil))`, where Section 3.6 writes `f` and `(f, t)`, and agrees with Section 3.6 from two
+arguments on; so ranked lists are read as lists through an encoding that differs from
+Section 3.6's for constants and single arguments:
 
 * the encoding of a ranked item is a term when it has no head, and otherwise the literal of its
   head, with the encoding of its argument (`RankedItem.encode`); it is injective
@@ -99,6 +103,7 @@ namespace RankedList
 def encode (nil : Symbol) (L : RankedList Symbol Pos) : PlacedList Symbol Pos :=
   ⟨L.positions, fun p => (L.item p).encode nil⟩
 
+/-- The encoding of a ranked list keeps its positions. -/
 @[simp] theorem positions_encode (nil : Symbol) (L : RankedList Symbol Pos) :
     (L.encode nil).positions = L.positions :=
   rfl
@@ -139,6 +144,7 @@ def encode (nil : Symbol) (C : RankedConfiguration (EquationalTheory.free Symbol
   Quotient.liftOn C (fun L => PlacedConfiguration.mk (L.1.encode nil)) fun _ _ h =>
     Quotient.sound (RankedList.VariantMod.encode h nil)
 
+/-- The encoding of the configuration of a ranked list is the configuration of its encoding. -/
 @[simp] theorem encode_mk (nil : Symbol) (L : RankedList Symbol Pos) (hL : L.Ranked ar) :
     (mk L hL : RankedConfiguration (EquationalTheory.free Symbol ar) Pos).encode nil =
       PlacedConfiguration.mk (L.encode nil) :=

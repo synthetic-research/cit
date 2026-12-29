@@ -3266,7 +3266,9 @@ Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
 % a reading: unifiers are renaming classes, instances read on representatives;
 % ranked terms are the core's trees RankedTerm, arguments in a list;
 % substitutions map all variables to ranked terms, read on V and modulo E;
-% a reading: ranked lists are read as lists by an encoding, with a symbol nil
+% a reading: ranked lists are read as lists by the core's RankedTerm.encode,
+% for any symbol nil; it writes f as (f, nil) and f(t) as (f, (t, nil)),
+% where Section 3.6 writes f and (f, t)
 
 So property~(F) lies between finite complete sets that factor every
 unifier in one way and finite complete sets, and the examples above
