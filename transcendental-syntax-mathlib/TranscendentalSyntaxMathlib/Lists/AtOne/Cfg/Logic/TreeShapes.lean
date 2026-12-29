@@ -28,9 +28,10 @@ in `Lists/AtOne/Cfg/MergingTrees.lean`.
 
 Not proved here: that `π_{r'}` is the inverse of `π_r`, which makes `Q_{T'} = π_{r'} ∘ Q_T` the
 paper's `Q_{T'} = π⁻¹ ∘ Q_T` and needs the reindexings to compose as the bijections do, as they do
-in a symmetric category such as Kar(Cfg); and that `π_r` is the symmetry of the permutation of the
-leaves of `r` (`ListTree.Reorder.perm`), which needs the objects of the trees flattened to tensor
-powers.
+in a symmetric category such as Kar(Cfg); and that `π_r` is, up to unitors and bracketing, the
+symmetry of the inverse `r.perm⁻¹ = r.symm.perm` of the permutation of the leaves
+(`ListTree.Reorder.perm`, `ListTree.Reorder.perm_symm`): it puts at each place `p` of `T` the factor
+at place `r.perm p` of `T'`. That needs the objects of the trees flattened to tensor powers.
 
 Package declarations used: `CofreeCommComon`, `CofreeCommComon.X`, `Comonoids.tensorPow` (from
 `Algebra/CofreeComonoids.lean`); `Comonoids.finToTensorPow`, `DepthTree`, `DepthTree.obj` (from

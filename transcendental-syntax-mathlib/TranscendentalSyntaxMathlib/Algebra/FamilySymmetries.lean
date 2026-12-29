@@ -13,7 +13,7 @@ bijection `e : Fin m ≃ Fin n` and a morphism from each factor to its new place
 model.
 
 * **Factorwise maps** (`Comonoids.finTensorMap`): `f_0 ⊗ ... ⊗ f_{k-1}` between two families of
-  `k` objects, which composes into the morphisms into tensor powers and out of those out of them
+  `k` objects, which composes with the morphisms into tensor powers and with those out of them
   (`Comonoids.finTensorMap_comp_finToTensorPow`, `Comonoids.tensorPowToFin_comp_finTensorMap`).
 * **Swapping the last two factors** (`Comonoids.swapFactors`): `(W ⊗ A) ⊗ B → (W ⊗ B) ⊗ A`, natural
   in the three objects (`Comonoids.tensorHom_tensorHom_comp_swapFactors`); `swapLast` of
