@@ -1,9 +1,8 @@
 import TranscendentalSyntaxMathlib.Algebra.CofreeCopies
-import TranscendentalSyntaxMathlib.Algebra.DepthTrees
 import TranscendentalSyntaxMathlib.Algebra.TensorPowSymmetries
 
 /-!
-# Copies and families against the symmetries
+# Copies against the symmetries
 
 Paper III (Logic) at main 63647c06, Section 8.6, the proof of the identities of the paragraph
 before Lemma 8.35 (LOG-471) in its appendix, "as `J_k` is invariant under the symmetries and so is
@@ -17,22 +16,16 @@ and `Q_{T_i}` together", for every braided monoidal category, with the symmetrie
   (`Comonoids.comulPow_comp_swapLast`, `Comonoids.comulPow_comp_moveToLast`); and so is splitting
   a cofree commutative comonoid into copies, `σ ∘ Q_n = Q_n`
   (`CofreeCommComon.splitPow_comp_symmetry`).
-* **Families move with the symmetries**: the symmetry of `σ` moves the factor `k` to the place
-  `σ(k)` with its morphism, `σ ∘ (f_0 ⊗ ... ⊗ f_{n-1}) = (f_{σ⁻¹(0)} ⊗ ... ⊗ f_{σ⁻¹(n-1)}) ∘ σ`
-  (`Comonoids.tensorPowMapFin_comp_symmetry`), through `swapLast` and `moveToLast`
-  (`Comonoids.tensorHom_tensorHom_comp_swapLast`, `Comonoids.tensorPowMapFin_comp_moveToLast`).
 
 That `J_k` is invariant under the symmetries is the field `IsMerging.symmetry_comp` of
 `Lists/AtOne/Cfg/MergingCopies.lean`; the factors reordered between `Q_k` and `J_k` are in
-`Lists/AtOne/Cfg/Logic/TreeShapes.lean`.
+`Algebra/FamilySymmetries.lean` and `Lists/AtOne/Cfg/Logic/TreeShapes.lean`.
 
-Package declarations used: `CofreeCommComon`, `Comonoids.comulPow`, `Comonoids.tensorPow` (from
+Package declarations used: `CofreeCommComon`, `Comonoids.comulPow` (from
 `Algebra/CofreeComonoids.lean`); `CofreeCommComon.splitPow` (from `Algebra/CofreeCopies.lean`);
-`Comonoids.tensorPowMapFin` (from `Algebra/DepthTrees.lean`); `Comonoids.castSucc_lastPart_apply`,
-`Comonoids.decomposeLast`, `Comonoids.lastPart`, `Comonoids.moveToLast`,
-`Comonoids.moveToLast_castSucc`, `Comonoids.moveToLast_last`, `Comonoids.swapLast`,
-`Comonoids.symmetry`, `Comonoids.tensorPowMap_comp_symmetry` (from
-`Algebra/TensorPowSymmetries.lean`).
+`Comonoids.decomposeLast`, `Comonoids.moveToLast`, `Comonoids.moveToLast_castSucc`,
+`Comonoids.moveToLast_last`, `Comonoids.swapLast`, `Comonoids.symmetry`,
+`Comonoids.tensorPowMap_comp_symmetry` (from `Algebra/TensorPowSymmetries.lean`).
 
 No core declarations are used.
 
@@ -100,71 +93,6 @@ theorem comulPow_comp_symmetry :
     rw [← Category.assoc, h, Category.assoc, ← comp_whiskerRight, comulPow_comp_symmetry n]
 
 end Copies
-
-/-- **`swapLast` and families**: `swapLast ∘ ((g ⊗ a) ⊗ b) = ((g ⊗ b) ⊗ a) ∘ swapLast`. -/
-theorem tensorHom_tensorHom_comp_swapLast {X Y : C} (n : ℕ) (g : tensorPow X n ⟶ tensorPow Y n)
-    (a b : X ⟶ Y) : ((g ⊗ₘ a) ⊗ₘ b) ≫ swapLast Y n = swapLast X n ≫ ((g ⊗ₘ b) ⊗ₘ a) := by
-  unfold swapLast
-  rw [associator_conjugation]
-  simp only [Category.assoc, Iso.inv_hom_id_assoc, tensorHom_comp_whiskerLeft_assoc,
-    BraidedCategory.braiding_naturality]
-  rw [← associator_inv_naturality, whiskerLeft_comp_tensorHom_assoc]
-
-/-- **`moveToLast` and families**: moving factor `i` to the end moves `f_i` with it,
-`moveToLast i ∘ (f_0 ⊗ ... ⊗ f_n) = ((f_k)_{k ≠ i} ⊗ f_i) ∘ moveToLast i`. -/
-theorem tensorPowMapFin_comp_moveToLast {X Y : C} :
-    ∀ (n : ℕ) (f : Fin (n + 1) → (X ⟶ Y)) (i : Fin (n + 1)),
-      tensorPowMapFin (n + 1) f ≫ moveToLast Y n i =
-        moveToLast X n i ≫ ((tensorPowMapFin n fun m => f (i.succAbove m)) ⊗ₘ f i)
-  | 0, f, i => by
-    rw [Fin.fin_one_eq_zero i]
-    exact (Category.comp_id _).trans (Category.id_comp _).symm
-  | n + 1, f, i => by
-    induction i using Fin.lastCases with
-    | last =>
-      have h : (tensorPowMapFin (n + 1) fun m => f ((Fin.last (n + 1)).succAbove m)) =
-          tensorPowMapFin (n + 1) fun m => f m.castSucc := by
-        simp only [Fin.succAbove_last]
-      rw [moveToLast_last, moveToLast_last, h]
-      exact (Category.comp_id _).trans (Category.id_comp _).symm
-    | cast j =>
-      have ih : ((tensorPowMapFin n fun m => f m.castSucc.castSucc) ⊗ₘ f (Fin.last n).castSucc) ≫
-          moveToLast Y n j = moveToLast X n j ≫
-            ((tensorPowMapFin n fun m => f (j.succAbove m).castSucc) ⊗ₘ f j.castSucc) :=
-        tensorPowMapFin_comp_moveToLast n (fun m => f m.castSucc) j
-      rw [moveToLast_castSucc, moveToLast_castSucc]
-      change (((tensorPowMapFin n fun m => f m.castSucc.castSucc) ⊗ₘ f (Fin.last n).castSucc) ⊗ₘ
-          f (Fin.last (n + 1))) ≫ moveToLast Y n j ▷ Y ≫ swapLast Y n =
-        (moveToLast X n j ▷ X ≫ swapLast X n) ≫
-          (((tensorPowMapFin n fun m => f (j.castSucc.succAbove m.castSucc)) ⊗ₘ
-            f (j.castSucc.succAbove (Fin.last n))) ⊗ₘ f j.castSucc)
-      rw [tensorHom_comp_whiskerRight_assoc, ih, ← whiskerRight_comp_tensorHom_assoc,
-        tensorHom_tensorHom_comp_swapLast, Category.assoc]
-      simp only [Fin.castSucc_succAbove_castSucc,
-        Fin.succAbove_castSucc_of_le j (Fin.last n) (Fin.le_last j), Fin.succ_last]
-
-/-- **The symmetries and families**: the symmetry of `σ` moves factor `k` to place `σ(k)`, with
-its morphism, `σ ∘ (f_0 ⊗ ... ⊗ f_{n-1}) = (f_{σ⁻¹(0)} ⊗ ... ⊗ f_{σ⁻¹(n-1)}) ∘ σ`. -/
-theorem tensorPowMapFin_comp_symmetry {X Y : C} :
-    ∀ (n : ℕ) (f : Fin n → (X ⟶ Y)) (σ : Equiv.Perm (Fin n)),
-      tensorPowMapFin n f ≫ symmetry Y n σ =
-        symmetry X n σ ≫ tensorPowMapFin n (fun i => f (σ.symm i))
-  | 0, _, _ => (Category.comp_id _).trans (Category.id_comp _).symm
-  | n + 1, f, σ => by
-    have hm : ((tensorPowMapFin n fun m => f m.castSucc) ⊗ₘ f (Fin.last n)) ≫
-        moveToLast Y n (σ.symm (Fin.last n)) = moveToLast X n (σ.symm (Fin.last n)) ≫
-          ((tensorPowMapFin n fun m => f ((σ.symm (Fin.last n)).succAbove m)) ⊗ₘ
-            f (σ.symm (Fin.last n))) :=
-      tensorPowMapFin_comp_moveToLast n f _
-    have hf : (fun m => f ((σ.symm (Fin.last n)).succAbove ((lastPart σ).symm m))) =
-        fun m => f (σ.symm m.castSucc) := funext fun m => congrArg f (by
-      rw [Equiv.eq_symm_apply, ← castSucc_lastPart_apply, Equiv.apply_symm_apply])
-    change ((tensorPowMapFin n fun m => f m.castSucc) ⊗ₘ f (Fin.last n)) ≫
-        moveToLast Y n (σ.symm (Fin.last n)) ≫ symmetry Y n (lastPart σ) ▷ Y =
-      (moveToLast X n (σ.symm (Fin.last n)) ≫ symmetry X n (lastPart σ) ▷ X) ≫
-        ((tensorPowMapFin n fun m => f (σ.symm m.castSucc)) ⊗ₘ f (σ.symm (Fin.last n)))
-    rw [← Category.assoc, hm, Category.assoc, tensorHom_comp_whiskerRight,
-      tensorPowMapFin_comp_symmetry n, hf, ← whiskerRight_comp_tensorHom, Category.assoc]
 
 end Comonoids
 
