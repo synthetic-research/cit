@@ -26,6 +26,10 @@ every monoidal category, and in every braided one.
   a tensor (`Convolution.isMonHom_unitRight`, `Convolution.isMonHom_unitLeft`); and the product of
   `a` followed by the first and `b` followed by the second is `Δ ≫ (a ⊗ b)`
   (`Convolution.unitRight_mul_unitLeft`).
+* **For Lemma 8.34** (LOG-470), at main 63647c06, the rearrangements of the Leibniz rule of
+  `Cfg/OneLiteralCopies.lean`: the unit on the right of the last factor, then multiplied
+  (`Convolution.whiskerLeft_unitRight_mul`, `Convolution.tensorHom_unitRight_mul`); and products
+  in `M ⊗ M` of comultiplications of a bimonoid `M` (`Convolution.comul_tensorHom_comul_mul`).
 
 Package declarations used: `Comonoids.comulPow`, `Comonoids.tensorPow`, `Comonoids.tensorPowMap`
 (from `Algebra/CofreeComonoids.lean`).
@@ -191,6 +195,46 @@ theorem unitRight_mul_unitLeft {Φ M N : C} [ComonObj Φ] [MonObj M] [MonObj N] 
     ((⟨a ≫ unitRight M N⟩ : Conv Φ (M ⊗ N)) * ⟨b ≫ unitLeft M N⟩).hom = Δ[Φ] ≫ (a ⊗ₘ b) := by
   rw [mul_hom_eq, ← tensorHom_comp_tensorHom, Category.assoc, unitRight_tensorHom_unitLeft_mul,
     Category.comp_id]
+
+/-- **The unit on the right of the last factor, then multiplied**: on `(N ⊗ N') ⊗ N`, inserting
+the unit of `N'` after the last factor and multiplying in `N ⊗ N'` multiplies the two factors in
+`N`. -/
+theorem whiskerLeft_unitRight_mul (N N' : C) [MonObj N] [MonObj N'] :
+    (N ⊗ N') ◁ unitRight N N' ≫ μ[N ⊗ N'] =
+      ((α_ N N' N).hom ≫ N ◁ (β_ N' N).hom ≫ (α_ N N N').inv) ≫ μ[N] ▷ N' := by
+  have h₁ : (N ⊗ N') ◁ (N ◁ η[N']) ≫ tensorμ N N' N N' =
+      tensorμ N N' N (𝟙_ C) ≫ (N ⊗ N) ◁ (N' ◁ η[N']) := by
+    have := tensorμ_natural (𝟙 N) (𝟙 N') (𝟙 N) η[N']
+    simpa only [id_tensorHom, tensorHom_id, id_whiskerRight, whiskerLeft_id] using this
+  have h₂ : (N ⊗ N') ◁ (ρ_ N).inv ≫ tensorμ N N' N (𝟙_ C) ≫ (N ⊗ N) ◁ (ρ_ N').hom =
+      (α_ N N' N).hom ≫ N ◁ (β_ N' N).hom ≫ (α_ N N N').inv := by
+    simp only [tensorμ]
+    monoidal
+  rw [MonObj.tensorObj.mul_def, unitRight, whiskerLeft_comp, Category.assoc, reassoc_of% h₁,
+    whiskerLeft_comp_tensorHom, MonObj.mul_one, tensorHom_def', reassoc_of% h₂]
+  simp only [Category.assoc]
+
+/-- The same, after a tensor `(f ⊗ g) ⊗ h` of morphisms: `f` and `h` are multiplied in `N`. -/
+theorem tensorHom_unitRight_mul {X Y Z N N' : C} [MonObj N] [MonObj N'] (f : X ⟶ N)
+    (g : Y ⟶ N') (h : Z ⟶ N) :
+    ((f ⊗ₘ g) ⊗ₘ (h ≫ unitRight N N')) ≫ μ[N ⊗ N'] =
+      ((α_ X Y Z).hom ≫ X ◁ (β_ Y Z).hom ≫ (α_ X Z Y).inv) ≫ (((f ⊗ₘ h) ≫ μ[N]) ⊗ₘ g) := by
+  rw [← tensorHom_comp_whiskerLeft, Category.assoc, whiskerLeft_unitRight_mul]
+  simp only [Category.assoc]
+  rw [associator_naturality_assoc, tensorHom_comp_whiskerLeft_assoc,
+    BraidedCategory.braiding_naturality, ← whiskerLeft_comp_tensorHom_assoc,
+    associator_inv_naturality_assoc, tensorHom_comp_whiskerRight]
+
+/-- **Products in `M ⊗ M` of comultiplications**, for a bimonoid `M`: the product of
+`Δ ≫ (id ⊗ a)` and `Δ ≫ (id ⊗ b)` multiplies the first copies, and the second copies after `a`
+and `b`. -/
+theorem comul_tensorHom_comul_mul {M : C} [BimonObj M] (a b : M ⟶ M) :
+    (Δ[M] ⊗ₘ Δ[M]) ≫ tensorμ M M M M ≫ (μ[M] ⊗ₘ ((a ⊗ₘ b) ≫ μ[M])) =
+      ((Δ[M] ≫ M ◁ a) ⊗ₘ (Δ[M] ≫ M ◁ b)) ≫ μ[M ⊗ M] := by
+  have h : μ[M] ⊗ₘ ((a ⊗ₘ b) ≫ μ[M]) = ((𝟙 M ⊗ₘ 𝟙 M) ⊗ₘ (a ⊗ₘ b)) ≫ (μ[M] ⊗ₘ μ[M]) := by
+    rw [tensorHom_comp_tensorHom, id_tensorHom_id, Category.id_comp]
+  rw [h, ← tensorμ_natural_assoc, ← tensorHom_comp_tensorHom_assoc, id_tensorHom, id_tensorHom,
+    MonObj.tensorObj.mul_def]
 
 end Braided
 

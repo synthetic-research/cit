@@ -27,7 +27,10 @@ exponential `Σ_n x^n / n!` sends sums of commuting elements to products.
   exponential (`KarCfg.precomp_convExp`, `KarCfg.postcomp_convExp`); composing first or last with
   any morphism is an additive map (`KarCfg.precompAddHom`, `KarCfg.postcompAddHom`), and composing
   last also keeps the sums of families and the multiples (`KarCfg.postcompAddHom_convSum`,
-  `KarCfg.postcompAddHom_smul`).
+  `KarCfg.postcompAddHom_smul`). Tensoring on either side with any morphism is an additive map
+  too (`KarCfg.tensorHomRight`, `KarCfg.tensorHomLeft`), at main 63647c06, for Lemma 8.34
+  (LOG-470) (`Cfg/OneLiteralCopies.lean`), and composing first keeps the multiples
+  (`KarCfg.precompAddHom_smul`), for the same lemma (`Cfg/MergingCopies.lean`).
 
 Package declarations used: `Convolution.postcomp`, `Convolution.precomp` (from
 `Algebra/Convolution.lean`); `CalculusCfg.sum` (from `Lists/AtOne/Cfg/Category.lean`);
@@ -242,6 +245,11 @@ theorem precompAddHom_hom {M' : KarCfg Sym} (u : M' ⟶ M) (f : Conv M N) :
     (precompAddHom u f).hom = u ≫ f.hom :=
   rfl
 
+/-- Composing first keeps multiples. -/
+theorem precompAddHom_smul {M' : KarCfg Sym} (u : M' ⟶ M) (c : ℝ≥0∞) (f : Conv M N) :
+    precompAddHom u (c • f) = c • precompAddHom u f :=
+  Conv.ext (comp_smul _ _ _)
+
 /-- **Composing last** with any morphism, as an additive map. -/
 noncomputable def postcompAddHom {N' : KarCfg Sym} (v : N ⟶ N') : Conv M N →+ Conv M N' where
   toFun f := ⟨f.hom ≫ v⟩
@@ -264,6 +272,24 @@ theorem postcompAddHom_convSum {N' : KarCfg Sym} (v : N ⟶ N') {ι : Type*}
 theorem postcompAddHom_smul {N' : KarCfg Sym} (v : N ⟶ N') (c : ℝ≥0∞) (f : Conv M N) :
     postcompAddHom v (c • f) = c • postcompAddHom v f :=
   Conv.ext (smul_comp _ _ _)
+
+/-- **Tensoring on the right** with any morphism, as an additive map. -/
+noncomputable def tensorHomRight {M' N' : KarCfg Sym} (g : M' ⟶ N') :
+    Conv M N →+ Conv (M ⊗ M') (N ⊗ N') where
+  toFun f := ⟨f.hom ⊗ₘ g⟩
+  map_zero' := Conv.ext (zero_tensorHom g)
+  map_add' f f' := Conv.ext (by
+    rw [add_hom, add_hom, sum_tensorHom]
+    exact congrArg sum (funext fun b => by cases b <;> rfl))
+
+/-- **Tensoring on the left** with any morphism, as an additive map. -/
+noncomputable def tensorHomLeft {M' N' : KarCfg Sym} (f : M' ⟶ N') :
+    Conv M N →+ Conv (M' ⊗ M) (N' ⊗ N) where
+  toFun g := ⟨f ⊗ₘ g.hom⟩
+  map_zero' := Conv.ext (tensorHom_zero f)
+  map_add' g g' := Conv.ext (by
+    rw [add_hom, add_hom, tensorHom_sum]
+    exact congrArg sum (funext fun b => by cases b <;> rfl))
 
 variable [ComonObj M] [MonObj N]
 

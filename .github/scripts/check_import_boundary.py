@@ -115,7 +115,8 @@ PACKAGE_FOLDERS = {
     "Lists/ModuloTheories": ["Lists/ConfigurationAlgebra", "EquationalTheories"],
     "EquationalTheories": ["core:Sources/RankedTerms"],
     "Unification": ["core:Terms/Unification"],
-    "Width": ["core:Width/Chains", "core:Width/Patterns", "core:Staging", "Unification"],
+    "Width": ["core:Width/Chains", "core:Width/Patterns", "core:Staging/Contraction",
+              "core:Staging/Expansion", "Unification"],
 }
 
 
