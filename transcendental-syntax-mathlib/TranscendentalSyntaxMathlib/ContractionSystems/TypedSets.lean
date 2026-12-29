@@ -77,6 +77,18 @@ theorem IsMatchingOf.pairSupport_subset {Ty : Type*} {Compl : Ty → Ty → Prop
   obtain ⟨P, hP, hpP⟩ := mem_pairSupport.1 hp
   exact (hN.1 P hP).2.1 p hpP
 
+/-- The positions of two disjoint parts of a matching are disjoint. -/
+theorem disjoint_pairSupport_of_isMatchingOf {Ty : Type*} {Compl : Ty → Ty → Prop} {S : Finset Pos}
+    {t : Pos → Ty} {N N' : Finset (Sym2 Pos)} (hdisj : Disjoint N N')
+    (h : IsMatchingOf Compl S t (N ∪ N')) : Disjoint (pairSupport N) (pairSupport N') := by
+  rw [disjoint_left]
+  intro p hp hp'
+  obtain ⟨P, hP, hpP⟩ := mem_pairSupport.1 hp
+  obtain ⟨Q, hQ, hpQ⟩ := mem_pairSupport.1 hp'
+  have hPQ : P ≠ Q := fun e => disjoint_left.1 hdisj hP (e ▸ hQ)
+  exact disjoint_left.1 (h.2 P (mem_union_left _ hP) Q (mem_union_right _ hQ) hPQ)
+    (Sym2.mem_toFinset.2 hpP) (Sym2.mem_toFinset.2 hpQ)
+
 end PairSupport
 
 /-! ## Typed sets -/
