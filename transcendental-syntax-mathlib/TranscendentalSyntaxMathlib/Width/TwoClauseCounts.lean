@@ -46,34 +46,31 @@ Readings.
 * **(H) in the count.** The upper bound needs neither (H) nor the partners. The lower bound holds
   whenever the words of `P` relate some pair (`hdef`), which (H) gives. That hypothesis contains
   the partner condition, as a word of two letters that relates some pair is a route
-  (`isRoute_of_realizes`), its first letter a partner of its second; only the upper bound is free
-  of the partners.
+  (`isRoute_of_realizes` of `Width/ProgrammeWords.lean`), its first letter a partner of its
+  second; only the upper bound is free of the partners.
 
 Uses, from the core: `Clause`; `Term` with `var` and `pair`; `ResourcePath.Path.realizes`;
 `GroundBasis.Instance` and `GroundBasis.Variant`. From this package: `Width/RouteFlows.lean`
-(`OneSymbol` with the field `mem`, `HasPosition`, `hasPosition_flowsOn`),
-`Width/WordHeights.lean` (`OneSymbol.uniformHeight_iff_words`), `Width/Matchings.lean`
-(`SatisfiesH`, `UniformHeight`),
-`Width/ProgrammeWords.lean` (`pathOfWord`, `Partners`, `CoversWords`),
-`Width/RouteRelations.lean` (`wordPairs`), `Width/SharedValues.lean` (`FlowOf`,
-`realizes_of_flowOf`, `exists_flowOf_of_realizes`), `Width/DisjointProducts.lean`
-(`instance_iff_of_variant`), `Width/DisjointFlows.lean` (`variant_trans`, `variant_symm`),
-`Width/ShiftGradedPaths.lean` (`instance_left`),
-`Width/FlowAndRotationCount.lean` (`coversWords_of_relations`, `WordFlowsNumber`),
-`Width/SlotProducts.lean` (`slotTuple`, `slotTuple_injective`, `exists_slotTuple_of_instance`)
-and `Width/TwoClauses.lean` (`twoClauseFlows`, `twoClauses`, `productForm`, `wordPairs_cons`,
-`wordPairs_twoClauseFlows_iff`, `mem_productForm`, `exists_word_productForm`,
-`OneSymbol.twoClauses_one`, `OneSymbol.satisfiesH_iff_twoClauses`,
-`OneSymbol.exists_wordPairs_self`). From Mathlib: `Set.range` with `range_list_map`;
-`Finset.univ`, `Finset.toList` with `length_toList` and `mem_toList`, `Finset.mem_univ`,
-`Finset.card_univ`; `Fintype.card_prod`, `Fintype.card_fun`, `Fintype.card_option`,
-`Fintype.card_fin`, `Fintype.card_le_of_injective`; `Function.Injective`; `Function.update` with
-`update_self` and `update_of_ne`; `Nat.find` with `find_spec` and `find_min'`; `sub_zero`,
-`sub_sub`, `le_of_eq`, `lt_or_gt_of_ne`. From Lean's library, besides the rules of equality and
-of the connectives: `List.map` with `map_map`, `mem_map`, `mem_map_of_mem` and `length_map`;
-`List.get` with `mem_iff_get` and `get_mem`;
-`List.getElem_of_mem`; `List.eraseIdx` with `mem_eraseIdx_iff_getElem` and
-`length_eraseIdx_of_lt`; `List.Pairwise` with `pairwise_iff_getElem`; `List.mem_cons_self`,
+(`OneSymbol` with the field `mem`, `HasPosition`, `hasPosition_flowsOn`), `Width/WordHeights.lean`
+(`OneSymbol.uniformHeight_iff_words`), `Width/Matchings.lean` (`SatisfiesH`, `UniformHeight`),
+`Width/ProgrammeWords.lean` (`pathOfWord`, `Partners`, `CoversWords`), `Width/RouteRelations.lean`
+(`wordPairs`), `Width/SharedValues.lean` (`FlowOf`, `realizes_of_flowOf`,
+`exists_flowOf_of_realizes`), `Width/DisjointProducts.lean` (`instance_iff_of_variant`),
+`Width/DisjointFlows.lean` (`variant_trans`, `variant_symm`), `Width/ShiftGradedPaths.lean`
+(`instance_left`), `Width/FlowAndRotationCount.lean` (`coversWords_of_relations`,
+`WordFlowsNumber`), `Width/SlotProducts.lean` (`slotTuple`, `slotTuple_injective`,
+`exists_slotTuple_of_instance`) and `Width/TwoClauses.lean` (`twoClauseFlows`, `twoClauses`,
+`productForm`, `wordPairs_cons`, `wordPairs_twoClauseFlows_iff`, `mem_productForm`,
+`exists_word_productForm`, `OneSymbol.twoClauses_one`, `OneSymbol.satisfiesH_iff_twoClauses`,
+`OneSymbol.exists_wordPairs_self`). From Mathlib: `Set.range` with `range_list_map`; `Finset.univ`,
+`Finset.toList` with `length_toList` and `mem_toList`, `Finset.mem_univ`, `Finset.card_univ`;
+`Fintype.card_prod`, `Fintype.card_fun`, `Fintype.card_option`, `Fintype.card_fin`,
+`Fintype.card_le_of_injective`; `Function.Injective`; `Function.update` with `update_self` and
+`update_of_ne`; `Nat.find` with `find_spec` and `find_min'`; `sub_zero`, `sub_sub`, `le_of_eq`,
+`lt_or_gt_of_ne`. From Lean's library, besides the rules of equality and of the connectives:
+`List.map` with `map_map`, `mem_map`, `mem_map_of_mem` and `length_map`; `List.get` with
+`mem_iff_get` and `get_mem`; `List.getElem_of_mem`; `List.eraseIdx` with `mem_eraseIdx_iff_getElem`
+and `length_eraseIdx_of_lt`; `List.Pairwise` with `pairwise_iff_getElem`; `List.mem_cons_self`,
 `List.mem_cons_of_mem`, `List.cons_ne_nil`, `List.exists_cons_of_ne_nil`.
 -/
 

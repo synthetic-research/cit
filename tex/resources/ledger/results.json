@@ -6023,22 +6023,22 @@
     {
      "name": "Contraction.Matchings.OneSymbol.uniformHeight_iff_twoClauses",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TwoClauseCounts.lean",
-     "line": 416
+     "line": 413
     },
     {
      "name": "Contraction.Matchings.OneSymbol.twoClauses_count",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TwoClauseCounts.lean",
-     "line": 438
+     "line": 435
     },
     {
      "name": "Contraction.Matchings.wordFlowsNumber_iff_representatives",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TwoClauseCounts.lean",
-     "line": 345
+     "line": 342
     },
     {
      "name": "Contraction.Matchings.coversWords_twoClauseFlows",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TwoClauseCounts.lean",
-     "line": 184
+     "line": 181
     }
    ],
    "proofs": [
@@ -6166,7 +6166,7 @@
     {
      "name": "Contraction.Matchings.wordFlowsNumber_iff_representatives",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TwoClauseCounts.lean",
-     "line": 345
+     "line": 342
     }
    ],
    "proofs": [

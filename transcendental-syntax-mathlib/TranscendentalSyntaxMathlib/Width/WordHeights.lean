@@ -11,10 +11,11 @@ clauses suffice" (RES-131, Appendix A.6).
   programme with finitely many indices that satisfies (H) on `R` has uniform height on `R`
   exactly when the flows of its words over its indices with positions are finitely many, up to
   renaming.
-* **Routes.** The paper reads `UH` off the flows of the words because, under (H), the closed
-  routes are the words and the words read backwards. Here `UH` is read off the flows of the
-  routes (`OneSymbol.route_flows_cover_of_height`, `OneSymbol.uniformHeight_iff`), and a word
-  whose flow is defined is a route (`isRoute_of_realizes`, `realizes_of_flowOf`).
+* **Routes.** In Theorem 7.20, where every negative position is a partner of every positive one,
+  the paper reads `UH` off the flows of the words: there, under (H), the closed routes are the
+  words and the words read backwards. Here no partner condition is assumed: `UH` is read off the
+  flows of the routes (`OneSymbol.route_flows_cover_of_height`, `OneSymbol.uniformHeight_iff`),
+  and a word whose flow is defined is a route (`isRoute_of_realizes`, `realizes_of_flowOf`).
 
 The theorem has a module of its own, beside `Width/RouteHeights.lean`, so that the modules that
 read `UH` off the flows of the words, such as `Width/OneOrbit.lean`, need not import the counts
