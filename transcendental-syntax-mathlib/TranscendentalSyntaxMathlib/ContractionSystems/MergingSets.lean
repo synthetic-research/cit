@@ -39,29 +39,28 @@ has one symbol and fails (C1) (`bondedSystem_axioms`), and part (1) holds in it
 
 The package declarations used are `LinearContractionSystem`, `pairSupport`, `mem_pairSupport`,
 `IsPair`, `IsMatching`, `IsMatchingOf`, `isMatching_empty`, `isMatching_singleton`,
-`IsMatching.subset`, `TypesKept`, `Natural`, `Local`, `Staged`, `Unitary` and `Realised`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `pairs`, `mem_pairs`,
-`edge`, `edgeSymbol_edge`, `EdgeOn`, `contraction`, `selected` and `weighted_single`
+`isMatching_smul_iff`, `IsMatching.subset`, `TypesKept`, `Natural`, `Local`, `Staged`, `Unitary` and
+`Realised` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `pairs`,
+`mem_pairs`, `edge`, `edgeSymbol_edge`, `EdgeOn`, `contraction`, `selected` and `weighted_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `ClassAlgebra`,
 `toClassAlgebra` and `toClassAlgebra_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `classContraction` and
 `classContraction_toClassAlgebra`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean`); `paramFlow`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`);
-`paramFlow_paramFlow_iff` and `paramFlow_paramFlow_of_subsingleton`
-(`TranscendentalSyntaxMathlib/ContractionSystems/FlowCommutation.lean`);
-`isMatching_smul_iff`, `VanishesOffMatchings`, `bondedSystem` and `bondedSystem_natural`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`); `paramFlow_paramFlow_iff`
+and `paramFlow_paramFlow_of_subsingleton`
+(`TranscendentalSyntaxMathlib/ContractionSystems/FlowCommutation.lean`); `VanishesOffMatchings`,
+`bondedSystem` and `bondedSystem_natural`
 (`TranscendentalSyntaxMathlib/ContractionSystems/BondedSets.lean`); `typesKept_of_local`
-(`TranscendentalSyntaxMathlib/ContractionSystems/Witnesses.lean`); `SignedType`,
-`SignedType.Compl`, `SignedType.compl_symm`, `SignedType.compl_plus_minus`, `SignedType.sym`,
-`signedPair`, `isMatchingOf_singleton_mk` and `isMatchingOf_signedPair_union`
-(`TranscendentalSyntaxMathlib/ContractionSystems/SignedSets.lean`);
-and `TypedSet` with `TypedSet.union`, `TypedSet.erase`, `TypedSet.single`, `TypedSet.empty`,
-`TypedSet.smul_eq_self`, `TypedSet.smul_union`, `TypedSet.union_comm_of_disjoint`,
-`TypedSet.union_assoc`, `TypedSet.empty_union`, `TypedSet.erase_empty`, `TypedSet.erase_erase`,
-`TypedSet.smul_erase`, `TypedSet.eq_empty_of_positions_eq_empty`, `pairSupport_empty`,
-`pairSupport_union`, `pairSupport_singleton`, `pairSupport_image_map` and
-`disjoint_pairSupport_of_isMatchingOf`
+(`TranscendentalSyntaxMathlib/ContractionSystems/Witnesses.lean`); `SignedType`, `SignedType.Compl`,
+`SignedType.compl_symm`, `SignedType.compl_plus_minus`, `SignedType.sym`, `signedPair`,
+`isMatchingOf_singleton_mk` and `isMatchingOf_signedPair_union`
+(`TranscendentalSyntaxMathlib/ContractionSystems/SignedSets.lean`); and `TypedSet` with
+`TypedSet.union`, `TypedSet.erase`, `TypedSet.single`, `TypedSet.empty`, `TypedSet.smul_eq_self`,
+`TypedSet.smul_union`, `TypedSet.union_comm_of_disjoint`, `TypedSet.union_assoc`,
+`TypedSet.empty_union`, `TypedSet.erase_empty`, `TypedSet.erase_erase`, `TypedSet.smul_erase`,
+`TypedSet.eq_empty_of_positions_eq_empty`, `pairSupport_empty`, `pairSupport_union`,
+`pairSupport_singleton`, `pairSupport_image_map` and `disjoint_pairSupport_of_isMatchingOf`
 (`TranscendentalSyntaxMathlib/ContractionSystems/TypedSets.lean`). No core declaration is used.
 -/
 

@@ -24,16 +24,18 @@ configurations under transport (`TranscendentalSyntaxMathlib/ContractionSystems/
 The operators act on `Λ(𝕂)` itself; on the series `Λ(𝕂)[[z]]` they act coefficientwise, so each
 statement here is the paper's statement on series read on one coefficient.
 
-The package declarations used are `LinearContractionSystem` with its axioms (`TypesKept`,
-`Natural`, `Staged`, `Realised`) and `isMatching_singleton`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `pairs`, `edge`, `edgeSymbol`, `weighted`,
-`forcedWeight`, `freeWeight`, `forced`, `free`, `contraction`, `project`, `Kept`, `Required`,
-`typesOn`, `expectation` and their lemmas (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`);
-`Orbits`, `toOrbits`, `descend`, `Equivariant`, `descend_toOrbits`, `weighted_equivariant`,
-`project_equivariant`, `classExpectation` and `classExpectation_mul_classExpectation`
+The package declarations used are `LinearContractionSystem` with its axioms (`TypesKept`, `Natural`,
+`Staged`, `Realised`), `isMatching_singleton` and `mem_positions_smul`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `pairs`, `edge`,
+`edgeSymbol`, `weighted`, `forcedWeight`, `freeWeight`, `forced`, `free`, `contraction`, `project`,
+`Kept`, `Required`, `typesOn`, `expectation` and their lemmas
+(`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `Orbits`, `toOrbits`,
+`descend`, `Equivariant`, `descend_toOrbits`, `weighted_equivariant`, `project_equivariant`,
+`classExpectation` and `classExpectation_mul_classExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `MultiplicityOperators.indicator`
-(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); `LocallyNilpotent`, `locExp`, `locExp_apply`,
-`locExp_apply_congr` and `expSum` (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`). No core declaration is used.
+(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); `LocallyNilpotent`,
+`locExp`, `locExp_apply`, `locExp_apply_congr` and `expSum`
+(`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`). No core declaration is used.
 -/
 
 namespace Contraction
