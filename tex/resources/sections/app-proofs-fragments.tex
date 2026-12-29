@@ -2967,10 +2967,12 @@ and let the $R_w$ be finitely many, up to renaming. Call a variable of
 $R_w$ \emph{shared} when it also occurs in $L_w$, and let $p_w$ be the
 largest depth of a place of a shared variable in $L_w$, or $0$. For a word
 $w j$, with a principal unifier $\sigma$ of $R_w \eqd t_j$, renamed apart,
-$L_{wj} = L_w[\sigma]$ and $R_{wj} = t'_j[\sigma]$. The unifier changes in
-$L_w$ only the shared variables $z$, each into a term $z[\sigma]$ of height
-at most $B$, the largest such height over the finitely many pairs of an
-$R_w$, up to renaming, and an index $j$; and the variables of
+$L_{wj} = L_w[\sigma]$ and $R_{wj} = t'_j[\sigma]$. A variable of $L_w$ that is
+not shared lies outside the equation, so $\sigma$ sends it to a variable that
+occurs in no other value of $\sigma$ (\compI, Lemma ``Variables outside the
+equations''), and not in $t'_j[\sigma]$; a shared variable $z$ goes to a term
+$z[\sigma]$ of height at most $B$, the largest such height over the finitely
+many pairs of an $R_w$, up to renaming, and an index $j$. So the variables of
 $t'_j[\sigma]$ that occur in $L_w[\sigma]$ are those that occur in the
 terms $z[\sigma]$ of the shared $z$. So $\hgt(L_{wj}) \le \max(\hgt(L_w),
 p_w + B)$, and a shared variable $z'$ of $w j$ has, as its largest depth
