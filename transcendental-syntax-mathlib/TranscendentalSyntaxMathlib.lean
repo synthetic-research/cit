@@ -19,6 +19,7 @@ import TranscendentalSyntaxMathlib.Algebra.ExponentialMaps
 import TranscendentalSyntaxMathlib.Algebra.ExtensionInertia
 import TranscendentalSyntaxMathlib.Algebra.ExtensionShapes
 import TranscendentalSyntaxMathlib.Algebra.FamilyComponents
+import TranscendentalSyntaxMathlib.Algebra.FamilySymmetries
 import TranscendentalSyntaxMathlib.Algebra.FibredCardinality
 import TranscendentalSyntaxMathlib.Algebra.FibredSeries
 import TranscendentalSyntaxMathlib.Algebra.FreeExponential
