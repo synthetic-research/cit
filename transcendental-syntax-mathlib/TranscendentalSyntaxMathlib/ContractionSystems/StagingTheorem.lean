@@ -50,13 +50,13 @@ Readings of the paper's text, besides those of `ComparingSelections.lean` in thi
 * "Every mark of an expansion is `1`" is read for the expansions `Expand(Γ)` of the objects `Γ` of
   `Int_{(B, R₂)}(Int_{(A, R₁)}(X))`, at the links of `Expand(Γ)`.
 
-By hand remain the last clause of the last sentence of (ii), which rests on that of Proposition
-4.20(4), the rest of (ii) being in `SeparatingGroupoids.lean`; the programme form of the theorem
-beyond programmes whose clauses carry no groups, which reads programmes as contraction systems
-through Lemma "The stellar reading" and Corollary "Sums"; and, for programmes whose clauses carry
-no groups, the equivalence over `Rc` on isomorphisms (Lean compares the residuals of objects), the
-composites isomorphic to the identities by renamings of instances alone, and the consequences
-`(X_A)_B ≃ X_{A ∪ B}` and `X_∅ ≃ X`.
+(ii) is in `SeparatingGroupoids.lean`, except for its remark "as in stellar resolution", which
+rests on Lemma "Stellar resolution is a contraction system" and stays by hand. By hand remain also
+the programme form of the theorem beyond programmes whose clauses carry no groups, which reads
+programmes as contraction systems through Lemma "The stellar reading" and Corollary "Sums"; and,
+for programmes whose clauses carry no groups, the equivalence over `Rc` on isomorphisms (Lean
+compares the residuals of objects), the composites isomorphic to the identities by renamings of
+instances alone, and the consequences `(X_A)_B ≃ X_{A ∪ B}` and `X_∅ ≃ X`.
 
 The proof is the paper's: `σ` requires `Q''` and has the support `(A ∪ B, Q'')`, so `Θ` is a map
 over `R_k` that keeps weights and degrees, by Theorem 4.18 and Proposition 4.20(2); by (a),
@@ -111,6 +111,16 @@ every two complementary types in `L` whose symbol lies in `H`, possibly one type
 itself, include one in `R`. -/
 def CoveringOn (L : Set Ty) (H : Set Sym) (R : Set Ty) : Prop :=
   ∀ a ∈ L, ∀ b ∈ L, K.Compl a b → a ∈ K.typesOn H → a ∈ R ∨ b ∈ R
+
+/-- **Condition (b) at one pair of types** `a` and `b` (Paper I, before Theorem 4.24): if `a` and
+`b` lie in `L` and are complementary, and `a` lies on `H`, one of them lies in `R`. -/
+def CoveringAt (L : Set Ty) (H : Set Sym) (R : Set Ty) (a b : Ty) : Prop :=
+  a ∈ L → b ∈ L → K.Compl a b → a ∈ K.typesOn H → a ∈ R ∨ b ∈ R
+
+/-- `L` is covering on `H` relative to `R` exactly when it is covering at every pair of types. -/
+theorem coveringOn_iff_forall_coveringAt {L : Set Ty} {H : Set Sym} {R : Set Ty} :
+    K.CoveringOn L H R ↔ ∀ a b, K.CoveringAt L H R a b :=
+  ⟨fun h a b ha hb => h a ha b hb, fun h a ha b hb => h a b ha hb⟩
 
 /-- **Condition (a)** of Theorem 4.24(i): `R₁ ∩ 𝕋_A ∩ L ⊆ R₂` and `R₂ ∩ 𝕋_{A \ B} ∩ L ⊆ R₁`; on
 `A \ B` the first stage requires the same types of `L` as the direct execution, and on `A ∩ B`

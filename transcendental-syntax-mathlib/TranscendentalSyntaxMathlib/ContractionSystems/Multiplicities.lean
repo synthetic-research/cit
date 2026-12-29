@@ -494,15 +494,23 @@ instance lone_faithful (hY : Inert σ Y) : (lone h2 h0 hY).functor.Faithful wher
     obtain ⟨-, hm⟩ := IndexedFamily.Hom.mk.inj hb
     exact congrFun (eq_of_heq hm) PUnit.unit
 
-/-- Two instances of a family that a path of pairs of `∅` joins are equal. -/
-theorem _root_.Contraction.IndexedFamily.eq_of_eqvGen_meets_empty {Y₀ : Type*} [Groupoid Y₀]
-    {S : Y₀ ⥤ Type u} {F : IndexedFamily Y₀} {v v' : F.Index}
-    (h : Relation.EqvGen (IndexedFamily.Meets S F ∅) v v') : v = v' := by
+/-- Two instances of a family that a path of pairs joins are equal when every pair has its
+positions on one instance. -/
+theorem _root_.Contraction.IndexedFamily.eq_of_eqvGen_meets_of_fst_eq {Y₀ : Type*} [Groupoid Y₀]
+    {S : Y₀ ⥤ Type u} {F : IndexedFamily Y₀} {N : Finset (Sym2 (F.Pos S))}
+    (hN : ∀ P ∈ N, ∀ p ∈ P, ∀ p' ∈ P, p.1 = p'.1) {v v' : F.Index}
+    (h : Relation.EqvGen (IndexedFamily.Meets S F N) v v') : v = v' := by
   induction h with
-  | rel _ _ h => obtain ⟨_, hP, _⟩ := h; exact absurd hP (Finset.notMem_empty _)
+  | rel _ _ h => obtain ⟨P, hP, p, hp, p', hp', rfl, rfl⟩ := h; exact hN P hP p hp p' hp'
   | refl => rfl
   | symm _ _ _ ih => exact ih.symm
   | trans _ _ _ _ _ ih ih' => exact ih.trans ih'
+
+/-- Two instances of a family that a path of pairs of `∅` joins are equal. -/
+theorem _root_.Contraction.IndexedFamily.eq_of_eqvGen_meets_empty {Y₀ : Type*} [Groupoid Y₀]
+    {S : Y₀ ⥤ Type u} {F : IndexedFamily Y₀} {v v' : F.Index}
+    (h : Relation.EqvGen (IndexedFamily.Meets S F ∅) v v') : v = v' :=
+  IndexedFamily.eq_of_eqvGen_meets_of_fst_eq (fun _ hP => absurd hP (Finset.notMem_empty _)) h
 
 /-- An execution of `σ` on a groupoid inert for `σ` has no pair: a pair would join two
 complementary types with a mark. -/
