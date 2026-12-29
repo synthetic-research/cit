@@ -13,9 +13,10 @@ tracks along words, and the first sentence of part (1) for every programme) and
 * **The shared variables stay at bounded depths** (`shared_depth_le`): "If the p_w were unbounded,
   so would be the weights of such paths; as weights are at most B, some path would hold more edges
   of positive weight than the graph has vertices, and so a closed walk of positive weight". Over
-  the words whose flows close, when one list `C` covers the marked flows `[z, R_w]`, up to
-  renaming, and `B` bounds the weights of the steps, every variable of `L_w` that `R_w` shares
-  sits at a depth at most `h + B·|C|`, where `h` bounds the heights of the `t_i`.
+  the words whose flows close, when one list `C` covers the marked flows `[z, R_w]`, for the
+  variables `z` of `R_w`, up to renaming, and `B` bounds the pairs of `R_w` and of the `t_i` (so
+  the weights of the steps), every variable of `L_w` that `R_w` shares sits at a depth at most
+  `h + B·|C|`, where `h` bounds the heights of the `t_i`.
 * **The left arguments have bounded height** (`left_height_le_of_shared_depth`): "every L_w has
   height at most max(h, p + B), by induction on w"; here `h + p + B`.
 * **Finitely many terms** (`exists_cover_of_height_le`): over finitely many indices, the pairs of
@@ -41,18 +42,21 @@ Readings.
   of bounded height. The proof follows a shared variable of `L_w` back along `w`
   (`exists_trackStep_of_flowOf_append`) and keeps the marked flows at which a step of positive
   weight starts. One of them met again would close a track of positive weight, which
-  `weight_eq_zero_of_return` rules out; so they are distinct, up to renaming, at most `|C|`, and
-  each adds at most `B` to the depth. Of the two bounds of the proof on the largest depth, this
-  uses the upper one.
+  `weight_eq_zero_of_return` rules out; so their cover elements in `C` are distinct, they are at
+  most `|C|`, and each adds at most `B` to the depth. Of the two bounds of the proof on the
+  largest depth, this uses the upper one.
 * (R2) The weights are those of the steps of `Width/WordTracks.lean`, at most the pairs of `R_w`
   and of `t_i`; here `B` is `2^d` plus the largest number of pairs of a `t_i`, where `d` bounds the
-  heights of the right arguments.
+  heights of the right arguments. The proof's `B` bounds the heights of the terms `z[σ]` instead;
+  either bounds the weights.
 * (R3) In part (1) the routes of a one-symbol programme are read as the words and the words read
   backwards, as in `Width/WordTracks.lean` (R1): the flow of a word read backwards is the flow of
   the word with its arguments exchanged, so the right arguments of the flows of the routes are the
   right and the left arguments of the flows of the words. The last steps are finitely many, so
   the pairs of the right argument of the flow of a route and of its last step are finitely many,
   up to renaming, exactly when these right arguments are.
+* The finite programme of the proposition is read as finitely many indices (`Fintype ι`); the
+  theorems do not use the infinitely many symbols of Paper III.
 * [Lean] The printed proof of part (2) starts from "let the R_w be finitely many, up to
   renaming" and proves ⇐; its one citation of Theorem 7.20(3), "By the proof of Theorem 7.20(3),
   P satisfies UH", is the last step of ⇐. Lean takes ⇒ from the proof of Theorem 7.20(3): under
@@ -60,7 +64,7 @@ Readings.
   (`OneSymbol.uniformHeight_iff_words`), and so are their right arguments.
 
 Not proved here: the second sentence of part (1) for the other programmes of the proposition,
-whose open routes have no paths in this package; it stays by hand.
+for which there are no matchings in the package for UH to bound; it stays by hand.
 
 Uses, from the core: `GroundBasis.Variant`, `GroundBasis.symbols`; `ProtectedFork.height`;
 `Term` with `pair` and `var`, `Term.Absent`; `Clause`; `ResourceAlphabet.enumerate` and
@@ -95,15 +99,16 @@ variable {Symbol : Type u} {ι : Type v}
 /-- **The shared variables stay at bounded depths** (proof of Proposition 7.24(2), "If the p_w
 were unbounded, ..., and so a closed walk of positive weight"; reading (R1)): let the flows of the
 words over the indices in `J` close, let one list `C` cover, up to renaming, the marked flows
-`[z, R]`, for every variable `z`, of the flows `[L, R]` of these words, let `B` bound the pairs of
-`R` and of the left argument of `E i`, and `h` the heights of these left arguments. Then every
-variable of `L` that `R` shares sits at a depth at most `h + B·|C|`. -/
+`[z, R]`, for every variable `z` of `R`, of the flows `[L, R]` of these words, let `B` bound the
+pairs of `R` and of the left argument of `E i`, and `h` the heights of these left arguments. Then
+every variable of `L` that `R` shares sits at a depth at most `h + B·|C|`. -/
 theorem shared_depth_le {E : ι → Term Symbol × Term Symbol} {J : ι → Prop}
     (hcl : ∀ j js, J j → (∀ j' ∈ js, J j') → ∀ a b : Term Symbol,
       FlowOf (pathOfWord E j js) a b → Closes a b)
     {C : List (Term Symbol)}
     (hC : ∀ j js, J j → (∀ j' ∈ js, J j') → ∀ L R : Term Symbol,
-      FlowOf (pathOfWord E j js) L R → ∀ z : Nat, ∃ g ∈ C, Variant (.pair (.var z) R) g)
+      FlowOf (pathOfWord E j js) L R → ∀ z : Nat, ¬ Term.Absent z R →
+        ∃ g ∈ C, Variant (.pair (.var z) R) g)
     {B h : Nat}
     (hB : ∀ j js i, J j → (∀ j' ∈ js, J j') → J i → ∀ L R : Term Symbol,
       FlowOf (pathOfWord E j js) L R →
@@ -160,7 +165,7 @@ theorem shared_depth_le {E : ι → Term Symbol × Term Symbol} {J : ι → Prop
     rcases Nat.eq_zero_or_pos k with rfl | hkpos
     · exact ⟨S, hnd, hSC, by rw [hlen, Nat.zero_add]; exact hlenS, hext⟩
     · -- a step of positive weight starts at `[z, R]`, which no kept marked flow renames
-      obtain ⟨g, hgC, hvg⟩ := hC j js hj hjs₀ L R hf z
+      obtain ⟨g, hgC, hvg⟩ := hC j js hj hjs₀ L R hf z hz
       have hgS : g ∉ S := by
         intro hgS
         obtain ⟨js₁, i₁, us, L₁, R₂, γ₁, y, n, y', Q, hsplit, hf₁, hγ₁, hvy, hc, hn, hv⟩ :=
@@ -271,7 +276,7 @@ theorem flows_cover_of_right_args [Fintype ι] {E : ι → Term Symbol × Term S
     omega
   obtain ⟨h, hh⟩ : ∃ h : Nat, ∀ i, J i → height (E i).1 ≤ h :=
     ⟨_, fun i _ => Finset.le_sup (f := fun i => height (E i).1) (Finset.mem_univ i)⟩
-  have hp := shared_depth_le hcl (fun j js hj hjs L R hf z =>
+  have hp := shared_depth_le hcl (fun j js hj hjs L R hf z _ =>
     hC j js L R (.var z) R hf (fun s hs => nomatch hs) (fun s hs => Or.inr hs) (Nat.zero_le _)
       (hr j js hj hjs L R hf)) hB hh
   obtain ⟨D, hD⟩ : ∃ D : Nat, ∀ j js, J j → (∀ j' ∈ js, J j') → ∀ a b : Term Symbol,
