@@ -44,8 +44,7 @@ and no axiom: (C2) is not needed for them.
 
 The package declarations used are `LinearContractionSystem` with its field `positions`, and
 `mem_positions_smul` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`),
-`Classes`, `classOf`, `rep`,
-`classOf_rep`, `classOf_eq_classOf_iff` and `ClassAlgebra`
+`Classes`, `classOf`, `rep`, `classOf_rep`, `classOf_eq_classOf_iff` and `ClassAlgebra`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`), `IsoClasses`, `isoClass`,
 `isoClass_eq_iff`, `isoClass_out`, `ValuedGroupoid` with `series`, `coeff_series`, `Keeps`,
 `series_eq_of_fullyFaithful` and `finiteInEachDegree_iff`

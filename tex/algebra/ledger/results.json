@@ -3695,7 +3695,7 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean",
-     "line": 254
+     "line": 253
     }
    ],
    "proofs": [
@@ -4639,12 +4639,12 @@
     {
      "name": "Contraction.LinearContractionSystem.projectTypes_weighted_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 503
+     "line": 500
     },
     {
      "name": "Contraction.LinearContractionSystem.commute_algebraProjectTypes_classWeighted",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1327
+     "line": 1324
     },
     {
      "name": "Contraction.LinearContractionSystem.classWeighted",
@@ -4669,37 +4669,37 @@
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_classWeighted_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1535
+     "line": 1532
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_projectTypes_classWeighted_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1544
+     "line": 1541
     },
     {
      "name": "Contraction.LinearContractionSystem.classProject_eq_toAlgebraEnd",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1555
+     "line": 1552
     },
     {
      "name": "Contraction.LinearContractionSystem.commute_classProject_selected",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1583
+     "line": 1580
     },
     {
      "name": "Contraction.LinearContractionSystem.commute_classProject_freeWeight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1599
+     "line": 1596
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_classProject_selected_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1613
+     "line": 1610
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_classProject_freeWeight_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1625
+     "line": 1622
     }
    ],
    "proofs": [
@@ -4742,12 +4742,12 @@
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1390
+     "line": 1387
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_one",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1398
+     "line": 1395
     },
     {
      "name": "Contraction.Selection.instMonoid",
@@ -4757,37 +4757,37 @@
     {
      "name": "Contraction.LinearContractionSystem.MarksOnPairs",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1059
+     "line": 1056
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_comp_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1489
+     "line": 1486
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_castMarks_comp_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1508
+     "line": 1505
     },
     {
      "name": "Contraction.LinearContractionSystem.restriction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 635
+     "line": 632
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_mem",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1403
+     "line": 1400
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_eq_of_restriction_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1411
+     "line": 1408
     },
     {
      "name": "Contraction.LinearContractionSystem.restriction_eq_of_coefficientwise_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1421
+     "line": 1418
     }
    ],
    "proofs": [
@@ -5147,22 +5147,22 @@
     {
      "name": "Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_of",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 608
+     "line": 610
     },
     {
      "name": "Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 704
+     "line": 706
     },
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_tower",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 751
+     "line": 753
     },
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_tower_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 767
+     "line": 769
     }
    ],
    "proofs": [
@@ -5205,27 +5205,27 @@
     {
      "name": "Contraction.LinearContractionSystem.selectionOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 889
+     "line": 886
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_selection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1440
+     "line": 1437
     },
     {
      "name": "Contraction.LinearContractionSystem.marks_selectionOn_mul_selectionOn_of_isFree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1038
+     "line": 1035
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_of",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1451
+     "line": 1448
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1466
+     "line": 1463
     }
    ],
    "proofs": [
@@ -5550,17 +5550,17 @@
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_mem_image",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 295
+     "line": 297
     },
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_eq_self_of_covering",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 347
+     "line": 349
     },
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_eq_self_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 404
+     "line": 406
     },
     {
      "name": "Contraction.LinearContractionSystem.expectation_mulRight_of_noPositionOn",
