@@ -34,11 +34,11 @@ extends them to the trees of a formula.
 The reorderings of a tree with their permutations of the leaves, and the groups `G_T`, are on the
 trees of `ProofNets/Trees.lean` (`ListTree.Reorder`, `ListTree.Reorder.perm`,
 `ListTree.reorderGroup`), which `DepthTree` formalises a second time; the two agree, and
-`J_{T'} ∘ Q_{T'} = J_T ∘ Q_T` for every reordering, by `Cfg/Logic/TreeShapes.lean`. Not proved
-here: `J_{T'} = J_T ∘ π` and `Q_{T'} = π⁻¹ ∘ Q_T`; that the object and the point of a tree are
-`P^{⊗|T|}` and `u^{⊗|T|}` up to unitors and bracketing; and that the symmetries of
-`Algebra/TensorPowSymmetries.lean` are the paper's, so that `P_n` is the paper's
-(`Cfg/MergingCopies.lean`).
+`J_{T'} = J_T ∘ π_r`, `Q_{T'} = π_r⁻¹ ∘ Q_T` and `J_{T'} ∘ Q_{T'} = J_T ∘ Q_T` for a reordering
+`r`, by `Cfg/Logic/TreeShapes.lean`. Not proved here: that `π_r` is the paper's `π`; that the
+object and the point of a tree are `P^{⊗|T|}` and `u^{⊗|T|}` up to unitors and bracketing; and
+that the symmetries of `Algebra/TensorPowSymmetries.lean` are the paper's, so that `P_n` is the
+paper's (`Cfg/MergingCopies.lean`).
 
 Package declarations used: `CofreeCommComon`, `Comonoids.comulPow`, `Comonoids.tensorPow`,
 `Comonoids.tensorPowMap`, `Comonoids.tensorPowMap_id` (from `Algebra/CofreeComonoids.lean`);
