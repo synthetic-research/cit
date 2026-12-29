@@ -46,10 +46,10 @@ Readings.
 * (R3) Balanced: the arguments are linear, and each variable sits at the same depth in both
   (`Linear`, `Profile`), as in Theorem 3.3(1); the rank is the number of distinct variables
   (`flowRank`).
-* (R8) The construction and part (1) hold for every family `β` of ground ballasts, of which (a)
+* (R5) The construction and part (1) hold for every family `β` of ground ballasts, of which (a)
   and (b) are instances (`codes_instances`); the count of the symbols needs `β` written with
   `pad`.
-* (R9) `D ≥ 1` is used only where it is needed: for all ten symbols and all three variables to
+* (R6) `D ≥ 1` is used only where it is needed: for all ten symbols and all three variables to
   occur.
 
 Uses, from the core: `Term` with `pair`, `symbol` and `var`, `Term.vars`, `Term.Absent`;
@@ -60,7 +60,7 @@ Uses, from the core: `Term` with `pair`, `symbol` and `var`, `Term.vars`, `Term.
 `frameR`, `splitSource`, `leftTarget`, `rightTarget`, `downL`, `upL`, `downR`, `upR`, `leaf`,
 `entry`, `exit`, `source`, `source_length`, `measure_pad`, `vars_pad`, `vars_record`, `flowRank`,
 `scanner_flows`, `symbolList`, `symbolList_pad`, `symbolList_frameL`, `symbolList_frameR`,
-`flowSymbols`, `ScannerSymbol`, `mem_scannerSymbols`, `scanner_size`.
+`flowSymbols`, `ScannerSymbol`, `mem_scannerSymbols`, `source_symbols`.
 -/
 
 namespace TranscendentalSyntax
@@ -103,7 +103,7 @@ def codeSymbols (nm : Phase → Sym) : List Sym :=
 phase symbol of `σ_D` has. -/
 def freshNames (D : Nat) (q : Phase) : Sym := .tag q (D+1)
 
-/-- **The instances** (readings (R1) and (R8)): the symbols `tag q (D+1)` are distinct, none of
+/-- **The instances** (readings (R1) and (R5)): the symbols `tag q (D+1)` are distinct, none of
 them is among the seven symbols `a`, `b`, `p`, `pad`, `left`, `right` and `stop`, and they occur in
 no flow of the scanner `σ_D`, whose phase symbols have levels at most `D`; the ballasts of (a) and
 (b) are ground and written with `pad`. So `freshNames D`, with `shortBallast` or `longBallast D`,
@@ -116,7 +116,7 @@ theorem codes_instances (D : Nat) :
     ∀ i, (longBallast D i).vars = [] ∧ ∀ s ∈ symbolList (longBallast D i), s = .pad := by
   refine ⟨fun q q' h => (Sym.tag.inj h).1, fun q => by simp [freshNames], fun f hf q hs => ?_,
     fun i => ⟨rfl, by simp [shortBallast, symbolList]⟩, fun i => ⟨?_, fun s hs => ?_⟩⟩
-  · have h := (scanner_size.2.1 D).2.2.1 f hf _ hs
+  · have h := source_symbols D f hf _ hs
     rw [mem_scannerSymbols] at h
     cases q <;> simp [freshNames, ScannerSymbol] at h <;> omega
   · simp only [longBallast, vars_pad, Term.vars]
@@ -159,11 +159,11 @@ theorem source_records {D : Nat} {f : Flow Sym} (hf : f ∈ source D) :
 
 /-- **The replacement keeps the variables, their depths and linearity** (proof of Theorem 3.5(1):
 "In every record, old or new, W lies at the address 22, and the replacements change ground
-subterms outside W only; so every variable keeps its address"): for ground ballasts `β`, a recoded
-record has the variables of the record, in order, the same measure at every depth, and it is
-linear exactly when the record is. -/
-theorem recode_record (nm : Phase → Sym) {β : Nat → T} (hβ : ∀ i, (β i).vars = [])
-    (D i : Nat) (q : Phase) (F C : T) :
+subterms outside W only; so every variable keeps its address"): when the ballast `β i` of its
+level is ground, a recoded record has the variables of the record, in order, the same measure at
+every depth, and it is linear exactly when the record is. -/
+theorem recode_record (nm : Phase → Sym) {β : Nat → T} (D i : Nat) (hβ : (β i).vars = [])
+    (q : Phase) (F C : T) :
     (recode nm β (record D i q F C)).vars = (record D i q F C).vars ∧
     (∀ (g : Nat → Nat → Nat) (d : Nat), ResourceClosure.measure g d (recode nm β (record D i q F C))
       = ResourceClosure.measure g d (record D i q F C)) ∧
@@ -199,18 +199,18 @@ theorem recode_record (nm : Phase → Sym) {β : Nat → T} (hβ : ∀ i, (β i)
       fun x hx => absurd (aa x) hx⟩⟩
   refine ⟨?_, fun g d => ?_, ?_⟩
   · rw [hr, vars_record]
-    simp only [Term.vars, hcode, hβ i, vars_pad, List.nil_append]
+    simp only [Term.vars, hcode, hβ, vars_pad, List.nil_append]
   · rw [hr]
-    simp only [record, ResourceClosure.measure, (hg _ hcode).1, (hg _ (hβ i)).1, (hg _ hbal).1,
+    simp only [record, ResourceClosure.measure, (hg _ hcode).1, (hg _ hβ).1, (hg _ hbal).1,
       measure_pad]
   · rw [hr]
-    exact (hlin _ _ _ hcode (hβ i)).trans (hlin (.symbol (.tag q i)) (ballast D i) _ rfl hbal).symm
+    exact (hlin _ _ _ hcode hβ).trans (hlin (.symbol (.tag q i)) (ballast D i) _ rfl hbal).symm
 
 /-! ## Part (1) -/
 
 /-- **Theorem 3.5(1) of Paper IV** (*Ground codes*, RES-210), except size preservation in case (b),
 which is in `codes_size`. For three new symbols `nm q`, distinct and outside the seven (reading
-(R1)), and ground ballasts `β` written with `pad` (reading (R8)): the `4D + 3` new flows are
+(R1)), and ground ballasts `β` written with `pad` (reading (R5)): the `4D + 3` new flows are
 written with the ten symbols of `codeSymbols nm`, all of which occur when `D ≥ 1`, and with the
 variables `0`, `1` and `2`, all of which occur in the new flow down left at the level `0` when
 `D ≥ 1`; they are balanced, and each has the rank of its flow in Theorem 3.3(1) (reading (R3)). -/
@@ -259,7 +259,7 @@ theorem codes_flows (nm : Phase → Sym) (hnm : Function.Injective nm)
     obtain ⟨-, -, ⟨i, q, F, C, -, hl, -⟩, ⟨i', q', F', C', -, hl', -⟩⟩ := source_records hf
     change (recode nm β f.left).vars = f.left.vars ∧ (recode nm β f.right).vars = f.right.vars
     rw [hl, hl']
-    exact ⟨(recode_record nm hβ D i q F C).1, (recode_record nm hβ D i' q' F' C').1⟩
+    exact ⟨(recode_record nm D i (hβ i) q F C).1, (recode_record nm D i' (hβ i') q' F' C').1⟩
   have hrank : ∀ f ∈ source D, flowRank (codeFlow nm β f) = flowRank f := by
     intro f hf
     simp only [flowRank, (hvars f hf).1, (hvars f hf).2]
@@ -333,8 +333,8 @@ theorem codes_flows (nm : Phase → Sym) (hnm : Function.Injective nm)
     intro f hf
     obtain ⟨-, -, ⟨i, q, F, C, -, hl, -⟩, ⟨i', q', F', C', -, hl', -⟩⟩ := source_records hf
     obtain ⟨hL, hR, hP, -⟩ := (scanner_flows D).2.1 f hf
-    obtain ⟨-, ml, ll⟩ := recode_record nm hβ D i q F C
-    obtain ⟨-, mr, lr⟩ := recode_record nm hβ D i' q' F' C'
+    obtain ⟨-, ml, ll⟩ := recode_record nm D i (hβ i) q F C
+    obtain ⟨-, mr, lr⟩ := recode_record nm D i' (hβ i') q' F' C'
     rw [hl] at hL hP
     rw [hl'] at hR hP
     refine ⟨?_, ?_, ?_, hrank f hf⟩

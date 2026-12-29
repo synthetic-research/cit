@@ -12,16 +12,19 @@ proof takes from the count of (3). The construction and the rest of part (1) are
   nodes, so a new record of the state (t, t') at the level i has
   3 + (2i + 3) + |β_i| + 2(2D + i) + 2(2D - 2i) + |t| + |t'|" nodes, that is
   `8D + 6 + |β_i| + |t| + |t'|`, for every family of ballasts and every level `i ≤ D`.
+* **The nodes in all** (`codeNodes`): `N_D`, the number of nodes of the arguments of the `4D + 3`
+  new flows, for every family of ballasts.
 * **Case (a)** (`nodes_level_short`, `levels_codeNodes_short`, `codeNodes_short`): "the arguments
   at the level i have 8D + 11 and 8D + 6i + 15 ≤ 14D + 9 nodes, and the flows have
   N_D := 4 Σ_{i<D} (16D + 6i + 26) + 3(16D + 18) = 76D² + 140D + 54 nodes".
-* **Case (b)** (`nodes_recode_long`, `codeNodes_long`): every record grows by `2D + 2` nodes, as
-  the ballast `pad^{(D-i)(3D+3i+1)/2}(pad)` has `2(D - i)` more nodes than `bl_i` and the code
-  `2i + 2` more than the phase symbol. So the flows stay size-preserving, each argument has at
-  most `3D² + 7D + 9 + 2D + 2 = 3D² + 9D + 11` nodes, and the flows have
-  `16D³ + 76D² + 112D + 42 + 2(4D + 3)(2D + 2) = 16D³ + 92D² + 140D + 54` nodes, from the exact
-  count of the scanner (`scannerNodes_eq`). The proof sums `Q_i + 4` over the levels instead,
-  with `Σ_{i<D} (D - i)(3D + 3i + 1) = 2D²(D + 1)`; the two counts agree.
+* **Case (b)** (`nodes_recode_long`, `flowSum_shift`, `codeNodes_long`): every record grows by
+  `2D + 2` nodes, as the ballast `pad^{(D-i)(3D+3i+1)/2}(pad)` has `2(D - i)` more nodes than
+  `bl_i` and the code `2i + 2` more than the phase symbol. So the flows stay size-preserving, each
+  argument has at most `3D² + 7D + 9 + 2D + 2 = 3D² + 9D + 11` nodes, and, as a sum over the
+  flows grows by `c` for each flow when each summand grows by `c` (`flowSum_shift`), the flows
+  have `16D³ + 76D² + 112D + 42 + 2(4D + 3)(2D + 2) = 16D³ + 92D² + 140D + 54` nodes, from the
+  exact count of the scanner (`scannerNodes_eq`). The proof sums `Q_i + 4` over the levels
+  instead, with `Σ_{i<D} (D - i)(3D + 3i + 1) = 2D²(D + 1)`; the two counts agree.
 * **The size** (`codeBits`, `codeBits_four`): "One bit for each node, four for each leaf, four
   for the symbol of each of the 2(4D + 3) literals and one for each weight make
   N_D + 2(N_D + 8D + 6) + 8(4D + 3) + (4D + 3) = 3N_D + 52D + 39 bits", for every family of
@@ -37,9 +40,9 @@ Readings.
   problems*)): a bit for each node of an argument, an identifier of four bits for each leaf of an
   argument and for the symbol of each literal, and a bit for each weight `1`; four bits name the
   ten symbols and the three variables. The proof counts the same bits and notes that they are at
-  least the size of Definition 6.1; the bounds "at most" of part (3) are proved as equalities for
-  this count.
-* (R9) The counts hold for every `D`, `D = 0` included, where the flows are the leaf, the entry
+  least the size of Definition 6.1; the size bounds "at most" of part (3) are proved as equalities
+  for this count, and the bounds on the nodes of each argument as inequalities.
+* (R6) The counts hold for every `D`, `D = 0` included, where the flows are the leaf, the entry
   and the exit.
 
 Uses, from the core: the term constructor `pair`; `ResourceOverlay.nodes`;
