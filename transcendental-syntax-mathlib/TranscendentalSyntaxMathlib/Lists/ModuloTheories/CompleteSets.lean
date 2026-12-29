@@ -18,8 +18,8 @@ ALG-196), its parts (1) and (2), for an equation `s ≐ t` with its variables in
   way; ground unifiers are enough.
 * `chi_eq_indicator_of_principal`: when equality modulo `E` is syntactic, as in the free theory,
   the count of a principal unifier is the indicator function of the ground unifiers; so a list of
-  equations has no ground unifier or a unifier that counts each of them once
-  (`exists_chi_eq_indicator`). Theorem 3.44 (ALG-193) uses this for (U).
+  equations has no solution, and no ground unifier, or a principal unifier, which counts each
+  ground unifier once (`exists_chi_eq_indicator`). Theorem 3.44 (ALG-193) uses this for (U).
 * `factorsOnce_principal`: (2) for one principal unifier: under (A2), when equality modulo `E` is
   syntactic, every ground unifier factors through it in exactly one way, so `E` has property (F)
   over a nonempty signature (`propertyF_of_principal`), and, under (A1)-(A4), over a field of
@@ -30,8 +30,9 @@ ALG-196), its parts (1) and (2), for an equation `s ≐ t` with its variables in
   (`free_propertyF`), and its indicator rule takes each equation to a principal unifier, or `0`
   (`free_isIndicatorRule`).
 
-The rest of the last sentence of (2), that this gives, on ranked lists, the contraction of
-Proposition 3.17(2), is not proved here.
+On ranked lists, the indicator system of the free theory contracts to `[Lθ]` for a principal
+unifier `θ`, or to `0` (`FreeLists.lean`). The rest of the last sentence of (2), that this is the
+contraction of Proposition 3.17(2), is not proved here.
 
 Uses, from the core: from `Sources/RankedTerms.lean`, `RankedTerm` with `Equation`, `Principal`,
 `RespectsArity`, `Solves`, `app`, `exists_principal_respectsArity`, `respectsArity_subst` and
@@ -286,22 +287,23 @@ theorem chi_eq_indicator_of_principal (hfree : ∀ {s t}, E.Eqv s t → s = t) {
 
 /-- **A solvable list has a unifier that counts once** (Paper II at main c21fa109, Theorem 3.44,
 ALG-193, with trivial groups): when equality modulo `E` is syntactic, a list of equations whose
-terms respect arities and whose variables lie in `V` has no ground unifier on `V`, or a unifier
-whose count is the indicator function of its ground unifiers on `V`, a principal one
-(`RankedTerm.exists_principal_respectsArity`, `chi_eq_indicator_of_principal`). -/
+terms respect arities and whose variables lie in `V` has no solution, and then no ground unifier
+on `V`, or a principal unifier, which unifies it modulo `E` and whose count is the indicator
+function of its ground unifiers on `V` (`RankedTerm.exists_principal_respectsArity`,
+`chi_eq_indicator_of_principal`). -/
 theorem exists_chi_eq_indicator [Nonempty Symbol] (hfree : ∀ {s t}, E.Eqv s t → s = t)
     {V : Finset ℕ} {S : List (Equation Symbol)}
     (hSr : ∀ e ∈ S, RespectsArity ar e.1 ∧ RespectsArity ar e.2)
     (hS : ∀ e ∈ S, vars e.1 ⊆ V ∧ vars e.2 ⊆ V) :
-    E.Sol V S = ∅ ∨ ∃ θ : RankedSubst ar, E.Unifies S θ ∧
+    (¬ ∃ ρ, Solves S ρ) ∧ E.Sol V S = ∅ ∨ ∃ θ : RankedSubst ar, Principal S θ ∧ E.Unifies S θ ∧
       ∀ η, E.chi V θ η = (E.Sol V S).indicator 1 η := by
   by_cases h : ∃ ρ, Solves S ρ
   · obtain ⟨θ, hθ, hθr⟩ := exists_principal_respectsArity ar hSr h
-    refine Or.inr ⟨⟨θ, hθr⟩, fun e he => ?_, chi_eq_indicator_of_principal hfree hS hθ⟩
+    refine Or.inr ⟨⟨θ, hθr⟩, hθ, fun e he => ?_, chi_eq_indicator_of_principal hfree hS hθ⟩
     show E.Eqv (subst θ e.1) (subst θ e.2)
     rw [hθ.1 e he]
     exact Eqv.refl _
-  · exact Or.inl (Set.eq_empty_of_forall_notMem fun η hη => h ⟨_, fun e he => hfree (hη e he)⟩)
+  · exact Or.inl ⟨h, Set.eq_empty_of_forall_notMem fun η hη => h ⟨_, fun e he => hfree (hη e he)⟩⟩
 
 /-! ## One principal unifier, and the free theory -/
 
