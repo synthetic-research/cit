@@ -558,7 +558,7 @@
     {
      "name": "Contraction.LinearContractionSystem.staged_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean",
-     "line": 266
+     "line": 316
     }
    ],
    "proofs": [
@@ -983,7 +983,7 @@
     {
      "name": "Contraction.LinearContractionSystem.noPositionAlgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ModuleLawSeries.lean",
-     "line": 69
+     "line": 70
     },
     {
      "name": "Contraction.contraction_comm",
@@ -2528,7 +2528,7 @@
     {
      "name": "Contraction.LinearContractionSystem.exists_contractsByUnifiers_iff_propertyF",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 102
+     "line": 100
     },
     {
      "name": "Contraction.indicatorSystem",
@@ -2543,7 +2543,7 @@
     {
      "name": "Contraction.LinearContractionSystem.contract_eq_indicatorContract",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 141
+     "line": 139
     },
     {
      "name": "Contraction.LinearContractionSystem.contractsByRule_of_isIndicatorRule",
@@ -2553,17 +2553,17 @@
     {
      "name": "Contraction.LinearContractionSystem.typesKept_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 171
+     "line": 169
     },
     {
      "name": "Contraction.LinearContractionSystem.natural_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 201
+     "line": 199
     },
     {
      "name": "Contraction.LinearContractionSystem.realised_of_contractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 256
+     "line": 254
     }
    ],
    "proofs": [
@@ -2663,48 +2663,48 @@
    "end_line": 2552,
    "section": "3.6",
    "section_title": "Separating instances",
-   "status_class": "partly Lean",
-   "status": "partly Lean: (A1)-(A4), for a permutation theory over a ranked signature with infinitely many constants, Contraction.EquationalTheory.permutationTheory_conditions, through (A1), Contraction.EquationalTheory.permutationTheory_freshConstants, (A2), Contraction.EquationalTheory.permutationTheory_regular, (A3), Contraction.EquationalTheory.permutationTheory_groundMatchingFinite, and (A4), Contraction.EquationalTheory.permutationTheory_renamingsOfEquivalent; property (F) over any ring, Contraction.EquationalTheory.permutationTheory_propertyF, with integer coefficients and solved unifiers, so their new variables lie in V, Contraction.EquationalTheory.permutationTheory_solvedCombination, as the theory is decomposable, Contraction.EquationalTheory.permutationTheory_decomposable; over a field of characteristic 0, for systems with the types of ranked lists modulo the theory exactly, Contraction.LinearContractionSystem.OnRankedLists.Exact, a contraction by unifiers with (C3), (C4), (H1) and (H2), Contraction.LinearContractionSystem.permutationLists_exists, every such contraction is the indicator system's, so there is exactly one, Contraction.LinearContractionSystem.permutationLists_contract_eq_indicator, and it is the indicator rule, Contraction.LinearContractionSystem.permutationLists_contractsByRule, and it satisfies (C1), (C2) and (R), Contraction.LinearContractionSystem.permutationLists_axioms; for a commutative f and four distinct variables, the display with the printed maps, Contraction.LinearContractionSystem.permutationLists_display, from composites of single substitutions, Contraction.LinearContractionSystem.permutationLists_contract_commPair, and from the indicator system, Contraction.RankedConfiguration.indicatorContract_commPair; equalities, one line each: uniqueness is equality of the contractions along every matching; the display is an equality of finite combinations of configurations; departures, one line each: positions are infinitely many, a reading: new positions for new symbols; (A4) by sizes and sets of variables, with a count, not by multisets; decomposable for the size Contraction.eqnSize, not the tuple size; by hand: (U)",
+   "status_class": "Lean",
+   "status": "Lean: (A1)-(A4), for a permutation theory over a ranked signature with infinitely many constants, Contraction.EquationalTheory.permutationTheory_conditions, through (A1), Contraction.EquationalTheory.permutationTheory_freshConstants, (A2), Contraction.EquationalTheory.permutationTheory_regular, (A3), Contraction.EquationalTheory.permutationTheory_groundMatchingFinite, and (A4), Contraction.EquationalTheory.permutationTheory_renamingsOfEquivalent; property (F) over any ring, Contraction.EquationalTheory.permutationTheory_propertyF, with integer coefficients and solved unifiers, so their new variables lie in V, Contraction.EquationalTheory.permutationTheory_solvedCombination, as the theory is decomposable, Contraction.EquationalTheory.permutationTheory_decomposable; over a field of characteristic 0, for systems with the types of ranked lists modulo the theory exactly, Contraction.LinearContractionSystem.OnRankedLists.Exact, a contraction by unifiers with (C3), (C4), (H1) and (H2), Contraction.LinearContractionSystem.permutationLists_exists, every such contraction is the indicator system's, so there is exactly one, Contraction.LinearContractionSystem.permutationLists_contract_eq_indicator, and it is the indicator rule, Contraction.LinearContractionSystem.permutationLists_contractsByRule, and it satisfies (C1), (C2) and (R), Contraction.LinearContractionSystem.permutationLists_axioms; it satisfies (U) exactly when every group G_f is trivial, Contraction.LinearContractionSystem.permutationLists_unitary_iff, as the indicator system does, Contraction.RankedConfiguration.indicatorContract_eq_zero_or_single and Contraction.RankedConfiguration.indicatorContract_ne_of_ne_one; for a commutative f and four distinct variables, the display with the printed maps, Contraction.LinearContractionSystem.permutationLists_display, from composites of single substitutions, Contraction.LinearContractionSystem.permutationLists_contract_commPair, and from the indicator system, Contraction.RankedConfiguration.indicatorContract_commPair; equalities, one line each: uniqueness is equality of the contractions along every matching; the display is an equality of finite combinations of configurations; departures, one line each: positions are infinitely many, a reading: new positions for new symbols; (A4) by sizes and sets of variables, with a count, not by multisets; decomposable for the size Contraction.eqnSize, not the tuple size; (U) fails by counts, not by the signed sum of principal unifiers",
    "lean": [
     {
      "name": "Contraction.EquationalTheory.permutationTheory_conditions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 569
+     "line": 585
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_freshConstants",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 443
+     "line": 459
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_regular",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 430
+     "line": 446
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_groundMatchingFinite",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 490
+     "line": 506
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_renamingsOfEquivalent",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 518
+     "line": 534
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_propertyF",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/PermutationUnification.lean",
-     "line": 183
+     "line": 185
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_solvedCombination",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/PermutationUnification.lean",
-     "line": 191
+     "line": 193
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_decomposable",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/PermutationUnification.lean",
-     "line": 116
+     "line": 118
     },
     {
      "name": "Contraction.LinearContractionSystem.OnRankedLists.Exact",
@@ -2714,37 +2714,52 @@
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_exists",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 226
+     "line": 466
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_contract_eq_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 244
+     "line": 484
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_contractsByRule",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 257
+     "line": 497
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_axioms",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 269
+     "line": 509
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.permutationLists_unitary_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
+     "line": 614
+    },
+    {
+     "name": "Contraction.RankedConfiguration.indicatorContract_eq_zero_or_single",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean",
+     "line": 104
+    },
+    {
+     "name": "Contraction.RankedConfiguration.indicatorContract_ne_of_ne_one",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
+     "line": 248
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_display",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 322
+     "line": 562
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_contract_commPair",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 286
+     "line": 526
     },
     {
      "name": "Contraction.RankedConfiguration.indicatorContract_commPair",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 172
+     "line": 195
     },
     {
      "name": "Contraction.eqnSize",
@@ -2781,8 +2796,8 @@
    "title": "Idempotency and commutativity with a unit",
    "label": "prop:contraction-idempotent",
    "file": "sections/s3-contraction.tex",
-   "line": 2639,
-   "end_line": 2652,
+   "line": 2644,
+   "end_line": 2657,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2817,8 +2832,8 @@
    "title": "Idempotency and units",
    "label": "thm:contraction-collapsing",
    "file": "sections/s3-contraction.tex",
-   "line": 2696,
-   "end_line": 2714,
+   "line": 2701,
+   "end_line": 2719,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
@@ -2837,7 +2852,7 @@
     {
      "name": "Contraction.LinearContractionSystem.exists_iff_propertyF_of_countFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 82
+     "line": 80
     },
     {
      "name": "Contraction.indicatorSystem",
@@ -2852,7 +2867,7 @@
     {
      "name": "Contraction.LinearContractionSystem.contract_eq_indicator_of_countFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 120
+     "line": 118
     },
     {
      "name": "Contraction.LinearContractionSystem.contractsByRule_of_countFaithful",
@@ -2862,17 +2877,17 @@
     {
      "name": "Contraction.LinearContractionSystem.typesKept_of_countFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 154
+     "line": 152
     },
     {
      "name": "Contraction.LinearContractionSystem.natural_of_countFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 183
+     "line": 181
     },
     {
      "name": "Contraction.LinearContractionSystem.realised_of_countFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorTheorem.lean",
-     "line": 213
+     "line": 211
     }
    ],
    "proofs": [
@@ -2905,8 +2920,8 @@
    "title": "Associativity",
    "label": "prop:contraction-associative",
    "file": "sections/s3-contraction.tex",
-   "line": 2759,
-   "end_line": 2799,
+   "line": 2764,
+   "end_line": 2804,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2942,8 +2957,8 @@
    "title": "Associativity, with weights that read the list",
    "label": "thm:contraction-associative-list",
    "file": "sections/s3-contraction.tex",
-   "line": 2844,
-   "end_line": 2865,
+   "line": 2849,
+   "end_line": 2870,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2975,8 +2990,8 @@
    "title": "Associativity and commutativity",
    "label": "prop:contraction-ac",
    "file": "sections/s3-contraction.tex",
-   "line": 2882,
-   "end_line": 2893,
+   "line": 2887,
+   "end_line": 2898,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3009,8 +3024,8 @@
    "title": "No staged contraction on flat lists",
    "label": "rem:contraction-ac-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 2938,
-   "end_line": 3004,
+   "line": 2943,
+   "end_line": 3009,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3036,8 +3051,8 @@
    "title": "A unit, up to mutual instance",
    "label": "prop:contraction-acu",
    "file": "sections/s3-contraction.tex",
-   "line": 3020,
-   "end_line": 3055,
+   "line": 3025,
+   "end_line": 3060,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3068,8 +3083,8 @@
    "title": "Variable summands",
    "label": "rem:contraction-summands",
    "file": "sections/s3-contraction.tex",
-   "line": 3096,
-   "end_line": 3121,
+   "line": 3101,
+   "end_line": 3126,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3099,8 +3114,8 @@
    "title": "Single and sum variables",
    "label": "prop:contraction-single-sum",
    "file": "sections/s3-contraction.tex",
-   "line": 3161,
-   "end_line": 3201,
+   "line": 3166,
+   "end_line": 3206,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3132,27 +3147,57 @@
    "title": "Property (F) and the kinds of unification",
    "label": "cor:contraction-property-f",
    "file": "sections/s3-contraction.tex",
-   "line": 3222,
-   "end_line": 3235,
+   "line": 3227,
+   "end_line": 3240,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1), under (A1), that the unifiers with a nonzero weight in the indicator rule are a finite complete set of unifiers, Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce, and, under (A1)-(A4), that the indicator rule is the sum over the set, Contraction.EquationalTheory.isIndicatorRule_eq_sum; departures, one line each: weaker hypotheses: (1) assumes only (A1), over any field; weaker hypotheses: in (2), property (F) assumes only (A2), over any field; weaker hypotheses: in (2), only ground unifiers need factor in one way; a reading: unifiers are renaming classes, instances read on representatives; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: the last sentence of (2), on the free theory, as the library has no free theory with (A1)-(A4), does not relate the core's principal solutions to unifiers modulo E, and builds the system of Proposition prop:contraction-stellar(2) on the core's Term; proof in the paper",
+   "status": "partly Lean: (1), under (A1), that the unifiers with a nonzero weight in the indicator rule are a finite complete set of unifiers, Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce, and, under (A1)-(A4), that the indicator rule is the sum over the set, Contraction.EquationalTheory.isIndicatorRule_eq_sum; the last sentence of (2), in part: the free theory, Contraction.EquationalTheory.free, satisfies (A1)-(A4) over a signature with infinitely many constants, Contraction.EquationalTheory.free_conditions, every ground unifier factors in exactly one way through the set of one principal unifier, Contraction.EquationalTheory.free_factorsOnce, so the free theory has property (F), Contraction.EquationalTheory.free_propertyF, and its indicator rule takes each equation to a principal unifier, or 0, Contraction.EquationalTheory.free_isIndicatorRule, and, on ranked lists, its indicator system contracts to [L theta] for a principal unifier theta, or to 0, Contraction.RankedConfiguration.free_indicatorContract_eq_zero_or_single; departures, one line each: weaker hypotheses: (1) assumes only (A1), over any field; weaker hypotheses: in (2), property (F) assumes only (A2), over any field; weaker hypotheses: in (2), only ground unifiers need factor in one way; a reading: unifiers are renaming classes, instances read on representatives; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: the rest of the last sentence of (2), that this rule gives, on ranked lists, the contraction of Proposition prop:contraction-stellar(2), as the library builds that system on the core's Term; proof in the paper",
    "lean": [
     {
      "name": "Contraction.EquationalTheory.isCompleteSet_support",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean",
-     "line": 151
+     "line": 169
     },
     {
      "name": "Contraction.EquationalTheory.propertyF_of_factorsOnce",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean",
-     "line": 193
+     "line": 211
     },
     {
      "name": "Contraction.EquationalTheory.isIndicatorRule_eq_sum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean",
-     "line": 212
+     "line": 230
+    },
+    {
+     "name": "Contraction.EquationalTheory.free",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/FreeTheory.lean",
+     "line": 47
+    },
+    {
+     "name": "Contraction.EquationalTheory.free_conditions",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/FreeTheory.lean",
+     "line": 104
+    },
+    {
+     "name": "Contraction.EquationalTheory.free_factorsOnce",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean",
+     "line": 66
+    },
+    {
+     "name": "Contraction.EquationalTheory.free_propertyF",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean",
+     "line": 74
+    },
+    {
+     "name": "Contraction.EquationalTheory.free_isIndicatorRule",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean",
+     "line": 81
+    },
+    {
+     "name": "Contraction.RankedConfiguration.free_indicatorContract_eq_zero_or_single",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean",
+     "line": 139
     }
    ],
    "proofs": [
@@ -3181,8 +3226,8 @@
    "title": "Left distributivity",
    "label": "thm:contraction-distributive",
    "file": "sections/s3-contraction.tex",
-   "line": 3282,
-   "end_line": 3297,
+   "line": 3298,
+   "end_line": 3313,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3214,8 +3259,8 @@
    "title": "Runs of the procedure",
    "label": "prop:contraction-distributive-runs",
    "file": "sections/s3-contraction.tex",
-   "line": 3340,
-   "end_line": 3353,
+   "line": 3356,
+   "end_line": 3369,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3244,8 +3289,8 @@
    "title": "Denominators",
    "label": "prop:contraction-denominators",
    "file": "sections/s3-contraction.tex",
-   "line": 3377,
-   "end_line": 3401,
+   "line": 3393,
+   "end_line": 3417,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3278,8 +3323,8 @@
    "title": "Undecidable unification, left commutativity",
    "label": "rem:contraction-other-theories",
    "file": "sections/s3-contraction.tex",
-   "line": 3415,
-   "end_line": 3452,
+   "line": 3431,
+   "end_line": 3468,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3302,8 +3347,8 @@
    "title": "Further separating instances",
    "label": "obs:contraction-separating",
    "file": "sections/s3-contraction.tex",
-   "line": 3459,
-   "end_line": 3473,
+   "line": 3475,
+   "end_line": 3489,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
@@ -3695,7 +3740,7 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean",
-     "line": 254
+     "line": 253
     }
    ],
    "proofs": [
@@ -3848,7 +3893,7 @@
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 450
+     "line": 449
     },
     {
      "name": "Contraction.labelledSystem_series_interactions",
@@ -3914,7 +3959,7 @@
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution_eq_of_series_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 491
+     "line": 490
     },
     {
      "name": "Contraction.labelledSystem_series_execution_eq_of_series_eq",
@@ -4619,32 +4664,32 @@
     {
      "name": "Contraction.commute_descend",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean",
-     "line": 142
+     "line": 144
     },
     {
      "name": "Contraction.LinearContractionSystem.weighted_equivariant",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean",
-     "line": 263
+     "line": 244
     },
     {
      "name": "Contraction.LinearContractionSystem.project_equivariant",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean",
-     "line": 291
+     "line": 272
     },
     {
      "name": "Contraction.LinearContractionSystem.classOperators",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean",
-     "line": 306
+     "line": 287
     },
     {
      "name": "Contraction.LinearContractionSystem.projectTypes_weighted_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 502
+     "line": 500
     },
     {
      "name": "Contraction.LinearContractionSystem.commute_algebraProjectTypes_classWeighted",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1326
+     "line": 1324
     },
     {
      "name": "Contraction.LinearContractionSystem.classWeighted",
@@ -4669,37 +4714,37 @@
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_classWeighted_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1534
+     "line": 1532
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_projectTypes_classWeighted_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1543
+     "line": 1541
     },
     {
      "name": "Contraction.LinearContractionSystem.classProject_eq_toAlgebraEnd",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1554
+     "line": 1552
     },
     {
      "name": "Contraction.LinearContractionSystem.commute_classProject_selected",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1582
+     "line": 1580
     },
     {
      "name": "Contraction.LinearContractionSystem.commute_classProject_freeWeight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1598
+     "line": 1596
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_classProject_selected_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1612
+     "line": 1610
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_classProject_freeWeight_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1624
+     "line": 1622
     }
    ],
    "proofs": [
@@ -4742,12 +4787,12 @@
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1389
+     "line": 1387
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_one",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1397
+     "line": 1395
     },
     {
      "name": "Contraction.Selection.instMonoid",
@@ -4757,37 +4802,37 @@
     {
      "name": "Contraction.LinearContractionSystem.MarksOnPairs",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1058
+     "line": 1056
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_comp_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1488
+     "line": 1486
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_castMarks_comp_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1507
+     "line": 1505
     },
     {
      "name": "Contraction.LinearContractionSystem.restriction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 634
+     "line": 632
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_mem",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1402
+     "line": 1400
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_eq_of_restriction_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1410
+     "line": 1408
     },
     {
      "name": "Contraction.LinearContractionSystem.restriction_eq_of_coefficientwise_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1420
+     "line": 1418
     }
    ],
    "proofs": [
@@ -4852,12 +4897,12 @@
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_mul_classExpectation",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean",
-     "line": 327
+     "line": 308
     },
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_zero_empty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean",
-     "line": 336
+     "line": 317
     },
     {
      "name": "Contraction.MultiplicityOperators.multiplicityExpectation_add",
@@ -4872,12 +4917,12 @@
     {
      "name": "Contraction.LinearContractionSystem.classOperators",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean",
-     "line": 306
+     "line": 287
     },
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean",
-     "line": 318
+     "line": 299
     }
    ],
    "proofs": [
@@ -5147,22 +5192,22 @@
     {
      "name": "Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_of",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 608
+     "line": 610
     },
     {
      "name": "Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 704
+     "line": 706
     },
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_tower",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 751
+     "line": 753
     },
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_tower_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 767
+     "line": 769
     }
    ],
    "proofs": [
@@ -5205,27 +5250,27 @@
     {
      "name": "Contraction.LinearContractionSystem.selectionOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 888
+     "line": 886
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_selection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1439
+     "line": 1437
     },
     {
      "name": "Contraction.LinearContractionSystem.marks_selectionOn_mul_selectionOn_of_isFree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1037
+     "line": 1035
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_of",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1450
+     "line": 1448
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1465
+     "line": 1463
     }
    ],
    "proofs": [
@@ -5490,32 +5535,32 @@
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_mem_image",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ModuleLawSeries.lean",
-     "line": 262
+     "line": 263
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_eq_self_of_covering",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ModuleLawSeries.lean",
-     "line": 271
+     "line": 272
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_eq_self_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ModuleLawSeries.lean",
-     "line": 283
+     "line": 284
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_mul_of_noPositionOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ModuleLawSeries.lean",
-     "line": 295
+     "line": 296
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_mul_of_full",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ModuleLawSeries.lean",
-     "line": 308
+     "line": 309
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_module_law_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ModuleLawSeries.lean",
-     "line": 321
+     "line": 322
     },
     {
      "name": "Contraction.listSystem_coefficientwise_algebraExpectation_eq_self_iff",
@@ -5550,17 +5595,17 @@
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_mem_image",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 295
+     "line": 297
     },
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_eq_self_of_covering",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 347
+     "line": 349
     },
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_eq_self_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
-     "line": 404
+     "line": 406
     },
     {
      "name": "Contraction.LinearContractionSystem.expectation_mulRight_of_noPositionOn",
@@ -6283,32 +6328,32 @@
     {
      "name": "Contraction.LinearContractionSystem.Programme.execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 419
+     "line": 418
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.requirement_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 424
+     "line": 423
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.finiteInEachDegree_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 439
+     "line": 438
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 459
+     "line": 458
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution_sum_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 471
+     "line": 470
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.requirement_execution_sum_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 430
+     "line": 429
     },
     {
      "name": "Contraction.labelledSystem_execution_sum_execution",
@@ -10991,17 +11036,17 @@
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 513
+     "line": 512
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution_empty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 503
+     "line": 502
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution_sum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 528
+     "line": 527
     },
     {
      "name": "Contraction.labelledSystem_series_execution_execution",
