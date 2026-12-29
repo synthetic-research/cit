@@ -471,6 +471,7 @@ import TranscendentalSyntaxMathlib.Width.AddressAutomaton
 import TranscendentalSyntaxMathlib.Width.AddressPumping
 import TranscendentalSyntaxMathlib.Width.AddressTrees
 import TranscendentalSyntaxMathlib.Width.BalancedProducts
+import TranscendentalSyntaxMathlib.Width.BalancedResiduals
 import TranscendentalSyntaxMathlib.Width.BranchingDepths
 import TranscendentalSyntaxMathlib.Width.Cells
 import TranscendentalSyntaxMathlib.Width.CertificateEquivalence
