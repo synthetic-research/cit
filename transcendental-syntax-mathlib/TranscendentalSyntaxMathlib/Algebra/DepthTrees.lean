@@ -6,18 +6,22 @@ import TranscendentalSyntaxMathlib.Algebra.CofreeComonoids
 Paper III (Logic) at main 63647c06, Section 8.6, the trees before Lemma 8.35 (LOG-471), for every
 monoidal category: a tree of depth `0` is a leaf, and a tree of depth `j + 1` is a list
 `T = (T_1, ..., T_k)`, `k ≥ 0`, of trees of depth `j` (`DepthTree`), here a family indexed by
-`Fin k`. This module has no model.
+`Fin k`. These are the trees of depth `j` of `ProofNets/Trees.lean` (`ListTree`, with its
+reorderings and the groups `G_T`), formalised a second time with the depth in the type, on
+which the tensors below recurse; that the two agree is not proved here. This module has no
+model.
 
-* **Tensors of families** (`Comonoids.finTensor`): `Y_0 ⊗ ... ⊗ Y_{k-1}`, bracketed to the left
-  as the tensor powers `X^{⊗k}` of `Algebra/CofreeComonoids.lean`, with the tensors of families of
-  morphisms out of `X^{⊗k}` (`Comonoids.tensorPowToFin`), into `X^{⊗k}`
+* **Tensors of families** (`Comonoids.finTensor`): `Y_0 ⊗ ... ⊗ Y_{k-1}` as
+  `(... (I ⊗ Y_0) ⊗ ...) ⊗ Y_{k-1}`, from the unit and bracketed to the left as the tensor powers
+  `X^{⊗k}` of `Algebra/CofreeComonoids.lean`, with the tensors of families of morphisms out of
+  `X^{⊗k}` (`Comonoids.tensorPowToFin`), into `X^{⊗k}`
   (`Comonoids.finToTensorPow`) and between tensor powers (`Comonoids.tensorPowMapFin`). The first
   two compose to the third (`Comonoids.tensorPowToFin_comp_finToTensorPow`), and `g^{⊗k}` composes
   into the first (`Comonoids.tensorPowMap_comp_tensorPowToFin`).
 * **The object and the point of a tree** (`DepthTree.obj`, `DepthTree.point`): `X` at each leaf,
-  the paper's `A^{⊗|T|}` in the bracketing of `T`; and, for a point `u : I → X`, `u` at each leaf,
-  the paper's `u^{⊗|T|}`, with the iterated comultiplication `δ^{(k)}` of the comonoid
-  `(I, id_I, λ⁻¹)` at each node.
+  the paper's `A^{⊗|T|}` up to unitors and bracketing; and, for a point `u : I → X`, `u` at each
+  leaf, the paper's `u^{⊗|T|}` up to unitors and bracketing, with the iterated comultiplication
+  `δ^{(k)}` of the comonoid `(I, id_I, λ⁻¹)` at each node.
 
 Package declarations used: `Comonoids.comulPow`, `Comonoids.tensorPow`, `Comonoids.tensorPowMap`
 (from `Algebra/CofreeComonoids.lean`).
@@ -97,7 +101,9 @@ theorem tensorPowMapFin_snoc {α : Type*} {X Y : C} (f : α → (X ⟶ Y)) (k : 
 end Comonoids
 
 /-- **Trees of depth `j`** (Paper III, Section 8.6): a leaf at depth `0`; at depth `j + 1`, a
-list `(T_1, ..., T_k)`, `k ≥ 0`, of trees of depth `j`, as a family indexed by `Fin k`. -/
+list `(T_1, ..., T_k)`, `k ≥ 0`, of trees of depth `j`, as a family indexed by `Fin k`. These are
+the trees of depth `j` of `ListTree` (`ProofNets/Trees.lean`), formalised a second time with the
+depth in the type; the link between the two is not proved here. -/
 def DepthTree : ℕ → Type
   | 0 => Unit
   | j + 1 => (k : ℕ) × (Fin k → DepthTree j)
@@ -106,17 +112,18 @@ namespace DepthTree
 
 open Comonoids
 
-/-- **The object of a tree**, `X` at each leaf: the paper's `A^{⊗|T|}`, in the bracketing of the
-tree, `X` for a leaf and the tensor of the objects of `T_1, ..., T_k` for `(T_1, ..., T_k)`. -/
+/-- **The object of a tree**, `X` at each leaf: the paper's `A^{⊗|T|}` up to unitors and
+bracketing, `X` for a leaf and the tensor of the objects of `T_1, ..., T_k` for
+`(T_1, ..., T_k)`. -/
 def obj (X : C) : (j : ℕ) → DepthTree j → C
   | 0, _ => X
   | j + 1, T => finTensor T.1 (fun i => obj X j (T.2 i))
 
 attribute [local instance] ComonObj.instTensorUnit
 
-/-- **The point of a tree**, `u` at each leaf: the paper's `u^{⊗|T|}`, `u` for a leaf and
-`(u^{⊗T_1} ⊗ ... ⊗ u^{⊗T_k}) ∘ δ^{(k)}` for `(T_1, ..., T_k)`, with the comonoid
-`(I, id_I, λ⁻¹)`. -/
+/-- **The point of a tree**, `u` at each leaf: the paper's `u^{⊗|T|}` up to unitors and
+bracketing, `u` for a leaf and `(u^{⊗T_1} ⊗ ... ⊗ u^{⊗T_k}) ∘ δ^{(k)}` for `(T_1, ..., T_k)`,
+with the comonoid `(I, id_I, λ⁻¹)`. -/
 def point {X : C} (u : 𝟙_ C ⟶ X) : (j : ℕ) → (T : DepthTree j) → (𝟙_ C ⟶ obj X j T)
   | 0, _ => u
   | j + 1, T => comulPow (𝟙_ C) T.1 ≫ tensorPowToFin T.1 (fun i => point u j (T.2 i))

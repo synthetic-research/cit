@@ -14,13 +14,14 @@ which is unique (`KarCfg.IsMerging.unique`).
 * **The trees** (`KarCfg.treeMerge`, `KarCfg.treeSplit`): for a tree `T = (T_1, ..., T_k)` of depth
   `j + 1` (`DepthTree`, `Algebra/DepthTrees.lean`),
   `J_T := J^{B_j}_k ∘ (J_{T_1} ⊗ ... ⊗ J_{T_k})` and `Q_T := (Q_{T_1} ⊗ ... ⊗ Q_{T_k}) ∘ Q^{B_j}_k`,
-  between the object of the tree (`DepthTree.obj`), the paper's `A^{⊗|T|}`, and `B_{j+1}`; for a
-  leaf, `J_T := Q_T := id_P`.
+  between the object of the tree (`DepthTree.obj`), the paper's `A^{⊗|T|}` up to unitors and
+  bracketing, and `B_{j+1}`; for a leaf, `J_T := Q_T := id_P`.
 * **The two identities**: `Σ_T J_T ∘ Q_T = id_{B_j}`, summed over the trees of depth `j`
   (`KarCfg.sum_treeSplit_comp_treeMerge`), by induction on `j` from `Σ_k J_k ∘ Q_k = id`; and
   `Q_T ∘ u_j = u^{⊗|T|}` (`KarCfg.expPowPoint_comp_treeSplit`) for a point `u` of `P`, with
   `u_0 := u` and `u_{j+1} := (u_j)^!` (`KarCfg.expPowPoint`) and the point of the tree
-  (`DepthTree.point`), from `Q_k ∘ v^! = v^{⊗k} ∘ δ^{(k)}`.
+  (`DepthTree.point`), the paper's `u^{⊗|T|}` up to unitors and bracketing, from
+  `Q_k ∘ v^! = v^{⊗k} ∘ δ^{(k)}`.
 * **Sums** in Kar(Cfg) over a sigma type, a product and along an equivalence (`KarCfg.sum_sigma`,
   `KarCfg.sum_prod`, `KarCfg.sum_equiv`), over a type with one element (`KarCfg.sum_unique`), and
   over the families indexed by `Fin (k + 1)` (`KarCfg.sum_fin_succ`). So the sum over the families
@@ -30,10 +31,13 @@ which is unique (`KarCfg.IsMerging.unique`).
 The identities serve the proofs of Theorem 8.36, Proposition 8.38 and Lemma A.13, and Lemma 8.44
 extends them to the trees of a formula.
 
-Not proved here: the reorderings of a tree, `J_{T'} = J_T ∘ π` and `Q_{T'} = π⁻¹ ∘ Q_T`, and the
-group `G_T`; that the object of a tree is `P^{⊗|T|}` up to bracketing; and that the symmetries of
-`Algebra/TensorPowSymmetries.lean` are the paper's, so that `P_n` is the paper's
-(`Cfg/MergingCopies.lean`).
+The reorderings of a tree with their permutations of the leaves, and the groups `G_T`, are on the
+trees of `ProofNets/Trees.lean` (`ListTree.Reorder`, `ListTree.Reorder.perm`,
+`ListTree.reorderGroup`), which `DepthTree` formalises a second time. Not proved here: that the
+trees of depth `j` of `ListTree` are those of `DepthTree j`; `J_{T'} = J_T ∘ π` and
+`Q_{T'} = π⁻¹ ∘ Q_T`; that the object and the point of a tree are `P^{⊗|T|}` and `u^{⊗|T|}` up to
+unitors and bracketing; and that the symmetries of `Algebra/TensorPowSymmetries.lean` are the
+paper's, so that `P_n` is the paper's (`Cfg/MergingCopies.lean`).
 
 Package declarations used: `CofreeCommComon`, `Comonoids.comulPow`, `Comonoids.tensorPow`,
 `Comonoids.tensorPowMap`, `Comonoids.tensorPowMap_id` (from `Algebra/CofreeComonoids.lean`);
