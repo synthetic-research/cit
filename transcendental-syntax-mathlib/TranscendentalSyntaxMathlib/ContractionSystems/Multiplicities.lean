@@ -28,7 +28,9 @@ groupoid over `R_k`.
   `y ↦ ((y)_{v ∈ {1}}, ∅, ∅)` and `g ↦ (id, g)` (`lone`, `loneExecution`, `loneHom`), is an
   equivalence over `R_k` (`lone_isEquivalence`) with the bijections `r ↦ (1, r)` on residuals
   (`lone_pos`), natural in maps between such groupoids (`lone_naturality`), that keeps weights
-  and degrees (`lone_keeps`); every groupoid is inert for `(0, ∅)` (`inert_one`).
+  and degrees (`lone_keeps`); every groupoid is inert for `(0, ∅)` (`inert_one`). The one instance
+  with no link is an execution as soon as none of its types is required
+  (`loneExecutionOfNotRequired`); `loneExecution` is its case for an inert groupoid.
 * **Theorem 4.34(1)**: `expandMult`, from `Int_{(m', R)}(Int_{(m, R)}(X))` to
   `Int_{(m + m', R)}(X)`, is Expand of Theorem 4.18 for `(m, R)` and `(m', R)` read in this way
   (`expandMult_obj`), so its objects are the expansions of Definition 4.17(1), which glue the
@@ -409,8 +411,10 @@ theorem typ_loneFamily (y : Y.Obj) (r : (loneFamily y).Pos) :
     K.typ (loneFamily y).conf r = K.typ (Y.over.proj.obj y).C r.2 :=
   K.typ_prod _ r
 
-/-- The execution `((y)_{v ∈ {1}}, ∅, ∅)` of one instance (Paper I, Lemma 4.19). -/
-noncomputable def loneExecution (hY : Inert σ Y) (y : Y.Obj) : (int h2 σ Y).Obj where
+/-- The execution `((y)_{v ∈ {1}}, ∅, ∅)` of one instance whose types are not required (Paper I,
+Lemma 4.19 and the proof of Proposition 4.20(4)): complete, as no type of `C_y` is required. -/
+noncomputable def loneExecutionOfNotRequired (y : Y.Obj)
+    (hy : ∀ r, K.typ (Y.over.proj.obj y).C r ∉ σ.required) : (int h2 σ Y).Obj where
   toMarked :=
     { y := loneFamily y
       N := ∅
@@ -419,11 +423,15 @@ noncomputable def loneExecution (hY : Inert σ Y) (y : Y.Obj) : (int h2 σ Y).Ob
       isMatching := ⟨fun t ht => absurd ht (Finset.notMem_empty t),
         fun t ht => absurd ht (Finset.notMem_empty t)⟩
       contract_eq := h0 _
-      complete := fun r hr => absurd (by rwa [typ_loneFamily] at hr) (hY.1 y r.2)
+      complete := fun r hr => absurd (by rwa [typ_loneFamily] at hr) (hy r.2)
       one_le := fun t ht => absurd ht (Finset.notMem_empty t)
       le_marks := fun t ht => absurd ht (Finset.notMem_empty t)
       eq_zero := fun _ _ => rfl }
   connected := ⟨⟨PUnit.unit⟩, fun v w => by cases v; cases w; exact Relation.EqvGen.refl _⟩
+
+/-- The execution `((y)_{v ∈ {1}}, ∅, ∅)` of one instance (Paper I, Lemma 4.19). -/
+noncomputable def loneExecution (hY : Inert σ Y) (y : Y.Obj) : (int h2 σ Y).Obj :=
+  loneExecutionOfNotRequired h2 h0 y (hY.1 y)
 
 /-- The morphism `(id, g)` between executions of one instance (Paper I, Lemma 4.19). -/
 noncomputable def loneHom (hY : Inert σ Y) {y y' : Y.Obj} (g : y ⟶ y') :

@@ -54,8 +54,9 @@ Readings of the paper's text:
   requirement `Q = σ.required`.
 
 By hand remain, in (2), the groupoid of the pairs `(Γ, ξ)`, equivalent to the discrete groupoid on
-the markings of `Δ`, and `∑_{[Γ]} 1/|Aut(Γ)| = N_σ(Δ)/|Aut(Δ)|`; and (4). The converse of (3)
-under (R_L) is in `Realisation.lean`.
+the markings of `Δ`, and `∑_{[Γ]} 1/|Aut(Γ)| = N_σ(Δ)/|Aut(Δ)|`; and the last clause of the second
+sentence of (4). The converse of (3) under (R_L) is in `Realisation.lean`, and the rest of (4) in
+`SeparatingGroupoids.lean`.
 
 The proofs are the paper's.
 

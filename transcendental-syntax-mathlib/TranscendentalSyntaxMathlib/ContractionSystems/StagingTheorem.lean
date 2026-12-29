@@ -50,10 +50,11 @@ Readings of the paper's text, besides those of `ComparingSelections.lean` in thi
 * "Every mark of an expansion is `1`" is read for the expansions `Expand(Γ)` of the objects `Γ` of
   `Int_{(B, R₂)}(Int_{(A, R₁)}(X))`, at the links of `Expand(Γ)`.
 
-By hand remain (ii), which rests on Proposition 4.20(4); the programme form of the theorem beyond
-programmes whose clauses carry no groups, which reads programmes as contraction systems through
-Lemma "The stellar reading" and Corollary "Sums"; and, for programmes whose clauses carry no
-groups, the equivalence over `Rc` on isomorphisms (Lean compares the residuals of objects), the
+By hand remain the last clause of the last sentence of (ii), which rests on that of Proposition
+4.20(4), the rest of (ii) being in `SeparatingGroupoids.lean`; the programme form of the theorem
+beyond programmes whose clauses carry no groups, which reads programmes as contraction systems
+through Lemma "The stellar reading" and Corollary "Sums"; and, for programmes whose clauses carry
+no groups, the equivalence over `Rc` on isomorphisms (Lean compares the residuals of objects), the
 composites isomorphic to the identities by renamings of instances alone, and the consequences
 `(X_A)_B ≃ X_{A ∪ B}` and `X_∅ ≃ X`.
 
