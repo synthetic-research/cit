@@ -17,7 +17,8 @@ model.
   (`Comonoids.finTensorMap_comp_finToTensorPow`, `Comonoids.tensorPowToFin_comp_finTensorMap`).
 * **Swapping the last two factors** (`Comonoids.swapFactors`): `(W ⊗ A) ⊗ B → (W ⊗ B) ⊗ A`, natural
   in the three objects (`Comonoids.tensorHom_tensorHom_comp_swapFactors`); `swapLast` of
-  `Algebra/TensorPowSymmetries.lean` is its value at `(X^{⊗n}, X, X)`, by definition.
+  `Algebra/TensorPowSymmetries.lean` is its value at `(X^{⊗n}, X, X)`, by definition
+  (`Comonoids.swapLast_eq_swapFactors`).
 * **Moving a factor to the end** (`Comonoids.familyMoveToLast`): for `p : Fin (m + 1)`, the
   morphism `Y_0 ⊗ ... ⊗ Y_m → (Z_0 ⊗ ... ⊗ Z_{m-1}) ⊗ Y_p` that moves factor `p` to the end and
   takes each other factor `c = p.succAbove b` to `Z_b` by a given morphism, by the recursion of
@@ -27,6 +28,10 @@ model.
   `f_a : Y_a → Z_{e(a)}`, the morphism `Y_0 ⊗ ... ⊗ Y_{m-1} → Z_0 ⊗ ... ⊗ Z_{n-1}` that moves
   factor `a` to place `e(a)` through `f_a`, by the recursion of `symmetry`: move the factor
   `e⁻¹(last)` to the end, then reindex the others along `lastPart e`.
+* **Isomorphisms**: `swapFactors` is one, and `finTensorMap`, `familyMoveToLast` and
+  `familyReindex` are when the given morphisms are (`Comonoids.isIso_swapFactors`,
+  `Comonoids.isIso_finTensorMap`, `Comonoids.isIso_familyMoveToLast`,
+  `Comonoids.isIso_familyReindex`).
 * **Naturality**: between morphisms into or out of tensor powers, `familyMoveToLast` is
   `moveToLast` (`Comonoids.familyMoveToLast_comp_finToTensorPow`,
   `Comonoids.tensorPowToFin_comp_familyMoveToLast`), and the reindexing along a permutation `σ` is
@@ -46,7 +51,7 @@ Package declarations used: `CofreeCommComon`, `Comonoids.tensorPow` (from
 `Comonoids.finTensor`, `Comonoids.finToTensorPow`, `Comonoids.tensorPowToFin` (from
 `Algebra/DepthTrees.lean`); `Comonoids.castSucc_lastPart_apply`, `Comonoids.lastPart`,
 `Comonoids.moveToLast`, `Comonoids.moveToLast_castSucc`, `Comonoids.moveToLast_last`,
-`Comonoids.symmetry` (from `Algebra/TensorPowSymmetries.lean`).
+`Comonoids.swapLast`, `Comonoids.symmetry` (from `Algebra/TensorPowSymmetries.lean`).
 
 No core declarations are used.
 
@@ -96,12 +101,27 @@ theorem tensorPowToFin_comp_finTensorMap {X : C} :
       tensorPowToFin k (fun i => g i.castSucc ≫ f i.castSucc) ⊗ₘ (g (Fin.last k) ≫ f (Fin.last k))
     rw [tensorHom_comp_tensorHom, tensorPowToFin_comp_finTensorMap k]
 
+/-- **`f_0 ⊗ ... ⊗ f_{k-1}` is an isomorphism** when each `f_i` is one. -/
+theorem isIso_finTensorMap : ∀ (k : ℕ) {Y Z : Fin k → C} (f : ∀ i, Y i ⟶ Z i),
+    (∀ i, IsIso (f i)) → IsIso (finTensorMap k f)
+  | 0, _, _, _, _ => show IsIso (𝟙 (𝟙_ C)) from inferInstance
+  | k + 1, _, _, f, hf => by
+    have := isIso_finTensorMap k (fun i => f i.castSucc) fun i => hf i.castSucc
+    have := hf (Fin.last k)
+    show IsIso (finTensorMap k (fun i => f i.castSucc) ⊗ₘ f (Fin.last k))
+    infer_instance
+
 variable [BraidedCategory C]
 
 /-- **Swapping the last two factors**, `(W ⊗ A) ⊗ B → (W ⊗ B) ⊗ A`, by the braiding of `A` and
 `B`; `swapLast X n` is `swapFactors (X^{⊗n}) X X`, by definition. -/
 def swapFactors (W A B : C) : (W ⊗ A) ⊗ B ⟶ (W ⊗ B) ⊗ A :=
   (α_ W A B).hom ≫ W ◁ (β_ A B).hom ≫ (α_ W B A).inv
+
+/-- `swapLast X n` is `swapFactors (X^{⊗n}) X X`, by definition. -/
+theorem swapLast_eq_swapFactors (X : C) (n : ℕ) :
+    swapLast X n = swapFactors (tensorPow X n) X X :=
+  rfl
 
 /-- **`swapFactors` is natural**: `swapFactors ∘ ((w ⊗ a) ⊗ b) = ((w ⊗ b) ⊗ a) ∘ swapFactors`. -/
 @[reassoc]
@@ -113,6 +133,11 @@ theorem tensorHom_tensorHom_comp_swapFactors {W W' A A' B B' : C} (w : W ⟶ W')
   simp only [Category.assoc, Iso.inv_hom_id_assoc, tensorHom_comp_whiskerLeft_assoc,
     BraidedCategory.braiding_naturality]
   rw [← associator_inv_naturality, whiskerLeft_comp_tensorHom_assoc]
+
+/-- `swapFactors` is an isomorphism. -/
+instance isIso_swapFactors (W A B : C) : IsIso (swapFactors W A B) := by
+  unfold swapFactors
+  infer_instance
 
 /-- **Moving factor `p` of a family to the end**: the morphism
 `Y_0 ⊗ ... ⊗ Y_m → (Z_0 ⊗ ... ⊗ Z_{m-1}) ⊗ Y_p` that takes each other factor `c = p.succAbove b`
@@ -173,6 +198,34 @@ theorem familyMoveToLast_castSucc (m : ℕ) (j : Fin (m + 1)) {Y : Fin (m + 2) �
   rw [familyMoveToLast.eq_2]
   exact congrFun (Fin.lastCases_castSucc (motive := fun p => (∀ c b, p.succAbove b = c →
     (Y c ⟶ Z b)) → (finTensor (m + 2) Y ⟶ finTensor (m + 1) Z ⊗ Y p)) j) g
+
+/-- **Moving a factor to the end is an isomorphism** when each `g c b` is one. -/
+theorem isIso_familyMoveToLast :
+    ∀ (m : ℕ) (p : Fin (m + 1)) {Y : Fin (m + 1) → C} {Z : Fin m → C}
+      (g : ∀ c b, p.succAbove b = c → (Y c ⟶ Z b)), (∀ c b e, IsIso (g c b e)) →
+        IsIso (familyMoveToLast m p g)
+  | 0, p, Y, Z, g, _ => by
+    induction p using Fin.lastCases with
+    | last =>
+      rw [familyMoveToLast_zero]
+      exact IsIso.id _
+    | cast i => exact i.elim0
+  | m + 1, p, Y, Z, g, hg => by
+    induction p using Fin.lastCases with
+    | last =>
+      rw [familyMoveToLast_last]
+      have := isIso_finTensorMap (m + 1)
+        (fun b => g b.castSucc b (Fin.succAbove_last_apply b)) fun b => hg _ _ _
+      exact whiskerRight_isIso _ _
+    | cast j =>
+      rw [familyMoveToLast_castSucc]
+      have := isIso_familyMoveToLast m j (Y := fun c => Y c.castSucc) (Z := fun b => Z b.castSucc)
+        (fun c b e => g c.castSucc b.castSucc (by rw [Fin.castSucc_succAbove_castSucc, e]))
+        fun c b e => hg _ _ _
+      have := hg (Fin.last (m + 1)) (Fin.last m)
+        (by rw [Fin.succAbove_castSucc_of_le j (Fin.last m) (Fin.le_last j), Fin.succ_last])
+      exact IsIso.comp_isIso' (whiskerRight_isIso _ _)
+        (IsIso.comp_isIso' inferInstance (whiskerRight_isIso _ _))
 
 /-- **`familyMoveToLast` is `moveToLast`, into tensor powers**:
 `((h'_0 ⊗ ... ⊗ h'_{m-1}) ⊗ h_p) ∘ familyMoveToLast p g = moveToLast p ∘ (h_0 ⊗ ... ⊗ h_m)` when
@@ -290,6 +343,26 @@ def familyReindex : (m n : ℕ) → {Y : Fin m → C} → {Z : Fin n → C} → 
           (fun b b' h => f ((e.symm (Fin.last n)).succAbove b) b'.castSucc
             (by rw [← h, castSucc_lastPart_apply])) ⊗ₘ
         f (e.symm (Fin.last n)) (Fin.last n) (e.apply_symm_apply _))
+
+/-- **Reindexing a family is an isomorphism** when each `f a b` is one. -/
+theorem isIso_familyReindex :
+    ∀ (m n : ℕ) {Y : Fin m → C} {Z : Fin n → C} (e : Fin m ≃ Fin n)
+      (f : ∀ a b, e a = b → (Y a ⟶ Z b)), (∀ a b h, IsIso (f a b h)) →
+        IsIso (familyReindex m n e f)
+  | 0, 0, _, _, _, _, _ => show IsIso (𝟙 _) from inferInstance
+  | 0, n + 1, _, _, e, _, _ => (e.symm (Fin.last n)).elim0
+  | m + 1, 0, _, _, e, _, _ => (e (Fin.last m)).elim0
+  | m + 1, n + 1, Y, _, e, f, hf => by
+    have := isIso_familyMoveToLast m (e.symm (Fin.last n))
+      (Z := fun b => Y ((e.symm (Fin.last n)).succAbove b))
+      (fun _ _ h => eqToHom (congrArg Y h.symm)) fun _ _ _ => inferInstance
+    have := isIso_familyReindex m n (lastPart e)
+      (fun b b' h => f ((e.symm (Fin.last n)).succAbove b) b'.castSucc
+        (by rw [← h, castSucc_lastPart_apply])) fun _ _ _ => hf _ _ _
+    have := hf (e.symm (Fin.last n)) (Fin.last n) (e.apply_symm_apply _)
+    show IsIso (familyMoveToLast m (e.symm (Fin.last n)) _ ≫
+      (familyReindex m n (lastPart e) _ ⊗ₘ f _ _ _))
+    infer_instance
 
 /-- **The reindexing along a permutation is its symmetry, into tensor powers**:
 `(h'_0 ⊗ ... ⊗ h'_{n-1}) ∘ familyReindex σ f = σ ∘ (h_0 ⊗ ... ⊗ h_{n-1})` when

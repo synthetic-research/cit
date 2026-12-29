@@ -2332,17 +2332,18 @@ give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
 % Contraction.AtOne.KarCfg.treeSplit_eq_comp_reorderMap_symm, and
 % J_{T'} Q_{T'} = J_T pi_r Q_{T'} = J_T Q_T for every reordering T' of T,
 % Contraction.AtOne.KarCfg.treeSplit_comp_treeMerge_of_reorder. At
-% main 2073b711,
+% c2716db3: pi_r is an isomorphism, Contraction.DepthTree.isIso_reorderMap,
+% so Q_{T'} = pi_r^{-1} Q_T,
+% Contraction.AtOne.KarCfg.treeSplit_eq_comp_inv_reorderMap. At main 2073b711,
 % for B = (R, chi_1): J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies
 % for the cofree comonoid (R, id_R) of Theorem 8.7 (1),
 % Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, moves to any other
 % cofree comonoid on B, Contraction.AtOne.KarCfg.IsMerging.retract, and is the
 % only such family, so it is J^B_n, Contraction.AtOne.KarCfg.IsMerging.unique.
 % By hand: that mu_R^{(n)} merges n configurations; that pi_r is the
-% permutation pi of the leaves, up to unitors and bracketing, and
-% pi_{r'} its inverse; that the object and the point of a tree are
-% A^{tensor |T|} and u^{tensor |T|} up to unitors and bracketing; and the last
-% sentence, Lemma 8.35.
+% permutation pi of the leaves, up to unitors and bracketing; that the object
+% and the point of a tree are A^{tensor |T|} and u^{tensor |T|} up to unitors
+% and bracketing; and the last sentence, Lemma 8.35.
 
 \begin{lemma}[Proofs with tensor conclusions]\label{cfg:lem-tensor-proofs}
 Let $j_1, \dots, j_n \ge 0$ and $k \ge 1$, and let $\alpha^{\otimes k}$
