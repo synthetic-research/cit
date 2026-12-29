@@ -2714,52 +2714,52 @@
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_exists",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 497
+     "line": 498
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_contract_eq_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 515
+     "line": 516
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_contractsByRule",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 528
+     "line": 529
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_axioms",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 540
+     "line": 541
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_unitary_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 645
+     "line": 646
     },
     {
      "name": "Contraction.RankedConfiguration.indicatorContract_eq_zero_or_single",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 244
+     "line": 245
     },
     {
      "name": "Contraction.RankedConfiguration.indicatorContract_ne_of_ne_one",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 279
+     "line": 280
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_display",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 593
+     "line": 594
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_contract_commPair",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 557
+     "line": 558
     },
     {
      "name": "Contraction.RankedConfiguration.indicatorContract_commPair",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 195
+     "line": 196
     },
     {
      "name": "Contraction.eqnSize",
@@ -3152,7 +3152,7 @@
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1), under (A1), that the unifiers with a nonzero weight in the indicator rule are a finite complete set of unifiers, Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce, and, under (A1)-(A4), that the indicator rule is the sum over the set, Contraction.EquationalTheory.isIndicatorRule_eq_sum; departures, one line each: weaker hypotheses: (1) assumes only (A1), over any field; weaker hypotheses: in (2), property (F) assumes only (A2), over any field; weaker hypotheses: in (2), only ground unifiers need factor in one way; a reading: unifiers are renaming classes, instances read on representatives; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: the last sentence of (2), on the free theory, as the library has no free theory with (A1)-(A4), does not relate the core's principal solutions to unifiers modulo E, and builds the system of Proposition prop:contraction-stellar(2) on the core's Term; proof in the paper",
+   "status": "partly Lean: (1), under (A1), that the unifiers with a nonzero weight in the indicator rule are a finite complete set of unifiers, Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce, and, under (A1)-(A4), that the indicator rule is the sum over the set, Contraction.EquationalTheory.isIndicatorRule_eq_sum; departures, one line each: weaker hypotheses: (1) assumes only (A1), over any field; weaker hypotheses: in (2), property (F) assumes only (A2), over any field; weaker hypotheses: in (2), only ground unifiers need factor in one way; a reading: unifiers are renaming classes, instances read on representatives; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: the last sentence of (2), on the free theory: the library has the count of one principal unifier when equality is syntactic, and the indicator system's contraction to [theta] or 0 (with Theorem 3.44), but builds the system of Proposition prop:contraction-stellar(2) on the core's Term and does not compare the two; proof in the paper",
    "lean": [
     {
      "name": "Contraction.EquationalTheory.isCompleteSet_support",
@@ -3196,8 +3196,8 @@
    "title": "Left distributivity",
    "label": "thm:contraction-distributive",
    "file": "sections/s3-contraction.tex",
-   "line": 3287,
-   "end_line": 3302,
+   "line": 3288,
+   "end_line": 3303,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3229,8 +3229,8 @@
    "title": "Runs of the procedure",
    "label": "prop:contraction-distributive-runs",
    "file": "sections/s3-contraction.tex",
-   "line": 3345,
-   "end_line": 3358,
+   "line": 3346,
+   "end_line": 3359,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3259,8 +3259,8 @@
    "title": "Denominators",
    "label": "prop:contraction-denominators",
    "file": "sections/s3-contraction.tex",
-   "line": 3382,
-   "end_line": 3406,
+   "line": 3383,
+   "end_line": 3407,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3293,8 +3293,8 @@
    "title": "Undecidable unification, left commutativity",
    "label": "rem:contraction-other-theories",
    "file": "sections/s3-contraction.tex",
-   "line": 3420,
-   "end_line": 3457,
+   "line": 3421,
+   "end_line": 3458,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3317,8 +3317,8 @@
    "title": "Further separating instances",
    "label": "obs:contraction-separating",
    "file": "sections/s3-contraction.tex",
-   "line": 3464,
-   "end_line": 3478,
+   "line": 3465,
+   "end_line": 3479,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
