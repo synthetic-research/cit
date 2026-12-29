@@ -523,6 +523,7 @@ import TranscendentalSyntaxMathlib.Width.MonadicDecision
 import TranscendentalSyntaxMathlib.Width.MonadicGains
 import TranscendentalSyntaxMathlib.Width.MonadicLevels
 import TranscendentalSyntaxMathlib.Width.MonadicLinks
+import TranscendentalSyntaxMathlib.Width.OneOrbit
 import TranscendentalSyntaxMathlib.Width.OneSidedSharing
 import TranscendentalSyntaxMathlib.Width.OneSidedSharingDecision
 import TranscendentalSyntaxMathlib.Width.OneSymbolData
