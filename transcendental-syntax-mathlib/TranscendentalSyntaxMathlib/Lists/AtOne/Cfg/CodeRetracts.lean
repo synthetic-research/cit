@@ -36,9 +36,11 @@ the paper's `g ∘ f`.
 The declarations over at most one symbol in `Lists/AtOne/Cfg/CofreeComonoids.lean` and
 `Lists/AtOne/Cfg/MergingCopies.lean` stay, as `Lists/AtOne/Cfg/MergingTrees.lean` uses them.
 
-Not here: Step 7 (b), `enc(R) ∘ adec(R) = symm(R)`, for two or more symbols; the first sentence
-of (2) for the interfaces that contain `b`, which the code symbol avoids; the comonoids of (4) and
-(5); and, in Corollary 8.8, `m` and `u^♯ = e^{enc(R) ∘ u}`.
+Not here: Step 7 (b), `enc(R) ∘ adec(R) = symm(R)`, for any interface, which the retracts do not
+need (`Lists/AtOne/Cfg/Encoders.lean` proves it for at most one symbol, for its own codes, which
+are not identified with `CfgCodes.enc` and `CfgCodes.adec`); the first sentence of (2) for the
+interfaces that contain `b`, which the code symbol avoids; the comonoids of (4) and (5); and, in
+Corollary 8.8, `m` and `u^♯ = e^{enc(R) ∘ u}`.
 
 Package declarations used: `CofreeCommComon` (from `Algebra/CofreeComonoids.lean`);
 `CofreeCommComon.comonad` (from `Algebra/FreeExponential.lean`); `CofreeCommComon.ofRetractKaroubi`
