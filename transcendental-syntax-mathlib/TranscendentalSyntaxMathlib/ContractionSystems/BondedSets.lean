@@ -1,4 +1,3 @@
-import TranscendentalSyntaxMathlib.ContractionSystems.Classes
 import TranscendentalSyntaxMathlib.ContractionSystems.TypedSets
 
 /-!
@@ -22,8 +21,7 @@ system that vanishes off matchings (`VanishesOffMatchings`), `Staged` is (C4) in
 That reading asks the most of a system: a system that satisfies (C4) in it also satisfies (C4)
 asked only where `N'` is a matching of every configuration of `C/N`.
 
-* `VanishesOffMatchings`: contraction along a set of pairs that is not a matching is `0`;
-  `isMatching_smul_iff`: transport carries matchings to matchings.
+* `VanishesOffMatchings`: contraction along a set of pairs that is not a matching is `0`.
 * `BondedSet Ty Pos`: a *bonded set*, a typed set with *bonds*, unordered pairs of its positions;
   transport moves positions, types and bonds together, and the product is the union of the
   positions and of the bonds.
@@ -47,9 +45,8 @@ matching for the second.
 
 The package declarations used are `LinearContractionSystem`, `pairSupport`, `mem_pairSupport`,
 `IsPairOf`, `IsMatchingOf`, `IsPair`, `IsMatching`, `isMatching_empty`, `TypesKept`, `Natural`,
-`Local`, `Staged`, `Unitary` and `Realised`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `isPair_smul_map`
-(`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); and `TypedSet` with
+`Local`, `Staged`, `Unitary`, `Realised` and `isMatching_smul_iff`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); and `TypedSet` with
 `TypedSet.union`, `TypedSet.erase`, `TypedSet.single`, `TypedSet.empty` and their lemmas,
 `WitnessType`, `plusMinus`, `pairSupport_empty`, `pairSupport_union`, `pairSupport_singleton`,
 `pairSupport_image_map`, `pairSupport_subset_of_isMatchingOf`, `typ_ne_e_of_mem_pair` and
@@ -75,33 +72,6 @@ is not a matching contributing `0`: Paper I's "undefined" (Proposition 4.41(1), 
 `0` as Paper II reads it. -/
 def VanishesOffMatchings : Prop :=
   ∀ ⦃C : Conf⦄ ⦃N : Finset (Sym2 Pos)⦄, ¬ K.IsMatching C N → K.contract C N = 0
-
-/-- Transport carries the matchings of a configuration onto those of its transport. -/
-theorem isMatching_smul_iff (π : Equiv.Perm Pos) (C : Conf) (N : Finset (Sym2 Pos)) :
-    K.IsMatching (π • C) (N.image (Sym2.map π)) ↔ K.IsMatching C N := by
-  constructor
-  · intro h
-    refine ⟨fun P hP => (K.isPair_smul_map π C P).1 (h.1 _ (mem_image_of_mem _ hP)),
-      fun P hP Q hQ hPQ => ?_⟩
-    have hd := h.2 _ (mem_image_of_mem _ hP) _ (mem_image_of_mem _ hQ)
-      (fun h' => hPQ (Sym2.map.injective π.injective h'))
-    rw [disjoint_left] at hd ⊢
-    intro p hp hq
-    exact hd (Sym2.mem_toFinset.2 (Sym2.mem_map.2 ⟨p, Sym2.mem_toFinset.1 hp, rfl⟩))
-      (Sym2.mem_toFinset.2 (Sym2.mem_map.2 ⟨p, Sym2.mem_toFinset.1 hq, rfl⟩))
-  · intro h
-    refine ⟨fun P' hP' => ?_, fun P' hP' Q' hQ' hPQ => ?_⟩
-    · obtain ⟨P, hP, rfl⟩ := mem_image.1 hP'
-      exact (K.isPair_smul_map π C P).2 (h.1 P hP)
-    · obtain ⟨P, hP, rfl⟩ := mem_image.1 hP'
-      obtain ⟨Q, hQ, rfl⟩ := mem_image.1 hQ'
-      have hd := h.2 P hP Q hQ (fun h' => hPQ (h' ▸ rfl))
-      rw [disjoint_left] at hd ⊢
-      intro p hp hq
-      obtain ⟨p', hp', rfl⟩ := Sym2.mem_map.1 (Sym2.mem_toFinset.1 hp)
-      obtain ⟨q', hq', hqp⟩ := Sym2.mem_map.1 (Sym2.mem_toFinset.1 hq)
-      rw [π.injective hqp] at hq'
-      exact hd (Sym2.mem_toFinset.2 hp') (Sym2.mem_toFinset.2 hq')
 
 end LinearContractionSystem
 

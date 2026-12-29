@@ -56,9 +56,9 @@ systems, with weights in `[0, ∞]` and no series (`MarkedMatchings.lean`, `Fami
 groupoids here are those of the linear systems, kept separate.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/ContractionSystems/`:
-`LinearContractionSystem` with `TypesKept`, `Natural`, `Local`, `Staged`, `Unitary`, `IsMatching`
-and `mem_pairSupport`, and `IsMatchingOf` (`ContractionSystem.lean`); `mem_positions_smul`
-(`Classes.lean`); `Classes`, `ClassAlgebra`, `classOf`, `classOf_smul`, `toClassAlgebra` and
+`LinearContractionSystem` with `TypesKept`, `Natural`, `Local`, `Staged`, `Unitary`, `IsMatching`,
+`mem_pairSupport` and `mem_positions_smul`, and `IsMatchingOf` (`ContractionSystem.lean`);
+`Classes`, `ClassAlgebra`, `classOf`, `classOf_smul`, `toClassAlgebra` and
 `toClassAlgebra_single` (`ClassAlgebra.lean`); `Configurations`, `ConfigurationHom` and
 `GroupoidOver` with `config`, `toValued`, `FiniteInEachDegree`, `series`, `coeff_series` and
 `classOf_config_eq_of_hom` (`ConfigurationGroupoid.lean`); `GroupoidOver.FamPos`, `FamComplete`,
