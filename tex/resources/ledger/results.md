@@ -4058,7 +4058,7 @@ rounds, for each given $k$.
 - Label `frag:prop-graded`; [sections/s7-fragments.tex:1227–1241](../sections/s7-fragments.tex#L1227); Section 7.7 (The decidable fragments).
 - Proofs: [sections/app-proofs-fragments.tex:698–729](../sections/app-proofs-fragments.tex#L698), [sections/app-proofs-fragments.tex:822–833](../sections/app-proofs-fragments.tex#L822).
 - Status: Lean: (1) Contraction.Matchings.graded_clauses_rounds, whose first two claims hold in every interaction of P, at main fce5ba31; (2) Contraction.GradedFlows.graded_product and Contraction.GradedFlows.finite_graded_products, for flows renamed apart, at main 084f6474
-- Lean: [`Contraction.Matchings.graded_clauses_rounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedRounds.lean#L263), [`Contraction.GradedFlows.graded_product`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedFlows.lean#L388), [`Contraction.GradedFlows.finite_graded_products`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedFiniteness.lean#L197).
+- Lean: [`Contraction.Matchings.graded_clauses_rounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedRounds.lean#L263), [`Contraction.GradedFlows.graded_product`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedFlows.lean#L400), [`Contraction.GradedFlows.finite_graded_products`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedFiniteness.lean#L197).
 - Cites: [Lemma 7.1](#res-071), [Proposition 7.5](#res-075), [Lemma 7.25](#res-138), [Lemma 2.6](#res-007).
 - Cited by: [Theorem 7.14](#res-140).
 - Fingerprint `26521ba5d51e53f6`, proofs `55eae5b4463280b8`.
@@ -4405,7 +4405,7 @@ on $R$.
 - Label `frag:lem-shift-graded`; [sections/s7-fragments.tex:1930–1944](../sections/s7-fragments.tex#L1930); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:731–820](../sections/app-proofs-fragments.tex#L731).
 - Status: Lean: (1) Contraction.GradedFlows.shiftGraded_products, (2) Contraction.GradedFlows.shiftGraded_products_left and (3) Contraction.GradedFlows.shiftGraded_products_right, for flows renamed apart along a path and every principal unifier, at main b79434d1
-- Lean: [`Contraction.GradedFlows.shiftGraded_products`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean#L552), [`Contraction.GradedFlows.shiftGraded_products_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean#L746), [`Contraction.GradedFlows.shiftGraded_products_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean#L775).
+- Lean: [`Contraction.GradedFlows.shiftGraded_products`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean#L542), [`Contraction.GradedFlows.shiftGraded_products_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean#L736), [`Contraction.GradedFlows.shiftGraded_products_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean#L765).
 - Cites: [Definition 2.4](#res-005), [Lemma 7.1](#res-071), [Proposition 7.23](#res-142).
 - Cites sections: `frag:sec-cells`.
 - Cited by: [Theorem 7.12](#res-082), [Proposition 7.13](#res-135), [Theorem 7.26](#res-139), [Theorem 7.27](#res-300).

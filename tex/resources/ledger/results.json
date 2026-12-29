@@ -5602,7 +5602,7 @@
     {
      "name": "Contraction.GradedFlows.graded_product",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedFlows.lean",
-     "line": 388
+     "line": 400
     },
     {
      "name": "Contraction.GradedFlows.finite_graded_products",
@@ -6301,17 +6301,17 @@
     {
      "name": "Contraction.GradedFlows.shiftGraded_products",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean",
-     "line": 552
+     "line": 542
     },
     {
      "name": "Contraction.GradedFlows.shiftGraded_products_left",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean",
-     "line": 746
+     "line": 736
     },
     {
      "name": "Contraction.GradedFlows.shiftGraded_products_right",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean",
-     "line": 775
+     "line": 765
     }
    ],
    "proofs": [
