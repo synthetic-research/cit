@@ -35,8 +35,9 @@ theory satisfies (A1)–(A4):
 * the first consequences: a variable is equal only to itself
   (`EquationalTheory.permutationTheory_eqv_var_iff`), an application only to applications of
   its symbol (`EquationalTheory.permutationTheory_eqv_app_iff` and
-  `EquationalTheory.permutationTheory_eq_of_eqv_app`), and different constants are different
-  (`EquationalTheory.permutationTheory_eq_of_eqv_const`);
+  `EquationalTheory.permutationTheory_eq_of_eqv_app`), different constants are different
+  (`EquationalTheory.permutationTheory_eq_of_eqv_const`), and with trivial groups equality is
+  syntactic (`EquationalTheory.permutationTheory_eqv_iff_eq`);
 * sizes: substituting does not decrease the size of a term, and keeps it only when the value of
   each variable of the term has size `1` (`RankedTerm.size_le_size_subst`); modulo the theory, a
   term keeps its size, since the axioms only permute arguments
@@ -297,6 +298,21 @@ theorem permutationTheory_eq_of_eqv_app {f g : Symbol} {ss ts : List (RankedTerm
 theorem permutationTheory_eq_of_eqv_const {c d : Symbol} (hc : ar c = 0)
     (h : (permutationTheory G).Eqv (.app c []) (.app d [])) : c = d :=
   permutationTheory_eq_of_eqv_app G (ss := []) (ts := []) ⟨hc.symm, trivial⟩ h
+
+/-- With trivial groups, every permutation in every `G f` the identity, equality modulo a
+permutation theory is syntactic: its axioms come from the permutations other than the
+identity, so there are none. -/
+theorem permutationTheory_eqv_iff_eq (hG : ∀ f, ∀ π ∈ G f, π = 1) {s t : RankedTerm Symbol} :
+    (permutationTheory G).Eqv s t ↔ s = t := by
+  refine ⟨fun h => ?_, fun h => h ▸ Eqv.refl _⟩
+  induction h with
+  | of_axiom he _ _ =>
+    obtain ⟨f, π, hπ, h1, -⟩ := he
+    exact absurd (hG f π hπ) h1
+  | refl => rfl
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih ih' => exact ih.trans ih'
+  | arg f pre post _ ih => rw [ih]
 
 end EquationalTheory
 
