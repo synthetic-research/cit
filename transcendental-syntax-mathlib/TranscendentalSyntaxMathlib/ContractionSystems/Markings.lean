@@ -42,6 +42,33 @@ Readings of the paper's text:
 The proofs are the paper's. The paper's orbit-stabiliser count for the action of `Aut(Δ)` on the
 markings is the proof of Lemma "Fibred cardinality" for a functor that lifts morphisms, applied to
 `U_σ`, whose fibre over `Δ` is discrete on the markings.
+
+The package declarations used are `Selection` with its fields `marks` and `required`
+(`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); the field `proj` of `GroupoidOver`, the
+fields `Obj`, `groupoid`, `finiteHom` and `over` of `GroupoidOver.Bundled` and the field `functor`
+of `MapOver` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `IsoClasses`, `isoClass`,
+`isoClass_eq_iff`, `nonempty_hom_out` and `ValuedGroupoid.classMap`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `LiftsMorphisms` with its
+constructor, `exists_isoClass_eq`, `fiberGroupoid`, `fiberClassMap`, `overHom`, `overHom_fiberHom`
+and `tsum_preimage_classMap` (`TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean`); the
+fields `Index`, `fintype`, `decEq` and `member` of `IndexedFamily` and its groupoid instance
+(`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`); `IndexedFamily.FamConnected`
+(`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`); `ContractionSystem` with its fields
+`typ` and `contract`, `IsMatching`, `Natural`, `Configurations` with its fields `S`, `finite` and
+`C` and its groupoid instance, `ConfigurationHom.toEquiv`, `id_toEquiv`,
+`ContractionSystem.GroupoidOver`, `Unmatched`, `Unmatched.mem_map_sym2Equiv` and `sym2Equiv`
+(`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`); `Marked` with its
+constructor and its fields `y`, `N`, `c`, `res`, `isMatching`, `contract_eq`, `complete`, `one_le`
+and `le_marks`, `Marked.Hom` with its constructor and its fields `base`, `map_N` and `map_c`,
+`Marked.ext`, `Marked.hom_ext`, `pairTypes` and `pairTypes_toEquiv`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean`); `Family.Pos`,
+`GroupoidOver.positionsFunctor`, `fam`, `Execution` with its constructor, its fields `toMarked` and
+`connected` and its groupoid instance, and `int`
+(`TranscendentalSyntaxMathlib/ContractionSystems/Families.lean`); `Execution.ext`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean`); and
+`Selection.support`, `Execution.forgetMarks`, `Execution.c_eq_one`, `forgetMarks` and
+`forgetMarks_faithful` (`TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean`).
+No core declaration is used.
 -/
 
 open CategoryTheory
@@ -51,15 +78,11 @@ universe u v w w' x x'
 
 namespace Contraction
 
-/-- The costructured arrows of a functor out of a groupoid form a groupoid: a morphism `ζ` has the
-inverse `ζ⁻¹`, which keeps the triangle. -/
-instance isGroupoid_costructuredArrow {C : Type*} [Groupoid C] {D : Type*} [Category D]
-    (S : C ⥤ D) (T : D) : IsGroupoid (CostructuredArrow S T) where
-  all_isIso f := by
-    have h : (CostructuredArrow.isoMk (asIso f.left) (CostructuredArrow.w f)).hom = f :=
-      CostructuredArrow.hom_ext _ _ rfl
-    rw [← h]
-    infer_instance
+/-- The costructured arrows of a functor out of a category whose morphisms are all invertible
+form such a category: the projection to it reflects isomorphisms. -/
+instance isGroupoid_costructuredArrow {C : Type*} [Category C] [IsGroupoid C] {D : Type*}
+    [Category D] (S : C ⥤ D) (T : D) : IsGroupoid (CostructuredArrow S T) :=
+  isGroupoid_of_reflects_iso (CostructuredArrow.proj S T)
 
 /-- `f = 𝟙 ≫ f ≫ g` when `g` is an identity. -/
 private theorem eq_id_comp_comp_of_eq_id {C : Type*} [Category C] {a d : C} (f : a ⟶ d)
@@ -210,30 +233,28 @@ noncomputable def Execution.toMark {Γ : Execution σ X} {Δ : Execution σ.supp
       ((sym2Equiv ((fam X).over.proj.map g.base).toEquiv).left_inv t)⟩ :
     Marked.Hom Γ.toMarked (Δ.mark (Execution.moveMarks ξ)).toMarked)
 
-/-- A pair of positions moved back along the identity of a family stays in place. -/
-theorem sym2_map_proj_map_id_symm (y : (fam X).Obj) (t : Sym2 y.Pos) :
-    Sym2.map ((fam X).over.proj.map (𝟙 y)).toEquiv.symm t = t := by
-  rw [CategoryTheory.Functor.map_id, id_toEquiv, Equiv.refl_symm, Equiv.coe_refl, Sym2.map_id,
-    id]
+/-- A pair of positions moved back along a morphism `g` of `R_k` that is an identity stays in
+place. -/
+theorem sym2_map_toEquiv_symm_of_eq_id {C : K.Configurations} {g : C ⟶ C} (hg : g = 𝟙 C)
+    (t : Sym2 C.S) : Sym2.map g.toEquiv.symm t = t := by
+  subst hg
+  rw [id_toEquiv, Equiv.refl_symm, Equiv.coe_refl, Sym2.map_id, id]
 
-/-- A pair of positions moved back along a composite `a ≫ b` of families is moved back along `b`,
+/-- A pair of positions moved back along a morphism `g = a ≫ b` of `R_k` is moved back along `b`,
 then along `a`. -/
-theorem sym2_map_proj_map_comp_symm {y y' y'' : (fam X).Obj} (a : y ⟶ y') (b : y' ⟶ y'')
-    (t : Sym2 y''.Pos) :
-    Sym2.map ((fam X).over.proj.map (a ≫ b)).toEquiv.symm t =
-      Sym2.map ((fam X).over.proj.map a).toEquiv.symm
-        (Sym2.map ((fam X).over.proj.map b).toEquiv.symm t) := by
+theorem sym2_map_toEquiv_symm_of_eq_comp {C C' C'' : K.Configurations} {g : C ⟶ C''}
+    (a : C ⟶ C') (b : C' ⟶ C'') (hg : g = a ≫ b) (t : Sym2 C''.S) :
+    Sym2.map g.toEquiv.symm t = Sym2.map a.toEquiv.symm (Sym2.map b.toEquiv.symm t) := by
+  subst hg
   rw [Sym2.map_map]
   congr 1
-  funext r
-  rw [Function.comp_apply, CategoryTheory.Functor.map_comp, comp_toEquiv,
-    Equiv.symm_trans_apply]
 
 /-- Moving the marks along the identity of `U_σ(Γ)` gives back `Γ`: `(U_σ(Γ), c) = Γ`. -/
 theorem Execution.mark_moveMarks_id (Γ : Execution σ X) :
     Γ.forgetMarks.mark (Execution.moveMarks (𝟙 Γ.forgetMarks)) = Γ :=
   Execution.ext <| Marked.ext rfl HEq.rfl <| heq_of_eq <| funext fun t =>
-    congrArg Γ.toMarked.c (sym2_map_proj_map_id_symm Γ.toMarked.y t)
+    congrArg Γ.toMarked.c
+      (sym2_map_toEquiv_symm_of_eq_id ((fam X).over.proj.map_id Γ.toMarked.y) t)
 
 /-- Moving the marks of `(Δ, d)` along `U_σ(Δ, d) = Δ` gives back `d`. -/
 theorem Execution.moveMarks_eqToHom (Δ : Execution σ.support X) (d : Δ.Marking) :
@@ -242,7 +263,7 @@ theorem Execution.moveMarks_eqToHom (Δ : Execution σ.support X) (d : Δ.Markin
   show (Δ.mark d).toMarked.c (Sym2.map ((fam X).over.proj.map
     (Marked.Hom.base (eqToHom (Δ.forgetMarks_mark d)) :)).toEquiv.symm t) = d.c t
   rw [Execution.base_eqToHom_forgetMarks_mark]
-  exact congrArg d.c (sym2_map_proj_map_id_symm Δ.toMarked.y t)
+  exact congrArg d.c (sym2_map_toEquiv_symm_of_eq_id ((fam X).over.proj.map_id Δ.toMarked.y) t)
 
 variable (h2 : K.Natural)
 
@@ -252,8 +273,9 @@ theorem moveMarks_comp {Γ Γ' : Execution σ X} {Δ : Execution σ.support X} (
     (ξ : Γ'.forgetMarks ⟶ Δ) :
     Execution.moveMarks ((forgetMarks h2).functor.map f ≫ ξ) = Execution.moveMarks ξ := by
   ext t
-  exact (congrArg Γ.toMarked.c (sym2_map_proj_map_comp_symm (Marked.Hom.base f :)
-      (Marked.Hom.base ξ :) t)).trans ((Marked.Hom.map_c f _).symm.trans
+  exact (congrArg Γ.toMarked.c (sym2_map_toEquiv_symm_of_eq_comp _ _
+      ((fam X).over.proj.map_comp (Marked.Hom.base f :) (Marked.Hom.base ξ :)) t)).trans
+    ((Marked.Hom.map_c f _).symm.trans
     (congrArg Γ'.toMarked.c
       ((sym2Equiv ((fam X).over.proj.map (Marked.Hom.base f :)).toEquiv).right_inv _)))
 

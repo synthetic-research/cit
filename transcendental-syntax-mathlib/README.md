@@ -788,9 +788,10 @@ for these systems and its substitution; all of them cite Paper I in the same way
 `ExecutionCharacters.lean`, `Factoring.lean` and `GassmannObstruction.lean`, at main c21fa109 and
 by the titles of the results, for Corollaries "Characters of executions", "Factoring" and "The
 Gassmann obstruction" of Paper I for these systems; and `ComparingSelections.lean`,
-`StagingTheorem.lean` and `Realisation.lean`, at main 63647c06, for Proposition 4.20 (STR-402),
-the general form of Theorem 4.24 (STR-066), the staging theorem, and Definition 4.4 (STR-047) of
-its Section 4. The
+`StagingTheorem.lean`, `Realisation.lean` and `SeparatingGroupoids.lean`, at main 63647c06, for
+Proposition 4.20 (STR-402), the general form of Theorem 4.24 (STR-066), the staging theorem, and
+Definition 4.4 (STR-047) of its Section 4; and `Markings.lean`, at main 3bba7dd3, for the last
+sentence of Proposition 4.20(2). The
 modules on Paper II state the theory of
 multiplicities of Paper II's Section 5 for operators and for the linear contraction systems of
 Paper II's Definition 3.1, not only for stellar resolution. That the list model is one of these systems,
