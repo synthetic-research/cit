@@ -11715,10 +11715,10 @@ give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
 
 ### sections/s8-scope.tex:274
 
-- [sections/s8-scope.tex:274–316](../sections/s8-scope.tex#L274); Section 9.1 (Scope).
-- Status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d; and Prog at 1 as an instance, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2; and eight results of Section 5, with the Lean names that their own statuses give; and the abstract theorem behind Theorem Every formula (proofs:thm:every-formula), with the Lean names that its status gives
+- [sections/s8-scope.tex:274–325](../sections/s8-scope.tex#L274); Section 9.1 (Scope).
+- Status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d; and Prog at 1 as an instance, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2; and eight results of Section 5, with the Lean names that their own statuses give; and the abstract theorem behind Theorem Every formula (proofs:thm:every-formula), with the Lean names that its status gives; and the results of Sections 7 and 8 that it names and the identities on trees of the paragraph before Lemma 8.35 (cfg:lem-tensor-proofs), with the Lean names that their own statuses give
 - Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L196), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L277), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L186), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L193), [`Contraction.AtOne.CalculusProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L272), [`Contraction.AtOne.CalculusProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L283).
-- Fingerprint `257b5b25e52d21ba`.
+- Fingerprint `184e639edc9cf1ef`.
 
 ```latex
 \paragraph{Proofs by hand and in Lean.}
@@ -11761,7 +11761,16 @@ that there the third class is the condition that the abstract theorem
 puts in its place. The instance is not in Lean: that the interpretations
 of the model are the \tgt\ types of~$\Prog$, and the three hypotheses at
 the foci, which Lemmas~\ref{proofs:lem:registers}
-and~\ref{proofs:lem:shape} prove by hand; nor is part~(4). The other
-results are proved by hand only, and the computed checks of
-Appendix~\ref{app:checks} test some of them on examples.
+and~\ref{proofs:lem:shape} prove by hand; nor is part~(4). Lean also
+proves results of Sections~\ref{sec:copying} and~\ref{sec:configurations}:
+Lemmas~\ref{lem:cartesian} and~\ref{copying:lem-exp-formula} and
+Theorems~\ref{copying:thm-cfg} and~\ref{cfg:thm-mll} in full, and in part
+Lemmas~\ref{lem:karoubi}, \ref{lem:packing}, \ref{cfg:lem-closure-kinds}
+and~\ref{cfg:lem-merging}, Theorems~\ref{copying:thm-lafont}
+and~\ref{cfg:thm-sound}, Corollary~\ref{cfg:cor-free-exponential},
+Proposition~\ref{cfg:prop-slack}, and the identities on trees in the
+paragraph before Lemma~\ref{cfg:lem-tensor-proofs}. For each result, the
+list of results in the folder \texttt{tex/logic/ledger} of the repository
+gives its status: the form that Lean proves of it, if any. The computed
+checks of Appendix~\ref{app:checks} test some of the results on examples.
 ```
