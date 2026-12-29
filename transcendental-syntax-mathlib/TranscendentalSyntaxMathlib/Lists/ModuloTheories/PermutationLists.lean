@@ -27,7 +27,8 @@ characteristic `0` and with infinitely many positions. From (A1)–(A4)
   and four distinct variables, such a contraction contracts a pair with the arguments `f(x, y)`
   and `f(u, v)`, with the list `L` of the other positions, to `[Lθ₁] + [Lθ₂] - [Lθ₁₂]` for the
   printed maps `θ₁ = {x ↦ u, y ↦ v}`, `θ₂ = {x ↦ v, y ↦ u}` and `θ₁₂ = {x ↦ u, y ↦ u, v ↦ u}`,
-  renamings that fix the other variables (`LinearContractionSystem.permutationLists_display`).
+  substitutions of variables for variables that fix the other variables
+  (`LinearContractionSystem.permutationLists_display`).
   They are composites of single substitutions (`RankedSubst.single_var_single_var_apply`,
   `RankedSubst.single_var_three_apply`), with which the display holds
   (`LinearContractionSystem.permutationLists_contract_commPair`), as for the indicator system
@@ -315,9 +316,9 @@ theorem permutationLists_contract_commPair [Infinite Pos] [CharZero k]
 under the same hypotheses, for a commutative `f` and four distinct variables, every such
 contraction contracts a pair with the arguments `f(x, y)` and `f(u, v)`, with the list `L` of the
 other positions, to `[Lθ₁] + [Lθ₂] - [Lθ₁₂]` for `θ₁ = {x ↦ u, y ↦ v}`, `θ₂ = {x ↦ v, y ↦ u}`
-and `θ₁₂ = {x ↦ u, y ↦ u, v ↦ u}`, renamings that fix the other variables. They are the
-composites of `permutationLists_contract_commPair` (`RankedSubst.single_var_single_var_apply`,
-`RankedSubst.single_var_three_apply`). -/
+and `θ₁₂ = {x ↦ u, y ↦ u, v ↦ u}`, substitutions of variables for variables that fix the other
+variables. They are the composites of `permutationLists_contract_commPair`
+(`RankedSubst.single_var_single_var_apply`, `RankedSubst.single_var_three_apply`). -/
 theorem permutationLists_display [Infinite Pos] [CharZero k]
     (hc : {c : Symbol | ar c = 0}.Infinite) (hK : OnRankedLists.Exact K)
     (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
