@@ -16,8 +16,9 @@ one composite of braidings `symmetry X n σ` of the tensor power `X^{⊗n}` of
 * **A permutation at its last place** (`Comonoids.decomposeLast`): `σ : Perm (Fin (n + 1))` has
   the parts `(i, τ)`, with `i := σ⁻¹ (last n)` the place that `σ` sends to the last place, and
   `τ := lastPart σ` the permutation of `Fin n` that `σ` induces on the other places,
-  `σ (i.succAbove k) = (τ k).castSucc` (`Comonoids.lastPart`, `Comonoids.castSucc_lastPart_apply`);
-  `Comonoids.ofLast` puts the parts back together.
+  `σ (i.succAbove k) = (τ k).castSucc` (`Comonoids.lastPart`, `Comonoids.castSucc_lastPart_apply`,
+  stated for every bijection `Fin (m + 1) ≃ Fin (n + 1)`, as the reindexings of families of
+  `Algebra/FamilySymmetries.lean` need); `Comonoids.ofLast` puts the parts back together.
 * **The symmetries** (`Comonoids.symmetry`): one for each `σ : Perm (Fin n)`, by recursion at the
   last place: move factor `i` to the end, then apply the symmetry of `τ` to the other factors
   (`Comonoids.symmetry_decomposeLast_symm`). The recursion is built so that `symmetry X n σ`
@@ -99,21 +100,22 @@ theorem tensorHom_comp_moveToLast {X Y : C} (f : X ⟶ Y) :
       rw [tensorHom_comp_whiskerRight_assoc, tensorHom_comp_moveToLast f n j,
         ← whiskerRight_comp_tensorHom_assoc, tensorHom_comp_swapLast, Category.assoc]
 
-/-- **The permutation that `σ` induces on the places other than `σ⁻¹ (last n)`**:
+/-- **The bijection that `σ` induces on the places other than `σ⁻¹ (last n)`**, for a bijection
+`σ : Fin (m + 1) ≃ Fin (n + 1)`, a permutation of `Fin n` when `σ` is one of `Fin (n + 1)`:
 `σ (i.succAbove k) = (lastPart σ k).castSucc` for `i := σ⁻¹ (last n)`. -/
-def lastPart {n : ℕ} (σ : Equiv.Perm (Fin (n + 1))) : Equiv.Perm (Fin n) :=
+def lastPart {m n : ℕ} (σ : Fin (m + 1) ≃ Fin (n + 1)) : Fin m ≃ Fin n :=
   Equiv.removeNone
     ((finSuccEquiv' (σ.symm (Fin.last n))).symm.trans (σ.trans (finSuccEquiv' (Fin.last n))))
 
 /-- `σ (i.succAbove k) = (lastPart σ k).castSucc`, for `i := σ⁻¹ (last n)`. -/
-theorem castSucc_lastPart_apply {n : ℕ} (σ : Equiv.Perm (Fin (n + 1))) (k : Fin n) :
+theorem castSucc_lastPart_apply {m n : ℕ} (σ : Fin (m + 1) ≃ Fin (n + 1)) (k : Fin m) :
     (lastPart σ k).castSucc = σ ((σ.symm (Fin.last n)).succAbove k) := by
   have h0 : ((finSuccEquiv' (σ.symm (Fin.last n))).symm.trans
       (σ.trans (finSuccEquiv' (Fin.last n)))) none = none := by
     rw [Equiv.trans_apply, Equiv.trans_apply, finSuccEquiv'_symm_none, Equiv.apply_symm_apply,
       finSuccEquiv'_at]
-  have hs : ∃ m, ((finSuccEquiv' (σ.symm (Fin.last n))).symm.trans
-      (σ.trans (finSuccEquiv' (Fin.last n)))) (some k) = some m :=
+  have hs : ∃ k', ((finSuccEquiv' (σ.symm (Fin.last n))).symm.trans
+      (σ.trans (finSuccEquiv' (Fin.last n)))) (some k) = some k' :=
     Option.ne_none_iff_exists'.mp fun h =>
       Option.some_ne_none k (Equiv.injective _ (h.trans h0.symm))
   have e := congrArg (finSuccEquiv' (Fin.last n)).symm (Equiv.removeNone_some _ hs)

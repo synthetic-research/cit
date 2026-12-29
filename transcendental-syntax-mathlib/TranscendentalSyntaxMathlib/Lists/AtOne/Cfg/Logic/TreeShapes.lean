@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Algebra.CopySymmetries
+import TranscendentalSyntaxMathlib.Algebra.FamilySymmetries
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.MergingTrees
 import TranscendentalSyntaxMathlib.ProofNets.Trees
 
@@ -13,34 +13,38 @@ in `Lists/AtOne/Cfg/MergingTrees.lean`.
   `ProofNets/Trees.lean` of depth `j` (`DepthTree.equivListTree`, through `DepthTree.toListTree`
   and `DepthTree.ofListTree`), with the same numbers of leaves (`DepthTree.leaves`,
   `DepthTree.leaves_toListTree`, `DepthTree.leaves_ofListTree`).
-* **Factors reordered between `Q_k` and `J_k`**: as `J_k` is invariant under the symmetries and so
-  is `Q_k` (`Algebra/CopySymmetries.lean`),
-  `J_k ∘ (g_{σ(0)} ⊗ ... ⊗ g_{σ(k-1)}) ∘ Q_k = J_k ∘ (g_0 ⊗ ... ⊗ g_{k-1}) ∘ Q_k` for every family
-  `J` that merges copies (`KarCfg.IsMerging.splitPow_comp_tensorPowMapFin_perm`).
-* **Trees of one shape**: for `T = (T_1, ..., T_k)`,
-  `J_T ∘ Q_T = J_k ∘ (J_{T_1} ∘ Q_{T_1} ⊗ ... ⊗ J_{T_k} ∘ Q_{T_k}) ∘ Q_k`
-  (`KarCfg.treeSplit_comp_treeMerge_succ`); so, by induction on the depth,
-  `J_{T'} ∘ Q_{T'} = J_T ∘ Q_T` for every reordering `T'` of `T`
-  (`KarCfg.treeSplit_comp_treeMerge_of_reorder`, `KarCfg.treeSplit_comp_treeMerge_of_sameShape`),
-  which the paper's `J_{T'} = J_T ∘ π` and `Q_{T'} = π⁻¹ ∘ Q_T` give.
+* **The permutation of a reordering** (`DepthTree.reorderMap`): for a reordering `r` of a tree `T`
+  of depth `j` into `T'`, the morphism `π_r` from the object of the tree of depth `j` of `T'` to
+  that of `T` that moves each child of `T'` back to its place in `T`, by the reindexings of
+  `Algebra/FamilySymmetries.lean`, with the children's `π` on the factors. It recurses on `r`, as
+  `ListTree.Reorder.perm` does, with no casts: the children of a node of `ListTree` and those of
+  its tree of depth `j` have the same indices.
+* **Trees of one shape**: `J_{T'} = J_T ∘ π_r` (`KarCfg.reorderMap_comp_treeMerge`), by induction
+  on `r`, as `J_k` absorbs the reindexings (`KarCfg.IsMerging.familyReindex_comp`), and
+  `π_r ∘ Q_{T'} = Q_T` (`KarCfg.treeSplit_comp_reorderMap`), as `Q_k` does; so
+  `Q_{T'} = π_{r'} ∘ Q_T` for the reverse reordering `r'` of `T'` into `T`
+  (`KarCfg.treeSplit_eq_comp_reorderMap_symm`), and `J_{T'} ∘ Q_{T'} = J_T ∘ Q_T`
+  (`KarCfg.treeSplit_comp_treeMerge_of_reorder`).
 
-Not proved here: `J_{T'} = J_T ∘ π` and `Q_{T'} = π⁻¹ ∘ Q_T` themselves, which need the symmetries
-between the objects of two trees, bracketed differently.
+Not proved here: that `π_{r'}` is the inverse of `π_r`, which makes `Q_{T'} = π_{r'} ∘ Q_T` the
+paper's `Q_{T'} = π⁻¹ ∘ Q_T` and needs the reindexings to compose as the bijections do, as they do
+in a symmetric category such as Kar(Cfg); and that `π_r` is the symmetry of the permutation of the
+leaves of `r` (`ListTree.Reorder.perm`), which needs the objects of the trees flattened to tensor
+powers.
 
 Package declarations used: `CofreeCommComon`, `CofreeCommComon.X`, `Comonoids.tensorPow` (from
-`Algebra/CofreeComonoids.lean`); `CofreeCommComon.splitPow` (from `Algebra/CofreeCopies.lean`);
-`CofreeCommComon.splitPow_comp_symmetry`, `Comonoids.tensorPowMapFin_comp_symmetry` (from
-`Algebra/CopySymmetries.lean`); `Comonoids.finToTensorPow`, `Comonoids.tensorPowMapFin`,
-`Comonoids.tensorPowToFin`, `Comonoids.tensorPowToFin_comp_finToTensorPow`, `DepthTree` (from
-`Algebra/DepthTrees.lean`); `KarCfg.AtMostOneSymbol` (from `Lists/AtOne/Cfg/CofreeComonoids.lean`);
-`KarCfg` (from `Lists/AtOne/Cfg/Karoubi.lean`); `KarCfg.IsMerging`, `KarCfg.IsMerging.symmetry_comp`
-(from `Lists/AtOne/Cfg/MergingCopies.lean`); `KarCfg.expPowCofree`, `KarCfg.expPowMerge`,
-`KarCfg.isMerging_expPowMerge`, `KarCfg.treeMerge`, `KarCfg.treeSplit` (from
+`Algebra/CofreeComonoids.lean`); `Comonoids.finToTensorPow`, `DepthTree`, `DepthTree.obj` (from
+`Algebra/DepthTrees.lean`); `CofreeCommComon.splitPow_comp_familyReindex`,
+`Comonoids.familyReindex`, `Comonoids.familyReindex_comp_finToTensorPow` (from
+`Algebra/FamilySymmetries.lean`); `KarCfg.AtMostOneSymbol` (from
+`Lists/AtOne/Cfg/CofreeComonoids.lean`); `KarCfg` (from `Lists/AtOne/Cfg/Karoubi.lean`);
+`KarCfg.IsMerging`, `KarCfg.IsMerging.symmetry_comp` (from `Lists/AtOne/Cfg/MergingCopies.lean`);
+`KarCfg.expPowCofree`, `KarCfg.isMerging_expPowMerge`, `KarCfg.treeMerge`, `KarCfg.treeSplit` (from
 `Lists/AtOne/Cfg/MergingTrees.lean`); `ListTree`, `ListTree.HasDepth`, `ListTree.HasDepth.leaf`,
-`ListTree.HasDepth.node`, `ListTree.Reorder`, `ListTree.Reorder.hasDepth`, `ListTree.Reorder.node`,
-`ListTree.SameShape`, `ListTree.hasDepth_node_iff`, `ListTree.leaf`, `ListTree.leaves`,
-`ListTree.leavesList`, `ListTree.leavesList_eq`, `ListTree.node`, `ListTree.node.inj` (from
-`ProofNets/Trees.lean`).
+`ListTree.HasDepth.node`, `ListTree.Reorder`, `ListTree.Reorder.hasDepth`, `ListTree.Reorder.leaf`,
+`ListTree.Reorder.node`, `ListTree.Reorder.symm`, `ListTree.hasDepth_node_iff`, `ListTree.leaf`,
+`ListTree.leaves`, `ListTree.leavesList`, `ListTree.leavesList_eq`, `ListTree.node`,
+`ListTree.node.inj` (from `ProofNets/Trees.lean`).
 
 No core declarations are used.
 
@@ -129,6 +133,26 @@ theorem leaves_ofListTree (j : ℕ) (T : ListTree) (h : T.HasDepth j) :
     leaves j (ofListTree j T h) = T.leaves := by
   rw [← leaves_toListTree, toListTree_ofListTree]
 
+section Reorder
+
+variable {C : Type*} [Category C] [MonoidalCategory C] [BraidedCategory C]
+
+/-- **The permutation `π_r` of a reordering**: for a reordering `r` of `T` into `T'` and `T` of
+depth `j`, the morphism from the object of the tree of depth `j` of `T'` to that of `T` that, at
+each node, moves child `b` of `T'` back to its place `τ⁻¹ b` in `T` (`Comonoids.familyReindex`),
+with the children's `π` on the factors; the identity at a leaf. -/
+def reorderMap (X : C) : {T T' : ListTree} → (r : T.Reorder T') → {j : ℕ} →
+    (h : T.HasDepth j) → (obj X j (ofListTree j T' (r.hasDepth h)) ⟶ obj X j (ofListTree j T h))
+  | _, _, .leaf, 0, _ => 𝟙 X
+  | _, _, .leaf, _ + 1, h => nomatch h
+  | _, _, .node _ _, 0, h => nomatch h
+  | _, _, .node (ts := ts) (ts' := ts') τ rs, j + 1, h =>
+    Comonoids.familyReindex ts'.length ts.length τ.symm (fun b a e =>
+      reorderMap X (rs a b (by rw [← e, Equiv.apply_symm_apply]))
+        (ListTree.hasDepth_node_iff.mp h _ (List.getElem_mem a.isLt)))
+
+end Reorder
+
 end DepthTree
 
 namespace AtOne.KarCfg
@@ -137,78 +161,67 @@ open Idempotents Comonoids
 
 variable {Sym : Type*} [Infinite Sym]
 
-/-- **Reordering the factors between `Q_k` and `J_k`**: for a family `J` that merges copies,
-`J_k ∘ (g_{σ(0)} ⊗ ... ⊗ g_{σ(k-1)}) ∘ Q_k = J_k ∘ (g_0 ⊗ ... ⊗ g_{k-1}) ∘ Q_k`. -/
-theorem IsMerging.splitPow_comp_tensorPowMapFin_perm {B : KarCfg Sym} {D : CofreeCommComon B}
-    {J : ∀ n : ℕ, tensorPow B n ⟶ D.X} (hJ : IsMerging D J) (k : ℕ) (g : Fin k → (B ⟶ B))
-    (σ : Equiv.Perm (Fin k)) :
-    D.splitPow k ≫ tensorPowMapFin k (fun i => g (σ i)) ≫ J k =
-      D.splitPow k ≫ tensorPowMapFin k g ≫ J k := by
-  conv_rhs => rw [← hJ.symmetry_comp k σ.symm, ← Category.assoc (tensorPowMapFin k g),
-    tensorPowMapFin_comp_symmetry, Category.assoc, ← Category.assoc (D.splitPow k),
-    CofreeCommComon.splitPow_comp_symmetry]
-  simp only [Equiv.symm_symm]
+/-- **`J_k` absorbs the reindexings**: for a family `J` that merges copies,
+`J_n ∘ (h'_0 ⊗ ... ⊗ h'_{n-1}) ∘ familyReindex e f = J_m ∘ (h_0 ⊗ ... ⊗ h_{m-1})` when
+`h'_b ∘ f a b = h_a`; the counts are equal, as `e` is a bijection. -/
+theorem IsMerging.familyReindex_comp {B : KarCfg Sym} {D : CofreeCommComon B}
+    {J : ∀ n : ℕ, tensorPow B n ⟶ D.X} (hJ : IsMerging D J) {m n : ℕ}
+    {Y : Fin m → KarCfg Sym} {Z : Fin n → KarCfg Sym} (e : Fin m ≃ Fin n)
+    (f : ∀ a b, e a = b → (Y a ⟶ Z b)) (h : ∀ a, Y a ⟶ B) (h' : ∀ b, Z b ⟶ B)
+    (hf : ∀ a b e', f a b e' ≫ h' b = h a) :
+    familyReindex m n e f ≫ finToTensorPow n h' ≫ J n = finToTensorPow m h ≫ J m := by
+  obtain rfl : m = n := Fin.equiv_iff_eq.mp ⟨e⟩
+  rw [← Category.assoc, familyReindex_comp_finToTensorPow m e f h h' hf, Category.assoc,
+    hJ.symmetry_comp]
 
 variable (P : KarCfg Sym) (hP : P.AtMostOneSymbol)
 
-/-- **`J_T ∘ Q_T` at a node**: for `T = (T_1, ..., T_k)`,
-`J_T ∘ Q_T = J_k ∘ (J_{T_1} ∘ Q_{T_1} ⊗ ... ⊗ J_{T_k} ∘ Q_{T_k}) ∘ Q_k`. -/
-theorem treeSplit_comp_treeMerge_succ (j : ℕ) (T : DepthTree (j + 1)) :
-    treeSplit P hP (j + 1) T ≫ treeMerge P hP (j + 1) T =
-      (expPowCofree P hP j).splitPow T.1 ≫
-        (tensorPowMapFin T.1 fun i => treeSplit P hP j (T.2 i) ≫ treeMerge P hP j (T.2 i)) ≫
-          expPowMerge P hP j T.1 := by
-  show ((expPowCofree P hP j).splitPow T.1 ≫
-      tensorPowToFin T.1 (fun i => treeSplit P hP j (T.2 i))) ≫
-        (finToTensorPow T.1 (fun i => treeMerge P hP j (T.2 i)) ≫ expPowMerge P hP j T.1) = _
-  rw [Category.assoc, ← Category.assoc (tensorPowToFin T.1 _), tensorPowToFin_comp_finToTensorPow]
+/-- **`J_{T'} = J_T ∘ π_r`** for a reordering `r` of a tree `T` of depth `j` into `T'`, by
+induction on `r`, as `J_k` absorbs the reindexings. -/
+theorem reorderMap_comp_treeMerge : ∀ {T T' : ListTree} (r : T.Reorder T') {j : ℕ}
+    (h : T.HasDepth j),
+    DepthTree.reorderMap P r h ≫ treeMerge P hP j (DepthTree.ofListTree j T h) =
+      treeMerge P hP j (DepthTree.ofListTree j T' (r.hasDepth h))
+  | _, _, .leaf, 0, _ => Category.id_comp _
+  | _, _, .leaf, _ + 1, h => nomatch h
+  | _, _, .node _ _, 0, h => nomatch h
+  | _, _, .node (ts := ts) (ts' := ts') τ rs, j + 1, h =>
+    (isMerging_expPowMerge P hP j).familyReindex_comp τ.symm _ _ _ fun b a e =>
+      reorderMap_comp_treeMerge (rs a b (by rw [← e, Equiv.apply_symm_apply])) _
 
-/-- **Trees of the same shape give the same composite**: `J_{T'} ∘ Q_{T'} = J_T ∘ Q_T` when the
-trees of `ListTree` of `T` and `T'` are reorderings of each other, by induction on the depth. -/
-theorem treeSplit_comp_treeMerge_of_sameShape : ∀ {j : ℕ} {T T' : DepthTree j},
-    (DepthTree.toListTree j T).SameShape (DepthTree.toListTree j T') →
-      treeSplit P hP j T ≫ treeMerge P hP j T = treeSplit P hP j T' ≫ treeMerge P hP j T'
-  | 0, _, _, _ => rfl
-  | j + 1, T, T', h => by
-    rw [treeSplit_comp_treeMerge_succ, treeSplit_comp_treeMerge_succ]
-    obtain ⟨k, c⟩ := T
-    obtain ⟨k', c'⟩ := T'
-    obtain ⟨r⟩ := h
-    change ListTree.Reorder (ListTree.node (List.ofFn fun i => DepthTree.toListTree j (c i)))
-      (ListTree.node (List.ofFn fun i => DepthTree.toListTree j (c' i))) at r
-    cases r with
-    | node τ rs =>
-      have hk : k = k' := Fin.equiv_iff_eq.mp
-        ⟨(finCongr List.length_ofFn).symm.trans (τ.trans (finCongr List.length_ofFn))⟩
-      subst hk
-      let e : Equiv.Perm (Fin k) :=
-        (finCongr List.length_ofFn).symm.trans (τ.trans (finCongr List.length_ofFn))
-      have hr : ∀ i, (DepthTree.toListTree j (c i)).SameShape
-          (DepthTree.toListTree j (c' (e i))) := fun i => by
-        have r' := rs ((finCongr List.length_ofFn).symm i)
-          (τ ((finCongr List.length_ofFn).symm i)) rfl
-        simp only [Fin.getElem_fin, List.getElem_ofFn] at r'
-        exact ⟨r'⟩
-      have hc : (fun i => treeSplit P hP j (c i) ≫ treeMerge P hP j (c i)) =
-          fun i => treeSplit P hP j (c' (e i)) ≫ treeMerge P hP j (c' (e i)) :=
-        funext fun i => treeSplit_comp_treeMerge_of_sameShape (hr i)
-      dsimp only
-      rw [hc]
-      exact (isMerging_expPowMerge P hP j).splitPow_comp_tensorPowMapFin_perm k
-        (fun i => treeSplit P hP j (c' i) ≫ treeMerge P hP j (c' i)) e
+/-- **`π_r ∘ Q_{T'} = Q_T`** for a reordering `r` of a tree `T` of depth `j` into `T'`, by
+induction on `r`, as splitting into copies absorbs the reindexings. -/
+theorem treeSplit_comp_reorderMap : ∀ {T T' : ListTree} (r : T.Reorder T') {j : ℕ}
+    (h : T.HasDepth j),
+    treeSplit P hP j (DepthTree.ofListTree j T' (r.hasDepth h)) ≫ DepthTree.reorderMap P r h =
+      treeSplit P hP j (DepthTree.ofListTree j T h)
+  | _, _, .leaf, 0, _ => Category.comp_id _
+  | _, _, .leaf, _ + 1, h => nomatch h
+  | _, _, .node _ _, 0, h => nomatch h
+  | _, _, .node (ts := ts) (ts' := ts') τ rs, j + 1, h => by
+    refine (Category.assoc _ _ _).trans ?_
+    exact (expPowCofree P hP j).splitPow_comp_familyReindex τ.symm _ _ _ fun b a e =>
+      treeSplit_comp_reorderMap (rs a b (by rw [← e, Equiv.apply_symm_apply])) _
 
-/-- **Trees of one shape, on `ListTree`**: `J_{T'} ∘ Q_{T'} = J_T ∘ Q_T` for every reordering `T'`
-of a tree `T` of depth `j`, which has depth `j` too (`ListTree.Reorder.hasDepth`), with the `J_T`
-and `Q_T` of their trees of depth `j`. -/
+/-- **`Q_{T'} = π_{r'} ∘ Q_T`** for a reordering `r` of a tree `T` of depth `j` into `T'`, with
+`r'` the reverse reordering of `T'` into `T` (`ListTree.Reorder.symm`). -/
+theorem treeSplit_eq_comp_reorderMap_symm {T T' : ListTree} (r : T.Reorder T') {j : ℕ}
+    (h : T.HasDepth j) :
+    treeSplit P hP j (DepthTree.ofListTree j T' (r.hasDepth h)) =
+      treeSplit P hP j (DepthTree.ofListTree j T h) ≫
+        DepthTree.reorderMap P r.symm (r.hasDepth h) :=
+  (treeSplit_comp_reorderMap P hP r.symm (r.hasDepth h)).symm
+
+/-- **Trees of one shape**: `J_{T'} ∘ Q_{T'} = J_T ∘ Q_T` for every reordering `T'` of a tree `T`
+of depth `j`, which has depth `j` too (`ListTree.Reorder.hasDepth`), with the `J_T` and `Q_T` of
+their trees of depth `j`: `J_{T'} ∘ Q_{T'} = J_T ∘ π_r ∘ Q_{T'} = J_T ∘ Q_T`. -/
 theorem treeSplit_comp_treeMerge_of_reorder {j : ℕ} {T T' : ListTree} (r : T.Reorder T')
     (h : T.HasDepth j) :
     treeSplit P hP j (DepthTree.ofListTree j T h) ≫
         treeMerge P hP j (DepthTree.ofListTree j T h) =
       treeSplit P hP j (DepthTree.ofListTree j T' (r.hasDepth h)) ≫
         treeMerge P hP j (DepthTree.ofListTree j T' (r.hasDepth h)) := by
-  apply treeSplit_comp_treeMerge_of_sameShape
-  rw [DepthTree.toListTree_ofListTree, DepthTree.toListTree_ofListTree]
-  exact ⟨r⟩
+  rw [← reorderMap_comp_treeMerge P hP r h, ← Category.assoc, treeSplit_comp_reorderMap]
 
 end AtOne.KarCfg
 
