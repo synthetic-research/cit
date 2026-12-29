@@ -41,18 +41,17 @@ on the placement (`famValue_eq`) and is kept by morphisms (`famValue_image`).
 * `GroupoidOver.famValue`: `val(F, N)`.
 
 The package declarations used are `pairSupport`, `mem_pairSupport`, `IsPairOf`, `IsMatchingOf`,
-`LinearContractionSystem` with its fields, `IsMatching`, `TypesKept` and `Natural`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`), `edge`
-(`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`), `mem_positions_smul`
-(`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`), `exists_perm_eqOn`,
-`smul_eq_smul_of_eqOn`, `Classes`, `classOf`, `classOf_smul`, `classOf_mul_classOf`,
-`classOf_one` and `ClassAlgebra`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`),
-`Configurations`, `ConfigurationHom` and `GroupoidOver` with `config`
+`LinearContractionSystem` with its fields, `IsMatching`, `TypesKept`, `Natural` and
+`mem_positions_smul` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`),
+`edge` (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`),
+`exists_perm_eqOn`, `smul_eq_smul_of_eqOn`, `Classes`, `classOf`, `classOf_smul`,
+`classOf_mul_classOf`, `classOf_one` and `ClassAlgebra`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`), `Configurations`,
+`ConfigurationHom` and `GroupoidOver` with `config`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`), `markProd`,
 `CompleteFor`, `averagedValue` and `averagedValue_smul`
-(`TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean`), `IndexedFamily` with
-its groupoid (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`), and `IndexedFamily.Pos`,
+(`TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean`), `IndexedFamily` with its
+groupoid (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`), and `IndexedFamily.Pos`,
 `IndexedFamily.posMap`, `IndexedFamily.posEquiv` and `IndexedFamily.posMap_injective`
 (`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`). No core declaration is used.
 -/

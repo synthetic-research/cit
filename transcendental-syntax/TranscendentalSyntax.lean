@@ -79,6 +79,9 @@ import TranscendentalSyntax.Width.Patterns.FiniteSupport
 import TranscendentalSyntax.Width.Patterns.ProbeShape
 import TranscendentalSyntax.Width.Scanner.Bits
 import TranscendentalSyntax.Width.Scanner.Classes
+import TranscendentalSyntax.Width.Scanner.CodeExecution
+import TranscendentalSyntax.Width.Scanner.CodeSizes
+import TranscendentalSyntax.Width.Scanner.Codes
 import TranscendentalSyntax.Width.Scanner.Conservation
 import TranscendentalSyntax.Width.Scanner.Cycles
 import TranscendentalSyntax.Width.Scanner.Execution

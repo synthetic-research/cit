@@ -4518,82 +4518,82 @@
     {
      "name": "Contraction.ContractionSystem.markedMap_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 108
+     "line": 111
     },
     {
      "name": "Contraction.ContractionSystem.markedMap_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 114
+     "line": 117
     },
     {
      "name": "Contraction.ContractionSystem.famMap_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 184
+     "line": 187
     },
     {
      "name": "Contraction.ContractionSystem.famMap_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 188
+     "line": 191
     },
     {
      "name": "Contraction.ContractionSystem.intMap_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 271
+     "line": 274
     },
     {
      "name": "Contraction.ContractionSystem.intMap_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 277
+     "line": 280
     },
     {
      "name": "Contraction.ContractionSystem.markedMap_isoOverBy",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 150
+     "line": 153
     },
     {
      "name": "Contraction.ContractionSystem.markedMapIso_hom_app_base",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 145
+     "line": 148
     },
     {
      "name": "Contraction.ContractionSystem.famMap_isoOverBy",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 212
+     "line": 215
     },
     {
      "name": "Contraction.ContractionSystem.famMapIso_hom_app",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 208
+     "line": 211
     },
     {
      "name": "Contraction.ContractionSystem.intMap_isoOverBy",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 300
+     "line": 303
     },
     {
      "name": "Contraction.ContractionSystem.intMapIso_hom_app_base",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 295
+     "line": 298
     },
     {
      "name": "Contraction.ContractionSystem.markedMap_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 156
+     "line": 159
     },
     {
      "name": "Contraction.ContractionSystem.famMap_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 219
+     "line": 222
     },
     {
      "name": "Contraction.ContractionSystem.intMap_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 306
+     "line": 309
     },
     {
      "name": "Contraction.ContractionSystem.MapOver.ext_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 55
+     "line": 58
     }
    ],
    "proofs": [
@@ -4991,72 +4991,72 @@
     {
      "name": "Contraction.ContractionSystem.intAgree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 237
+     "line": 238
     },
     {
      "name": "Contraction.ContractionSystem.intAgree_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 251
+     "line": 252
     },
     {
      "name": "Contraction.ContractionSystem.intAgree_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 256
+     "line": 257
     },
     {
      "name": "Contraction.ContractionSystem.intAgree_bijective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 261
+     "line": 262
     },
     {
      "name": "Contraction.ContractionSystem.intAgree_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 286
+     "line": 287
     },
     {
      "name": "Contraction.ContractionSystem.forgetMarks",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 361
+     "line": 362
     },
     {
      "name": "Contraction.ContractionSystem.forgetMarks_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 374
+     "line": 375
     },
     {
      "name": "Contraction.ContractionSystem.forgetMarks_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 379
+     "line": 380
     },
     {
      "name": "Contraction.ContractionSystem.forgetMarks_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 394
+     "line": 395
     },
     {
      "name": "Contraction.ContractionSystem.forgetMarks_faithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 383
+     "line": 384
     },
     {
      "name": "Contraction.ContractionSystem.forgetMarks_surjective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 389
+     "line": 390
     },
     {
      "name": "Contraction.ContractionSystem.forgetMarks_tfae",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 548
+     "line": 549
     },
     {
      "name": "Contraction.ContractionSystem.forgetMarks_isEquivalence_of_genericOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 633
+     "line": 634
     },
     {
      "name": "Contraction.ContractionSystem.marksAtMostOne_of_simpleOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
-     "line": 569
+     "line": 570
     },
     {
      "name": "Contraction.ContractionSystem.simpleOn_of_marksAtMostOne_genericOver",
@@ -5496,12 +5496,12 @@
     {
      "name": "Contraction.ContractionSystem.intMap_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 271
+     "line": 274
     },
     {
      "name": "Contraction.ContractionSystem.intMap_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 277
+     "line": 280
     },
     {
      "name": "Contraction.ContractionSystem.expand_isEquivalence",
