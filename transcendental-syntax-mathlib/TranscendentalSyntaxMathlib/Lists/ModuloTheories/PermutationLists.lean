@@ -615,8 +615,7 @@ theorem permutationLists_unitary_iff [Infinite Pos] [CharZero k]
     (hc : {c : Symbol | ar c = 0}.Infinite) (hK : OnRankedLists.Exact K)
     (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
     (hH2 : K.DeletesRanked) : K.Unitary ↔ ∀ f, G f = ⊥ := by
-  obtain ⟨h1, hE, hA3, h4E⟩ := EquationalTheory.permutationTheory_conditions G hc
-  have hF := EquationalTheory.permutationTheory_propertyF G k
+  obtain ⟨h1, -, hA3, h4E⟩ := EquationalTheory.permutationTheory_conditions G hc
   have hcf := EquationalTheory.countFaithful h1 hA3 h4E k
   constructor
   · intro hKU f
@@ -640,7 +639,7 @@ theorem permutationLists_unitary_iff [Infinite Pos] [CharZero k]
       have hN' : pairSupport N ⊆ M.positions := by
         have := IsMatchingOf.pairSupport_subset hN
         rwa [hK.positions_eq, RankedConfiguration.positions_mk] at this
-      exact (RankedConfiguration.indicatorContract_eq_zero_or_single hE hA3 hF hcf
+      exact (RankedConfiguration.indicatorContract_eq_zero_or_single hcf
         (EquationalTheory.permutationTheory_eqv_iff_eq G fun f _ hπ =>
           Subgroup.mem_bot.1 ((hG f).le hπ)).1 hM hN').imp And.right
         fun ⟨_, _, h⟩ => ⟨_, h⟩

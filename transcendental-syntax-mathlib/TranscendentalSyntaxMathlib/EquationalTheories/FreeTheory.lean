@@ -4,9 +4,10 @@ import Mathlib.Algebra.Group.Subgroup.Lattice
 /-!
 # The free theory and (A1)–(A4)
 
-Paper II (Algebra) at main c21fa109 uses the *free theory*, the equational theory with no axioms,
-in the last sentence of Corollary 3.54(2) (ALG-196), whose hypotheses are (A1)–(A4). This module
-defines it (`EquationalTheory.free`) and proves:
+Paper II (Algebra) at main c21fa109 defines the *free theory*, of syntactic unification, as the
+permutation theory with trivial groups (Section 3.6, *Separating instances*), and uses it in the
+last sentence of Corollary 3.54(2) (ALG-196), whose hypotheses are (A1)–(A4). This module defines
+it as the equational theory with no axioms (`EquationalTheory.free`) and proves:
 
 * equality modulo it is syntactic (`EquationalTheory.free_eqv_iff_eq`), so its unifiers are the
   core's solutions (`EquationalTheory.free_unifies_iff`);
@@ -16,7 +17,8 @@ defines it (`EquationalTheory.free`) and proves:
   (`EquationalTheory.free_freshConstants`); as it is the permutation theory with trivial groups
   (`EquationalTheory.free_eq_permutationTheory`), ground matching is finite and equivalent
   unifiers are renamings (`EquationalTheory.free_groundMatchingFinite`,
-  `EquationalTheory.free_renamingsOfEquivalent`), the conditions of Theorem 3.44 (ALG-193).
+  `EquationalTheory.free_renamingsOfEquivalent`), as Theorem 3.44 (ALG-193) proves for every
+  permutation theory.
   Only (A1) needs infinitely many constants.
 
 Uses, from the core: from `Sources/RankedTerms.lean`, `RankedTerm` with `Equation` and `Solves`.
