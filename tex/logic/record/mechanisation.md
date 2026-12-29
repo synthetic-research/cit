@@ -670,9 +670,9 @@ that module says (`TranscendentalSyntax.ProofNets.ListTree.Reorder`,
 depth in the type, on which J_T and Q_T recurse; the two agree, with the same
 numbers of leaves (`Contraction.DepthTree.equivListTree`,
 `Contraction.DepthTree.leaves_toListTree`). J_{T'} ∘ Q_{T'} = J_T ∘ Q_T for
-every reordering T' of T, which follows from J_{T'} = J_T ∘ π and
-Q_{T'} = π⁻¹ ∘ Q_T, is in Lean
-(`Contraction.AtOne.KarCfg.treeSplit_comp_treeMerge_of_reorder`), from the
+every reordering T' of T, the consequence of J_{T'} = J_T ∘ π and
+Q_{T'} = π⁻¹ ∘ Q_T, is in Lean, proved directly by induction on the depth
+(`Contraction.AtOne.KarCfg.treeSplit_comp_treeMerge_of_reorder`) from the
 facts of the paper's appendix: J_k and Q_k are invariant under the symmetries
 (`Contraction.AtOne.KarCfg.IsMerging.symmetry_comp`,
 `Contraction.CofreeCommComon.splitPow_comp_symmetry`), the latter as the
