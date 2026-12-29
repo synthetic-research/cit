@@ -2985,10 +2985,11 @@ j$ depends only on that of $w$ and on $j$. Let the \emph{depth graph} have
 the pairs of a state and one of its marked variables as vertices, and, for
 each index $j$, an edge from $(\text{state of } w, z)$ to $(\text{state of
 } w j, z')$ when $z'$ occurs in $z[\sigma]$, of weight the largest depth
-of $z'$ in $z[\sigma]$. By the above, the largest depth of a shared
-variable in $L_w$ lies between the largest weight of a path of the depth
-graph that follows the indices of $w$ after the first, and that weight
-plus $h$. If the
+of $z'$ in $z[\sigma]$. Let $h$ be the largest height of the terms $t_j$,
+and, for a word $w = i_1 \cdots i_n$, let $D_w$ be the largest weight of a
+path of the depth graph that starts at a marked variable of the state of
+$i_1$ and follows $i_2, \dots, i_n$, or $0$ if there is none. By the above,
+$D_w \le p_w \le D_w + h$. If the
 $p_w$ were unbounded, so would be the weights of such paths; as weights are
 at most $B$, some path would hold more edges of positive weight than the
 graph has vertices, and so a closed walk of positive weight: words $w_0$ and
