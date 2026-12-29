@@ -25,15 +25,15 @@ characteristic `0` and with infinitely many positions. From (A1)–(A4)
   (C4) are among its hypotheses;
 * **the display**: for a commutative `f`, one with two places whose group `G f` is all of `S_2`,
   and four distinct variables, such a contraction contracts a pair with the arguments `f(x, y)`
-  and `f(u, v)`, with the list `L` of the other positions, to `[Lθ₁] + [Lθ₂] - [Lθ₁₂]`
-  (`LinearContractionSystem.permutationLists_contract_commPair`), as the indicator system does
+  and `f(u, v)`, with the list `L` of the other positions, to `[Lθ₁] + [Lθ₂] - [Lθ₁₂]` for the
+  printed maps `θ₁ = {x ↦ u, y ↦ v}`, `θ₂ = {x ↦ v, y ↦ u}` and `θ₁₂ = {x ↦ u, y ↦ u, v ↦ u}`,
+  renamings that fix the other variables (`LinearContractionSystem.permutationLists_display`).
+  They are composites of single substitutions (`RankedSubst.single_var_single_var_apply`,
+  `RankedSubst.single_var_three_apply`), with which the display holds
+  (`LinearContractionSystem.permutationLists_contract_commPair`), as for the indicator system
   (`RankedConfiguration.indicatorContract_commPair`): the ground unifiers of the pair make `x, y`
   equal to `u, v` in order or crosswise (`EquationalTheory.permutationTheory_solPairs_comm`), and
   inclusion–exclusion gives their combination (`EquationalTheory.indicatorComb_pair_or_swap`).
-
-Readings. `θ₁`, `θ₂` and `θ₁₂` are composites of single substitutions, which
-`RankedSubst.single_var_single_var_apply` and `RankedSubst.single_var_three_apply` prove equal to
-the printed maps `{x ↦ u, y ↦ v}`, `{x ↦ v, y ↦ u}` and `{x ↦ u, y ↦ u, v ↦ u}`.
 
 (U) is not here.
 
@@ -52,18 +52,18 @@ and, in `LinearContractionSystem`, `ContractsByRule`; from `IndicatorCombination
 `EquationalTheory`, `indicatorComb_pair_or_swap`; from `IndicatorRule.lean`, in
 `LinearContractionSystem`, `OnRankedLists.Exact` with `toOnRankedLists`, and
 `contractsByRule_of_isIndicatorRule`; from `IndicatorSystem.lean`, in `RankedConfiguration`,
-`indicatorContract` and `indicatorContract_mk`, and, in `RankedList`, `instClass_congr`; from
-`IndicatorAxioms.lean`, in `RankedList`, `unifiesPairs_singleton_iff`; from `IndicatorTheorem.lean`,
-in `LinearContractionSystem`, `exists_contractsByUnifiers_iff_propertyF`,
+`indicatorContract` and `indicatorContract_mk`, and, in `RankedList`, `indicatorContract` and
+`instClass_congr`; from `IndicatorAxioms.lean`, in `RankedList`, `unifiesPairs_singleton_iff`; from
+`IndicatorTheorem.lean`, in `LinearContractionSystem`, `exists_contractsByUnifiers_iff_propertyF`,
 `contract_eq_indicatorContract`, `typesKept_of_contractsByUnifiers`,
 `natural_of_contractsByUnifiers` and `realised_of_contractsByUnifiers`; from
 `EquationalTheories/Terms.lean`, in `RankedTerm`, `mem_vars_app`, `respectsArity_app_iff` and
 `respectsArity_var`; from `EquationalTheories/Theories.lean`, in `EquationalTheory`, `Eqv`; from
-`EquationalTheories/Substitutions.lean`, `RankedSubst` with `andThen`, `andThen_apply` and
-`respectsArity`, and, in `EquationalTheory`, `rep`; from `EquationalTheories/Elimination.lean`, in
-`RankedSubst`, `single`, `single_apply_of_ne` and `single_apply_self`; from
-`EquationalTheories/Counts.lean`, in `EquationalTheory`, `countFaithful`; from
-`EquationalTheories/Permutations.lean`, in `EquationalTheory`, `permutationTheory` and
+`EquationalTheories/Substitutions.lean`, `RankedSubst` with `andThen`, `andThen_apply`,
+`coe_rename`, `ext`, `rename` and `respectsArity`, and, in `EquationalTheory`, `rep`; from
+`EquationalTheories/Elimination.lean`, in `RankedSubst`, `single`, `single_apply_of_ne` and
+`single_apply_self`; from `EquationalTheories/Counts.lean`, in `EquationalTheory`, `countFaithful`;
+from `EquationalTheories/Permutations.lean`, in `EquationalTheory`, `permutationTheory` and
 `permutationTheory_conditions`; from `EquationalTheories/PermutationUnification.lean`, in
 `EquationalTheory`, `permutationTheory_propertyF` and `permutationTheory_eqv_comm_iff`.
 
@@ -280,14 +280,15 @@ a pair with the arguments `f(x, y)` and `f(u, v)`, with the list `L` of the othe
 `[Lθ₁] + [Lθ₂] - [Lθ₁₂]`, as the indicator system does
 (`RankedConfiguration.indicatorContract_commPair`). Here `θ₁`, `θ₂` and `θ₁₂` are composites of
 single substitutions, which `RankedSubst.single_var_single_var_apply` and
-`RankedSubst.single_var_three_apply` prove equal to the printed maps. -/
+`RankedSubst.single_var_three_apply` prove equal to the printed maps, as `permutationLists_display`
+states. -/
 theorem permutationLists_contract_commPair [Infinite Pos] [CharZero k]
     (hc : {c : Symbol | ar c = 0}.Infinite) (hK : OnRankedLists.Exact K)
     (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
     (hH2 : K.DeletesRanked) {f : Symbol} (hf : ar f = 2) (hG : G f = ⊤)
     {M : RankedList Symbol Pos} (hM : M.Ranked ar) {p q : Pos} {s : Sign} {a : Symbol}
     {x y u v : ℕ} (hxy : x ≠ y) (hxu : x ≠ u) (hxv : x ≠ v) (hyu : y ≠ u) (hyv : y ≠ v)
-    (huv : u ≠ v) (hp : p ∈ M.positions) (hq : q ∈ M.positions) (hpq : p ≠ q)
+    (huv : u ≠ v) (hp : p ∈ M.positions) (hq : q ∈ M.positions)
     (hip : M.item p = ⟨some (s, a), .app f [.var x, .var y]⟩)
     (hiq : M.item q = ⟨some (s.flip, a), .app f [.var u, .var v]⟩) :
     K.contract (RankedConfiguration.mk M hM) {s(p, q)} =
@@ -301,10 +302,63 @@ theorem permutationLists_contract_commPair [Infinite Pos] [CharZero k]
           ((RankedSubst.single x (.var u) (respectsArity_var u)).andThen
             ((RankedSubst.single y (.var u) (respectsArity_var u)).andThen
               (RankedSubst.single v (.var u) (respectsArity_var u))))) 1 := by
+  have hpq : p ≠ q := fun h => hxu (by
+    subst h
+    exact RankedTerm.var.inj (List.head_eq_of_cons_eq
+      (RankedTerm.app.inj (congrArg RankedItem.arg (hip.symm.trans hiq))).2))
   have hP := hK.toOnRankedLists.isPair (hM := hM) hp hq hpq (by rw [hip]) (by rw [hiq])
   rw [permutationLists_contract_eq_indicator hc hK hU h3 h4 hH1 hH2 (K.isMatching_singleton hP)]
   exact RankedConfiguration.indicatorContract_commPair G hc hf hG hM hxy hxu hxv hyu hyv huv hp hq
     hip hiq
+
+/-- **Theorem 3.44**, the display with the printed maps (Paper II at main c21fa109, ALG-193):
+under the same hypotheses, for a commutative `f` and four distinct variables, every such
+contraction contracts a pair with the arguments `f(x, y)` and `f(u, v)`, with the list `L` of the
+other positions, to `[Lθ₁] + [Lθ₂] - [Lθ₁₂]` for `θ₁ = {x ↦ u, y ↦ v}`, `θ₂ = {x ↦ v, y ↦ u}`
+and `θ₁₂ = {x ↦ u, y ↦ u, v ↦ u}`, renamings that fix the other variables. They are the
+composites of `permutationLists_contract_commPair` (`RankedSubst.single_var_single_var_apply`,
+`RankedSubst.single_var_three_apply`). -/
+theorem permutationLists_display [Infinite Pos] [CharZero k]
+    (hc : {c : Symbol | ar c = 0}.Infinite) (hK : OnRankedLists.Exact K)
+    (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
+    (hH2 : K.DeletesRanked) {f : Symbol} (hf : ar f = 2) (hG : G f = ⊤)
+    {M : RankedList Symbol Pos} (hM : M.Ranked ar) {p q : Pos} {s : Sign} {a : Symbol}
+    {x y u v : ℕ} (hxy : x ≠ y) (hxu : x ≠ u) (hxv : x ≠ v) (hyu : y ≠ u) (hyv : y ≠ v)
+    (huv : u ≠ v) (hp : p ∈ M.positions) (hq : q ∈ M.positions)
+    (hip : M.item p = ⟨some (s, a), .app f [.var x, .var y]⟩)
+    (hiq : M.item q = ⟨some (s.flip, a), .app f [.var u, .var v]⟩) :
+    K.contract (RankedConfiguration.mk M hM) {s(p, q)} =
+      Finsupp.single (inst (M.sdiff {p, q}) (hM.sdiff _)
+          (RankedSubst.rename fun z => if z = x then u else if z = y then v else z)) 1 +
+        Finsupp.single (inst (M.sdiff {p, q}) (hM.sdiff _)
+          (RankedSubst.rename fun z => if z = x then v else if z = y then u else z)) 1 -
+        Finsupp.single (inst (M.sdiff {p, q}) (hM.sdiff _)
+          (RankedSubst.rename fun z => if z = x ∨ z = y ∨ z = v then u else z)) 1 := by
+  have h₁ : ((RankedSubst.single x (.var u) (respectsArity_var u)).andThen
+      (RankedSubst.single y (.var v) (respectsArity_var v)) : RankedSubst ar) =
+      RankedSubst.rename fun z => if z = x then u else if z = y then v else z :=
+    RankedSubst.ext fun z => by
+      rw [RankedSubst.single_var_single_var_apply hyu.symm]
+      simp only [RankedSubst.coe_rename]
+      split_ifs <;> rfl
+  have h₂ : ((RankedSubst.single x (.var v) (respectsArity_var v)).andThen
+      (RankedSubst.single y (.var u) (respectsArity_var u)) : RankedSubst ar) =
+      RankedSubst.rename fun z => if z = x then v else if z = y then u else z :=
+    RankedSubst.ext fun z => by
+      rw [RankedSubst.single_var_single_var_apply hyv.symm]
+      simp only [RankedSubst.coe_rename]
+      split_ifs <;> rfl
+  have h₁₂ : ((RankedSubst.single x (.var u) (respectsArity_var u)).andThen
+      ((RankedSubst.single y (.var u) (respectsArity_var u)).andThen
+        (RankedSubst.single v (.var u) (respectsArity_var u))) : RankedSubst ar) =
+      RankedSubst.rename fun z => if z = x ∨ z = y ∨ z = v then u else z :=
+    RankedSubst.ext fun z => by
+      rw [RankedSubst.single_var_three_apply hyu.symm huv]
+      simp only [RankedSubst.coe_rename]
+      split_ifs <;> rfl
+  rw [← h₁, ← h₂, ← h₁₂]
+  exact permutationLists_contract_commPair hc hK hU h3 h4 hH1 hH2 hf hG hM hxy hxu hxv hyu hyv huv
+    hp hq hip hiq
 
 end LinearContractionSystem
 
