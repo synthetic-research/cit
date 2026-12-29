@@ -6866,12 +6866,12 @@
     {
      "name": "Contraction.GradedFlows.DoublingMachine.isLeast_of_pieceLevel_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/MachineLeastHeights.lean",
-     "line": 222
+     "line": 206
     },
     {
      "name": "Contraction.GradedFlows.DoublingMachine.isLeast_of_pieceLevel_ne",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/MachineLeastHeights.lean",
-     "line": 238
+     "line": 222
     }
    ],
    "proofs": [
