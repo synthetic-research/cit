@@ -3129,7 +3129,7 @@
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "Lean",
-   "status": "Lean Contraction.LabelledLists.countsCompose, which gathers both claims, at main e6feedd8, the first claim being also Contraction.LabelledLists.extension_finiteInEachDegree, at main 428daba6; over any groupoids I and J with finite hom-sets in place of Rc, Contraction.GroupoidPolynomial.countsCompose, at main e6feedd8. There locally finite is Contraction.GroupoidPolynomial.LocallyFinite, finite in each degree is read as finitely many automorphisms of each object and finitely many classes of each degree, with degrees at least 1; the identity is read coefficientwise in Q; the sum over b is proved for every choice of one shape in each class, the class counting when there is a morphism K -> polout(b); and u_c is the leaf that Lean chooses in the cycle c, the character at the holonomy not depending on that choice",
+   "status": "Lean Contraction.LabelledLists.countsCompose, which gathers both claims, at main e6feedd8, the first claim being also Contraction.LabelledLists.extension_finiteInEachDegree, at main 428daba6; over any groupoids I and J with finite hom-sets in place of Rc, Contraction.GroupoidPolynomial.countsCompose, at main e6feedd8. There Rc is Contraction.LabelledLists, locally finite is Contraction.GroupoidPolynomial.LocallyFinite, finite in each degree is read as finitely many automorphisms of each object and finitely many classes of each degree, with degrees at least 1; the identity is read coefficientwise in Q; the sum over b is proved for every choice of one shape in each class, the class counting when there is a morphism K -> polout(b); and u_c is the leaf that Lean chooses in the cycle c, the character at the holonomy not depending on that choice",
    "lean": [
     {
      "name": "Contraction.LabelledLists.countsCompose",
@@ -3147,6 +3147,11 @@
      "line": 395
     },
     {
+     "name": "Contraction.LabelledLists",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean",
+     "line": 154
+    },
+    {
      "name": "Contraction.GroupoidPolynomial.LocallyFinite",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/ExtensionShapes.lean",
      "line": 241
@@ -3155,8 +3160,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 985,
-     "end_line": 1081
+     "line": 995,
+     "end_line": 1091
     }
    ],
    "cites": [
@@ -3182,12 +3187,12 @@
    "title": "Factoring",
    "label": "cor:factoring",
    "file": "sections/s5-context.tex",
-   "line": 922,
-   "end_line": 958,
+   "line": 923,
+   "end_line": 959,
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1), (2) and the residuals and counts of (3), and the remark of (3) on faithful actions, in the form of the contraction systems: for every contraction system with (C2), with R_k in place of R_c, the groupoids over R_k in place of the programmes, Int_sigma in place of the executions and any selections in place of the pairs (A, R). (1): each stage is finite in each degree, and its character, residuals and counts are determined by chi_X, the W^(i) and the selections, with the count of (1) at each stage, Contraction.ContractionSystem.stages, Contraction.ContractionSystem.finite_stages, Contraction.ContractionSystem.characterSeries_stages_congr, Contraction.ContractionSystem.residuals_stages_congr, Contraction.ContractionSystem.natCard_classesOver_stages and Contraction.ContractionSystem.natCard_classesOver_stages_congr; (2), the counts as cardinals for every selection, the same for X + W and X' + W, Contraction.ContractionSystem.mk_classesOver_int_sum_congr, and in N with infinity Contraction.ContractionSystem.encard_classesOver_int_sum_congr, at main 143f8608. (3) for X = U + V and X' = U' + V, with U and U' the presentations of the index j_0 alone and V any groupoid over R_k: the residuals, for any groups, weights and degrees at j_0, Contraction.ContractionSystem.residuals_int_sum_oneIndex, from a stronger form for every map over R_k whose functor reaches every object up to isomorphism, Contraction.ContractionSystem.residuals_int_eq_of_essImage; the counts as cardinals when rho(G) and rho'(G') are Gassmann equivalent, Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr; and the remark, Contraction.GroupoidOver.natCard_eq_of_isGassmannEquivalent and Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff, at main c0bffab5; and (3) for presentations P and P' with equivalences over R_k to X and to X' that keep weights and degrees, as a skeletal presentation gives, Contraction.GroupoidOver.skeletal, Contraction.GroupoidOver.skeletalMap, Contraction.GroupoidOver.skeletalMap_keeps and Contraction.GroupoidOver.isEquivalence_skeletalMap: the residuals, whatever the groups, weights and degrees of P and P', Contraction.ContractionSystem.residuals_int_sum_presentation, and the counts as cardinals when P and P' differ only at j_0 and rho(G) and rho'(G') are Gassmann equivalent, Contraction.ContractionSystem.mk_classesOver_int_sum_presentation_congr, at main c11c43bd; by hand: the stellar form, for R_c and Paper I's programmes, through Lemma staging:lem:stellar-reading; the completions, through Definition def:completion and Proposition prop:execution-programme, with the requirements of (1), that under completeness the character does not depend on Req(X), and in (2) the same selection for X + W and X' + W from Req(X) = Req(X'); in (3), the weights, through Theorem thm:weights(2), and the contextual equivalences, proof in the paper",
+   "status": "partly Lean: (1), (2) and the residuals and counts of (3), and the remark of (3) on faithful actions, in the form of the contraction systems: for every contraction system with (C2), with R_k in place of R_c, the groupoids over R_k in place of the programmes, Int_sigma in place of the executions and any selections in place of the pairs (A, R). (1): each stage is finite in each degree, and its character, residuals and counts are determined by chi_X, the W^(i) and the selections, with the count of (1) at each stage, Contraction.ContractionSystem.stages, Contraction.ContractionSystem.finite_stages, Contraction.ContractionSystem.characterSeries_stages_congr, Contraction.ContractionSystem.residuals_stages_congr, Contraction.ContractionSystem.natCard_classesOver_stages and Contraction.ContractionSystem.natCard_classesOver_stages_congr; (2), the counts as cardinals for every selection, the same for X + W and X' + W, Contraction.ContractionSystem.mk_classesOver_int_sum_congr, and in N with infinity Contraction.ContractionSystem.encard_classesOver_int_sum_congr, at main 143f8608. The count of (1) also for groupoids over R_c, read in Q, Contraction.LabelledLists.natCard_classesOver_eq, at main 96635271. (3) for X = U + V and X' = U' + V, with U and U' the presentations of the index j_0 alone and V any groupoid over R_k: the residuals, for any groups, weights and degrees at j_0, Contraction.ContractionSystem.residuals_int_sum_oneIndex, from a stronger form for every map over R_k whose functor reaches every object up to isomorphism, Contraction.ContractionSystem.residuals_int_eq_of_essImage; the counts as cardinals when rho(G) and rho'(G') are Gassmann equivalent, Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr; and the remark, Contraction.GroupoidOver.natCard_eq_of_isGassmannEquivalent and Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff, at main c0bffab5; and (3) for presentations P and P' with equivalences over R_k to X and to X' that keep weights and degrees, as a skeletal presentation gives, Contraction.GroupoidOver.skeletal, Contraction.GroupoidOver.skeletalMap, Contraction.GroupoidOver.skeletalMap_keeps and Contraction.GroupoidOver.isEquivalence_skeletalMap: the residuals, whatever the groups, weights and degrees of P and P', Contraction.ContractionSystem.residuals_int_sum_presentation, and the counts as cardinals when P and P' differ only at j_0 and rho(G) and rho'(G') are Gassmann equivalent, Contraction.ContractionSystem.mk_classesOver_int_sum_presentation_congr, at main c11c43bd; by hand: the stellar form, for R_c and Paper I's programmes, through Lemma staging:lem:stellar-reading; the completions, through Definition def:completion and Proposition prop:execution-programme, with the requirements of (1), that under completeness the character does not depend on Req(X), and in (2) the same selection for X + W and X' + W from Req(X) = Req(X'); in (3), the weights, through Theorem thm:weights(2), and the contextual equivalences, proof in the paper",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.stages",
@@ -3228,6 +3233,11 @@
      "name": "Contraction.ContractionSystem.encard_classesOver_int_sum_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
      "line": 307
+    },
+    {
+     "name": "Contraction.LabelledLists.natCard_classesOver_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledCharacters.lean",
+     "line": 78
     },
     {
      "name": "Contraction.ContractionSystem.residuals_int_sum_oneIndex",
@@ -3288,8 +3298,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1226,
-     "end_line": 1287
+     "line": 1236,
+     "end_line": 1297
     }
    ],
    "cites": [
@@ -3322,8 +3332,8 @@
    "title": "Full abstraction for counts",
    "label": "thm:full-counts",
    "file": "sections/s5-context.tex",
-   "line": 1104,
-   "end_line": 1126,
+   "line": 1107,
+   "end_line": 1129,
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -3332,8 +3342,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1763,
-     "end_line": 1857
+     "line": 1773,
+     "end_line": 1867
     }
    ],
    "cites": [
@@ -3365,8 +3375,8 @@
    "title": "Counts and weights together",
    "label": "cor:counts-weights",
    "file": "sections/s5-context.tex",
-   "line": 1181,
-   "end_line": 1188,
+   "line": 1184,
+   "end_line": 1191,
    "section": "5.6",
    "section_title": "Counts and weights together",
    "status_class": "by hand",
@@ -3375,8 +3385,8 @@
    "proofs": [
     {
      "file": "sections/s5-context.tex",
-     "line": 1191,
-     "end_line": 1199
+     "line": 1194,
+     "end_line": 1202
     }
    ],
    "cites": [
@@ -6403,19 +6413,39 @@
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "Lean",
-   "status": "Lean Contraction.LabelledLists.cosets, which gathers the isomorphism, compatible with the actions of Aut(K), and the identity, at main 96635271. There X needs only finitely many classes of degree n, the identity is read in Q, and the lemma is proved for every choice of the objects x_kappa and the frames psi_kappa",
+   "status": "Lean Contraction.LabelledLists.cosets, which gathers the isomorphism, compatible with the actions of Aut(K), and the identity, at main 96635271; over any groupoid with finite hom-sets in place of Rc, the isomorphism Contraction.GroupoidOver.framedFibreEquiv, compatible with the actions, Contraction.GroupoidOver.framedFibreEquiv_smul, and the identity Contraction.GroupoidOver.character_eq_finsum_div, at main 96635271. There Rc is Contraction.LabelledLists, X needs only finitely many classes of degree n and its automorphism groups need not be finite, the identity is read in Q, and the lemma is proved for every choice of the objects x_kappa and the frames psi_kappa",
    "lean": [
     {
      "name": "Contraction.LabelledLists.cosets",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledCharacters.lean",
      "line": 63
+    },
+    {
+     "name": "Contraction.GroupoidOver.framedFibreEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Characters.lean",
+     "line": 692
+    },
+    {
+     "name": "Contraction.GroupoidOver.framedFibreEquiv_smul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Characters.lean",
+     "line": 702
+    },
+    {
+     "name": "Contraction.GroupoidOver.character_eq_finsum_div",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Characters.lean",
+     "line": 724
+    },
+    {
+     "name": "Contraction.LabelledLists",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean",
+     "line": 154
     }
    ],
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 866,
-     "end_line": 883
+     "line": 871,
+     "end_line": 888
     }
    ],
    "cites": [
@@ -6441,12 +6471,12 @@
    "title": "Twisted inertia",
    "label": "lem:inertia",
    "file": "sections/app-proofs-context.tex",
-   "line": 897,
-   "end_line": 909,
+   "line": 902,
+   "end_line": 914,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "Lean",
-   "status": "Lean Contraction.LabelledLists.twistedInertia, which gathers the finiteness of Lambda_{K,y}(X) in each degree and both identities, at main f2f38184, with the groupoid Contraction.GroupoidOver.TwistedInertia and the pairs Contraction.GroupoidOver.TwistedPair. There X is read with degrees at least 1, finitely many automorphisms of each object and finitely many classes of each degree, p(g) psi = psi y is read in Lean's diagrammatic order, the identities are read in Q, that of series coefficientwise, and the sum is proved for every choice of one object in each class",
+   "status": "Lean Contraction.LabelledLists.twistedInertia, which gathers the finiteness of Lambda_{K,y}(X) in each degree and both identities, at main f2f38184, with the groupoid Contraction.GroupoidOver.TwistedInertia and the pairs Contraction.GroupoidOver.TwistedPair; over any groupoid with finite hom-sets in place of Rc, Contraction.GroupoidOver.twistedInertia, at main f2f38184. There Rc is Contraction.LabelledLists, X is read with degrees at least 1, finitely many automorphisms of each object and finitely many classes of each degree, p(g) psi = psi y is read in Lean's diagrammatic order, the identities are read in Q, that of series coefficientwise, and the sum is proved for every choice of one object in each class",
    "lean": [
     {
      "name": "Contraction.LabelledLists.twistedInertia",
@@ -6462,13 +6492,23 @@
      "name": "Contraction.GroupoidOver.TwistedPair",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/TwistedInertia.lean",
      "line": 124
+    },
+    {
+     "name": "Contraction.GroupoidOver.twistedInertia",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/TwistedInertia.lean",
+     "line": 454
+    },
+    {
+     "name": "Contraction.LabelledLists",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean",
+     "line": 154
     }
    ],
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 920,
-     "end_line": 942
+     "line": 927,
+     "end_line": 949
     }
    ],
    "cites": [
@@ -6492,17 +6532,27 @@
    "title": "Invariance and sums",
    "label": "lem:character-invariance",
    "file": "sections/app-proofs-context.tex",
-   "line": 944,
-   "end_line": 953,
+   "line": 951,
+   "end_line": 960,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "Lean",
-   "status": "Lean Contraction.LabelledLists.characterInvariance, which gathers (1) and (2), at main f2f38184; the \"in particular\" is its (1) with weights in [0, infinity], as the characters read neither weights nor requirements. There an equivalence over Rc that keeps degrees is read as a map over Rc, Contraction.MapOver, whose functor is an equivalence and that keeps degrees, Definition def:equivalence also asking that it keep weights and that the requirements be equal, which (1) does not use; chi_X = chi_X' is read as the equality of the numbers chi_X(n, K; y) and of the series chi_X(K; y); (1) holds with no finiteness, and (2) with finitely many classes of degree n for the numbers and of each degree for the series",
+   "status": "Lean Contraction.LabelledLists.characterInvariance, which gathers (1) and (2), at main f2f38184; the \"in particular\" is its (1) with weights in [0, infinity], as the characters read neither weights nor requirements, and for Paper II's programmes over Rc, with weights in a field, Contraction.LabelledProgramme.character_eq_of_equivalence, at main f2f38184. There Rc is Contraction.LabelledLists, an equivalence over Rc that keeps degrees is read as a map over Rc, Contraction.MapOver, whose functor is an equivalence and that keeps degrees, Definition def:equivalence also asking that it keep weights and that the requirements be equal, which (1) does not use; chi_X = chi_X' is read as the equality of the numbers chi_X(n, K; y) and of the series chi_X(K; y); (1) holds with no finiteness, and (2) with finitely many classes of degree n for the numbers and of each degree for the series",
    "lean": [
     {
      "name": "Contraction.LabelledLists.characterInvariance",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledCharacterInvariance.lean",
      "line": 63
+    },
+    {
+     "name": "Contraction.LabelledProgramme.character_eq_of_equivalence",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledCharacterInvariance.lean",
+     "line": 88
+    },
+    {
+     "name": "Contraction.LabelledLists",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean",
+     "line": 154
     },
     {
      "name": "Contraction.MapOver",
@@ -6513,8 +6563,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 966,
-     "end_line": 980
+     "line": 976,
+     "end_line": 990
     }
    ],
    "cites": [
@@ -6539,8 +6589,8 @@
    "title": "Characters of executions",
    "label": "cor:characters-executions",
    "file": "sections/app-proofs-context.tex",
-   "line": 1114,
-   "end_line": 1131,
+   "line": 1124,
+   "end_line": 1141,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "partly Lean",
@@ -6565,8 +6615,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1146,
-     "end_line": 1162
+     "line": 1156,
+     "end_line": 1172
     }
    ],
    "cites": [
@@ -6594,8 +6644,8 @@
    "title": "Linked positions",
    "label": "context:lem-linked",
    "file": "sections/app-proofs-context.tex",
-   "line": 1167,
-   "end_line": 1187,
+   "line": 1177,
+   "end_line": 1197,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -6604,8 +6654,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1190,
-     "end_line": 1215
+     "line": 1200,
+     "end_line": 1225
     }
    ],
    "cites": [
@@ -6630,8 +6680,8 @@
    "title": "Contracted fibres",
    "label": "context:lem-contracted",
    "file": "sections/app-proofs-context.tex",
-   "line": 1350,
-   "end_line": 1374,
+   "line": 1360,
+   "end_line": 1384,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -6640,8 +6690,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1377,
-     "end_line": 1435
+     "line": 1387,
+     "end_line": 1445
     }
    ],
    "cites": [],
@@ -6662,8 +6712,8 @@
    "title": "Readings",
    "label": "context:lem-readings",
    "file": "sections/app-proofs-context.tex",
-   "line": 1499,
-   "end_line": 1526,
+   "line": 1509,
+   "end_line": 1536,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -6672,8 +6722,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1529,
-     "end_line": 1638
+     "line": 1539,
+     "end_line": 1648
     }
    ],
    "cites": [
@@ -6698,8 +6748,8 @@
    "title": "Rotations",
    "label": "context:lem-rotations",
    "file": "sections/app-proofs-context.tex",
-   "line": 1643,
-   "end_line": 1652,
+   "line": 1653,
+   "end_line": 1662,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -6708,8 +6758,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1655,
-     "end_line": 1670
+     "line": 1665,
+     "end_line": 1680
     }
    ],
    "cites": [],
@@ -6731,8 +6781,8 @@
    "title": "Wheels",
    "label": "thm:wheels",
    "file": "sections/app-proofs-context.tex",
-   "line": 1689,
-   "end_line": 1706,
+   "line": 1699,
+   "end_line": 1716,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -6741,8 +6791,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1709,
-     "end_line": 1761
+     "line": 1719,
+     "end_line": 1771
     }
    ],
    "cites": [

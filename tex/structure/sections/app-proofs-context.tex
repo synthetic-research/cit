@@ -859,9 +859,14 @@ $y^{\Aut_{\Rc}(K)}$ its conjugacy class.
 \end{lemma}
 % status: Lean Contraction.LabelledLists.cosets, which gathers the
 % isomorphism, compatible with the actions of Aut(K), and the identity, at
-% main 96635271. There X needs only finitely many classes of degree n, the
-% identity is read in Q, and the lemma is proved for every choice of the
-% objects x_kappa and the frames psi_kappa
+% main 96635271; over any groupoid with finite hom-sets in place of Rc, the
+% isomorphism Contraction.GroupoidOver.framedFibreEquiv, compatible with the
+% actions, Contraction.GroupoidOver.framedFibreEquiv_smul, and the identity
+% Contraction.GroupoidOver.character_eq_finsum_div, at main 96635271. There
+% Rc is Contraction.LabelledLists, X needs only finitely many classes of
+% degree n and its automorphism groups need not be finite, the identity is
+% read in Q, and the lemma is proved for every choice of the objects x_kappa
+% and the frames psi_kappa
 
 \begin{proof}
 A pair $(x, \psi)$ with $x$ in the class $\kappa$ lies in the class of the
@@ -910,7 +915,9 @@ the sum running over one object $x$ in each class of degree $n$.
 % status: Lean Contraction.LabelledLists.twistedInertia, which gathers the
 % finiteness of Lambda_{K,y}(X) in each degree and both identities, at main
 % f2f38184, with the groupoid Contraction.GroupoidOver.TwistedInertia and
-% the pairs Contraction.GroupoidOver.TwistedPair. There X is read with
+% the pairs Contraction.GroupoidOver.TwistedPair; over any groupoid with
+% finite hom-sets in place of Rc, Contraction.GroupoidOver.twistedInertia, at
+% main f2f38184. There Rc is Contraction.LabelledLists, X is read with
 % degrees at least 1, finitely many automorphisms of each object and
 % finitely many classes of each degree, p(g) psi = psi y is read in Lean's
 % diagrammatic order, the identities are read in Q, that of series
@@ -954,7 +961,10 @@ degree.
 % status: Lean Contraction.LabelledLists.characterInvariance, which gathers
 % (1) and (2), at main f2f38184; the "in particular" is its (1) with
 % weights in [0, infinity], as the characters read neither weights nor
-% requirements. There an equivalence over Rc that keeps degrees is read as
+% requirements, and for Paper II's programmes over Rc, with weights in a
+% field, Contraction.LabelledProgramme.character_eq_of_equivalence, at main
+% f2f38184. There Rc is Contraction.LabelledLists, an equivalence over Rc
+% that keeps degrees is read as
 % a map over Rc, Contraction.MapOver, whose functor is an equivalence and
 % that keeps degrees, Definition def:equivalence also asking that it keep
 % weights and that the requirements be equal, which (1) does not use;
