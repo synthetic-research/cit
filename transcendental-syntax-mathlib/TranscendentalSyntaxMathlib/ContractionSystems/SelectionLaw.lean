@@ -67,36 +67,34 @@ The package declarations used are `LocallyNilpotent`, `expSum`, `locExp`, `locEx
 `locExp_apply_congr` and `locExp_apply_of_apply_eq_zero`
 (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`); `LinearContractionSystem` with
 `positions`, `typ`, `Compl`, `sym`, `sym_eq`, `contract`, `positions_smul`, `typ_smul`, `TypesKept`,
-`Natural`, `Staged`, `Realised`, `IsPair`, `isMatching_singleton` and `linearMap_apply_eq_sum`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `IsFree`, `Selection`,
-`Selection.freeMarks`, `Selection.instMonoid`, `Selection.castMarks` and their lemmas
-(`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `EdgeOn`, `Kept`, `edge`, `edge_mem_iff`,
-`edgeSymbol`, `pairs`, `mem_pairs`, `positions_of_mem_support`, `card_positions_of_mem_support`,
-`project`, `project_single_of_kept`, `project_single_of_not_kept`, `typesOn`, `typesOn_union`,
-`expectation`, `weighted`, `weighted_single`, `weighted_add`, `weighted_zero`, `weighted_comm`,
-`locallyNilpotent_weighted`, `freeWeight` and `linearMap_ext_single`
-(`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `Orbits`,
-`toOrbits`, `toOrbits_single`, `transport_single`, `Equivariant`, `descend`, `descend_toOrbits`,
-`descend_add`, `descend_zero`, `descend_one`, `descend_mul`, `commute_descend`,
-`locallyNilpotent_descend`, `descend_locExp`, `equivariant_locExp`, `mem_positions_smul`,
-`weighted_equivariant` and `classExpectation`
-(`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `ClassAlgebra`
+`Natural`, `Staged`, `Realised`, `IsPair`, `isMatching_singleton`, `mem_positions_smul` and
+`linearMap_apply_eq_sum` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
+`IsFree`, `Selection`, `Selection.freeMarks`, `Selection.instMonoid`, `Selection.castMarks` and
+their lemmas (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `EdgeOn`, `Kept`, `edge`,
+`edge_mem_iff`, `edgeSymbol`, `pairs`, `mem_pairs`, `positions_of_mem_support`,
+`card_positions_of_mem_support`, `project`, `project_single_of_kept`, `project_single_of_not_kept`,
+`typesOn`, `typesOn_union`, `expectation`, `weighted`, `weighted_single`, `weighted_add`,
+`weighted_zero`, `weighted_comm`, `locallyNilpotent_weighted`, `freeWeight` and
+`linearMap_ext_single` (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`);
+`Orbits`, `toOrbits`, `toOrbits_single`, `transport_single`, `Equivariant`, `descend`,
+`descend_toOrbits`, `descend_add`, `descend_zero`, `descend_one`, `descend_mul`, `commute_descend`,
+`locallyNilpotent_descend`, `descend_locExp`, `equivariant_locExp`, `weighted_equivariant` and
+`classExpectation` (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `ClassAlgebra`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `Covering`, `IsEdge`,
 `TypesIn`, `typesIn_smul_iff`, `edgeOn_iff`, `mem_typesOn_iff`, `expectation_indicator`,
-`out_mk_iff`, `pairs_eq_singleton`, `positions_eq_empty_of_two_positions`,
-`toOrbits_mem_supported`, `toOrbits_ne_zero`, `locExp_weighted_mem_supported`,
-`weighted_pow_eq_of_mem_supported` and `weighted_single_eq_zero`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `coefficientwise`,
-`coefficientwise_mul`, `coefficientwise_one`, `coefficientwise_comm_of_commute`, `locExp_zero`
-and `mul_locExp_mul_mul_locExp`
-(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`);
-`algebraExpectation` (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`);
-`toAlgebraEnd`, `toAlgebraEnd_mul`, `toAlgebraEnd_one`, `toAlgebraEnd_eq_iff`,
-`toAlgebraEnd_mem_supportedAlgebra`, `typedAlgebra`, `seriesIn`, `coefficientwise_eq_iff`,
-`coefficientwise_mem_seriesIn`, `algebraExpectationAt` and `algebraExpectationAt_indicator`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`);
-and `classWeighted`, `commute_classWeighted`, `descend_single`, `toClassAlgebra_surjective`,
-`classProject` and `classProject_toClassAlgebra`
+`out_mk_iff`, `pairs_eq_singleton`, `positions_eq_empty_of_two_positions`, `toOrbits_mem_supported`,
+`toOrbits_ne_zero`, `locExp_weighted_mem_supported`, `weighted_pow_eq_of_mem_supported` and
+`weighted_single_eq_zero` (`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`);
+`coefficientwise`, `coefficientwise_mul`, `coefficientwise_one`, `coefficientwise_comm_of_commute`,
+`locExp_zero` and `mul_locExp_mul_mul_locExp`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); `algebraExpectation`
+(`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`); `toAlgebraEnd`,
+`toAlgebraEnd_mul`, `toAlgebraEnd_one`, `toAlgebraEnd_eq_iff`, `toAlgebraEnd_mem_supportedAlgebra`,
+`typedAlgebra`, `seriesIn`, `coefficientwise_eq_iff`, `coefficientwise_mem_seriesIn`,
+`algebraExpectationAt` and `algebraExpectationAt_indicator`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`); and `classWeighted`,
+`commute_classWeighted`, `descend_single`, `toClassAlgebra_surjective`, `classProject` and
+`classProject_toClassAlgebra`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`).
 -/
 

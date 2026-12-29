@@ -253,7 +253,14 @@ The functor $E \colon \Rc \to \Rk$ that sends a labelled list to its class
 and a morphism to its bijection is full, faithful and surjective on
 objects.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: the last sentence, with R_k the configurations of
+% Paper II's linear contraction system of labelled configurations, its
+% Proposition "Stellar resolution"(1), on positions in one type:
+% Contraction.toConfigurations, with
+% Contraction.toConfigurationsFullyFaithful and
+% Contraction.toConfigurations_surjective, at main 27cd76cd; by hand: that
+% the data (1)-(4) form a contraction system that satisfies (C1)-(C4) and
+% (R), with no type complementary to itself, proof in the paper
 
 \begin{proof}
 Complementarity is symmetric and unchanged by renaming, a literal is not
@@ -1269,7 +1276,20 @@ survivor on $A$ of $\Gamma \in \Int_{A,\selr}(X)$, then
 $\ell_o \notin \selr$, and if $\selr \supseteq \Req(X)$, no label of $X$ is
 complementary to $\ell_o$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: the first two sentences, for every contraction
+% system with (C1) and every groupoid Y over R_k,
+% Contraction.ContractionSystem.Marked.typ_res_not_mem_required and
+% Contraction.ContractionSystem.Execution.typ_res_not_mem_required, at
+% c06995fe; there the positions of the residual are those outside the
+% pairs, a subtype; in the sentence on stellar resolution, that the label of
+% a survivor on A is not in R, for programmes whose clauses carry no groups,
+% requirements R that contain what their labels require, and the class
+% representatives, Programme.labelsNotRequired_hide, at main 0e8f3800; by
+% hand: the rest of that sentence, for clauses with groups and for the other
+% requirements, which rests on Lemmas "Stellar resolution is a contraction
+% system" and "The stellar reading", and that no label of X is
+% complementary to the label of a survivor, by the representation
+% invariant, proof in the paper
 
 \begin{proof}
 The positions of the residual are the positions outside the pairs, which
@@ -1330,7 +1350,24 @@ that keeps weights and degrees. In stellar resolution this holds for the
 selection $(A, \selr)$, for every requirement $\selr$, whenever no label of
 $W$ is a literal on $A$.
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: all but the last sentence, for every contraction
+% system with (C2) and C/∅ = C, and X and W in universes that Int_σ keeps,
+% so that Int_σ(X) + W is a sum of groupoids in one universe:
+% Contraction.ContractionSystem.execution_sum_cases, with
+% Contraction.ContractionSystem.InertAgainst, under the conditions on marks
+% alone; Contraction.ContractionSystem.sumLone,
+% Contraction.ContractionSystem.sumLone_isEquivalence and
+% Contraction.ContractionSystem.sumLone_keeps; at c06995fe. There the
+% disjoint union is read as execution_sum_cases, every object the image
+% under Int_σ(inl) of an object of Int_σ(X) or one instance, on an object
+% of W, with no pair, together with the equivalence; the inclusion with ι_W
+% is Int_σ(inl) on Int_σ(X) and ι_W followed by Int_σ(inr) on W; the index
+% set {1} is a one-element type; the positions outside a matching form a
+% subtype; selections give marks to every pair of types, read only on the
+% complementary pairs; and an equivalence of groupoids is a functor that is
+% full, faithful and essentially surjective; by hand: the last sentence, on
+% stellar resolution, which rests on Lemma "Stellar resolution is a
+% contraction system", proof in the paper
 
 \begin{proof}
 A link at an instance carrying an object of $W$ would be a pair with a mark

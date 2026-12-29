@@ -76,9 +76,8 @@ proved here. Both are proved for the paper's programmes over `Rcat`, in
 
 The package declarations used are:
 * `LinearContractionSystem` with its fields `contract`, `positions` and `positions_contract`, and
-  `TypesKept`, `Natural`, `Local`, `Staged` and `Unitary`
+  `TypesKept`, `Natural`, `Local`, `Staged`, `Unitary` and `mem_positions_smul`
   (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
-* `mem_positions_smul` (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`);
 * `classOf`, `toClassAlgebra` and `toClassAlgebra_single`
   (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`);
 * `Configurations`, `ConfigurationHom` with `ext`, and `GroupoidOver` with `toValued`, `series`
