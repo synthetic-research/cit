@@ -666,8 +666,8 @@ b^-(A_2), \sy b^+(B_2)]$, on different variables, and $\sigma$ a
 principal unifier of $B_1 \eqd A_2$.
 The term $B_1[\sigma]$ is $A_2$ when $B_1$ is a variable, $B_1$ when $A_2$
 is one, and otherwise shallow as in the third case above. So, under (H),
-the flows of the words are defined, and their arguments and these terms
-are shallow, of height at most $h$ once their variables are sent to
+the flows of the words that are routes are defined, and their arguments and
+these terms are shallow, of height at most $h$ once their variables are sent to
 $\nil$. By Lemma~\ref{frag:lem-word-heights}, (H) implies $\Hd{h}$; the
 converse holds by definition; and no smaller bound can serve, as an
 argument of height $h$ counts in a matching of one instance.
@@ -1191,10 +1191,10 @@ of their flows exchanged. So $\hgt(R_w) \le h + c\nu$ too. These flows
 have arguments of bounded height whose symbols occur in $P$, so they are
 finitely many, up to renaming.
 
-(2) Let $P$ satisfy (H). The flow of every word is defined, as its path is
-a tree matching, and the flow of every closed route is defined and closes,
-as its matching is solvable; so by (1) the arguments of the flows of the
-words have height at most $h + c\nu$, and we let $M$ be the largest of
+(2) Let $P$ satisfy (H). The flow of every word that is a route is defined, as
+its path is a tree matching, and the flow of every closed route is defined and
+closes, as its matching is solvable; so by (1) the arguments of the flows of
+the words have height at most $h + c\nu$, and we let $M$ be the largest of
 these heights.
 
 \emph{Unification at one depth.} Let $a$ and $a'$ be terms with no common
@@ -1219,11 +1219,12 @@ $B_1[\sigma]$ of Lemma~\ref{frag:lem-word-heights} has height at most
 $M$; sending its variables to $\nil$ changes no height. So $P$ satisfies
 $\Hd{M}$, by that lemma, hence $\Hd{h + c\nu}$; and, by the
 same lemma, $\Hd{d}$ fails for $d < M$, as an argument of height $M$ of the
-flow of a word keeps its height when its variables are sent to $\nil$. As
-$\Hd{d}$ implies (H), $P$ satisfies (H) exactly when it satisfies $\Hd{h +
-c\nu}$, which is decidable by Proposition~\ref{frag:prop-fixed-height}(2).
-This is also row 15 of Theorem~\ref{thm:fragments}: whether $P$ is
-shift-graded is read off its arguments.
+flow of a word, which is a route as its flow is defined, keeps its height when
+its variables are sent to $\nil$. As $\Hd{d}$ implies (H), $P$ satisfies (H)
+exactly when it satisfies $\Hd{h + c\nu}$, which is decidable by
+Proposition~\ref{frag:prop-fixed-height}(2). This is also row 15 of
+Theorem~\ref{thm:fragments}: whether $P$ is shift-graded is read off its
+arguments.
 \end{proof}
 
 \begin{proof}[Proof of the claim after Theorem~\ref{frag:thm-shift-graded}]
@@ -2672,14 +2673,20 @@ product of $E$ and $E'$, renamed apart.
 
 \begin{lemma}[Heights along words]\label{frag:lem-word-heights}
 Let $P$ be a one-symbol programme on $R$, and $d \ge 0$. Then $P$
-satisfies $\Hd{d}$ on $R$ exactly when the flow of every word is defined
-and its arguments have height at most $d$ once their variables are sent
-to $\nil$, and so has the term $B_1[\sigma]$ for every word $w_1 w_2$
-made of two words, with flows $[\sy b^-(A_1), \sy b^+(B_1)]$ and
+satisfies $\Hd{d}$ on $R$ exactly when the flow of every word that is a
+route is defined and its arguments have height at most $d$ once their
+variables are sent to $\nil$, and so has the term $B_1[\sigma]$ for every
+word $w_1 w_2$ made of two words, with flows $[\sy b^-(A_1), \sy b^+(B_1)]$ and
 $[\sy b^-(A_2), \sy b^+(B_2)]$ renamed apart, and a principal unifier
 $\sigma$ of $B_1 \eqd A_2$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean: for words of indices with a position on R, "sent to nil"
+% read through Lean's height, and B_1[σ] for any two words whose flows have
+% ends that unify once renamed apart and every principal σ,
+% Contraction.Matchings.OneSymbol.satisfiesHeight_iff_heights_along_words at
+% main 2d3b8b5d, for a symbol b in R; with no position on R every H_d holds,
+% Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main
+% 25dba150
 
 \begin{proof}
 By Proposition~\ref{frag:prop-fixed-height}(1), $\Hd{d}$ asks only about
@@ -2693,10 +2700,14 @@ a word, its two free occurrences carry the arguments of its flow; a link of
 the path splits the word into two words $w_1 w_2$, and, by staged
 unification (\compI, Fact ``Staged unification''), the two occurrences of
 that link carry $B_1[\sigma]$, up to
-renaming (Section~\ref{frag:sec-two-positions}). Every ground unifier is an
-instance of the principal one: it puts ground terms at the places of the
-variables, which lowers no height. So sending the variables to $\nil$ gives
-every argument its least height.
+renaming (Section~\ref{frag:sec-two-positions}). Each word $w_1 w_2$ of the
+statement is such a split of the path of a route: $w_1$ and $w_2$ are routes,
+as their flows are defined, and for the last index $j$ of $w_1$ and the first
+index $j'$ of $w_2$, $B_1$ and $A_2$ are instances of $t'_j$ and $t_{j'}$,
+which therefore unify once renamed apart, so the two positions are partners.
+Every ground unifier is an instance of the principal one: it puts ground terms
+at the places of the variables, which lowers no height. So sending the
+variables to $\nil$ gives every argument its least height.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{frag:prop-route-flows}]
@@ -3238,8 +3249,8 @@ many, by (1); without the swap, they are the products over the flows of
 $P$, and (1) gives this at once.
 
 Let $m$ be the largest size of an argument of these flows, and let $P$
-satisfy (H). Then the flow of every word is defined, and its arguments have
-height less than $m$; the terms $B_1[\sigma]$ of
+satisfy (H). Then the flow of every word that is a route is defined, and
+its arguments have height less than $m$; the terms $B_1[\sigma]$ of
 Lemma~\ref{frag:lem-word-heights}, whose equations have at most $2m$
 nodes, have height less than $2m$ once their variables are sent to $\nil$,
 as in the proof of Proposition~\ref{frag:prop-route-flows}(1). So (H)
