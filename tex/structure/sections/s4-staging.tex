@@ -1183,10 +1183,16 @@ $\Rk^L$.
 \end{enumerate}
 \end{proposition}
 % status: partly Lean: for every contraction system with (C2), selections
-% with marks in N and every groupoid X over R_k^L: (1),
-% Contraction.ContractionSystem.intAgree with
+% with marks in N and every groupoid X over R_k^L: (1), with = read as a
+% map over R_k that is the identity on the data, bijective on objects and
+% an equivalence, Contraction.ContractionSystem.intAgree,
+% Contraction.ContractionSystem.intAgree_bijective,
+% Contraction.ContractionSystem.intAgree_keeps and
 % Contraction.ContractionSystem.intAgree_isEquivalence; (2) but its last
-% sentence, Contraction.ContractionSystem.forgetMarks with
+% sentence, Contraction.ContractionSystem.forgetMarks,
+% Contraction.ContractionSystem.forgetMarks_keeps,
+% Contraction.ContractionSystem.forgetMarks_faithful,
+% Contraction.ContractionSystem.forgetMarks_surjective and
 % Contraction.ContractionSystem.forgetMarks_naturality; (3),
 % Contraction.ContractionSystem.forgetMarks_tfae,
 % Contraction.ContractionSystem.marksAtMostOne_of_simpleOn and
@@ -1444,9 +1450,11 @@ that keeps weights and degrees.
 % variants, Contraction.residual_expansionFunctor, and is a bijection on
 % classes, Contraction.SymmetricClass.expansionEquivOr; at main 07c0a0c4;
 % the general form, Θ, (i) and (ii), for every contraction system with
-% (C1)-(C4) and every groupoid X over R_k^L,
-% Contraction.ContractionSystem.stagingTheta,
-% Contraction.ContractionSystem.stagingTheta_keeps and
+% (C1)-(C4) and every groupoid X over R_k^L, with the equation of (i) read
+% as in Proposition "Comparing selections"(1), and "onto" as Θ followed by
+% that map, Contraction.ContractionSystem.stagingTheta,
+% Contraction.ContractionSystem.stagingTheta_keeps,
+% Contraction.ContractionSystem.stagingMap and
 % Contraction.ContractionSystem.staging_of_conditionA_of_coveringOn, at
 % main 9a2492b8, and
 % Contraction.ContractionSystem.exists_not_isEquivalence_of_not_stagingConditionA
