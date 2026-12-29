@@ -9,7 +9,7 @@ section by section; the status line of each result, where it appears, is
 the authority. Two folders accompany the source of this paper. The folder
 \texttt{record} lists the Lean declarations that the status lines name,
 at commit \texttt{603d9447} of the main branch of the Lean library of
-this series or at the later commit that the status line gives: $254$ of
+this series or at the later commit that the status line gives: $258$ of
 them with what each states in the terms of this paper and where its
 scope differs from the statement of the paper, and the $87$ others with
 their places; it also describes each computed
@@ -141,9 +141,10 @@ Lean & Computed & By hand\\
   Proposition~\ref{frag:prop-certificates}; the closings and grafts of
   marked contexts, Lemma~\ref{frag:lem-marked}; codings,
   Lemma~\ref{frag:lem-codings};
-  (H) and $\Hd{2\size{P}}$ in rows $2$ and $4$, through the sites that the
-  automaton's runs reach and pruned unifiers, and the decisions of rows
-  $2$ and $4$; the factors of pure terms, with
+  (H) and $\Hd{2\size{P}}$ in rows $2$ and $4$, and with
+  linear arguments only at the positions with a partner, through the
+  sites that the automaton's runs reach and pruned unifiers, and the
+  decisions of rows $2$ and $4$; the factors of pure terms, with
   Lemma~\ref{frag:lem-right-factors} for pure terms, and the bound and
   the decisions of row $5$, through the letter programme, which lies in
   row $2$;
@@ -176,7 +177,9 @@ Lean & Computed & By hand\\
   tree matching; for an inner partner set, the decision of whether the
   components of the matchings have bounded size, and the contraction
   into decorations, Proposition~\ref{frag:prop-contraction}(1), its
-  second sentence with the decorations of all shapes; one context
+  second sentence with the decorations of all shapes, and the decision
+  of its third sentence when the arguments are linear at the decorated
+  pairs, at a computed $d$ far larger than the proof's; one context
   repeated, the first two claims of
   Proposition~\ref{frag:prop-repeat}; disjoint flows; shift-graded
   products; for
@@ -184,7 +187,8 @@ Lean & Computed & By hand\\
   bound $h + c\nu$ and the decisions of row $15$, and the bound and the
   decisions of row $13$, which lies in row $15$, with
   Lemma~\ref{frag:lem-no-nesting} at the empty address; the flows of the powers
-  of a closed route; two clauses, Theorem~\ref{frag:thm-two-clauses};
+  of a closed route; heights along words, Lemma~\ref{frag:lem-word-heights};
+  two clauses, Theorem~\ref{frag:thm-two-clauses};
   one flow and the swap, Corollary~\ref{frag:cor-swap}, for one-symbol
   programmes, with its last sentence; the shared values of a flow and a
   rotation, with
@@ -199,7 +203,7 @@ Lean & Computed & By hand\\
   Theorem~\ref{frag:thm-doubling}(1), and its part (2), the value and
   the bounds of $L$ and the least $d$;
   Corollary~\ref{frag:cor-check-double}; (H) and $\Hd{d}$ in rows
-  $18$ and $19$ ($169$).
+  $18$ and $19$ ($173$).
   & The decision procedures for (H) on the fragments, the codings of
   Post's correspondence problem, folding and rounds, the computed
   ring heights of two clauses, the levels and heights of
@@ -218,8 +222,8 @@ Lean & Computed & By hand\\
   every tree matching, the printed bounds $d_9(P)$ and $d_{12}(P)$ of
   rows $9$ and $12$, the sub-rows of row $18$, the identification of
   the decorations of Proposition~\ref{frag:prop-contraction} with the
-  paper's, the third sentence of its part (1) and its part (2), the
-  computation of $n_0$, $p$ and the bound in
+  paper's, the smaller $d$ of the proof of its part (1) and its part
+  (2), the computation of $n_0$, $p$ and the bound in
   Proposition~\ref{frag:prop-repeat}, the reduction of
   Corollary~\ref{frag:cor-swap} to one-symbol programmes, and the
   other rows of

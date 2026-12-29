@@ -263,6 +263,11 @@ class PackageTest(unittest.TestCase):
             "Lists/Families/Orbits": "",
             "Lists/Execution/Weighted/Weights": "",
             "Algebra/Matrix/Boundary/Finite": "",
+            # Permitted: the core's modules Staging/Expansion and Staging/Contraction. Not
+            # permitted: any other module of the core's Staging/.
+            "Width/Decorations": "import TranscendentalSyntax.Staging.Expansion\n"
+                                 "import TranscendentalSyntax.Staging.Staging\n",
+            "Width/MatchingContraction": "import TranscendentalSyntax.Staging.Contraction\n",
         })
         self.assertEqual(sorted(check(repo, PACKAGE)), [
             f"{PACKAGE}/Algebra/Exponential.lean:1: imports TranscendentalSyntax.Terms.Term, but "
@@ -274,6 +279,8 @@ class PackageTest(unittest.TestCase):
             "but Lists/AtOne/ does not reach the core's Width/Chains/",
             f"{PACKAGE}/Types/Types.lean:1: imports {PACKAGE}.Lists.Families.Orbits, but Types/ "
             "does not reach Lists/Families/",
+            f"{PACKAGE}/Width/Decorations.lean:2: imports TranscendentalSyntax.Staging.Staging, "
+            "but Width/ does not reach the core's Staging/",
         ])
 
     def test_the_graph_is_closed_and_acyclic(self):
@@ -315,17 +322,18 @@ class PackageTest(unittest.TestCase):
             if folder != "Lists/ModuloTheories":
                 self.assertNotIn("Lists/ModuloTheories", package_reach(folder))
         # Width/ extends the core's Width/Chains/ and Width/Patterns/: it reaches those folders,
-        # with what they reach in the core, the independent unification theory, and the core's
-        # Staging/, for expanding the matchings of the programme of decorations; Staging/ adds
-        # no other core folder: its only edge is to Execution/, through which it reaches
-        # Interactions/, Terms/Unification/ and Terms/, all of which Width/ reached already.
+        # with what they reach in the core, the independent unification theory, and two modules
+        # of the core's Staging/, not the folder: Staging/Expansion, for expanding the matchings
+        # of the programme of decorations, and Staging/Contraction, for contracting matchings
+        # into decorations.
         self.assertEqual(package_reach("Unification"),
                          {"Unification", "core:Terms/Unification", "core:Terms"})
         self.assertEqual(package_reach("Width"),
                          {"Width", "Unification", "core:Width/Chains", "core:Width/Patterns",
                           "core:Width/BinaryClauses", "core:Ground", "core:Execution",
                           "core:Interactions", "core:Terms/Unification", "core:Terms",
-                          "core:Staging"})
+                          "core:Staging/Contraction", "core:Staging/Expansion"})
+        self.assertNotIn("core:Staging", package_reach("Width"))
         # The typed graphs and their based ops reach only the abstract contraction systems.
         self.assertEqual(package_reach("FeynmanCategories"),
                          {"FeynmanCategories", "ContractionSystems", "Algebra"})
