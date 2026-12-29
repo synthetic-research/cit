@@ -1,7 +1,7 @@
 import Mathlib.Data.Set.List
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
-import TranscendentalSyntaxMathlib.Width.RouteHeights
 import TranscendentalSyntaxMathlib.Width.TwoClauses
+import TranscendentalSyntaxMathlib.Width.WordHeights
 
 /-!
 # Two clauses suffice: the flows of the words of `Q`, and `UH`
@@ -15,8 +15,8 @@ programme of `Width/TwoClauses.lean` (`twoClauses`), with `k = n + 1`. Let `P` s
 
 * **`UH`** (`OneSymbol.uniformHeight_iff_twoClauses`): `P` satisfies `UH` on `R` exactly when
   `Q` does. Each of them satisfies `UH` exactly when the flows of its words are finitely many, up
-  to renaming (`OneSymbol.uniformHeight_iff_words`, by Proposition 7.19 "Route flows" (1),
-  RES-130).
+  to renaming (`OneSymbol.uniformHeight_iff_words` of `Width/WordHeights.lean`, by Proposition
+  7.19 "Route flows" (1), RES-130).
 * **The count** (`OneSymbol.twoClauses_count`, `wordFlowsNumber_twoClauseFlows`): if the flows of
   the words of `P` are `N` in number, up to renaming, those of `Q` are `N'` in number, with
   `N ≤ N' ≤ k(N + 1)^k`.
@@ -48,17 +48,13 @@ Readings.
   the partner condition, as a word of two letters that relates some pair is a route
   (`isRoute_of_realizes`), its first letter a partner of its second; only the upper bound is free
   of the partners.
-* **Routes.** The paper reads `UH` off the flows of the words because, under (H), the closed
-  routes are the words and the words read backwards. Here `UH` is read off the flows of the
-  routes (`OneSymbol.route_flows_cover_of_height`, `OneSymbol.uniformHeight_iff`), and a word
-  whose flow is defined is a route (`isRoute_of_realizes`).
 
 Uses, from the core: `Clause`; `Term` with `var` and `pair`; `ResourcePath.Path.realizes`;
 `GroundBasis.Instance` and `GroundBasis.Variant`. From this package: `Width/RouteFlows.lean`
 (`OneSymbol` with the field `mem`, `HasPosition`, `hasPosition_flowsOn`),
-`Width/RouteHeights.lean` (`OneSymbol.route_flows_cover_of_height`,
-`OneSymbol.uniformHeight_iff`), `Width/Matchings.lean` (`SatisfiesH`, `UniformHeight`),
-`Width/ProgrammeWords.lean` (`pathOfWord`, `Partners`, `isRoute_of_realizes`, `CoversWords`),
+`Width/WordHeights.lean` (`OneSymbol.uniformHeight_iff_words`), `Width/Matchings.lean`
+(`SatisfiesH`, `UniformHeight`),
+`Width/ProgrammeWords.lean` (`pathOfWord`, `Partners`, `CoversWords`),
 `Width/RouteRelations.lean` (`wordPairs`), `Width/SharedValues.lean` (`FlowOf`,
 `realizes_of_flowOf`, `exists_flowOf_of_realizes`), `Width/DisjointProducts.lean`
 (`instance_iff_of_variant`), `Width/DisjointFlows.lean` (`variant_trans`, `variant_symm`),
@@ -119,24 +115,6 @@ theorem coversWords_comp_iff {κ : Type w} {E : ι → Term Symbol × Term Symbo
     refine hM (e l) (ls.map e) ((he _).mpr ⟨l, rfl⟩) (fun j' hj' => ?_) a a' hf
     obtain ⟨l', -, rfl⟩ := List.mem_map.mp hj'
     exact (he _).mpr ⟨l', rfl⟩
-
-/-- **`UH` from the flows of the words**, from Proposition 7.19 "Route flows" (1) (RES-130), as in
-the proof of Theorem 7.20(3), Appendix A.6: a one-symbol programme with finitely many indices
-that satisfies (H) on `R` has uniform height on `R` exactly when the flows of its words over its
-indices with positions are finitely many, up to renaming. -/
-theorem OneSymbol.uniformHeight_iff_words [Fintype ι] {P : ι → Clause Symbol} {R : Symbol → Prop}
-    {b : Symbol} {E : ι → Term Symbol × Term Symbol} {negAt posAt : ι → Nat}
-    (hP : OneSymbol P R b E negAt posAt) (hH : SatisfiesH P R) :
-    UniformHeight P R ↔ ∃ M : List (Term Symbol), ∀ j js, HasPosition P R j →
-      (∀ j' ∈ js, HasPosition P R j') → ∀ a a', FlowOf (pathOfWord E j js) a a' →
-        ∃ G ∈ M, Variant (.pair a a') G := by
-  constructor
-  · rintro ⟨d, hd⟩
-    obtain ⟨M, hM⟩ := hP.route_flows_cover_of_height hd
-    exact ⟨M, fun j js hj hjs a a' hf => hM j js hj hjs
-      (isRoute_of_realizes E j js a a' (realizes_of_flowOf hf)) a a' hf⟩
-  · rintro ⟨M, hM⟩
-    exact (hP.uniformHeight_iff hH).mpr ⟨M, fun j js hj hjs _ a a' hf => hM j js hj hjs a a' hf⟩
 
 variable {E : ι → Term Symbol × Term Symbol} {n : Nat}
 

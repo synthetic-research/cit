@@ -612,6 +612,7 @@ import TranscendentalSyntaxMathlib.Width.TwoClauses
 import TranscendentalSyntaxMathlib.Width.VariablesOrGround
 import TranscendentalSyntaxMathlib.Width.WalkMatchings
 import TranscendentalSyntaxMathlib.Width.WitnessFlows
+import TranscendentalSyntaxMathlib.Width.WordHeights
 import TranscendentalSyntaxMathlib.Width.WordMatchings
 import TranscendentalSyntaxMathlib.Width.WordStates
 import TranscendentalSyntaxMathlib.Width.WordTracks
