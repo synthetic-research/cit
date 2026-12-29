@@ -488,9 +488,10 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
 % convolution in the bimonoid (R, id_R), not the proof's Steps 4 to 6; in
 % the first sentence of (2), adec(R) enc(R) = id_R for every interface R
 % without b, and enc(R) adec(R) = symm(R) for the empty interface and the
-% interfaces with one symbol other than b; the second sentence of (2); and
-% (3). Like Paper III from Definition 2.7 on, Lean assumes that Sym is
-% infinite, except for R empty in the first sentence of (2), where Lean
+% interfaces with one symbol other than b, for codes of these interfaces that
+% Lean does not identify with those of Definition 7.9; the second sentence of
+% (2); and (3). Like Paper III from Definition 2.7 on, Lean assumes that Sym
+% is infinite, except for R empty in the first sentence of (2), where Lean
 % assumes nothing for adec(R) enc(R) = id_R and two symbols for
 % enc(R) adec(R) = symm(R). At main
 % f5f6ab99, for every interface R and Sym infinite: (R, id_R),
@@ -566,14 +567,17 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
 % Contraction.AtOne.KarCfg.encHom and Contraction.AtOne.KarCfg.adecHom; so
 % every object (R, phi) is a retract of ({b}, chi_1) for every symbol b not in
 % R, through phi and the codes, Contraction.AtOne.KarCfg.retractOfNotMem, and
-% for every symbol b, through a symbol not in R and
-% Contraction.AtOne.KarCfg.codeIso, Contraction.AtOne.KarCfg.retractCodeObj:
-% the second sentence of (2); every object (R, phi) has a cofree commutative
+% for every symbol b, by another route than the proof's when b is in R,
+% through a symbol not in R and Contraction.AtOne.KarCfg.codeIso,
+% Contraction.AtOne.KarCfg.retractCodeObj: the second sentence of (2); every
+% object (R, phi) has a cofree commutative
 % comonoid, split out of the one of (1) on ({b}, chi_1) by Step 8, for a
 % symbol b not in R, Contraction.AtOne.KarCfg.cofreeOf; and Kar(Cfg),
 % symmetric monoidal closed, Contraction.AtOne.KarCfg.symmetricCategory and
-% Contraction.AtOne.KarCfg.monoidalClosed, is a Lafont category as defined in
-% Section 7.5, Contraction.IsLafont and Contraction.AtOne.KarCfg.isLafont: the
+% Contraction.AtOne.KarCfg.monoidalClosed at main a5527dd5, is a Lafont
+% category as defined in Section 7.5, without its reading as a right adjoint
+% of the forgetful functor from the commutative comonoids, which stays by
+% hand, Contraction.IsLafont and Contraction.AtOne.KarCfg.isLafont: the
 % second sentence of (3). By hand: in (1), that the iterated multiplication
 % is, up to unitors and bracketing, the paper's mu_R^{(n)}, which Lean defines
 % only for n <= 2; (4) and (5); and, in the first sentence of (2),

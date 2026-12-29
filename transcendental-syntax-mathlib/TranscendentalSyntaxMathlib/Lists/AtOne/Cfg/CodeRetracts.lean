@@ -28,8 +28,9 @@ the paper's `g ∘ f`.
   (`KarCfg.cofreeOf`). As `Kar(Cfg)` is symmetric monoidal closed (`KarCfg.symmetricCategory`,
   `KarCfg.monoidalClosed`), it is a Lafont category (`KarCfg.isLafont`, an instance of
   `Contraction.IsLafont`).
-* **Corollary 8.8 on `Kar(Cfg)`**: with these comonoids, `(!, d, dig)` is a comonad on all of
-  `Kar(Cfg)` (`KarCfg.freeExpComonad`, by `CofreeCommComon.comonad`).
+* **Corollary 8.8 on `Kar(Cfg)`**: with these comonoids, those of Theorem 8.7(3), in place of
+  those of 8.7(5), `(!, d, dig)` is a comonad on all of `Kar(Cfg)` (`KarCfg.freeExpComonad`,
+  by `CofreeCommComon.comonad`).
 * **Lemma 8.34 on every object**: every cofree commutative comonoid on every object has a family
   that merges copies (`KarCfg.exists_isMerging_every`), by `KarCfg.exists_isMerging_of_retract`.
 
@@ -37,10 +38,11 @@ The declarations over at most one symbol in `Lists/AtOne/Cfg/CofreeComonoids.lea
 `Lists/AtOne/Cfg/MergingCopies.lean` stay, as `Lists/AtOne/Cfg/MergingTrees.lean` uses them.
 
 Not here: Step 7 (b), `enc(R) ∘ adec(R) = symm(R)`, for any interface, which the retracts do not
-need (`Lists/AtOne/Cfg/Encoders.lean` proves it for at most one symbol, for its own codes, which
-are not identified with `CfgCodes.enc` and `CfgCodes.adec`); the first sentence of (2) for the
-interfaces that contain `b`, which the code symbol avoids; the comonoids of (4) and (5); and, in
-Corollary 8.8, `m` and `u^♯ = e^{enc(R) ∘ u}`.
+need (`Lists/AtOne/Cfg/Encoders.lean` proves it for the empty interface and for the interfaces
+with one symbol other than `b`, for its own codes, which are not identified with `CfgCodes.enc`
+and `CfgCodes.adec`); the first sentence of (2) for the interfaces that contain `b`, which the
+code symbol avoids; the comonoids of (4) and (5); and, in Corollary 8.8, `m` and
+`u^♯ = e^{enc(R) ∘ u}`.
 
 Package declarations used: `CofreeCommComon` (from `Algebra/CofreeComonoids.lean`);
 `CofreeCommComon.comonad` (from `Algebra/FreeExponential.lean`); `CofreeCommComon.ofRetractKaroubi`
