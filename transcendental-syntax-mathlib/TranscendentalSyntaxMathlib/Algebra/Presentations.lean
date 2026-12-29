@@ -43,10 +43,14 @@ Readings of the paper's text, none of which changes a statement:
   `i = j`, and `g ≫ h := h * g`, the convention of `OneIndex`, so that `g ↦ p_j(g)` is a functor
   for Mathlib's multiplication of automorphisms; `Aut_{R_c}(L_j)` is Mathlib's `Aut (L j)`.
 
-By hand remain the rest of the paragraph after Definition "Equivalence over `R_c`": when two
-skeletal presentations are equivalent over `R_c`. That sums respect `≃` is
-`MapOver.isEquivalence_sum` with `MapOver.sum_keeps`
-(`TranscendentalSyntaxMathlib/Algebra/MapsOfSums.lean`).
+The paragraph after Definition "Equivalence over `R_c`" also says that sums respect `≃`, which is
+used: `MapOver.isEquivalence_sum` with `MapOver.sum_keeps`
+(`TranscendentalSyntaxMathlib/Algebra/MapsOfSums.lean`). That executions respect `≃` is Lemma
+"Execution respects equivalence" (STR-037), used in the form of Lemma "Maps and equivalences"(3):
+`ContractionSystem.intMap_isEquivalence`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean`) with
+`ContractionSystem.intMap_keeps` (`TranscendentalSyntaxMathlib/ContractionSystems/Families.lean`).
+Its sentence on when two skeletal presentations are equivalent is not used, and stays by hand.
 
 The package declarations used are `GroupoidOver` with its fields `proj`, `weight`, `degree`,
 `weight_eq_of_hom` and `degree_eq_of_hom`, `GroupoidOver.Bundled` with its fields `Obj` and

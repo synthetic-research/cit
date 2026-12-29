@@ -11,10 +11,10 @@ some variable `u` of a pair slot of `f`, and `r + L` otherwise. The flows `f` ar
 `S`, as `S` has no pair slot. `Width/MachineHeights.lean` gives the upper bounds; this module gives
 the lower bounds, which hold for every doubling machine.
 
-* **Values along a word** (`realizes_of_valuePairs`, `valuePairs_last`,
-  `valuePairs_append_singleton`): values along a word are realized by its path, the last of them
-  has the property of the values, and the values along `w i` are values along `w` followed by a
-  step of `i`. Under `H_d` every word has ground values within height `d` along it
+* **Values along a word** (`valuePairs_append_singleton`): the values along `w i` are values along
+  `w` followed by a step of `i`; that values along a word are realized by its path, and that the
+  last of them has the property of the values, is in `Width/GroundRoutes.lean`. Under `H_d` every
+  word has ground values within height `d` along it
   (`DoublingMachine.exists_valuePairs_of_satisfiesHeight`).
 * **The last argument of a word** (`DoublingMachine.instance_of_valuePairs`,
   `DoublingMachine.add_wordLevels_le`, `DoublingMachine.add_largestLevel_le`): the values along a
@@ -29,9 +29,9 @@ the lower bounds, which hold for every doubling machine.
   `DoublingMachine.isLeast_of_pieceLevel_ne`), with the upper bounds of
   `Width/MachineHeights.lean`.
 
-Uses, from the core: `ResourcePath.Path.cons`, `Path.realizes`; `GroundBasis.Instance`,
-`Instance.trans`; `ResourceInteraction.programme`; `ProtectedFork.height`; `Term`, `Term.pair`,
-`Term.subst`, `Term.Absent`, `Term.subst_pair`, `Term.subst_var`. From this package:
+Uses, from the core: `GroundBasis.Instance`, `Instance.trans`; `ResourceInteraction.programme`;
+`ProtectedFork.height`; `Term`, `Term.pair`, `Term.subst`, `Term.Absent`, `Term.subst_pair`,
+`Term.subst_var`. From this package:
 `Width/MachineFlows.lean` (`DoublingMachine`, `DoublingMachine.NoHalving`, `MachineFlow.full_left`,
 `MachineFlow.left`, `slotAt`, `dbls`, `pairBit`), `Width/MachineLevels.lean` (`pieceLevel`,
 `mem_pieceSlots`, `uTerm`, `wordLevels`, `levels`, `largestLevel`, `instance_uTerm_iff`,
@@ -40,10 +40,11 @@ Uses, from the core: `ResourcePath.Path.cons`, `Path.realizes`; `GroundBasis.Ins
 `DoublingMachine.satisfiesH_iff_words`), `Width/TokenWalks.lean` (`zero_mem_levels`),
 `Width/MachineHeights.lean` (`height_dbls`, `le_height_fullTerm`, `le_height_uTerm`,
 `height_le_of_instance`, `DoublingMachine.satisfiesHeight_of_bddAbove`,
-`DoublingMachine.satisfiesHeight_of_pieceLevel_ne`), `Width/ProgrammeWords.lean` (`pathOfWord`,
-`isRoute_of_realizes`), `Width/ClosingRotation.lean` (`flowCloses_iff`), `Width/GroundRoutes.lean`
-(`valuePairs`, `ValueStep`, `GroundWithin`), `Width/ClosingValues.lean`
-(`OneSymbol.satisfiesHeight_iff_routeValues`), `Width/RouteFlows.lean` (`oneSymbol_flowsOn`,
+`DoublingMachine.satisfiesHeight_of_pieceLevel_ne`), `Width/ProgrammeWords.lean`
+(`isRoute_of_realizes`), `Width/ClosingRotation.lean` (`flowCloses_iff`), `Width/GroundRoutes.lean`
+(`valuePairs`, `ValueStep`, `GroundWithin`, `realizes_of_valuePairs`, `valuePairs_last`),
+`Width/ClosingValues.lean` (`OneSymbol.satisfiesHeight_iff_routeValues`), `Width/RouteFlows.lean`
+(`oneSymbol_flowsOn`,
 `hasPosition_flowsOn`), `Width/WordMatchings.lean` (`flowsOn`) and `Width/Matchings.lean`
 (`SatisfiesHeight`, `SatisfiesHeight.satisfiesH`). From Mathlib: `IsLeast`, `csSup_le`,
 `Finset.sup_le`.
@@ -56,23 +57,6 @@ open TranscendentalSyntax ResourcePath ResourceInteraction GroundBasis
 
 universe u v
 variable {Symbol : Type u} {ι : Type v}
-
-/-- **Values along a word are realized by its path.** -/
-theorem realizes_of_valuePairs {E : ι → Term Symbol × Term Symbol} {V : Term Symbol → Prop} :
-    ∀ (j : ι) (js : List ι) {g g' : Term Symbol}, Matchings.valuePairs E V (j :: js) g g' →
-      (pathOfWord E j js).realizes g g'
-  | _, [], _, _, ⟨_, ⟨_, _, τ, h₁, h₂⟩, he⟩ => ⟨τ, h₁, h₂.trans he⟩
-  | j, j' :: js, _, _, ⟨_, ⟨_, _, τ, h₁, h₂⟩, hrest⟩ => by
-    change (Path.cons (E j).1 (E j).2 (pathOfWord E j' js)).realizes _ _
-    refine ⟨τ, h₁, ?_⟩
-    rw [h₂]
-    exact realizes_of_valuePairs j' js hrest
-
-/-- The last of the values along a word has the property of the values. -/
-theorem valuePairs_last {E : ι → Term Symbol × Term Symbol} {V : Term Symbol → Prop} :
-    ∀ (j : ι) (js : List ι) {g g' : Term Symbol}, Matchings.valuePairs E V (j :: js) g g' → V g'
-  | _, [], _, _, ⟨_, ⟨_, h, _⟩, he⟩ => he ▸ h
-  | _, j' :: js, _, _, ⟨_, _, hrest⟩ => valuePairs_last j' js hrest
 
 /-- **Values along `w i`** are values along `w` followed by a step of `i`. -/
 theorem valuePairs_append_singleton {E : ι → Term Symbol × Term Symbol}
