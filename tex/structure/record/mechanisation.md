@@ -711,6 +711,18 @@ The last sentence of part (2) of Proposition "Comparing selections", with the pr
 
 The groupoid of the pairs is read as Mathlib's costructured arrows of $U_\sigma$ over $\Delta$, whose morphisms $\zeta$ are those with $\xi' \circ U_\sigma(\zeta) = \xi$, as in the paper, and in which every morphism is invertible. $|\operatorname{Aut}(\Gamma)|$ is read as the number of morphisms $\Gamma \to \Gamma$; the sum, as an unordered sum in $[0, \infty]$, which has finitely many terms. The sum is proved through Lemma "Fibred cardinality" for $U_\sigma$, which lifts every morphism and whose fibre over $\Delta$ is discrete on the markings; its proof is the paper's count of the orbits of $\operatorname{Aut}(\Delta)$ on the markings, with their stabilisers.
 
+### Principal unifiers
+
+Lemma "Principal unifiers", in Section "The calculus", for sets of equations read as the core's lists of equations and expressions read as the core's items, terms or literals: its first sentence, $\theta' = \theta\sigma$ for a substitution $\sigma$ that is a renaming of the variables occurring in the terms $x[\theta]$; and its second, for every family of expressions $(e_i)_i$ on any index type, one renaming of the variables of $(e_i[\theta])_i$ carries it onto $(e_i[\theta'])_i$. Also proved, beyond the lemma as printed: for a permutation $\pi$ of the variables, read as a substitution, $\theta$ is a principal unifier of $E[\pi]$ exactly when $\pi\theta$ is a principal unifier of $E$.
+
+*Lean:* `Contraction.principal_factor_renaming` (the first sentence), `Contraction.principal_subst_variant` (the second), `Contraction.principal_renameEquations_iff` (the permutations); in the core library, `FiniteUnification.Principal.of_rename` and `FiniteUnification.solves_rename_iff`
+
+### Locality
+
+Lemma "Locality", in Section "The calculus", with lists of equations for sets, for lists read as lists on positions, `Contraction.PlacedList`: the indices of a list are its field `positions`, a finite set of positions in one type, its expression at $r$ is the item at $r$, and two lists are equal when they have the same positions and the same item at each. $K \sqcup K'$ is `Contraction.PlacedList.glue`, "no variable in common" is `Contraction.PlacedList.Apart`, a matching of Definition "Contraction along a matching" is `Contraction.PlacedList.IsMatching`, $E(N)$ is `Contraction.PlacedList.equations`, $K/N$ computed with $\theta_N$ is `Contraction.PlacedList.contractWith`, and the variables of a list are `Contraction.PlacedList.itemVars`. The display is proved in a stronger form than printed: $(K \sqcup K')/N = (K/N) \sqcup K'[\theta]$ for every substitution $\theta$, under one hypothesis only, that no pair of $N$ meets the positions of $K'$. The last sentence is proved by another route than the proof's, which uses Lemma "Variables outside the equations": from the first sentence of Lemma "Principal unifiers", applied to $\theta_N$ and to a principal unifier of $E(N)$ that fixes the variables outside $E(N)$ and maps those of $E(N)$ to terms in them.
+
+*Lean:* `Contraction.PlacedList.locality` (the lemma as stated); `Contraction.PlacedList.IsMatching.glue`, `Contraction.PlacedList.equations_glue` and `Contraction.PlacedList.solvable_equations_glue_iff` (the matching, its equations and when the contractions are defined); `Contraction.PlacedList.contractWith_glue` (the display); `Contraction.PlacedList.principal_renames_apart` (the variables of $K'$), through a tidy principal unifier, `Contraction.exists_tidy_principal`, and `Contraction.principal_factor_renaming`
+
 ## Declarations cited outside the items
 
 The text rests also on the following declarations, listed by the result they support.

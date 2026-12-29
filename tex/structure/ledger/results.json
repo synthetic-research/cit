@@ -327,14 +327,25 @@
    "end_line": 128,
    "section": "2.2",
    "section_title": "Solving equations",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean, with lists of equations for sets and items for expressions: the first sentence Contraction.principal_factor_renaming, the second Contraction.principal_subst_variant, for families on any index type, at f925aa18",
+   "lean": [
+    {
+     "name": "Contraction.principal_factor_renaming",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean",
+     "line": 217
+    },
+    {
+     "name": "Contraction.principal_subst_variant",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PrincipalUnifiers.lean",
+     "line": 39
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s2-calculus.tex",
-     "line": 131,
-     "end_line": 143
+     "line": 134,
+     "end_line": 146
     }
    ],
    "cites": [],
@@ -357,8 +368,8 @@
    "title": "Staged unification",
    "label": "fact:staged-unification",
    "file": "sections/s2-calculus.tex",
-   "line": 149,
-   "end_line": 161,
+   "line": 152,
+   "end_line": 164,
    "section": "2.2",
    "section_title": "Solving equations",
    "status_class": "Lean",
@@ -383,8 +394,8 @@
    "proofs": [
     {
      "file": "sections/s2-calculus.tex",
-     "line": 166,
-     "end_line": 177
+     "line": 169,
+     "end_line": 180
     }
    ],
    "cites": [],
@@ -413,8 +424,8 @@
    "title": "Complementary literals",
    "label": "def:complementary",
    "file": "sections/s2-calculus.tex",
-   "line": 191,
-   "end_line": 200,
+   "line": 194,
+   "end_line": 203,
    "section": "2.3",
    "section_title": "Links and contraction",
    "status_class": "none",
@@ -441,8 +452,8 @@
    "title": "Complementarity descends from instances",
    "label": "fact:descent",
    "file": "sections/s2-calculus.tex",
-   "line": 230,
-   "end_line": 235,
+   "line": 233,
+   "end_line": 238,
    "section": "2.3",
    "section_title": "Links and contraction",
    "status_class": "Lean",
@@ -490,8 +501,8 @@
    "title": "Contraction along a matching",
    "label": "calculus:contraction",
    "file": "sections/s2-calculus.tex",
-   "line": 245,
-   "end_line": 258,
+   "line": 248,
+   "end_line": 261,
    "section": "2.3",
    "section_title": "Links and contraction",
    "status_class": "none",
@@ -519,13 +530,64 @@
    "title": "Locality",
    "label": "lem:locality",
    "file": "sections/s2-calculus.tex",
-   "line": 338,
-   "end_line": 349,
+   "line": 341,
+   "end_line": 352,
    "section": "2.3",
    "section_title": "Links and contraction",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean Contraction.PlacedList.locality, at f925aa18, with lists of equations for sets, reading a list as a Contraction.PlacedList: the indices of the list are its field positions, its expression at r is the item at r, and two lists are equal when they have the same positions and the same item at each; K ⊔ K' is Contraction.PlacedList.glue, \"no variable in common\" is Contraction.PlacedList.Apart, a matching is Contraction.PlacedList.IsMatching, E(N) is Contraction.PlacedList.equations, K/N computed with θ_N is Contraction.PlacedList.contractWith, and the variables of a list are Contraction.PlacedList.itemVars; the last sentence by another route, Contraction.PlacedList.principal_renames_apart: from the first sentence of Lemma \"Principal unifiers\" and a principal unifier that fixes the variables outside E(N), Contraction.exists_tidy_principal, not the proof's Lemma \"Variables outside the equations\"",
+   "lean": [
+    {
+     "name": "Contraction.PlacedList.locality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean",
+     "line": 153
+    },
+    {
+     "name": "Contraction.PlacedList",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean",
+     "line": 109
+    },
+    {
+     "name": "Contraction.PlacedList.glue",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean",
+     "line": 304
+    },
+    {
+     "name": "Contraction.PlacedList.Apart",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean",
+     "line": 269
+    },
+    {
+     "name": "Contraction.PlacedList.IsMatching",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean",
+     "line": 46
+    },
+    {
+     "name": "Contraction.PlacedList.equations",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean",
+     "line": 100
+    },
+    {
+     "name": "Contraction.PlacedList.contractWith",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean",
+     "line": 210
+    },
+    {
+     "name": "Contraction.PlacedList.itemVars",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean",
+     "line": 202
+    },
+    {
+     "name": "Contraction.PlacedList.principal_renames_apart",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean",
+     "line": 114
+    },
+    {
+     "name": "Contraction.exists_tidy_principal",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean",
+     "line": 199
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
@@ -556,8 +618,8 @@
    "title": "Plain programmes",
    "label": "calculus:plain",
    "file": "sections/s2-calculus.tex",
-   "line": 374,
-   "end_line": 390,
+   "line": 391,
+   "end_line": 407,
    "section": "2.4",
    "section_title": "Plain programmes and interactions",
    "status_class": "none",
@@ -582,8 +644,8 @@
    "title": "Interactions over a plain programme",
    "label": "calculus:interaction",
    "file": "sections/s2-calculus.tex",
-   "line": 407,
-   "end_line": 434,
+   "line": 424,
+   "end_line": 451,
    "section": "2.4",
    "section_title": "Plain programmes and interactions",
    "status_class": "none",
@@ -608,8 +670,8 @@
    "title": "Plain residuals",
    "label": "calculus:residual",
    "file": "sections/s2-calculus.tex",
-   "line": 439,
-   "end_line": 447,
+   "line": 456,
+   "end_line": 464,
    "section": "2.4",
    "section_title": "Plain programmes and interactions",
    "status_class": "none",
@@ -632,8 +694,8 @@
    "title": "Isomorphisms",
    "label": "calculus:iso",
    "file": "sections/s2-calculus.tex",
-   "line": 472,
-   "end_line": 479,
+   "line": 489,
+   "end_line": 496,
    "section": "2.4",
    "section_title": "Plain programmes and interactions",
    "status_class": "none",
@@ -658,8 +720,8 @@
    "title": "Completeness",
    "label": "calculus:completeness",
    "file": "sections/s2-calculus.tex",
-   "line": 500,
-   "end_line": 509,
+   "line": 517,
+   "end_line": 526,
    "section": "2.5",
    "section_title": "Completeness",
    "status_class": "none",
