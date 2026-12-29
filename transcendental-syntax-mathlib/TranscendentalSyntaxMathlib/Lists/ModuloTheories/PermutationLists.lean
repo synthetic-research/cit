@@ -1,5 +1,5 @@
 import TranscendentalSyntaxMathlib.EquationalTheories.PermutationUnification
-import TranscendentalSyntaxMathlib.Lists.ModuloTheories.CompleteSets
+import TranscendentalSyntaxMathlib.Lists.ModuloTheories.FreeLists
 import TranscendentalSyntaxMathlib.Lists.ModuloTheories.IndicatorTheorem
 
 /-!
@@ -70,24 +70,23 @@ Uses, from the core: from `Interactions/Sign.lean`, `Sign` with `flip`, `neg` an
 and, in `LinearContractionSystem`, `OnRankedLists.Exact` with `toOnRankedLists`, and
 `contractsByRule_of_isIndicatorRule`; from `IndicatorSystem.lean`, in `EquationalTheory`,
 `exists_chiComb_solPairs` and `solPairs_eq_sol`, in `RankedConfiguration`, `indicatorContract` and
-`indicatorContract_mk`, and, in `RankedList`, `equations`, `indicatorContract`, `instClass_congr`,
+`indicatorContract_mk`, and, in `RankedList`, `indicatorContract`, `instClass_congr`,
 `respectsArity_equations`, `unifies_equations_iff` and `vars_equations_subset`; from
 `IndicatorAxioms.lean`, in `RankedList`, `unifiesPairs_singleton_iff`; from `IndicatorTheorem.lean`,
 in `LinearContractionSystem`, `exists_contractsByUnifiers_iff_propertyF`,
 `contract_eq_indicatorContract`, `typesKept_of_contractsByUnifiers`,
-`natural_of_contractsByUnifiers` and `realised_of_contractsByUnifiers`; from `CompleteSets.lean`, in
-`EquationalTheory`, `exists_chi_eq_indicator`; from `EquationalTheories/Terms.lean`, in
-`RankedTerm`, `mem_vars_app`, `respectsArity_app_iff`, `respectsArity_var`, `vars` and `vars_var`;
-from `EquationalTheories/Theories.lean`, `EquationalTheory` with `Eqv`, `Eqv.symm`, `Eqv.trans`,
-`Regular` and `eqv_subst`; from `EquationalTheories/Substitutions.lean`, `RankedSubst` with
+`natural_of_contractsByUnifiers` and `realised_of_contractsByUnifiers`; from `FreeLists.lean`, in
+`RankedConfiguration`, `indicatorContract_eq_zero_or_single`; from `EquationalTheories/Terms.lean`,
+in `RankedTerm`, `mem_vars_app`, `respectsArity_app_iff`, `respectsArity_var`, `vars` and
+`vars_var`; from `EquationalTheories/Theories.lean`, in `EquationalTheory`, `Eqv`, `Eqv.symm`,
+`Eqv.trans` and `eqv_subst`; from `EquationalTheories/Substitutions.lean`, `RankedSubst` with
 `andThen`, `andThen_apply`, `coe_rename`, `ext`, `rename` and `respectsArity`, and, in
-`EquationalTheory`, `Ground`, `GroundMatchingFinite`, `Sol`, `eqv_rep_rep_iff`, `groundMk` and
-`rep`; from `EquationalTheories/Elimination.lean`, in `RankedSubst`, `single`, `single_apply_of_ne`
-and `single_apply_self`; from `EquationalTheories/Counts.lean`, in `EquationalTheory`,
-`CountFaithful`, `PropertyF`, `chi`, `chiComb`, `chiComb_single`, `chi_out`, `countFaithful`,
-`exists_factorises_of_chi_ne_zero` and `exists_freshConstants`; from
-`EquationalTheories/Permutations.lean`, in `EquationalTheory`, `permutationTheory`,
-`permutationTheory_conditions`, `permutationTheory_eq_of_eqv_const` and
+`EquationalTheory`, `Ground`, `eqv_rep_rep_iff`, `groundMk` and `rep`; from
+`EquationalTheories/Elimination.lean`, in `RankedSubst`, `single`, `single_apply_of_ne` and
+`single_apply_self`; from `EquationalTheories/Counts.lean`, in `EquationalTheory`, `CountFaithful`,
+`chi`, `chiComb`, `chiComb_single`, `chi_out`, `countFaithful`, `exists_factorises_of_chi_ne_zero`
+and `exists_freshConstants`; from `EquationalTheories/Permutations.lean`, in `EquationalTheory`,
+`permutationTheory`, `permutationTheory_conditions`, `permutationTheory_eq_of_eqv_const` and
 `permutationTheory_eqv_iff_eq`; from `EquationalTheories/PermutationUnification.lean`, in
 `EquationalTheory`, `permutationTheory_propertyF`, `permutationTheory_eqv_comm_iff` and
 `permutationTheory_eqv_subst_ofFn_iff`.
@@ -235,37 +234,6 @@ theorem indicatorContract_commPair [CharZero k] (hc : {c : Symbol | ar c = 0}.In
       (congrArg M.sdiff (by rw [pairSupport_singleton, Sym2.toFinset_mk_eq])) _ (hM.sdiff _) _
       (M.vars_sdiff_subset _) (Quot.mk _ θ)
   rw [hcls, hcls, hcls]
-
-/-- **Theorem 3.44**, (U) with trivial groups, for the indicator system (Paper II at main c21fa109,
-ALG-193): over a nonempty signature, when equality modulo `E` is syntactic, as for a permutation
-theory with trivial groups, under (A2), (A3), property (F) and count-faithfulness, the indicator
-system contracts a ranked list along pairs on its positions to `0` or to one configuration. A
-solvable list of equations has a principal unifier, whose count is the indicator function of the
-ground unifiers (`EquationalTheory.exists_chi_eq_indicator`). -/
-theorem indicatorContract_eq_zero_or_single [Nonempty Symbol] {E : EquationalTheory Symbol ar}
-    (hE : E.Regular) (h3 : E.GroundMatchingFinite) (hF : E.PropertyF k) (hc : E.CountFaithful k)
-    (hfree : ∀ {s t}, E.Eqv s t → s = t) {M : RankedList Symbol Pos} (hM : M.Ranked ar)
-    {N : Finset (Sym2 Pos)} (hN : pairSupport N ⊆ M.positions) :
-    indicatorContract E k (mk M hM) N = 0 ∨
-      ∃ D, indicatorContract E k (mk M hM) N = Finsupp.single D 1 := by
-  rw [indicatorContract_mk hE h3 hF hc hM hN Finset.Subset.rfl]
-  unfold RankedList.indicatorContract
-  rw [EquationalTheory.solPairs_eq_sol]
-  rcases EquationalTheory.exists_chi_eq_indicator hfree
-      (RankedList.respectsArity_equations hM hN) (RankedList.vars_equations_subset hN) with
-    h | ⟨θ, -, hθ⟩
-  · have h0 : E.indicatorComb k M.vars (E.Sol M.vars (M.equations N)) = 0 := by
-      refine (EquationalTheory.eq_indicatorComb hc fun η => ?_).symm
-      simp [h]
-    rw [h0, Finsupp.mapDomain_zero]
-    exact Or.inl rfl
-  · have h1 : E.indicatorComb k M.vars (E.Sol M.vars (M.equations N)) =
-        Finsupp.single (Quot.mk _ θ) 1 := by
-      refine (EquationalTheory.eq_indicatorComb hc fun η => ?_).symm
-      rw [EquationalTheory.chiComb_single, _root_.one_mul, EquationalTheory.chi_out hE, hθ η]
-      by_cases hη : η ∈ E.Sol M.vars (M.equations N) <;> simp [hη]
-    rw [h1, Finsupp.mapDomain_single]
-    exact Or.inr ⟨_, rfl⟩
 
 /-- **Theorem 3.44**, (U) fails with a nontrivial group, for the indicator system (Paper II at main
 c21fa109, ALG-193): for a count-faithful permutation theory over a signature with infinitely many
@@ -647,8 +615,7 @@ theorem permutationLists_unitary_iff [Infinite Pos] [CharZero k]
     (hc : {c : Symbol | ar c = 0}.Infinite) (hK : OnRankedLists.Exact K)
     (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
     (hH2 : K.DeletesRanked) : K.Unitary ↔ ∀ f, G f = ⊥ := by
-  obtain ⟨h1, hE, hA3, h4E⟩ := EquationalTheory.permutationTheory_conditions G hc
-  have hF := EquationalTheory.permutationTheory_propertyF G k
+  obtain ⟨h1, -, hA3, h4E⟩ := EquationalTheory.permutationTheory_conditions G hc
   have hcf := EquationalTheory.countFaithful h1 hA3 h4E k
   constructor
   · intro hKU f
@@ -672,9 +639,10 @@ theorem permutationLists_unitary_iff [Infinite Pos] [CharZero k]
       have hN' : pairSupport N ⊆ M.positions := by
         have := IsMatchingOf.pairSupport_subset hN
         rwa [hK.positions_eq, RankedConfiguration.positions_mk] at this
-      exact RankedConfiguration.indicatorContract_eq_zero_or_single hE hA3 hF hcf
+      exact (RankedConfiguration.indicatorContract_eq_zero_or_single hcf
         (EquationalTheory.permutationTheory_eqv_iff_eq G fun f _ hπ =>
-          Subgroup.mem_bot.1 ((hG f).le hπ)).1 hM hN'
+          Subgroup.mem_bot.1 ((hG f).le hπ)).1 hM hN').imp And.right
+        fun ⟨_, _, h⟩ => ⟨_, h⟩
 
 end LinearContractionSystem
 
