@@ -38,9 +38,9 @@ as Kar(Cfg), and which the paper does not use.
 Package declarations used: `CofreeCommComon`, `CofreeCommComon.X`, `Comonoids.tensorPow` (from
 `Algebra/CofreeComonoids.lean`); `Comonoids.finToTensorPow`, `DepthTree`, `DepthTree.obj` (from
 `Algebra/DepthTrees.lean`); `CofreeCommComon.splitPow_comp_familyReindex`,
-`Comonoids.familyReindex`, `Comonoids.familyReindex_comp_finToTensorPow` (from
-`Algebra/FamilySymmetries.lean`); `KarCfg.AtMostOneSymbol` (from
-`Lists/AtOne/Cfg/CofreeComonoids.lean`); `KarCfg` (from `Lists/AtOne/Cfg/Karoubi.lean`);
+`Comonoids.familyReindex`, `Comonoids.familyReindex_comp_finToTensorPow`,
+`Comonoids.isIso_familyReindex` (from `Algebra/FamilySymmetries.lean`); `KarCfg.AtMostOneSymbol`
+(from `Lists/AtOne/Cfg/CofreeComonoids.lean`); `KarCfg` (from `Lists/AtOne/Cfg/Karoubi.lean`);
 `KarCfg.IsMerging`, `KarCfg.IsMerging.symmetry_comp` (from `Lists/AtOne/Cfg/MergingCopies.lean`);
 `KarCfg.expPowCofree`, `KarCfg.isMerging_expPowMerge`, `KarCfg.treeMerge`, `KarCfg.treeSplit` (from
 `Lists/AtOne/Cfg/MergingTrees.lean`); `ListTree`, `ListTree.HasDepth`, `ListTree.HasDepth.leaf`,

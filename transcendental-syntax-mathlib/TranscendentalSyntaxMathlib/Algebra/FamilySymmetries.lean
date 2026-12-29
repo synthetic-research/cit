@@ -51,7 +51,7 @@ Package declarations used: `CofreeCommComon`, `Comonoids.tensorPow` (from
 `Comonoids.finTensor`, `Comonoids.finToTensorPow`, `Comonoids.tensorPowToFin` (from
 `Algebra/DepthTrees.lean`); `Comonoids.castSucc_lastPart_apply`, `Comonoids.lastPart`,
 `Comonoids.moveToLast`, `Comonoids.moveToLast_castSucc`, `Comonoids.moveToLast_last`,
-`Comonoids.symmetry` (from `Algebra/TensorPowSymmetries.lean`).
+`Comonoids.swapLast`, `Comonoids.symmetry` (from `Algebra/TensorPowSymmetries.lean`).
 
 No core declarations are used.
 
