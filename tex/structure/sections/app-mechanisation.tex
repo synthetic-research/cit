@@ -19,12 +19,16 @@ Proposition~\ref{prop:coherence} and Theorem~\ref{thm:multiplicities}(3), and
 at commit \texttt{98951a7e} for the laws of their
 pseudo-actions, and
 at commit \texttt{beffe2d4} for the rest of these pseudo-actions, and
+at commit \texttt{27cd76cd} for the last sentence of
+Lemma~\ref{lem:stellar-system}, and at commit \texttt{c06995fe} for
+Lemma~\ref{lem:inert} and Corollary~\ref{cor:sums}, and
 at commit \texttt{47ff7be4} for Lemma~\ref{lem:extension}, and at commit
 \texttt{5a29b7ab} for Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian},
 and at commit \texttt{9fe74891} for Theorem~\ref{thm:representation} and
 Corollary~\ref{cor:executions}, and at commit \texttt{95884f02} for
 Theorem~\ref{thm:substitution}, and at commit \texttt{55304f30} for
 Lemma~\ref{lem:rerouting} and Theorem~\ref{thm:masking},
+and at commit \texttt{07c0a0c4} for Lemma~\ref{lem:orbit-stabiliser},
 and at commit \texttt{6afc9a01} for Lemmas~\ref{lem:transport},
 \ref{context:lem-required-labels}, \ref{context:lem-merging}
 and~\ref{context:lem-labels}, and at commit \texttt{3db005e6} for the
@@ -99,6 +103,10 @@ Lemma~\ref{staging:lem:products} & package &
   as stated; with the product formed along a list of the indices and closed
   by the unit, a product of contractions undefined when one of them is, and
   the positions outside the matchings a subtype \\
+Lemma~\ref{lem:stellar-system}, the last sentence & package &
+  with $\Rk$ the configurations of the linear contraction system of
+  labelled configurations of Paper~II \compII{}, on positions in one type;
+  that the data form a contraction system is by hand \\
 Theorem~\ref{thm:one-configuration}; Lemma~\ref{lem:selection-monoid}(1);
   Lemma~\ref{staging:lem:maps}(1) and part of~(2), for $\Econf_\sel$ & package &
   the theorem as stated, for every contraction system with \textup{(C1)},
@@ -149,6 +157,14 @@ Lemma~\ref{lem:selection-monoid}(3); Lemma~\ref{staging:lem:lone} & package &
   matching a subtype, the naturality an equality of maps over $\Rk$,
   selections that give marks to every pair of types, and an equivalence of
   groupoids a functor that is full, faithful and essentially surjective \\
+Lemma~\ref{lem:inert}; Corollary~\ref{cor:sums} & package &
+  the lemma for every contraction system with \textup{(C1)}, with the
+  positions of a residual those outside the pairs; the corollary for every
+  contraction system with \textup{(C2)} and $C/\emptyset = C$ and $X$ and
+  $W$ in universes that $\Int_\sel$ keeps, read as
+  Lemma~\ref{staging:lem:lone} is, the disjoint union through a description
+  of the objects and the equivalence; the sentences on stellar resolution
+  are by hand \\
 Theorem~\ref{thm:multiplicities}(1), (2) and~(4) & package &
   as stated, for every contraction system with \textup{(C1)}--\textup{(C4)}
   and every groupoid over $\Rk$; with $\Expand$ and $\Collapse$ those of
@@ -250,10 +266,25 @@ Theorem~\ref{thm:forgetting} & F46, package &
   for trivial groups and every $A$ and $B$: (1); (2), the fibres and the
   counts, also refined by degree; (3), with plain programmes as probes,
   and the tree and finite cases \\
+Corollary~\ref{cor:modules-counts} & F45, F46 &
+  for plain contexts, on counts: the equality of~(1) under
+  $\rigpub{H}{\Sym}$, and in~(2) the injectivity of~$q$ from agreeing
+  counts; the rest is by hand \\
+Corollary~\ref{cor:forgetting-laws} & F47, F49, package &
+  for programmes whose groups are trivial and whose requirements are
+  presented, (i)--(iv), with the contextual equivalences of~(ii) read on
+  plain residuals, which forget the labels; the criterion in~(i) and the
+  equivalences with the labels kept are by hand \\
 Theorem~\ref{thm:weights} & package &
   for trivial groups, with weights and degrees on the indices: (3), for
   every $A$ and $B$; (1) for $Z = Y + W$, with $Y$ a skeletal presentation
   of $X_A$ and $W$ free of $A$ \\
+Lemma~\ref{lem:orbit-stabiliser} & package &
+  for $Z = Y + W$, with $Y$ the skeletal presentation of $X_A$ with its
+  groups, $X$ and $W$ with trivial groups and $J'$ the indices of $Y$: the
+  first identity for $A \subseteq B$, and for $W$ free of $A$; the second,
+  over a fibre of the comparison, for $A \subseteq B$; and the last
+  sentence for $W$ free of $A$ \\
 Lemma~\ref{context:lem-required-labels} & package &
   as stated, with any sets of literals as requirements and admissibility
   read on the values; the residuals equal \\
@@ -286,7 +317,11 @@ Examples~\ref{ex:competition}, \ref{ex:eligibility}, \ref{ex:symmetry}
   list behind drop-out \\
 Theorems~\ref{thm:closure} and~\ref{thm:closure-counting} & C2--C5 &
   as stated, and the witnesses that their hypotheses are needed \\
+Example~\ref{ex:roots-staging} & C4 & as stated \\
 Proposition~\ref{prop:H}; Remark~\ref{rem:mll} & F50, C6 & as stated \\
+Proposition~\ref{prop:redundancy} & F29 &
+  the conclusion; its derivation from Proposition~\ref{prop:H} is by
+  hand \\
 \midrule
 Fact~\ref{fact:maximality} & F32 & as stated \\
 Definition~\ref{def:expansion}, Theorem~\ref{thm:surjection},
