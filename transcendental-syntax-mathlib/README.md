@@ -73,9 +73,10 @@ there. So the folders outside `Lists/` and `Width/` do not depend on the list mo
 core, `ExecutionRules/` and `ProofNets/` import its module of signs and `Unification/` imports the core terms and finite unification, independently of executions and width. `EquationalTheories/` imports only the core's module of ranked terms, `Sources/RankedTerms`, ES2022's terms, whose ranked terms Paper II's Section 3.6 takes modulo an equational theory.
 `Width/` extends the core's `Width/Chains/` and `Width/Patterns/`: it reaches those folders, with
 what they reach in the core (binary clauses, ground terms, execution, interactions, unification
-and terms), plus `Unification/` for the height of principal unifiers, and the core's
-`Staging/`, whose only edge is to execution, for expanding the matchings of the programme of
-decorations. The graph also
+and terms), plus `Unification/` for the height of principal unifiers, and two modules of the
+core's `Staging/`, not the folder: `Staging/Expansion`, for expanding the matchings of the
+programme of decorations, and `Staging/Contraction`, for contracting matchings into decorations.
+The graph also
 lists `Connections/`, for modules that relate two of the theories above and import exactly those
 two; its modules make `Prog`, over any model of the rules, with a focus on its scalars, an
 instance of the types of `Types/`. Inside `Lists/`, `Families/` reaches `Execution/Weighted/` (an edge the
