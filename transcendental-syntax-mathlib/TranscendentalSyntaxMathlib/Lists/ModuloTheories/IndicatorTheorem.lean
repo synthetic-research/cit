@@ -1,4 +1,3 @@
-import TranscendentalSyntaxMathlib.ContractionSystems.BondedSets
 import TranscendentalSyntaxMathlib.Lists.ModuloTheories.IndicatorAxioms
 
 /-!
@@ -26,11 +25,10 @@ is count-faithful (Lemma A.10), and Theorem 3.42(3) follows.
   `realised_of_contractsByUnifiers` are the same under (A1), (A2) and (A4).
 
 Uses, from the core: from `Interactions/Sign.lean`, `Sign` with `flip`. From this package: from
-`ContractionSystems/BondedSets.lean`, in `LinearContractionSystem`, `isMatching_smul_iff`; from
 `ContractionSystems/ContractionSystem.lean`, `LinearContractionSystem` with `Compl`, `IsMatching`,
-`IsPair`, `Local`, `Natural`, `Realised`, `Staged`, `TypesKept`, `contract`, `isMatching_singleton`
-and `typ`; from `EquationalTheories/Theories.lean`, `EquationalTheory` with `Regular`; from
-`EquationalTheories/Substitutions.lean`, in `EquationalTheory`, `FreshConstants`,
+`IsPair`, `Local`, `Natural`, `Realised`, `Staged`, `TypesKept`, `contract`, `isMatching_singleton`,
+`isMatching_smul_iff` and `typ`; from `EquationalTheories/Theories.lean`, `EquationalTheory` with
+`Regular`; from `EquationalTheories/Substitutions.lean`, in `EquationalTheory`, `FreshConstants`,
 `GroundMatchingFinite` and `RenamingsOfEquivalent`; from `EquationalTheories/Counts.lean`, in
 `EquationalTheory`, `CountFaithful`, `PropertyF` and `countFaithful`; from `Configurations.lean`,
 `RankedConfiguration` with `positions`; from `Unifiers.lean`, in `LinearContractionSystem`,
