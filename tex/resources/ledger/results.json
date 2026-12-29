@@ -5116,7 +5116,7 @@
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "partly Lean",
-   "status": "partly Lean: in row 1, (H) exactly when H_h, Contraction.Matchings.variablesOrGround_satisfiesH_iff_hgt at main 50b79a7f, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 1 and, if it does, whether it satisfies (H), Contraction.Matchings.variablesOrGroundDecisionOn_eq_some_iff and Contraction.Matchings.variablesOrGroundDecisionOn_eq_none_iff at main 50b79a7f, both through row 14, in which row 1 lies; in rows 2 and 4, (H) exactly when H_{2|P|}, Contraction.Matchings.unarySymbols_satisfiesH_iff and Contraction.Matchings.linearArguments_satisfiesH_iff at main 98767831, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 2, or in row 4, and, if it does, whether it satisfies (H), by the check of H_{2|P|} of Proposition 7.5(2), Contraction.Matchings.unarySymbolsDecisionOn_eq_some_iff, Contraction.Matchings.unarySymbolsDecisionOn_eq_none_iff, Contraction.Matchings.linearArgumentsDecisionOn_eq_some_iff and Contraction.Matchings.linearArgumentsDecisionOn_eq_none_iff at main 2ac94556; in row 3, (H) exactly when H_d for d = 2h, Contraction.Matchings.FlatPartners.satisfiesH_iff_hgt at main 75a17167, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 3 and, if it does, whether it satisfies (H), by the check of H_d for d = 2h of Proposition 7.5(2), Contraction.Matchings.flatDecisionOn_eq_some_iff and Contraction.Matchings.flatDecisionOn_eq_none_iff at main 75a17167; in row 5, (H) exactly when H_d for d = h(2|pos|(2h+1)+1), Contraction.Matchings.pureArguments_satisfiesH_iff_hgt at main 8e00a73a, through the letter programme, which lies in row 2, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 5 and, if it does, whether it satisfies (H), by the check of H_d for that d of Proposition 7.5(2), Contraction.Matchings.pureArgumentsDecisionOn_eq_some_iff and Contraction.Matchings.pureArgumentsDecisionOn_eq_none_iff at main 8e00a73a; in row 6, (H) exactly when H_d for d = 4h + (1 + |pos|)h^2, computed from the clauses and a list of the indices of P, which is not d_6(P), Contraction.Matchings.oneVariable_satisfiesH_iff, with Contraction.Matchings.oneVariableBoundOf and Contraction.Matchings.oneVariableBoundOf_eq, at main 37479113, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 6 and, if it does, whether it satisfies (H), by the check of H_d for that d of Proposition 7.5(2), Contraction.Matchings.oneVariableDecisionOn_eq_some_iff and Contraction.Matchings.oneVariableDecisionOn_eq_none_iff at main 37479113; in row 7, given letters with the stated properties, a list L of one-variable terms other than y, no two different ones of which have a common value, over which the free terms of the core's unifier of each pair of partners factor, (H) exactly when H_d for d = d_7(P) read on L, Contraction.Matchings.monadic_satisfiesH_iff_printed, and for that d computed from the clauses, L and a list of the indices of P, Contraction.Matchings.monadic_satisfiesH_iff, with Contraction.Matchings.monadicBoundOf and Contraction.Matchings.monadicBoundOf_eq, the core's unifier succeeding exactly on partners, Contraction.Matchings.pairUnifier_isSome_iff, and a decision, from the clauses, L and a list of the indices of P, of whether L is such a list and P lies in row 7 for it and, if so, whether it satisfies (H), by the check of H_d for that d of Proposition 7.5(2), Contraction.Matchings.monadicDecisionOn_eq_some_iff and Contraction.Matchings.monadicDecisionOn_eq_none_iff, all at main 0a3521f7; in row 8, for P stable after k rounds on R, (H) exactly when H_d for d = d_8(P, k) as printed, Contraction.Matchings.stable_satisfiesH_iff_printed, and for that d computed from the clauses, k and a list of the indices of P, Contraction.Matchings.stable_satisfiesH_iff, with Contraction.Matchings.stableBoundOf and Contraction.Matchings.stableBoundOf_eq, and, for P stable after k rounds and a list of its indices, a decision of whether P satisfies (H), by the check of H_d for that d of Proposition 7.5(2), Contraction.Matchings.stable_summaryCheck_iff, all at main ef05332b, with four departures from the printed proof: a tree matching from the start, through Proposition 7.5(1), no deletion of the closed parts of the walk, closings of gain 0 by a potential, and three readings: values from any family that solves the links, nodes as places with the places of one variable joined from the start, and stacks as lists of steps with the last step first; in rows 9 and 12, (H) exactly when H_d for a d computed from the clauses and a list of the indices of P, the largest height of an argument on R plus the number of pairs of the equations between two arguments on R of two classes of instances (an index with a position on R and a transfer of a finite list computed from the clauses, or an index alone), which is not d_9(P) or d_12(P), Contraction.Matchings.sameVariables_satisfiesH_iff and Contraction.Matchings.dominantPositions_satisfiesH_iff, with Contraction.Matchings.transferBoundOf, at main b6cb06f9, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 9, or in row 12, by a search of the choices of dominant positions, and, if it does, whether it satisfies (H), by the check of H_d for that d of Proposition 7.5(2), Contraction.Matchings.sameVariablesDecisionOn_eq_some_iff, Contraction.Matchings.sameVariablesDecisionOn_eq_none_iff, Contraction.Matchings.dominantPositionsDecisionOn_eq_some_iff and Contraction.Matchings.dominantPositionsDecisionOn_eq_none_iff at main b6cb06f9; in row 10, (H) exactly when H_d for d = d_10(P), Contraction.Matchings.DisjointStepCycles.satisfiesH_iff, with Contraction.Matchings.disjointCyclesBound and Contraction.Matchings.cycleHeight, at main 65762086, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 10 and, if it does, whether it satisfies (H), with D_P and d_10(P) computed, Contraction.Matchings.disjointCyclesDecisionOn_eq_some_iff, Contraction.Matchings.disjointCyclesDecisionOn_eq_none_iff, Contraction.Matchings.cycleHeightOf_eq and Contraction.Matchings.disjointCyclesBoundOf_eq at main 863a6f22; in row 11, (H) exactly when H_{4|P|-1}, Contraction.Matchings.oneSidedSharing_satisfiesH_iff at main fa1e87b8, and, for P in row 11 and a list of its indices, a decision of whether P satisfies (H), Contraction.Matchings.oneSidedSharing_summaryCheck_iff at main fa1e87b8, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 11, by a search of the markings of its positions on R, and, if it does, whether it satisfies (H), Contraction.Matchings.oneSidedSharingDecisionOn_eq_some_iff and Contraction.Matchings.oneSidedSharingDecisionOn_eq_none_iff at main 6b624471; in row 13, (H) exactly when H_h, through row 15, in which row 13 lies, Contraction.Matchings.ShallowProgramme.satisfiesH_iff_hgt and Contraction.Matchings.OneSymbol.shiftGradedOn_of_shallowArguments at main 8f711334, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 13 and, if it does, whether it satisfies (H), by that of row 15, Contraction.Matchings.shallowDecisionOn_eq_some_iff and Contraction.Matchings.shallowDecisionOn_eq_none_iff at main 8f711334; in row 14, (H) exactly when H_h, Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 14 and, if it does, whether it satisfies (H), Contraction.Matchings.gradedDecisionOn_eq_some_iff and Contraction.Matchings.gradedDecisionOn_eq_none_iff at main 492728c1; in row 15, (H) exactly when H_d for d = h + c nu, Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound at main 792fbd4f, and, with no position on R, in particular for R empty, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 15 and, if it does, whether it satisfies (H), Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; in rows 16 and 17, over a symbol b in R, with a cut and a set of sinks at which P satisfies the condition of row 17, (H) exactly when H_(2m-1) for m the largest size of an argument of the flow of a word, Contraction.Matchings.OneSymbol.slots_satisfiesH_iff, with row 16 in row 17, Contraction.Matchings.SlotFormOn.slotsOn, and a decision, from the clauses, a list of the indices of P and the cut with its sinks, of whether P satisfies (H), Contraction.Matchings.OneSymbol.decideSatisfiesHOfSlots, at main 3bd5cf29, and, with no position on R, in particular for R empty, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150; in row 18, and for every doubling machine without halving slots, (H) exactly when H_d for d = r + q 2^(n-1) + 2, Contraction.GradedFlows.DoublingMachine.satisfiesH_iff_height_doubleSlots at main 5a8261db, and in row 19, (H) exactly when H_d for d = r + n 2^n + 1, Contraction.GradedFlows.DoublingMachine.satisfiesH_iff_satisfiesHeight at main e0e5e4c7; by hand: the costs of all the rows, with the printed decisions of row 3 by partitions and of row 5 through the letter programme and row 4, the printed bound d_6(P) of row 6 with its letter automaton, in row 7 that its letters, the irreducible factors, have the stated properties, how they are found, and so whether P lies in row 7, and that they are unique, that its condition does not depend on the principal unifier chosen, and the sentence on pure terms, the printed bounds d_9(P) of row 9 and d_12(P) of row 12, the sub-rows of row 18 and the other rows, the decisions of whether P lies in rows 16 and 17, a search for the cut and the sinks, the computation of m in rows 16 and 17, where the decision checks H_d at a larger computed d, the decisions of whether P lies in the other rows or is stable after k rounds, and, for row 8, ≡_k = ∼ on every matching, from stability alone (Appendix A.6, after the proof of Lemma A.33); the Lean proves and uses it only on tree matchings; computed, Appendix \\ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py",
+   "status": "partly Lean: in row 1, (H) exactly when H_h, Contraction.Matchings.variablesOrGround_satisfiesH_iff_hgt at main 50b79a7f, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 1 and, if it does, whether it satisfies (H), Contraction.Matchings.variablesOrGroundDecisionOn_eq_some_iff and Contraction.Matchings.variablesOrGroundDecisionOn_eq_none_iff at main 50b79a7f, both through row 14, in which row 1 lies; in rows 2 and 4, (H) exactly when H_{2|P|}, Contraction.Matchings.unarySymbols_satisfiesH_iff and Contraction.Matchings.linearArguments_satisfiesH_iff at main 98767831, and the same when t_r is linear for each position r that has a partner, a departure from row 4 by a weaker hypothesis, Contraction.Matchings.satisfiesH_iff_of_linear_at_partners at main 2c95df72, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 2, or in row 4, and, if it does, whether it satisfies (H), by the check of H_{2|P|} of Proposition 7.5(2), Contraction.Matchings.unarySymbolsDecisionOn_eq_some_iff, Contraction.Matchings.unarySymbolsDecisionOn_eq_none_iff, Contraction.Matchings.linearArgumentsDecisionOn_eq_some_iff and Contraction.Matchings.linearArgumentsDecisionOn_eq_none_iff at main 2ac94556; in row 3, (H) exactly when H_d for d = 2h, Contraction.Matchings.FlatPartners.satisfiesH_iff_hgt at main 75a17167, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 3 and, if it does, whether it satisfies (H), by the check of H_d for d = 2h of Proposition 7.5(2), Contraction.Matchings.flatDecisionOn_eq_some_iff and Contraction.Matchings.flatDecisionOn_eq_none_iff at main 75a17167; in row 5, (H) exactly when H_d for d = h(2|pos|(2h+1)+1), Contraction.Matchings.pureArguments_satisfiesH_iff_hgt at main 8e00a73a, through the letter programme, which lies in row 2, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 5 and, if it does, whether it satisfies (H), by the check of H_d for that d of Proposition 7.5(2), Contraction.Matchings.pureArgumentsDecisionOn_eq_some_iff and Contraction.Matchings.pureArgumentsDecisionOn_eq_none_iff at main 8e00a73a; in row 6, (H) exactly when H_d for d = 4h + (1 + |pos|)h^2, computed from the clauses and a list of the indices of P, which is not d_6(P), Contraction.Matchings.oneVariable_satisfiesH_iff, with Contraction.Matchings.oneVariableBoundOf and Contraction.Matchings.oneVariableBoundOf_eq, at main 37479113, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 6 and, if it does, whether it satisfies (H), by the check of H_d for that d of Proposition 7.5(2), Contraction.Matchings.oneVariableDecisionOn_eq_some_iff and Contraction.Matchings.oneVariableDecisionOn_eq_none_iff at main 37479113; in row 7, given letters with the stated properties, a list L of one-variable terms other than y, no two different ones of which have a common value, over which the free terms of the core's unifier of each pair of partners factor, (H) exactly when H_d for d = d_7(P) read on L, Contraction.Matchings.monadic_satisfiesH_iff_printed, and for that d computed from the clauses, L and a list of the indices of P, Contraction.Matchings.monadic_satisfiesH_iff, with Contraction.Matchings.monadicBoundOf and Contraction.Matchings.monadicBoundOf_eq, the core's unifier succeeding exactly on partners, Contraction.Matchings.pairUnifier_isSome_iff, and a decision, from the clauses, L and a list of the indices of P, of whether L is such a list and P lies in row 7 for it and, if so, whether it satisfies (H), by the check of H_d for that d of Proposition 7.5(2), Contraction.Matchings.monadicDecisionOn_eq_some_iff and Contraction.Matchings.monadicDecisionOn_eq_none_iff, all at main 0a3521f7; in row 8, for P stable after k rounds on R, (H) exactly when H_d for d = d_8(P, k) as printed, Contraction.Matchings.stable_satisfiesH_iff_printed, and for that d computed from the clauses, k and a list of the indices of P, Contraction.Matchings.stable_satisfiesH_iff, with Contraction.Matchings.stableBoundOf and Contraction.Matchings.stableBoundOf_eq, and, for P stable after k rounds and a list of its indices, a decision of whether P satisfies (H), by the check of H_d for that d of Proposition 7.5(2), Contraction.Matchings.stable_summaryCheck_iff, all at main ef05332b, with four departures from the printed proof: a tree matching from the start, through Proposition 7.5(1), no deletion of the closed parts of the walk, closings of gain 0 by a potential, and three readings: values from any family that solves the links, nodes as places with the places of one variable joined from the start, and stacks as lists of steps with the last step first; in rows 9 and 12, (H) exactly when H_d for a d computed from the clauses and a list of the indices of P, the largest height of an argument on R plus the number of pairs of the equations between two arguments on R of two classes of instances (an index with a position on R and a transfer of a finite list computed from the clauses, or an index alone), which is not d_9(P) or d_12(P), Contraction.Matchings.sameVariables_satisfiesH_iff and Contraction.Matchings.dominantPositions_satisfiesH_iff, with Contraction.Matchings.transferBoundOf, at main b6cb06f9, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 9, or in row 12, by a search of the choices of dominant positions, and, if it does, whether it satisfies (H), by the check of H_d for that d of Proposition 7.5(2), Contraction.Matchings.sameVariablesDecisionOn_eq_some_iff, Contraction.Matchings.sameVariablesDecisionOn_eq_none_iff, Contraction.Matchings.dominantPositionsDecisionOn_eq_some_iff and Contraction.Matchings.dominantPositionsDecisionOn_eq_none_iff at main b6cb06f9; in row 10, (H) exactly when H_d for d = d_10(P), Contraction.Matchings.DisjointStepCycles.satisfiesH_iff, with Contraction.Matchings.disjointCyclesBound and Contraction.Matchings.cycleHeight, at main 65762086, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 10 and, if it does, whether it satisfies (H), with D_P and d_10(P) computed, Contraction.Matchings.disjointCyclesDecisionOn_eq_some_iff, Contraction.Matchings.disjointCyclesDecisionOn_eq_none_iff, Contraction.Matchings.cycleHeightOf_eq and Contraction.Matchings.disjointCyclesBoundOf_eq at main 863a6f22; in row 11, (H) exactly when H_{4|P|-1}, Contraction.Matchings.oneSidedSharing_satisfiesH_iff at main fa1e87b8, and, for P in row 11 and a list of its indices, a decision of whether P satisfies (H), Contraction.Matchings.oneSidedSharing_summaryCheck_iff at main fa1e87b8, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 11, by a search of the markings of its positions on R, and, if it does, whether it satisfies (H), Contraction.Matchings.oneSidedSharingDecisionOn_eq_some_iff and Contraction.Matchings.oneSidedSharingDecisionOn_eq_none_iff at main 6b624471; in row 13, (H) exactly when H_h, through row 15, in which row 13 lies, Contraction.Matchings.ShallowProgramme.satisfiesH_iff_hgt and Contraction.Matchings.OneSymbol.shiftGradedOn_of_shallowArguments at main 8f711334, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 13 and, if it does, whether it satisfies (H), by that of row 15, Contraction.Matchings.shallowDecisionOn_eq_some_iff and Contraction.Matchings.shallowDecisionOn_eq_none_iff at main 8f711334; in row 14, (H) exactly when H_h, Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 14 and, if it does, whether it satisfies (H), Contraction.Matchings.gradedDecisionOn_eq_some_iff and Contraction.Matchings.gradedDecisionOn_eq_none_iff at main 492728c1; in row 15, (H) exactly when H_d for d = h + c nu, Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound at main 792fbd4f, and, with no position on R, in particular for R empty, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 15 and, if it does, whether it satisfies (H), Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; in rows 16 and 17, over a symbol b in R, with a cut and a set of sinks at which P satisfies the condition of row 17, (H) exactly when H_(2m-1) for m the largest size of an argument of the flow of a word, Contraction.Matchings.OneSymbol.slots_satisfiesH_iff, with row 16 in row 17, Contraction.Matchings.SlotFormOn.slotsOn, and a decision, from the clauses, a list of the indices of P and the cut with its sinks, of whether P satisfies (H), Contraction.Matchings.OneSymbol.decideSatisfiesHOfSlots, at main 3bd5cf29, and, with no position on R, in particular for R empty, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150; in row 18, and for every doubling machine without halving slots, (H) exactly when H_d for d = r + q 2^(n-1) + 2, Contraction.GradedFlows.DoublingMachine.satisfiesH_iff_height_doubleSlots at main 5a8261db, and in row 19, (H) exactly when H_d for d = r + n 2^n + 1, Contraction.GradedFlows.DoublingMachine.satisfiesH_iff_satisfiesHeight at main e0e5e4c7; by hand: the costs of all the rows, with the printed decisions of row 3 by partitions and of row 5 through the letter programme and row 4, the printed bound d_6(P) of row 6 with its letter automaton, in row 7 that its letters, the irreducible factors, have the stated properties, how they are found, and so whether P lies in row 7, and that they are unique, that its condition does not depend on the principal unifier chosen, and the sentence on pure terms, the printed bounds d_9(P) of row 9 and d_12(P) of row 12, the sub-rows of row 18 and the other rows, the decisions of whether P lies in rows 16 and 17, a search for the cut and the sinks, the computation of m in rows 16 and 17, where the decision checks H_d at a larger computed d, the decisions of whether P lies in the other rows or is stable after k rounds, and, for row 8, ≡_k = ∼ on every matching, from stability alone (Appendix A.6, after the proof of Lemma A.33); the Lean proves and uses it only on tree matchings; computed, Appendix \\ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py",
    "lean": [
     {
      "name": "Contraction.Matchings.variablesOrGround_satisfiesH_iff_hgt",
@@ -5142,6 +5142,11 @@
      "name": "Contraction.Matchings.linearArguments_satisfiesH_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/LinearArguments.lean",
      "line": 224
+    },
+    {
+     "name": "Contraction.Matchings.satisfiesH_iff_of_linear_at_partners",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PartnerSetPumping.lean",
+     "line": 234
     },
     {
      "name": "Contraction.Matchings.unarySymbolsDecisionOn_eq_some_iff",
@@ -5483,52 +5488,52 @@
     {
      "file": "sections/app-proofs-fragments.tex",
      "line": 1126,
-     "end_line": 1227
+     "end_line": 1228
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1808,
-     "end_line": 1847
+     "line": 1809,
+     "end_line": 1848
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1853,
-     "end_line": 1935
+     "line": 1854,
+     "end_line": 1936
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1941,
-     "end_line": 2022
+     "line": 1942,
+     "end_line": 2023
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2071,
-     "end_line": 2119
+     "line": 2072,
+     "end_line": 2120
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2125,
-     "end_line": 2206
+     "line": 2126,
+     "end_line": 2207
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2234,
-     "end_line": 2275
+     "line": 2235,
+     "end_line": 2276
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2277,
-     "end_line": 2293
+     "line": 2278,
+     "end_line": 2294
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2625,
-     "end_line": 2663
+     "line": 2626,
+     "end_line": 2664
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5779,
-     "end_line": 5813
+     "line": 5793,
+     "end_line": 5827
     }
    ],
    "cites": [
@@ -5570,7 +5575,7 @@
     "frag:prop-ring-heights"
    ],
    "fingerprint": "000c7b4ff8c3a5ae",
-   "proof_fingerprint": "32090b77ec784431",
+   "proof_fingerprint": "d1fd9d32d7e22d03",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to $7$ and $9$ to $21$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
    "checks": []
   },
@@ -5582,8 +5587,8 @@
    "title": "Graded clauses",
    "label": "frag:prop-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1224,
-   "end_line": 1238,
+   "line": 1227,
+   "end_line": 1241,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "Lean",
@@ -5640,8 +5645,8 @@
    "title": "Deciding (H) on graded clauses",
    "label": "frag:thm-graded-cost",
    "file": "sections/s7-fragments.tex",
-   "line": 1261,
-   "end_line": 1276,
+   "line": 1264,
+   "end_line": 1279,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "partly Lean",
@@ -5687,12 +5692,12 @@
    "title": "Contraction",
    "label": "frag:prop-contraction",
    "file": "sections/s7-fragments.tex",
-   "line": 1329,
-   "end_line": 1350,
+   "line": 1332,
+   "end_line": 1353,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "partly Lean",
-   "status": "partly Lean: the first sentence of (1), Contraction.Matchings.boundedComponents_iff and Contraction.Matchings.decideBoundedComponents at main 9f734b6b; the second sentence, with the programme of the decorations indexed by all shapes, each decoration the whole resolvent of its shape, and the outer pairs read as the decorated pairs, Contraction.Matchings.violatesH_or_satisfiesH_iff and Contraction.Matchings.satisfiesH_iff_satisfiesHFor at main 63647c06, with the decorated pairs a partner set, Contraction.Matchings.partnerSet_decoratedPairs at main 3670baf1; by hand: that these decorations and pairs give the paper's, the third sentence of (1), and (2); computed, Appendix \\ref{app:checks}: check_H_gadgets.py, check_H_marked.py",
+   "status": "partly Lean: the first sentence of (1), Contraction.Matchings.boundedComponents_iff and Contraction.Matchings.decideBoundedComponents at main 9f734b6b; the second sentence, with the programme of the decorations indexed by all shapes, each decoration the whole resolvent of its shape, and the outer pairs read as the decorated pairs, Contraction.Matchings.violatesH_or_satisfiesH_iff and Contraction.Matchings.satisfiesH_iff_satisfiesHFor at main 63647c06, with the decorated pairs a partner set, Contraction.Matchings.partnerSet_decoratedPairs at main 3670baf1; the third sentence of (1), with the arguments linear at the decorated pairs and a d computed from P, Contraction.Matchings.satisfiesH_iff_satisfiesHeight_contractionHeightOf and Contraction.Matchings.decideSatisfiesHOfBoundedComponents at main e197958d, decided by the check of H_d of Proposition 7.5(2) at that d, which is far larger than the proof's, so that the check is out of reach on examples; by hand: that these decorations and pairs give the paper's, the smaller d of the proof, and (2); computed, Appendix \\ref{app:checks}: check_H_gadgets.py, check_H_marked.py",
    "lean": [
     {
      "name": "Contraction.Matchings.boundedComponents_iff",
@@ -5718,13 +5723,23 @@
      "name": "Contraction.Matchings.partnerSet_decoratedPairs",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/Decorations.lean",
      "line": 340
+    },
+    {
+     "name": "Contraction.Matchings.satisfiesH_iff_satisfiesHeight_contractionHeightOf",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ContractionDecision.lean",
+     "line": 96
+    },
+    {
+     "name": "Contraction.Matchings.decideSatisfiesHOfBoundedComponents",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ContractionDecision.lean",
+     "line": 127
     }
    ],
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2299,
-     "end_line": 2366
+     "line": 2300,
+     "end_line": 2367
     }
    ],
    "cites": [
@@ -5747,8 +5762,8 @@
    "title": "Rounds",
    "label": "frag:prop-rounds",
    "file": "sections/s7-fragments.tex",
-   "line": 1374,
-   "end_line": 1381,
+   "line": 1383,
+   "end_line": 1390,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "Lean",
@@ -5773,8 +5788,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2368,
-     "end_line": 2383
+     "line": 2369,
+     "end_line": 2384
     }
    ],
    "cites": [
@@ -5795,8 +5810,8 @@
    "title": "Cycle rank one",
    "label": "frag:prop-cycle-rank",
    "file": "sections/s7-fragments.tex",
-   "line": 1410,
-   "end_line": 1428,
+   "line": 1419,
+   "end_line": 1437,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "partly Lean",
@@ -5841,8 +5856,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2454,
-     "end_line": 2554
+     "line": 2455,
+     "end_line": 2555
     }
    ],
    "cites": [
@@ -5870,8 +5885,8 @@
    "title": "Repeating one context",
    "label": "frag:prop-repeat",
    "file": "sections/s7-fragments.tex",
-   "line": 1476,
-   "end_line": 1483,
+   "line": 1485,
+   "end_line": 1492,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "partly Lean",
@@ -5891,8 +5906,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2556,
-     "end_line": 2623
+     "line": 2557,
+     "end_line": 2624
     }
    ],
    "cites": [],
@@ -5911,8 +5926,8 @@
    "title": "Route flows",
    "label": "frag:prop-route-flows",
    "file": "sections/s7-fragments.tex",
-   "line": 1563,
-   "end_line": 1586,
+   "line": 1572,
+   "end_line": 1595,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "partly Lean",
@@ -5947,8 +5962,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2702,
-     "end_line": 2786
+     "line": 2713,
+     "end_line": 2797
     }
    ],
    "cites": [
@@ -5988,8 +6003,8 @@
    "title": "Two clauses suffice",
    "label": "frag:thm-two-clauses",
    "file": "sections/s7-fragments.tex",
-   "line": 1676,
-   "end_line": 1686,
+   "line": 1685,
+   "end_line": 1695,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "Lean",
@@ -6029,8 +6044,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2788,
-     "end_line": 2837
+     "line": 2799,
+     "end_line": 2848
     }
    ],
    "cites": [
@@ -6054,8 +6069,8 @@
    "title": "One flow and the swap",
    "label": "frag:cor-swap",
    "file": "sections/s7-fragments.tex",
-   "line": 1713,
-   "end_line": 1722,
+   "line": 1722,
+   "end_line": 1731,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "partly Lean",
@@ -6080,8 +6095,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2839,
-     "end_line": 2857
+     "line": 2850,
+     "end_line": 2868
     }
    ],
    "cites": [
@@ -6106,8 +6121,8 @@
    "title": "Shared values",
    "label": "frag:lem-shared-values",
    "file": "sections/s7-fragments.tex",
-   "line": 1761,
-   "end_line": 1785,
+   "line": 1770,
+   "end_line": 1794,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "partly Lean",
@@ -6157,8 +6172,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2859,
-     "end_line": 2913
+     "line": 2870,
+     "end_line": 2924
     }
    ],
    "cites": [
@@ -6182,8 +6197,8 @@
    "title": "Disjoint flows",
    "label": "frag:prop-disjoint",
    "file": "sections/s7-fragments.tex",
-   "line": 1819,
-   "end_line": 1836,
+   "line": 1828,
+   "end_line": 1845,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "Lean",
@@ -6213,8 +6228,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2915,
-     "end_line": 2948
+     "line": 2926,
+     "end_line": 2959
     }
    ],
    "cites": [
@@ -6240,8 +6255,8 @@
    "title": "One orbit",
    "label": "frag:prop-one-orbit",
    "file": "sections/s7-fragments.tex",
-   "line": 1866,
-   "end_line": 1882,
+   "line": 1875,
+   "end_line": 1891,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -6250,8 +6265,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2950,
-     "end_line": 3004
+     "line": 2961,
+     "end_line": 3018
     }
    ],
    "cites": [
@@ -6264,7 +6279,7 @@
     "frag:lem-lineage"
    ],
    "fingerprint": "7e8282085957e38d",
-   "proof_fingerprint": "91aad79b95774896",
+   "proof_fingerprint": "48a5c136e7794e1b",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that each\nindex has at most two positions on $R$, and let $P$ satisfy \\textup{(H)}\non $R$.\n\\begin{enumerate}\n\\item The right argument of the flow of a route $\\rho s$, with its last\n  step $s$, depends only on the right argument of the flow of $\\rho$ and on\n  $s$. The programme $P$ satisfies $\\UH$ on $R$ exactly when the pairs of\n  the right argument of the flow of a route and of its last step are\n  finitely many, up to renaming.\n\\item If $P$ is a one-symbol programme in which every negative position is\n  a partner of every positive one, it satisfies $\\UH$ on $R$ exactly when\n  the right arguments of the flows of its words are finitely many, up to\n  renaming.\n\\end{enumerate}",
    "checks": []
   },
@@ -6276,8 +6291,8 @@
    "title": "Shift-graded products",
    "label": "frag:lem-shift-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1918,
-   "end_line": 1932,
+   "line": 1927,
+   "end_line": 1941,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "Lean",
@@ -6333,8 +6348,8 @@
    "title": "Shift-graded clauses",
    "label": "frag:thm-shift-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1950,
-   "end_line": 1970,
+   "line": 1959,
+   "end_line": 1979,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "Lean",
@@ -6405,12 +6420,12 @@
     {
      "file": "sections/app-proofs-fragments.tex",
      "line": 1126,
-     "end_line": 1227
+     "end_line": 1228
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1229,
-     "end_line": 1245
+     "line": 1230,
+     "end_line": 1246
     }
    ],
    "cites": [
@@ -6429,7 +6444,7 @@
     "frag:prop-counters"
    ],
    "fingerprint": "1a90f38c3605664c",
-   "proof_fingerprint": "02706137bbab068b",
+   "proof_fingerprint": "6447a7a2ca3b83e5",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is\nshift-graded. Let $h := \\hgt(P)$, let $c$ be the largest of the numbers\n$\\lvert \\frsh(E_j) \\rvert$ over the indices $j$ whose flows $E_j$ are not\ndisjoint, or $0$ if there is none, and let $\\nu$ be the number of the\ntriples $(u, Y, j)$ of a term $u$ of height at most $h$ whose symbols\noccur in the arguments on $R$, a set $Y$ of variables of $u$, and an index\n$j$ with a position on $R$, counted up to renamings of the variables.\n\\begin{enumerate}\n\\item If the flow of every closed route of $P$ that is defined closes, as\n  when $P$ satisfies \\textup{(H)} on $R$, the flow of every word of $P$\n  that is defined has arguments of height at most $h + c\\nu$, and these\n  flows are finitely many, up to renaming.\n\\item If $P$ satisfies \\textup{(H)} on $R$, it satisfies $\\Hd{d}$ on $R$ for\n  $d := h + c\\nu$, and the least such $d$ is the largest height of an\n  argument of the flow of a word. So $P$ satisfies \\textup{(H)} on $R$\n  exactly when it satisfies $\\Hd{h + c\\nu}$, and whether it does is\n  decidable.\n\\end{enumerate}",
    "checks": []
   },
@@ -6441,8 +6456,8 @@
    "title": "Shift-graded steps",
    "label": "frag:thm-shift-graded-steps",
    "file": "sections/s7-fragments.tex",
-   "line": 2036,
-   "end_line": 2064,
+   "line": 2045,
+   "end_line": 2073,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -6451,8 +6466,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1247,
-     "end_line": 1447
+     "line": 1248,
+     "end_line": 1448
     }
    ],
    "cites": [
@@ -6483,8 +6498,8 @@
    "title": "An endpoint of exponential height",
    "label": "frag:prop-endpoint-height",
    "file": "sections/s7-fragments.tex",
-   "line": 2147,
-   "end_line": 2154,
+   "line": 2156,
+   "end_line": 2163,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -6493,8 +6508,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1449,
-     "end_line": 1550
+     "line": 1450,
+     "end_line": 1551
     }
    ],
    "cites": [
@@ -6516,8 +6531,8 @@
    "title": "Chains",
    "label": "frag:ex-chains",
    "file": "sections/s7-fragments.tex",
-   "line": 2198,
-   "end_line": 2213,
+   "line": 2207,
+   "end_line": 2222,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -6542,8 +6557,8 @@
    "title": "Counters",
    "label": "frag:prop-counters",
    "file": "sections/s7-fragments.tex",
-   "line": 2219,
-   "end_line": 2225,
+   "line": 2228,
+   "end_line": 2234,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -6552,8 +6567,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1552,
-     "end_line": 1719
+     "line": 1553,
+     "end_line": 1720
     }
    ],
    "cites": [
@@ -6577,8 +6592,8 @@
    "title": "Ring heights of two clauses",
    "label": "frag:prop-ring-heights",
    "file": "sections/s7-fragments.tex",
-   "line": 2260,
-   "end_line": 2275,
+   "line": 2269,
+   "end_line": 2284,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -6587,8 +6602,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3006,
-     "end_line": 3080
+     "line": 3020,
+     "end_line": 3094
     }
    ],
    "cites": [
@@ -6613,8 +6628,8 @@
    "title": "Heights above the programme",
    "label": "frag:ex-tall-rings",
    "file": "sections/s7-fragments.tex",
-   "line": 2320,
-   "end_line": 2339,
+   "line": 2329,
+   "end_line": 2348,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -6623,8 +6638,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3107,
-     "end_line": 3145
+     "line": 3121,
+     "end_line": 3159
     }
    ],
    "cites": [
@@ -6645,8 +6660,8 @@
    "title": "Slots",
    "label": "frag:thm-slots",
    "file": "sections/s7-fragments.tex",
-   "line": 2398,
-   "end_line": 2418,
+   "line": 2407,
+   "end_line": 2427,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "partly Lean",
@@ -6706,8 +6721,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3150,
-     "end_line": 3263
+     "line": 3164,
+     "end_line": 3277
     }
    ],
    "cites": [
@@ -6721,7 +6736,7 @@
     "thm:fragments"
    ],
    "fingerprint": "7ac5b2e865046aaf",
-   "proof_fingerprint": "79e175c432cd1f98",
+   "proof_fingerprint": "d657b11f27af6117",
    "statement": "Let $\\sy b$ be a symbol and $S$ the swap.\n\\begin{enumerate}\n\\item Let $A$ be a finite set of flows on $\\sy b$, all in sink-slot form at\n  one cut $F$ and one set $\\Sigma$ of sinks. Then the products over $A$\n  are finitely many, up to renaming.\n\\item Let $P$ be a finite one-symbol programme on a set $R$ of symbols,\n  over the symbol $\\sy b$, in which the flow of each index with a position\n  on $R$ is in sink-slot form at one cut $F$ and one set $\\Sigma$ of\n  sinks, or is the swap; if some flow is the swap, let $F$ be symmetric and\n  $\\bar a \\in \\Sigma$ for each $a \\in \\Sigma$. Then the flows of the words of\n  $P$ are finitely many, up to renaming; and if $m$ is the largest size of\n  their arguments, $P$ satisfies \\textup{(H)} on $R$ exactly when it\n  satisfies $\\Hd{2m - 1}$ on $R$, and whether it does is decidable.\n\\item Let $f$ be a flow on $\\sy b$ between pairs such that, for some order\n  of its common variables, its two shared-value flows $K_0$ and $K_1$ are\n  defined and in sink-slot form at one cut and one set of sinks. If $f + S$\n  satisfies \\textup{(H)} on $\\{\\sy b\\}$, the flows of its words are\n  finitely many, up to renaming.\n\\end{enumerate}",
    "checks": []
   },
@@ -6733,8 +6748,8 @@
    "title": "Levels",
    "label": "frag:lem-levels",
    "file": "sections/s7-fragments.tex",
-   "line": 2510,
-   "end_line": 2517,
+   "line": 2519,
+   "end_line": 2526,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "Lean",
@@ -6759,13 +6774,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3265,
-     "end_line": 3281
+     "line": 3279,
+     "end_line": 3295
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3283,
-     "end_line": 3309
+     "line": 3297,
+     "end_line": 3323
     }
    ],
    "cites": [
@@ -6796,8 +6811,8 @@
    "title": "Doubling machines",
    "label": "frag:thm-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 2558,
-   "end_line": 2576,
+   "line": 2567,
+   "end_line": 2585,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "partly Lean",
@@ -6866,19 +6881,19 @@
     {
      "name": "Contraction.GradedFlows.DoublingMachine.isLeast_of_pieceLevel_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/MachineLeastHeights.lean",
-     "line": 222
+     "line": 206
     },
     {
      "name": "Contraction.GradedFlows.DoublingMachine.isLeast_of_pieceLevel_ne",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/MachineLeastHeights.lean",
-     "line": 238
+     "line": 222
     }
    ],
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3311,
-     "end_line": 3574
+     "line": 3325,
+     "end_line": 3588
     }
    ],
    "cites": [
@@ -6921,8 +6936,8 @@
    "title": "Check-and-double flows",
    "label": "frag:cor-check-double",
    "file": "sections/s7-fragments.tex",
-   "line": 2664,
-   "end_line": 2675,
+   "line": 2673,
+   "end_line": 2684,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "Lean",
@@ -6962,8 +6977,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3576,
-     "end_line": 3603
+     "line": 3590,
+     "end_line": 3617
     }
    ],
    "cites": [
@@ -6992,8 +7007,8 @@
    "title": "Pumping from $0$",
    "label": "frag:prop-pumping-zero",
    "file": "sections/s7-fragments.tex",
-   "line": 2721,
-   "end_line": 2725,
+   "line": 2730,
+   "end_line": 2734,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7002,8 +7017,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3605,
-     "end_line": 3656
+     "line": 3619,
+     "end_line": 3670
     }
    ],
    "cites": [
@@ -7025,8 +7040,8 @@
    "title": "Deciding (H) with checks",
    "label": "frag:thm-check-double-cost",
    "file": "sections/s7-fragments.tex",
-   "line": 2746,
-   "end_line": 2757,
+   "line": 2755,
+   "end_line": 2766,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7035,8 +7050,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3658,
-     "end_line": 3829
+     "line": 3672,
+     "end_line": 3843
     }
    ],
    "cites": [
@@ -7058,8 +7073,8 @@
    "title": "The conveyor",
    "label": "frag:prop-conveyor",
    "file": "sections/s7-fragments.tex",
-   "line": 2796,
-   "end_line": 2801,
+   "line": 2805,
+   "end_line": 2810,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7068,8 +7083,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3831,
-     "end_line": 3860
+     "line": 3845,
+     "end_line": 3874
     }
    ],
    "cites": [
@@ -7091,8 +7106,8 @@
    "title": "One check commuting with the swap",
    "label": "frag:prop-one-check",
    "file": "sections/s7-fragments.tex",
-   "line": 2837,
-   "end_line": 2847,
+   "line": 2846,
+   "end_line": 2856,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7101,8 +7116,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3862,
-     "end_line": 4030
+     "line": 3876,
+     "end_line": 4044
     }
    ],
    "cites": [
@@ -7134,8 +7149,8 @@
    "title": "Least uniform height of one check",
    "label": "frag:cor-one-check-height",
    "file": "sections/s7-fragments.tex",
-   "line": 2868,
-   "end_line": 2872,
+   "line": 2877,
+   "end_line": 2881,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7144,8 +7159,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4032,
-     "end_line": 4050
+     "line": 4046,
+     "end_line": 4064
     }
    ],
    "cites": [
@@ -7171,8 +7186,8 @@
    "title": "Twisted registers",
    "label": "frag:cor-twisted",
    "file": "sections/s7-fragments.tex",
-   "line": 2888,
-   "end_line": 2893,
+   "line": 2897,
+   "end_line": 2902,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7181,8 +7196,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4052,
-     "end_line": 4066
+     "line": 4066,
+     "end_line": 4080
     }
    ],
    "cites": [
@@ -7207,8 +7222,8 @@
    "title": "Who reaches $m + 1$",
    "label": "frag:cor-reaching-top",
    "file": "sections/s7-fragments.tex",
-   "line": 2905,
-   "end_line": 2910,
+   "line": 2914,
+   "end_line": 2919,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7217,8 +7232,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4068,
-     "end_line": 4092
+     "line": 4082,
+     "end_line": 4106
     }
    ],
    "cites": [
@@ -7240,8 +7255,8 @@
    "title": "Live set",
    "label": "frag:lem-live-set",
    "file": "sections/s7-fragments.tex",
-   "line": 2969,
-   "end_line": 2983,
+   "line": 2978,
+   "end_line": 2992,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7250,8 +7265,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4094,
-     "end_line": 4126
+     "line": 4108,
+     "end_line": 4140
     }
    ],
    "cites": [
@@ -7280,8 +7295,8 @@
    "title": "One check, decided",
    "label": "frag:thm-one-check-decided",
    "file": "sections/s7-fragments.tex",
-   "line": 2995,
-   "end_line": 3008,
+   "line": 3004,
+   "end_line": 3017,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7290,8 +7305,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4189,
-     "end_line": 4234
+     "line": 4203,
+     "end_line": 4248
     }
    ],
    "cites": [
@@ -7325,8 +7340,8 @@
    "title": "Ready pairs",
    "label": "frag:cor-one-check-pairs",
    "file": "sections/s7-fragments.tex",
-   "line": 3030,
-   "end_line": 3036,
+   "line": 3039,
+   "end_line": 3045,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7335,8 +7350,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4236,
-     "end_line": 4253
+     "line": 4250,
+     "end_line": 4267
     }
    ],
    "cites": [
@@ -7364,8 +7379,8 @@
    "title": "Functional flows",
    "label": "frag:cor-functional",
    "file": "sections/s7-fragments.tex",
-   "line": 3053,
-   "end_line": 3072,
+   "line": 3062,
+   "end_line": 3081,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7374,8 +7389,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4255,
-     "end_line": 4331
+     "line": 4269,
+     "end_line": 4345
     }
    ],
    "cites": [
@@ -7403,8 +7418,8 @@
    "title": "A dead lane",
    "label": "frag:ex-dead-lane",
    "file": "sections/s7-fragments.tex",
-   "line": 3089,
-   "end_line": 3105,
+   "line": 3098,
+   "end_line": 3114,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7413,8 +7428,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4333,
-     "end_line": 4352
+     "line": 4347,
+     "end_line": 4366
     }
    ],
    "cites": [
@@ -7437,8 +7452,8 @@
    "title": "Block systems through the check",
    "label": "frag:prop-check-blocks",
    "file": "sections/s7-fragments.tex",
-   "line": 3124,
-   "end_line": 3133,
+   "line": 3133,
+   "end_line": 3142,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7447,8 +7462,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4354,
-     "end_line": 4373
+     "line": 4368,
+     "end_line": 4387
     }
    ],
    "cites": [
@@ -7475,8 +7490,8 @@
    "title": "Ready pairs that form a partial injection",
    "label": "frag:prop-ready-injective",
    "file": "sections/s7-fragments.tex",
-   "line": 3147,
-   "end_line": 3158,
+   "line": 3156,
+   "end_line": 3167,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7485,8 +7500,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4375,
-     "end_line": 4443
+     "line": 4389,
+     "end_line": 4457
     }
    ],
    "cites": [
@@ -7514,8 +7529,8 @@
    "title": "Lineage starts",
    "label": "frag:prop-lineage-starts",
    "file": "sections/s7-fragments.tex",
-   "line": 3182,
-   "end_line": 3203,
+   "line": 3191,
+   "end_line": 3212,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7524,8 +7539,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4445,
-     "end_line": 4523
+     "line": 4459,
+     "end_line": 4537
     }
    ],
    "cites": [
@@ -7551,8 +7566,8 @@
    "title": "Ready pairs that do not form a partial injection",
    "label": "frag:ex-pairs-not-injective",
    "file": "sections/s7-fragments.tex",
-   "line": 3225,
-   "end_line": 3249,
+   "line": 3234,
+   "end_line": 3258,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7561,8 +7576,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4525,
-     "end_line": 4569
+     "line": 4539,
+     "end_line": 4583
     }
    ],
    "cites": [
@@ -7586,8 +7601,8 @@
    "title": "Prescribed live sets",
    "label": "frag:lem-prescribed-live-set",
    "file": "sections/s7-fragments.tex",
-   "line": 3258,
-   "end_line": 3268,
+   "line": 3267,
+   "end_line": 3277,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7596,8 +7611,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4571,
-     "end_line": 4590
+     "line": 4585,
+     "end_line": 4604
     }
    ],
    "cites": [],
@@ -7619,8 +7634,8 @@
    "title": "Levels that grow",
    "label": "frag:ex-levels-grow",
    "file": "sections/s7-fragments.tex",
-   "line": 3271,
-   "end_line": 3298,
+   "line": 3280,
+   "end_line": 3307,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7629,8 +7644,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4592,
-     "end_line": 4796
+     "line": 4606,
+     "end_line": 4810
     }
    ],
    "cites": [
@@ -7656,8 +7671,8 @@
    "title": "Outside both cases",
    "label": "frag:ex-outside-cases",
    "file": "sections/s7-fragments.tex",
-   "line": 3301,
-   "end_line": 3319,
+   "line": 3310,
+   "end_line": 3328,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7666,8 +7681,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4798,
-     "end_line": 4898
+     "line": 4812,
+     "end_line": 4912
     }
    ],
    "cites": [
@@ -7693,8 +7708,8 @@
    "title": "Relays of sums",
    "label": "frag:prop-relay-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 3358,
-   "end_line": 3361,
+   "line": 3367,
+   "end_line": 3370,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7703,8 +7718,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4900,
-     "end_line": 4925
+     "line": 4914,
+     "end_line": 4939
     }
    ],
    "cites": [
@@ -7728,8 +7743,8 @@
    "title": "Relays do not decide sums",
    "label": "frag:ex-relay-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 3369,
-   "end_line": 3392,
+   "line": 3378,
+   "end_line": 3401,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7738,8 +7753,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4927,
-     "end_line": 4987
+     "line": 4941,
+     "end_line": 5001
     }
    ],
    "cites": [
@@ -7764,8 +7779,8 @@
    "title": "Sums of check-and-double flows",
    "label": "frag:ex-check-double-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 3398,
-   "end_line": 3430,
+   "line": 3407,
+   "end_line": 3439,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7774,8 +7789,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4989,
-     "end_line": 5019
+     "line": 5003,
+     "end_line": 5033
     }
    ],
    "cites": [
@@ -7800,8 +7815,8 @@
    "title": "A level $7$ at depth $2$",
    "label": "frag:ex-level-seven",
    "file": "sections/s7-fragments.tex",
-   "line": 3435,
-   "end_line": 3459,
+   "line": 3444,
+   "end_line": 3468,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7810,8 +7825,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5021,
-     "end_line": 5044
+     "line": 5035,
+     "end_line": 5058
     }
    ],
    "cites": [
@@ -7835,8 +7850,8 @@
    "title": "A level $9$ at depth $2$",
    "label": "frag:ex-level-nine",
    "file": "sections/s7-fragments.tex",
-   "line": 3464,
-   "end_line": 3499,
+   "line": 3473,
+   "end_line": 3508,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7845,8 +7860,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5046,
-     "end_line": 5072
+     "line": 5060,
+     "end_line": 5086
     }
    ],
    "cites": [
@@ -7870,8 +7885,8 @@
    "title": "Halving",
    "label": "frag:ex-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 3504,
-   "end_line": 3509,
+   "line": 3513,
+   "end_line": 3518,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7896,8 +7911,8 @@
    "title": "Halving slots",
    "label": "frag:prop-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 3538,
-   "end_line": 3557,
+   "line": 3547,
+   "end_line": 3566,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7923,8 +7938,8 @@
    "title": "Gated laps",
    "label": "frag:lem-gated-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 3606,
-   "end_line": 3622,
+   "line": 3615,
+   "end_line": 3631,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7933,8 +7948,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5149,
-     "end_line": 5205
+     "line": 5163,
+     "end_line": 5219
     }
    ],
    "cites": [
@@ -7960,8 +7975,8 @@
    "title": "Surplus",
    "label": "frag:lem-surplus",
    "file": "sections/s7-fragments.tex",
-   "line": 3648,
-   "end_line": 3658,
+   "line": 3657,
+   "end_line": 3667,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -7970,8 +7985,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5207,
-     "end_line": 5220
+     "line": 5221,
+     "end_line": 5234
     }
    ],
    "cites": [],
@@ -7994,8 +8009,8 @@
    "title": "Laps at fixed points",
    "label": "frag:lem-fixed-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 3668,
-   "end_line": 3680,
+   "line": 3677,
+   "end_line": 3689,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -8004,8 +8019,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5222,
-     "end_line": 5272
+     "line": 5236,
+     "end_line": 5286
     }
    ],
    "cites": [
@@ -8029,8 +8044,8 @@
    "title": "Ring criterion",
    "label": "frag:thm-ring-criterion",
    "file": "sections/s7-fragments.tex",
-   "line": 3700,
-   "end_line": 3710,
+   "line": 3709,
+   "end_line": 3719,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -8039,8 +8054,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5274,
-     "end_line": 5366
+     "line": 5288,
+     "end_line": 5380
     }
    ],
    "cites": [
@@ -8064,8 +8079,8 @@
    "title": "Doubling machines with halving",
    "label": "frag:thm-halving-machines",
    "file": "sections/s7-fragments.tex",
-   "line": 3750,
-   "end_line": 3758,
+   "line": 3759,
+   "end_line": 3767,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -8074,8 +8089,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5543,
-     "end_line": 5606
+     "line": 5557,
+     "end_line": 5620
     }
    ],
    "cites": [
@@ -8106,8 +8121,8 @@
    "title": "Levels under (H)",
    "label": "frag:thm-level-bound",
    "file": "sections/s7-fragments.tex",
-   "line": 3801,
-   "end_line": 3805,
+   "line": 3810,
+   "end_line": 3814,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -8116,8 +8131,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5608,
-     "end_line": 5620
+     "line": 5622,
+     "end_line": 5634
     }
    ],
    "cites": [
@@ -8140,8 +8155,8 @@
    "title": "Deciding (H) on doubling machines",
    "label": "frag:cor-deciding-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 3818,
-   "end_line": 3831,
+   "line": 3827,
+   "end_line": 3840,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -8150,8 +8165,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5622,
-     "end_line": 5644
+     "line": 5636,
+     "end_line": 5658
     }
    ],
    "cites": [
@@ -8175,8 +8190,8 @@
    "title": "Doubling machines without negative cycles",
    "label": "frag:thm-no-negative-cycle",
    "file": "sections/s7-fragments.tex",
-   "line": 3848,
-   "end_line": 3862,
+   "line": 3857,
+   "end_line": 3871,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -8185,8 +8200,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5646,
-     "end_line": 5704
+     "line": 5660,
+     "end_line": 5718
     }
    ],
    "cites": [
@@ -8213,8 +8228,8 @@
    "title": "A pop at exponential level",
    "label": "frag:ex-pop",
    "file": "sections/s7-fragments.tex",
-   "line": 3887,
-   "end_line": 3925,
+   "line": 3896,
+   "end_line": 3934,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -8223,8 +8238,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5706,
-     "end_line": 5777
+     "line": 5720,
+     "end_line": 5791
     }
    ],
    "cites": [
@@ -8248,8 +8263,8 @@
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 3963,
-   "end_line": 3990,
+   "line": 3972,
+   "end_line": 3999,
    "section": "7.11",
    "section_title": "Limits",
    "status_class": "by hand",
@@ -8258,23 +8273,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5819,
-     "end_line": 5854
+     "line": 5833,
+     "end_line": 5868
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5856,
-     "end_line": 5875
+     "line": 5870,
+     "end_line": 5889
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5877,
-     "end_line": 5915
+     "line": 5891,
+     "end_line": 5929
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5917,
-     "end_line": 5945
+     "line": 5931,
+     "end_line": 5959
     }
    ],
    "cites": [
@@ -10589,8 +10604,8 @@
    "title": "Right factors",
    "label": "frag:lem-right-factors",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 1740,
-   "end_line": 1748,
+   "line": 1741,
+   "end_line": 1749,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "partly Lean",
@@ -10610,8 +10625,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1757,
-     "end_line": 1784
+     "line": 1758,
+     "end_line": 1785
     }
    ],
    "cites": [],
@@ -10632,8 +10647,8 @@
    "title": "Rounds as stacks",
    "label": "frag:lem-stack-rounds",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 2035,
-   "end_line": 2038,
+   "line": 2036,
+   "end_line": 2039,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "Lean",
@@ -10653,8 +10668,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2045,
-     "end_line": 2061
+     "line": 2046,
+     "end_line": 2062
     }
    ],
    "cites": [],
@@ -10676,18 +10691,29 @@
    "title": "Heights along words",
    "label": "frag:lem-word-heights",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 2673,
-   "end_line": 2681,
+   "line": 2674,
+   "end_line": 2682,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: for words of indices with a position on R, \"sent to nil\" read through Lean's height, and B_1[σ] for any two words whose flows have ends that unify once renamed apart and every principal σ, Contraction.Matchings.OneSymbol.satisfiesHeight_iff_heights_along_words at main 2d3b8b5d, for a symbol b in R; with no position on R every H_d holds, Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150",
+   "lean": [
+    {
+     "name": "Contraction.Matchings.OneSymbol.satisfiesHeight_iff_heights_along_words",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/HeightsAlongWords.lean",
+     "line": 250
+    },
+    {
+     "name": "Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
+     "line": 464
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2684,
-     "end_line": 2700
+     "line": 2691,
+     "end_line": 2711
     }
    ],
    "cites": [
@@ -10702,9 +10728,9 @@
     "frag:thm-shift-graded",
     "frag:thm-slots"
    ],
-   "fingerprint": "ccd8650b508e4085",
-   "proof_fingerprint": "bff79629920f2d04",
-   "statement": "Let $P$ be a one-symbol programme on $R$, and $d \\ge 0$. Then $P$\nsatisfies $\\Hd{d}$ on $R$ exactly when the flow of every word is defined\nand its arguments have height at most $d$ once their variables are sent\nto $\\nil$, and so has the term $B_1[\\sigma]$ for every word $w_1 w_2$\nmade of two words, with flows $[\\sy b^-(A_1), \\sy b^+(B_1)]$ and\n$[\\sy b^-(A_2), \\sy b^+(B_2)]$ renamed apart, and a principal unifier\n$\\sigma$ of $B_1 \\eqd A_2$.",
+   "fingerprint": "df0047ad2bd0adb6",
+   "proof_fingerprint": "5009df1d51445cc3",
+   "statement": "Let $P$ be a one-symbol programme on $R$, and $d \\ge 0$. Then $P$\nsatisfies $\\Hd{d}$ on $R$ exactly when the flow of every word that is a\nroute is defined and its arguments have height at most $d$ once their\nvariables are sent to $\\nil$, and so has the term $B_1[\\sigma]$ for every\nword $w_1 w_2$ made of two words, with flows $[\\sy b^-(A_1), \\sy b^+(B_1)]$ and\n$[\\sy b^-(A_2), \\sy b^+(B_2)]$ renamed apart, and a principal unifier\n$\\sigma$ of $B_1 \\eqd A_2$.",
    "checks": []
   },
   {
@@ -10715,8 +10741,8 @@
    "title": "Lineage",
    "label": "frag:lem-lineage",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 4128,
-   "end_line": 4147,
+   "line": 4142,
+   "end_line": 4161,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -10725,13 +10751,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4150,
-     "end_line": 4187
+     "line": 4164,
+     "end_line": 4201
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5074,
-     "end_line": 5147
+     "line": 5088,
+     "end_line": 5161
     }
    ],
    "cites": [
@@ -10766,8 +10792,8 @@
    "title": "Greedy records",
    "label": "frag:lem-greedy-records",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 5389,
-   "end_line": 5395,
+   "line": 5403,
+   "end_line": 5409,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -10776,8 +10802,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5398,
-     "end_line": 5412
+     "line": 5412,
+     "end_line": 5426
     }
    ],
    "cites": [
@@ -10800,8 +10826,8 @@
    "title": "Monotone runs",
    "label": "frag:lem-monotone-runs",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 5414,
-   "end_line": 5419,
+   "line": 5428,
+   "end_line": 5433,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -10810,8 +10836,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5422,
-     "end_line": 5439
+     "line": 5436,
+     "end_line": 5453
     }
    ],
    "cites": [
@@ -10832,8 +10858,8 @@
    "title": "Bounded walks",
    "label": "frag:lem-bounded-walks",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 5441,
-   "end_line": 5445,
+   "line": 5455,
+   "end_line": 5459,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -10842,8 +10868,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5448,
-     "end_line": 5541
+     "line": 5462,
+     "end_line": 5555
     }
    ],
    "cites": [
@@ -11441,8 +11467,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1642,
-   "end_line": 1651,
+   "line": 1651,
+   "end_line": 1660,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -11453,8 +11479,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 2016,
-   "end_line": 2023,
+   "line": 2025,
+   "end_line": 2032,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -11465,8 +11491,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 2089,
-   "end_line": 2097,
+   "line": 2098,
+   "end_line": 2106,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -11477,8 +11503,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 2170,
-   "end_line": 2191,
+   "line": 2179,
+   "end_line": 2200,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -11489,8 +11515,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 2309,
-   "end_line": 2317,
+   "line": 2318,
+   "end_line": 2326,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -11501,8 +11527,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 2461,
-   "end_line": 2486,
+   "line": 2470,
+   "end_line": 2495,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "partly Lean",
@@ -11524,8 +11550,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 2532,
-   "end_line": 2550,
+   "line": 2541,
+   "end_line": 2559,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "Lean",
