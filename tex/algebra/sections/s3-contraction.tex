@@ -2550,7 +2550,7 @@ positions, to
 \end{leftdisplay}
 with $\theta_1$ and $\theta_2$ as in Remark~\ref{rem:contraction-lists}.
 \end{theorem}
-% status: partly Lean: (A1)-(A4), for a permutation theory over a ranked
+% status: Lean: (A1)-(A4), for a permutation theory over a ranked
 % signature with infinitely many constants,
 % Contraction.EquationalTheory.permutationTheory_conditions, through (A1),
 % Contraction.EquationalTheory.permutationTheory_freshConstants, (A2),
@@ -2572,7 +2572,12 @@ with $\theta_1$ and $\theta_2$ as in Remark~\ref{rem:contraction-lists}.
 % and it is the indicator rule,
 % Contraction.LinearContractionSystem.permutationLists_contractsByRule, and
 % it satisfies (C1), (C2) and (R),
-% Contraction.LinearContractionSystem.permutationLists_axioms; for a
+% Contraction.LinearContractionSystem.permutationLists_axioms; it satisfies
+% (U) exactly when every group G_f is trivial,
+% Contraction.LinearContractionSystem.permutationLists_unitary_iff, as the
+% indicator system does,
+% Contraction.RankedConfiguration.indicatorContract_eq_zero_or_single and
+% Contraction.RankedConfiguration.indicatorContract_ne_of_ne_one; for a
 % commutative f and four distinct variables, the display with the printed
 % maps, Contraction.LinearContractionSystem.permutationLists_display, from
 % composites of single substitutions,
@@ -2586,7 +2591,7 @@ with $\theta_1$ and $\theta_2$ as in Remark~\ref{rem:contraction-lists}.
 % positions are infinitely many, a reading: new positions for new symbols;
 % (A4) by sizes and sets of variables, with a count, not by multisets;
 % decomposable for the size Contraction.eqnSize, not the tuple size;
-% by hand: (U)
+% (U) fails by counts, not by the signed sum of principal unifiers
 
 The weights are those of inclusion--exclusion. A ground substitution
 solves $\sy f(x, y) \eqd \sy f(u, v)$ when it solves $x \eqd u$ and
@@ -3246,10 +3251,11 @@ Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
 % a reading: unifiers are renaming classes, instances read on representatives;
 % ranked terms are the core's trees RankedTerm, arguments in a list;
 % substitutions map all variables to ranked terms, read on V and modulo E;
-% by hand: the last sentence of (2), on the free theory, as the library has
-% no free theory with (A1)-(A4), does not relate the core's principal
-% solutions to unifiers modulo E, and builds the system of Proposition
-% prop:contraction-stellar(2) on the core's Term; proof in the paper
+% by hand: the last sentence of (2), on the free theory: the library has the
+% count of one principal unifier when equality is syntactic, and the
+% indicator system's contraction to [theta] or 0 (with Theorem 3.44), but
+% builds the system of Proposition prop:contraction-stellar(2) on the core's
+% Term and does not compare the two; proof in the paper
 
 So property~(F) lies between finite complete sets that factor every
 unifier in one way and finite complete sets, and the examples above
