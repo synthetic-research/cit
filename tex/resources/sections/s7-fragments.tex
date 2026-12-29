@@ -874,6 +874,9 @@ rounds, for each given $k$.
 % (H) exactly when H_{2|P|},
 % Contraction.Matchings.unarySymbols_satisfiesH_iff and
 % Contraction.Matchings.linearArguments_satisfiesH_iff at main 98767831,
+% and the same when t_r is linear for each position r that has a partner,
+% a departure from row 4 by a weaker hypothesis,
+% Contraction.Matchings.satisfiesH_iff_of_linear_at_partners at main 2c95df72,
 % and a decision, from the clauses and a list of the indices of P, of
 % whether P lies in row 2, or in row 4, and, if it does, whether it
 % satisfies (H), by the check of H_{2|P|} of Proposition 7.5(2),
@@ -1356,9 +1359,15 @@ an inner partner set.
 % decorated pairs, Contraction.Matchings.violatesH_or_satisfiesH_iff and
 % Contraction.Matchings.satisfiesH_iff_satisfiesHFor at main 63647c06, with the
 % decorated pairs a partner set, Contraction.Matchings.partnerSet_decoratedPairs
-% at main 3670baf1; by hand: that these decorations and pairs give the paper's,
-% the third sentence of (1), and (2); computed, Appendix \ref{app:checks}:
-% check_H_gadgets.py, check_H_marked.py
+% at main 3670baf1; the third sentence of (1), with the arguments linear at the
+% decorated pairs and a d computed from P,
+% Contraction.Matchings.satisfiesH_iff_satisfiesHeight_contractionHeightOf and
+% Contraction.Matchings.decideSatisfiesHOfBoundedComponents at main e197958d,
+% decided by the check of H_d of Proposition 7.5(2) at that d, which is far
+% larger than the proof's, so that the check is out of reach on examples; by
+% hand: that these decorations and pairs give the paper's, the smaller d of the
+% proof, and (2); computed, Appendix \ref{app:checks}: check_H_gadgets.py,
+% check_H_marked.py
 
 Part (1) applies when the components are bounded, which a graph test on
 the positions decides; part (2) allows unbounded components, and keeps of

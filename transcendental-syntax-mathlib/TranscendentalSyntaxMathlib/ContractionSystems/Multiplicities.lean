@@ -28,7 +28,9 @@ groupoid over `R_k`.
   `y ↦ ((y)_{v ∈ {1}}, ∅, ∅)` and `g ↦ (id, g)` (`lone`, `loneExecution`, `loneHom`), is an
   equivalence over `R_k` (`lone_isEquivalence`) with the bijections `r ↦ (1, r)` on residuals
   (`lone_pos`), natural in maps between such groupoids (`lone_naturality`), that keeps weights
-  and degrees (`lone_keeps`); every groupoid is inert for `(0, ∅)` (`inert_one`).
+  and degrees (`lone_keeps`); every groupoid is inert for `(0, ∅)` (`inert_one`). The one instance
+  with no link is an execution as soon as none of its types is required
+  (`loneExecutionOfNotRequired`); `loneExecution` is its case for an inert groupoid.
 * **Theorem 4.34(1)**: `expandMult`, from `Int_{(m', R)}(Int_{(m, R)}(X))` to
   `Int_{(m + m', R)}(X)`, is Expand of Theorem 4.18 for `(m, R)` and `(m', R)` read in this way
   (`expandMult_obj`), so its objects are the expansions of Definition 4.17(1), which glue the
@@ -409,8 +411,10 @@ theorem typ_loneFamily (y : Y.Obj) (r : (loneFamily y).Pos) :
     K.typ (loneFamily y).conf r = K.typ (Y.over.proj.obj y).C r.2 :=
   K.typ_prod _ r
 
-/-- The execution `((y)_{v ∈ {1}}, ∅, ∅)` of one instance (Paper I, Lemma 4.19). -/
-noncomputable def loneExecution (hY : Inert σ Y) (y : Y.Obj) : (int h2 σ Y).Obj where
+/-- The execution `((y)_{v ∈ {1}}, ∅, ∅)` of one instance whose types are not required (Paper I,
+Lemma 4.19 and the proof of Proposition 4.20(4)): complete, as no type of `C_y` is required. -/
+noncomputable def loneExecutionOfNotRequired (y : Y.Obj)
+    (hy : ∀ r, K.typ (Y.over.proj.obj y).C r ∉ σ.required) : (int h2 σ Y).Obj where
   toMarked :=
     { y := loneFamily y
       N := ∅
@@ -419,11 +423,15 @@ noncomputable def loneExecution (hY : Inert σ Y) (y : Y.Obj) : (int h2 σ Y).Ob
       isMatching := ⟨fun t ht => absurd ht (Finset.notMem_empty t),
         fun t ht => absurd ht (Finset.notMem_empty t)⟩
       contract_eq := h0 _
-      complete := fun r hr => absurd (by rwa [typ_loneFamily] at hr) (hY.1 y r.2)
+      complete := fun r hr => absurd (by rwa [typ_loneFamily] at hr) (hy r.2)
       one_le := fun t ht => absurd ht (Finset.notMem_empty t)
       le_marks := fun t ht => absurd ht (Finset.notMem_empty t)
       eq_zero := fun _ _ => rfl }
   connected := ⟨⟨PUnit.unit⟩, fun v w => by cases v; cases w; exact Relation.EqvGen.refl _⟩
+
+/-- The execution `((y)_{v ∈ {1}}, ∅, ∅)` of one instance (Paper I, Lemma 4.19). -/
+noncomputable def loneExecution (hY : Inert σ Y) (y : Y.Obj) : (int h2 σ Y).Obj :=
+  loneExecutionOfNotRequired h2 h0 y (hY.1 y)
 
 /-- The morphism `(id, g)` between executions of one instance (Paper I, Lemma 4.19). -/
 noncomputable def loneHom (hY : Inert σ Y) {y y' : Y.Obj} (g : y ⟶ y') :
@@ -486,15 +494,23 @@ instance lone_faithful (hY : Inert σ Y) : (lone h2 h0 hY).functor.Faithful wher
     obtain ⟨-, hm⟩ := IndexedFamily.Hom.mk.inj hb
     exact congrFun (eq_of_heq hm) PUnit.unit
 
-/-- Two instances of a family that a path of pairs of `∅` joins are equal. -/
-theorem _root_.Contraction.IndexedFamily.eq_of_eqvGen_meets_empty {Y₀ : Type*} [Groupoid Y₀]
-    {S : Y₀ ⥤ Type u} {F : IndexedFamily Y₀} {v v' : F.Index}
-    (h : Relation.EqvGen (IndexedFamily.Meets S F ∅) v v') : v = v' := by
+/-- Two instances of a family that a path of pairs joins are equal when every pair has its
+positions on one instance. -/
+theorem _root_.Contraction.IndexedFamily.eq_of_eqvGen_meets_of_fst_eq {Y₀ : Type*} [Groupoid Y₀]
+    {S : Y₀ ⥤ Type u} {F : IndexedFamily Y₀} {N : Finset (Sym2 (F.Pos S))}
+    (hN : ∀ P ∈ N, ∀ p ∈ P, ∀ p' ∈ P, p.1 = p'.1) {v v' : F.Index}
+    (h : Relation.EqvGen (IndexedFamily.Meets S F N) v v') : v = v' := by
   induction h with
-  | rel _ _ h => obtain ⟨_, hP, _⟩ := h; exact absurd hP (Finset.notMem_empty _)
+  | rel _ _ h => obtain ⟨P, hP, p, hp, p', hp', rfl, rfl⟩ := h; exact hN P hP p hp p' hp'
   | refl => rfl
   | symm _ _ _ ih => exact ih.symm
   | trans _ _ _ _ _ ih ih' => exact ih.trans ih'
+
+/-- Two instances of a family that a path of pairs of `∅` joins are equal. -/
+theorem _root_.Contraction.IndexedFamily.eq_of_eqvGen_meets_empty {Y₀ : Type*} [Groupoid Y₀]
+    {S : Y₀ ⥤ Type u} {F : IndexedFamily Y₀} {v v' : F.Index}
+    (h : Relation.EqvGen (IndexedFamily.Meets S F ∅) v v') : v = v' :=
+  IndexedFamily.eq_of_eqvGen_meets_of_fst_eq (fun _ hP => absurd hP (Finset.notMem_empty _)) h
 
 /-- An execution of `σ` on a groupoid inert for `σ` has no pair: a pair would join two
 complementary types with a mark. -/
