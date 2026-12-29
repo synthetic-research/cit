@@ -441,6 +441,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.TransformWeights
 import TranscendentalSyntaxMathlib.Lists.Observation.Focus
 import TranscendentalSyntaxMathlib.Lists.Observation.NormalForms
+import TranscendentalSyntaxMathlib.Lists.Observation.ScannerCodes
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerObservation
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerSize
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerTransport
