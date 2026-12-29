@@ -32,8 +32,9 @@ classes is the class of the product of such representatives, and `E_{B,R}` keeps
 labels, is `listSystem_axioms`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean`).
 
-The package declarations used are `LinearContractionSystem` with `TypesKept`, `Natural`, `Local`
-and `Realised` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
+The package declarations used are `LinearContractionSystem` with `TypesKept`, `Natural`, `Local`,
+`Realised` and `mem_positions_smul`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
 `mem_pairs`, `positions_of_mem_support`, `Kept` and `expectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `kept_smul_iff`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `Covering`, `Full`, `TypesIn`,

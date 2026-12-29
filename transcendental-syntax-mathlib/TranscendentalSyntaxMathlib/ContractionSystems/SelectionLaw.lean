@@ -67,8 +67,9 @@ The package declarations used are `LocallyNilpotent`, `expSum`, `locExp`, `locEx
 `locExp_apply_congr` and `locExp_apply_of_apply_eq_zero`
 (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`); `LinearContractionSystem` with
 `positions`, `typ`, `Compl`, `sym`, `sym_eq`, `contract`, `positions_smul`, `typ_smul`, `TypesKept`,
-`Natural`, `Staged`, `Realised`, `IsPair`, `isMatching_singleton` and `linearMap_apply_eq_sum`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `IsFree`, `Selection`,
+`Natural`, `Staged`, `Realised`, `IsPair`, `isMatching_singleton`, `mem_positions_smul` and
+`linearMap_apply_eq_sum` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
+`IsFree`, `Selection`,
 `Selection.freeMarks`, `Selection.instMonoid`, `Selection.castMarks` and their lemmas
 (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `EdgeOn`, `Kept`, `edge`, `edge_mem_iff`,
 `edgeSymbol`, `pairs`, `mem_pairs`, `positions_of_mem_support`, `card_positions_of_mem_support`,
@@ -78,7 +79,7 @@ The package declarations used are `LocallyNilpotent`, `expSum`, `locExp`, `locEx
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `Orbits`,
 `toOrbits`, `toOrbits_single`, `transport_single`, `Equivariant`, `descend`, `descend_toOrbits`,
 `descend_add`, `descend_zero`, `descend_one`, `descend_mul`, `commute_descend`,
-`locallyNilpotent_descend`, `descend_locExp`, `equivariant_locExp`, `mem_positions_smul`,
+`locallyNilpotent_descend`, `descend_locExp`, `equivariant_locExp`,
 `weighted_equivariant` and `classExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `ClassAlgebra`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `Covering`, `IsEdge`,

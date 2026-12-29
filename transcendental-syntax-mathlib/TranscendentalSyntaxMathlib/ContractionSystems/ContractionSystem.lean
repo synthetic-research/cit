@@ -16,7 +16,9 @@ Paper II (Algebra) at e8453b24, Section 3.1: Definition 3.1, *Linear contraction
   configurations (`Conf →₀ k`), on the positions outside the pairs when the set is a matching.
   With the positions in one type, the product is associative, commutative and unital on the nose,
   and a contraction of a contraction needs no transport.
-* `IsPair`, `IsMatching`: the pairs and matchings of a configuration (Definition 3.1).
+* `IsPair`, `IsMatching`: the pairs and matchings of a configuration (Definition 3.1); transport
+  carries the positions, pairs and matchings of a configuration onto those of its transport
+  (`mem_positions_smul`, `isPair_smul_map`, `isMatching_smul_iff`).
 * `TypesKept`, `Natural`, `Local`, `Staged`: the contraction axioms (C1)–(C4); `Unitary` and
   `Realised`: the optional conditions (U) and (R).
 * `contractLinear`, `contractList`: contraction extended linearly, and the iterated contraction
@@ -136,6 +138,54 @@ def IsPair (C : Conf) (P : Sym2 Pos) : Prop := IsPairOf K.Compl (K.positions C) 
 /-- A *matching* of a configuration (Definition 3.1, ALG-013). -/
 def IsMatching (C : Conf) (N : Finset (Sym2 Pos)) : Prop :=
   IsMatchingOf K.Compl (K.positions C) (K.typ C) N
+
+theorem mem_positions_smul {π : Equiv.Perm Pos} {C : Conf} {p : Pos} :
+    π p ∈ K.positions (π • C) ↔ p ∈ K.positions C := by
+  rw [K.positions_smul, Finset.mem_map_equiv, Equiv.symm_apply_apply]
+
+theorem isPair_smul_map (π : Equiv.Perm Pos) (C : Conf) (P : Sym2 Pos) :
+    K.IsPair (π • C) (Sym2.map π P) ↔ K.IsPair C P := by
+  simp only [IsPair, IsPairOf, Sym2.isDiag_map π.injective, Sym2.mem_map]
+  refine and_congr Iff.rfl (and_congr ?_ ?_)
+  · constructor
+    · intro h p hp
+      exact K.mem_positions_smul.1 (h (π p) ⟨p, hp, rfl⟩)
+    · rintro h _ ⟨p, hp, rfl⟩
+      exact K.mem_positions_smul.2 (h p hp)
+  · constructor
+    · intro h p hp q hq hpq
+      have := h (π p) ⟨p, hp, rfl⟩ (π q) ⟨q, hq, rfl⟩ (π.injective.ne hpq)
+      rwa [K.typ_smul, K.typ_smul] at this
+    · rintro h _ ⟨p, hp, rfl⟩ _ ⟨q, hq, rfl⟩ hpq
+      rw [K.typ_smul, K.typ_smul]
+      exact h p hp q hq fun h' => hpq (h' ▸ rfl)
+
+/-- Transport carries the matchings of a configuration onto those of its transport. -/
+theorem isMatching_smul_iff (π : Equiv.Perm Pos) (C : Conf) (N : Finset (Sym2 Pos)) :
+    K.IsMatching (π • C) (N.image (Sym2.map π)) ↔ K.IsMatching C N := by
+  constructor
+  · intro h
+    refine ⟨fun P hP => (K.isPair_smul_map π C P).1 (h.1 _ (mem_image_of_mem _ hP)),
+      fun P hP Q hQ hPQ => ?_⟩
+    have hd := h.2 _ (mem_image_of_mem _ hP) _ (mem_image_of_mem _ hQ)
+      (fun h' => hPQ (Sym2.map.injective π.injective h'))
+    rw [disjoint_left] at hd ⊢
+    intro p hp hq
+    exact hd (Sym2.mem_toFinset.2 (Sym2.mem_map.2 ⟨p, Sym2.mem_toFinset.1 hp, rfl⟩))
+      (Sym2.mem_toFinset.2 (Sym2.mem_map.2 ⟨p, Sym2.mem_toFinset.1 hq, rfl⟩))
+  · intro h
+    refine ⟨fun P' hP' => ?_, fun P' hP' Q' hQ' hPQ => ?_⟩
+    · obtain ⟨P, hP, rfl⟩ := mem_image.1 hP'
+      exact (K.isPair_smul_map π C P).2 (h.1 P hP)
+    · obtain ⟨P, hP, rfl⟩ := mem_image.1 hP'
+      obtain ⟨Q, hQ, rfl⟩ := mem_image.1 hQ'
+      have hd := h.2 P hP Q hQ (fun h' => hPQ (h' ▸ rfl))
+      rw [disjoint_left] at hd ⊢
+      intro p hp hq
+      obtain ⟨p', hp', rfl⟩ := Sym2.mem_map.1 (Sym2.mem_toFinset.1 hp)
+      obtain ⟨q', hq', hqp⟩ := Sym2.mem_map.1 (Sym2.mem_toFinset.1 hq)
+      rw [π.injective hqp] at hq'
+      exact hd (Sym2.mem_toFinset.2 hp') (Sym2.mem_toFinset.2 hq')
 
 /-! ## The axioms -/
 

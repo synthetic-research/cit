@@ -25,7 +25,7 @@ The operators act on `Λ(𝕂)` itself; on the series `Λ(𝕂)[[z]]` they act c
 statement here is the paper's statement on series read on one coefficient.
 
 The package declarations used are `LinearContractionSystem` with its axioms (`TypesKept`,
-`Natural`, `Staged`, `Realised`) and `isMatching_singleton`
+`Natural`, `Staged`, `Realised`), `isMatching_singleton` and `mem_positions_smul`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `pairs`, `edge`, `edgeSymbol`, `weighted`,
 `forcedWeight`, `freeWeight`, `forced`, `free`, `contraction`, `project`, `Kept`, `Required`,
 `typesOn`, `expectation` and their lemmas (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`);

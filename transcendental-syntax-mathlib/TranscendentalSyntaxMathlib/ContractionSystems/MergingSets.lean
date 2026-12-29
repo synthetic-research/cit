@@ -39,8 +39,9 @@ has one symbol and fails (C1) (`bondedSystem_axioms`), and part (1) holds in it
 
 The package declarations used are `LinearContractionSystem`, `pairSupport`, `mem_pairSupport`,
 `IsPair`, `IsMatching`, `IsMatchingOf`, `isMatching_empty`, `isMatching_singleton`,
-`IsMatching.subset`, `TypesKept`, `Natural`, `Local`, `Staged`, `Unitary` and `Realised`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `pairs`, `mem_pairs`,
+`isMatching_smul_iff`, `IsMatching.subset`, `TypesKept`, `Natural`, `Local`, `Staged`, `Unitary`
+and `Realised` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
+`pairs`, `mem_pairs`,
 `edge`, `edgeSymbol_edge`, `EdgeOn`, `contraction`, `selected` and `weighted_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `ClassAlgebra`,
 `toClassAlgebra` and `toClassAlgebra_single`
@@ -50,7 +51,7 @@ The package declarations used are `LinearContractionSystem`, `pairSupport`, `mem
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`);
 `paramFlow_paramFlow_iff` and `paramFlow_paramFlow_of_subsingleton`
 (`TranscendentalSyntaxMathlib/ContractionSystems/FlowCommutation.lean`);
-`isMatching_smul_iff`, `VanishesOffMatchings`, `bondedSystem` and `bondedSystem_natural`
+`VanishesOffMatchings`, `bondedSystem` and `bondedSystem_natural`
 (`TranscendentalSyntaxMathlib/ContractionSystems/BondedSets.lean`); `typesKept_of_local`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Witnesses.lean`); `SignedType`,
 `SignedType.Compl`, `SignedType.compl_symm`, `SignedType.compl_plus_minus`, `SignedType.sym`,
