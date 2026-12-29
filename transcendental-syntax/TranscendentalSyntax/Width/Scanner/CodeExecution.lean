@@ -11,11 +11,13 @@ Theorem 3.5 "Ground codes" (RES-210) of Paper IV (Resources), Section 3.3, part 
 interactions. That class is a path through 5 · 2^D - 2 instances, and its residual is E_fine with
 the same replacements in its two records: a balanced flow of rank 2^D, with the weight 1." The
 construction is in `Width/Scanner/Codes.lean`; the weight `1` is in the package
-(`ResourceScanner.codes_groupoidWeight_one`).
+(`Contraction.QuantitativeZeta.codes_groupoidWeight_one`).
 
-* **The replacement on items** (`codeItem`): "The replacement is one to one on the flows and keeps
-  the symbols of the literals". A literal keeps its sign and symbol and has its argument recoded;
-  the clause of a flow becomes the clause of its new flow.
+* **The replacement on items** (`codeItem`): the replacement "keeps the symbols of the literals".
+  A literal keeps its sign and symbol and has its argument recoded; the clause of a flow becomes
+  the clause of its new flow. That the replacement "is one to one on the flows" is not proved
+  here: the interactions correspond through the index type `Source D` that the new flows share
+  with the scanner (reading (R7)), and the injectivity is by hand.
 * **Records under substitution** (`recode_subst`, `recode_subst_iff`): "as the replacements are
   ground". With ground ballasts, recoding commutes with substitution on a record. With an
   injective `nm` as well, two records of `σ_D`, recoded, have equal instances exactly when the
@@ -43,22 +45,27 @@ construction is in `Width/Scanner/Codes.lean`; the weight `1` is in the package
   interactions (`scanner_one_class`); each a path through `5 · 2^D - 2` instances
   (`accepted_path`) with no automorphism but the identity (`accepted_rigid`); the residual of the
   class is a variant of `E_fine` replaced (`public_isomorphic`, `public_resolvent_variant`), a
-  balanced flow of rank `2^D`.
+  balanced flow of rank `2^D`. Theorem 3.3(2) is `scanner_execution`; the proof uses the lemmas
+  named here rather than that theorem.
 
 Readings.
 
 * (R7) The new flows are those of part (1), indexed by the flows of the scanner (reading (R2)):
   their programme is `programme fun f : Source D => codeFlow nm β f.val`, on the index type
   `Source D` of Theorem 3.3(2). "Executed on {e}, under completeness" is, as there, the
-  selection `selected` of the hidden symbol `p` and the closed completion `.closed`.
+  selection `selected` of the hidden symbol `p` and the closed completion `.closed`. The
+  correspondence between the interactions of the two programmes comes from this shared index
+  type; that the replacement is one to one on the flows is by hand, and the Lean proof does not
+  use it.
 * (R8) The hypotheses are those the proof uses: `nm` injective, so that the three new symbols
   are distinct (reading (R1) without the condition on the seven symbols, which part (2) does not
   use), and every ballast ground (reading (R5)); (a) and (b) are instances (`codes_instances`).
   `D ≥ 1` is not used.
 * (R9) "That class is a path through 5 · 2^D - 2 instances": every accepted interaction of the
-  class has an order `x` of its instances, with no link from the last back to the first, which
-  reads the public word of `σ_D` from `entry D` to `exit D`, and has `5 · 2^D - 2` instances, as
-  in Theorem 3.3(2); its only automorphism is the identity.
+  class has an order `x` of its instances whose links are exactly those from each instance to the
+  next, with no link from the last back to the first; it reads the public word of `σ_D` from
+  `entry D` to `exit D` and has `5 · 2^D - 2` instances, as in Theorem 3.3(2); its only
+  automorphism is the identity.
 * (R10) "its residual is E_fine with the same replacements in its two records": the residual of
   the class is, up to renaming and order (`Clause.Variant`), the clause of
   `codeFlow nm β (fineFlow D)`; "a balanced flow of rank 2^D" reads as in part (1) (reading (R3)).
@@ -69,7 +76,7 @@ Uses, from the core: `Term` with `pair`, `symbol` and `var`, `Term.pair.inj`,
 `Literal` with `sign`, `symbol` and `arg`, `Literal.subst`, `Literal.subst_arg`,
 `Literal.Complementary`, `Item` with `term` and `literal`, `Item.subst`, `Item.rename`, `Clause`,
 `Clause.subst`, `Clause.InstanceOf`, `Clause.Variant`, `Clause.Variant.symm`,
-`Clause.Variant.trans`; `Interaction` with `instances`, `Link`, `Occurrence` with `inst`, `slot`,
+`Clause.Variant.trans`; `Interaction` with `instances`; `Link`; `Occurrence` with `inst`; `slot`;
 `Interaction.item`, `Interaction.literal`, `Interaction.argument`, `Interaction.equations`,
 `Interaction.unlinked`, `Interaction.resolventWith`, `Interaction.resolvent`,
 `Interaction.item_eq_some`, `Interaction.literal_eq_some`, `Interaction.solves_equations_iff`,
@@ -83,8 +90,8 @@ Uses, from the core: `Term` with `pair`, `symbol` and `var`, `Term.pair.inj`,
 `Execution.resolvent`; `ResourceOverlay.Linear`; `ResourceClosure.Profile`;
 `ResourceInteraction.Flow` with `left` and `right`, `ResourceInteraction.Flow.clause`,
 `ResourceInteraction.programme`, `ResourceInteraction.Order`, `ResourceInteraction.Edge`; and,
-from the scanner (`ResourceScanner`): `Phase` with `enter` and `done`, `Sym` with `a`, `b` and
-`stop`, `T`, `padN`, `nodes_pad`, `subst_pad`, `record`, `subst_record`, `source_records`,
+from the scanner (`ResourceScanner`): `Phase` with `enter` and `done`, `Sym` with `stop`, `T`,
+`padN`, `nodes_pad`, `subst_pad`, `record`, `subst_record`, `source_records`,
 `Source`, `selected`, `fullTree`, `fineFlow`, `entry`, `exit`, `publicWord`, `readFlow`,
 `wordFrom`, `flowRank`, `fineFlow_balanced`, `fineFlow_rank`, `scanner_one_class`,
 `accepted_path`, `accepted_rigid`, `public_isomorphic`, `public_resolvent_variant`, `phaseCode`,
@@ -100,7 +107,9 @@ open ResourceInteraction ResourcePath ResourceOverlay ResourceClosure FiniteUnif
 
 /-- **The replacement on an item** (proof of Theorem 3.5(2): the replacement "keeps the symbols of
 the literals"): a literal keeps its sign and its symbol and has its argument recoded; a term stays
-as it is. The clause of a flow, replaced, is the clause of its new flow. -/
+as it is. The clause of a flow, replaced, is the clause of its new flow. That the replacement is
+one to one on the flows is by hand: the interactions correspond through the shared index type
+`Source D` (reading (R7)). -/
 def codeItem (nm : Phase → Sym) (β : Nat → T) : Item Sym → Item Sym
   | .term t => .term t
   | .literal a => .literal ⟨a.sign, a.symbol, recode nm β a.arg⟩

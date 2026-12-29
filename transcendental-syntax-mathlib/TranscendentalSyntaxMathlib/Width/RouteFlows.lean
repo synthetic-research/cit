@@ -104,7 +104,7 @@ def PositionOn (P : ι → Clause Symbol) (R : Symbol → Prop) (i : ι) (k : Na
 def HasPosition (P : ι → Clause Symbol) (R : Symbol → Prop) (i : ι) : Prop :=
   ∃ k, PositionOn P R i k
 
-/-- **A one-symbol programme on `R`** (being placed in Paper IV (Resources) Section 7.9, "Two
+/-- **A one-symbol programme on `R`** (Paper IV (Resources), Section 7.9, "Two
 positions per index", before Proposition "Route flows"): each index with a position on `R` has
 exactly two, the negative literal `b⁻(t_i)` at `negAt i` and the positive literal `b⁺(t'_i)` at
 `posAt i`, of one symbol `b` in `R`, the same for all indices. `E i = (t_i, t'_i)` is the flow of
@@ -159,7 +159,7 @@ theorem OneSymbol.negAt_ne_posAt (hP : OneSymbol P R b E negAt posAt) {i : ι}
   rw [h, hP.pos i hi] at h₁
   simp at h₁
 
-/-- **Partners** (being placed in Paper IV Section 7.9): the positive position of `i` is a partner
+/-- **Partners** (Paper IV (Resources), Section 7.9): the positive position of `i` is a partner
 of the negative position of `i'`, their literals being complementary, exactly when
 `Partners E i i'`. -/
 theorem OneSymbol.partners_iff (hP : OneSymbol P R b E negAt posAt) {i i' : ι}
@@ -462,8 +462,8 @@ theorem hasPosition_wordMatching {j : ι} {js : List ι} {closed : Bool}
   · exact hj
   · exact hjs i h
 
-/-- **Proposition "Route flows"(3), first sentence** (RES-130, being placed in Paper IV
-(Resources) Section 7.9, "Two positions per index"): a one-symbol programme on `R` satisfies (H)
+/-- **Proposition "Route flows"(3), first sentence** (RES-130, Paper IV
+(Resources), Section 7.9, "Two positions per index"): a one-symbol programme on `R` satisfies (H)
 on `R` exactly when the flow of every word that is a route is defined and the flow of every
 closed route is defined and closes. No hypothesis on partners. -/
 theorem OneSymbol.satisfiesH_iff_routes (hP : OneSymbol P R b E negAt posAt) :
@@ -505,8 +505,8 @@ theorem isClosedRoute_of_partners_on {E : ι → Term Symbol × Term Symbol} {S 
       exact hj
     · exact hjs _ h'
 
-/-- **Proposition "Route flows"(3), second sentence** (RES-130, being placed in Paper IV
-(Resources) Section 7.9, "Two positions per index"): let `P` be a one-symbol programme on `R` in
+/-- **Proposition "Route flows"(3), second sentence** (RES-130, Paper IV
+(Resources), Section 7.9, "Two positions per index"): let `P` be a one-symbol programme on `R` in
 which every negative position is a partner of every positive one. Then `P` satisfies (H) on `R`
 exactly when the flow of every word is defined and closes. -/
 theorem OneSymbol.satisfiesH_iff_words (hP : OneSymbol P R b E negAt posAt)
@@ -566,8 +566,8 @@ theorem oneSymbol_flowsOn (hR : R b) (E : ι → Term Symbol × Term Symbol) :
     · exact Or.inl rfl
     · exact Or.inr rfl
 
-/-- **Proposition "Route flows"(3) for the core's two-literal programmes** (RES-130, being placed
-in Paper IV Section 7.9): when every negative position is a partner of every positive one, the
+/-- **Proposition "Route flows"(3) for the core's two-literal programmes** (RES-130, Paper IV
+(Resources), Section 7.9): when every negative position is a partner of every positive one, the
 two-literal programme of the flows `E` satisfies (H) on `R` exactly when the flow of every word is
 defined and closes. -/
 theorem satisfiesH_flowsOn_iff_words (hR : R b) {E : ι → Term Symbol × Term Symbol}
