@@ -1219,11 +1219,12 @@ $B_1[\sigma]$ of Lemma~\ref{frag:lem-word-heights} has height at most
 $M$; sending its variables to $\nil$ changes no height. So $P$ satisfies
 $\Hd{M}$, by that lemma, hence $\Hd{h + c\nu}$; and, by the
 same lemma, $\Hd{d}$ fails for $d < M$, as an argument of height $M$ of the
-flow of a word keeps its height when its variables are sent to $\nil$. As
-$\Hd{d}$ implies (H), $P$ satisfies (H) exactly when it satisfies $\Hd{h +
-c\nu}$, which is decidable by Proposition~\ref{frag:prop-fixed-height}(2).
-This is also row 15 of Theorem~\ref{thm:fragments}: whether $P$ is
-shift-graded is read off its arguments.
+flow of a word, which is a route as its flow is defined, keeps its height when
+its variables are sent to $\nil$. As $\Hd{d}$ implies (H), $P$ satisfies (H)
+exactly when it satisfies $\Hd{h + c\nu}$, which is decidable by
+Proposition~\ref{frag:prop-fixed-height}(2). This is also row 15 of
+Theorem~\ref{thm:fragments}: whether $P$ is shift-graded is read off its
+arguments.
 \end{proof}
 
 \begin{proof}[Proof of the claim after Theorem~\ref{frag:thm-shift-graded}]
@@ -2683,7 +2684,9 @@ $\sigma$ of $B_1 \eqd A_2$.
 % read through Lean's height, and B_1[σ] for any two words whose flows have
 % ends that unify once renamed apart and every principal σ,
 % Contraction.Matchings.OneSymbol.satisfiesHeight_iff_heights_along_words at
-% main 2d3b8b5d
+% main 2d3b8b5d, for a symbol b in R; with no position on R every H_d holds,
+% Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main
+% 25dba150
 
 \begin{proof}
 By Proposition~\ref{frag:prop-fixed-height}(1), $\Hd{d}$ asks only about
@@ -2697,10 +2700,14 @@ a word, its two free occurrences carry the arguments of its flow; a link of
 the path splits the word into two words $w_1 w_2$, and, by staged
 unification (\compI, Fact ``Staged unification''), the two occurrences of
 that link carry $B_1[\sigma]$, up to
-renaming (Section~\ref{frag:sec-two-positions}). Every ground unifier is an
-instance of the principal one: it puts ground terms at the places of the
-variables, which lowers no height. So sending the variables to $\nil$ gives
-every argument its least height.
+renaming (Section~\ref{frag:sec-two-positions}). Each word $w_1 w_2$ of the
+statement is such a split of the path of a route: $w_1$ and $w_2$ are routes,
+as their flows are defined, and for the last index $j$ of $w_1$ and the first
+index $j'$ of $w_2$, $B_1$ and $A_2$ are instances of $t'_j$ and $t_{j'}$,
+which therefore unify once renamed apart, so the two positions are partners.
+Every ground unifier is an instance of the principal one: it puts ground terms
+at the places of the variables, which lowers no height. So sending the
+variables to $\nil$ gives every argument its least height.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{frag:prop-route-flows}]
