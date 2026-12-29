@@ -6,33 +6,41 @@ import TranscendentalSyntaxMathlib.Width.WordTracks
 
 Proposition 7.24 "One orbit" (RES-132) of Paper IV (Resources), Section 7.9 ("Two positions per
 index"), with its proof (Appendix A.6), part (2), for the words of a programme with the flows
-`E i = (t_i, t'_i)`: the step "some path would hold more edges of positive weight than the graph
-has vertices, and so a closed walk of positive weight: words w_0 and w_1 such that w_0 w_1 has the
-state of w_0, and w_1 leads a marked variable of this state back to itself with positive weight.
+`E i = (t_i, t'_i)`: the step that rules out "a closed walk of positive weight: words w_0 and w_1
+such that w_0 w_1 has the state of w_0, and w_1 leads a marked variable of this state back to
+itself with positive weight.
 Then L_{w_0 w_1^n} would have a shared variable at depth at least n, for every n. But
 E_{w_0 w_1^n} = E_{w_0} E_{w_1^n}, and the flows E_{w_1^n} are finitely many by Proposition
 7.19(2), as w_1 is a closed route; so the E_{w_0 w_1^n} are finitely many, up to renaming, a
-contradiction." The tracks are those of `Width/WordTracks.lean` (`TrackChain`).
+contradiction." The step before it, that some path of the depth graph holds such a walk when
+the depths are unbounded, is left to `Width/OneOrbit.lean`. The tracks are those of
+`Width/WordTracks.lean` (`TrackChain`).
 
 * **Tracks compose** (`TrackChain.append`), and **depend on their start only up to renaming**
   (`TrackChain.of_variant`).
 * **Pumping** (`TrackChain.pow`): a track along a word `ρ = j :: js` that returns to a renaming of
   its start repeats along every power `ρ^(m+1) = j :: powerTail j js m`, its weight multiplied by
   `m + 1`.
-* **Heights along the powers** (`height_le_of_powers`): when the flow `[a, b]` of `ρ` closes, the
-  left argument of the flow of `w ρ^(m+1)` has height at most `hgt(L_w) + |pairs of R_w| + 2^K`,
-  where `K` is the number of pairs of `a` and `b`, whatever `m`.
-* **No return of positive weight** (`weight_eq_zero_of_return`): when the flow of every word
-  closes, a track from a variable of `L_w` along a word, back to a renaming of its start, has
-  weight `0`.
+* **Heights along the powers** (`left_height_le_of_powers`): when the flow `[a, b]` of `ρ`
+  closes, the left argument of the flow of `w ρ^(m+1)` has height at most
+  `hgt(L_w) + |pairs of R_w| + 2^K`, where `K` is the number of pairs of `a` and `b`, whatever
+  `m`.
+* **No return of positive weight** (`weight_eq_zero_of_return`): a track from a variable of
+  `L_w` along a word whose flow closes, back to a renaming of its start, has weight `0`.
 
 Readings.
 
 * (R1) "w_1 is a closed route" is read as "the flow of w_1 closes" (`Closes`), as in Proposition
-  7.19(2) (`powers_height_le`). The pumping asks it of every word; for the one-symbol programmes of
-  part (2), (H) gives it (`OneSymbol.satisfiesH_iff_words`).
+  7.19(2) (`powers_height_le`), and the pumping asks it only of w_1. For the one-symbol
+  programmes of part (2), in which every negative position is a partner of every positive one,
+  (H) gives it for every word of indices with a position on R (`OneSymbol.satisfiesH_iff_words`,
+  `closes_iff_of_flowOf`), so for each w_1.
 * (R2) "Finitely many, up to renaming" is used through the bound on the heights that it gives:
   the left arguments of the flows of the words `w_0 w_1^n` have bounded height.
+* (R3) An edge of the depth graph has as weight the largest depth of `z'` in `z[σ]`; a track step
+  of `Width/WordTracks.lean` may follow any occurrence of `z'`, with its depth as weight. The
+  theorems hold for every track, so for the closed walks of the proof, which follow the deepest
+  occurrences.
 
 Uses, from the core: `GroundBasis.Instance`, `Instance.refl` and `GroundBasis.Variant`;
 `ProtectedFork.height`; `Term` with `pair` and `var`. From this package: `Width/WordTracks.lean`
@@ -120,7 +128,8 @@ theorem TrackChain.pow {E : ι → Term Symbol × Term Symbol} {z : Nat} {R : Te
 flow `[a, b]` of the word `j :: js` close. Then every flow `[L', R']` of the word
 `j₀ :: js₀ ++ j :: powerTail j js m` has `L'` of height at most `hgt(L) + |pairs of R| + 2^K`,
 where `K` is the number of pairs of `a` and of `b`. -/
-theorem height_le_of_powers {E : ι → Term Symbol × Term Symbol} {j₀ j : ι} {js₀ js : List ι}
+theorem left_height_le_of_powers {E : ι → Term Symbol × Term Symbol} {j₀ j : ι}
+    {js₀ js : List ι}
     {L R a b : Term Symbol} (hf : FlowOf (pathOfWord E j₀ js₀) L R)
     (hab : FlowOf (pathOfWord E j js) a b) (hc : Closes a b) (m : Nat) {L' R' : Term Symbol}
     (hf' : FlowOf (pathOfWord E j₀ (js₀ ++ j :: powerTail j js m)) L' R') :
@@ -145,16 +154,15 @@ theorem height_le_of_powers {E : ι → Term Symbol × Term Symbol} {j₀ j : ι
   omega
 
 /-- **No track returns with a positive weight** (proof of Proposition 7.24(2), the
-contradiction): when the flow of every word closes, a track from a variable `z` of the left
-argument of a flow `[L, R]` of a word, along a word `j :: js`, back to a renaming of `[z, R]`,
-has weight `0`. Otherwise its powers would put a variable of the left arguments of the flows of
-the words `w (j :: js)^(m+1)` deeper than the bound of `height_le_of_powers`. -/
-theorem weight_eq_zero_of_return {E : ι → Term Symbol × Term Symbol}
-    (hcl : ∀ (j : ι) (js : List ι) (a b : Term Symbol), FlowOf (pathOfWord E j js) a b →
-      Closes a b)
+contradiction): a track from a variable `z` of the left argument of a flow `[L, R]` of a word,
+along a word `j :: js`, back to a renaming of `[z, R]`, has weight `0` when the flow of that word
+closes. Otherwise its powers would put a variable of the left arguments of the flows of the words
+`w (j :: js)^(m+1)` deeper than the bound of `left_height_le_of_powers`. -/
+theorem weight_eq_zero_of_return {E : ι → Term Symbol × Term Symbol} {j : ι} {js : List ι}
+    (hcl : ∀ a b : Term Symbol, FlowOf (pathOfWord E j js) a b → Closes a b)
     {j₀ : ι} {js₀ : List ι} {L R : Term Symbol} {γ : Address} {z : Nat}
     (hf : FlowOf (pathOfWord E j₀ js₀) L R) (hγ : subtermAt L γ = some (.var z))
-    {j : ι} {js : List ι} {n z' : Nat} {R' : Term Symbol}
+    {n z' : Nat} {R' : Term Symbol}
     (hc : TrackChain E z R (j :: js) n z' R')
     (hv : Variant (.pair (.var z') R') (.pair (.var z) R)) : n = 0 := by
   obtain ⟨L₁, R₁, -, -, hf₁, -, -, -⟩ :=
@@ -166,7 +174,7 @@ theorem weight_eq_zero_of_return {E : ι → Term Symbol × Term Symbol}
       FlowOf (pathOfWord E j₀ (js₀ ++ j :: powerTail j js m)) L' R' →
         height L' ≤ height L + (Unifiers.pairNodes R).length +
           2 ^ ((Unifiers.pairNodes a).length + (Unifiers.pairNodes b).length) :=
-    fun m _ _ h => height_le_of_powers hf hab (hcl j js a b hab) m h
+    fun m _ _ h => left_height_le_of_powers hf hab (hcl a b hab) m h
   generalize height L + (Unifiers.pairNodes R).length +
     2 ^ ((Unifiers.pairNodes a).length + (Unifiers.pairNodes b).length) = D at hbound
   by_contra hn
