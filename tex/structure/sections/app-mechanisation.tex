@@ -7,6 +7,7 @@ Section~\ref{sec:calculus} and proves the results of Table~\ref{tab:lean},
 in whole or in the parts and the reading that the table gives; the other
 results, and the other parts of these, are proved by hand. The
 declarations added since are cited at later commits: those for
+Lemma~\ref{proofs-calculus:outside}(3) at \texttt{084f6474}, for
 Theorems~\ref{thm:staging}, \ref{thm:forgetting} and~\ref{thm:weights}
 and Lemma~\ref{lem:orbit-stabiliser} at \texttt{07c0a0c4}, for
 Lemma~\ref{lem:selection-monoid}(1) at \texttt{c5167492}, for
@@ -105,7 +106,7 @@ outside the items.}
 \endlastfoot
 Facts~\ref{fact:descent} and~\ref{fact:staged-unification} & F31, F33 &
   as stated, with lists of equations for sets \\
-Lemma~\ref{proofs-calculus:outside}(1) and~(2) & list &
+Lemma~\ref{proofs-calculus:outside} & list &
   as stated, with lists of equations for sets \\
 Definitions~\ref{def:completion}, \ref{def:execution}
   and~\ref{def:forget}, and the plain residuals of
@@ -221,7 +222,7 @@ Proposition~\ref{staging:prop:compare}; Definition~\ref{def:realisation}
   families, matchings, marks, residuals and morphisms, bijective on objects
   and an equivalence; (2) but its last sentence; and~(3), its last
   sentence under \textup{(R$_L$)}, with an isomorphism of groupoids a
-  functor bijective on objects and fully faithful; the second sentence
+  functor bijective on objects and fully faithful; the last two sentences
   of~(1), the last sentence of~(2) and~(4) are by hand \\
 Lemma~\ref{lem:inert}(3) & package &
   for programmes whose clauses carry no groups, with every requirement \\
@@ -314,11 +315,12 @@ Lemma~\ref{lem:fibred-cardinality} & package &
   each class \\
 \midrule
 Definition~\ref{def:readings}; Example~\ref{ex:abstract-group} &
-  F8, F9 &
+  F8, F9, F13 &
   the comparisons of executions on sets and on counts; for the loop
   $[\sy b^+(x), \sy b^-(x)]$ on~$\sy b$ in place of $[\sy c^+, \sy c^-]$
   on~$\sy c$, the infinitely many classes, its covers, accepted and
-  pairwise not isomorphic, and the single plain residual \\
+  pairwise not isomorphic, their automorphisms, on instances, the
+  rotations, and the single plain residual \\
 Theorem~\ref{thm:forgetting} & F46, package &
   for trivial groups and every $A$ and $B$: (1); in (2), the fibres and
   the counts, for every reading of residuals that does not separate
@@ -405,7 +407,11 @@ Lemma~\ref{plain:values-decide}(4b) & package &
 Theorem~\ref{thm:closure} & C2--C5 &
   (1); (2) under \cond{private}, and its inclusion; (3); and the
   witnesses that their hypotheses are needed \\
-\midrule
+% A page break stands here for the \midrule between the groups. Without
+% it, longtable judges that the last rows and the caption fit at the foot
+% of the page, they do not, and they are set on the next page with no
+% head. Restore the \midrule when the rows above change.
+\pagebreak
 Fact~\ref{fact:maximality} & F32 & as stated \\
 Definition~\ref{def:expansion}, Lemmas~\ref{lem:expansion}
   and~\ref{lem:plain-collapse}, Theorem~\ref{thm:surjection},
@@ -421,7 +427,9 @@ The statements of ES2022 and of Eng's thesis that fail \cite{SourcesNote} &
 \end{longtable}
 \endgroup
 
-\begin{table}[tbp]
+% At the foot of a page or on a page of its own, so that it never comes
+% before the end of the longtable above, on the same page.
+\begin{table}[!bp]
 \centering
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}X@{}}

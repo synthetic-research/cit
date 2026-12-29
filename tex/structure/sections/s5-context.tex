@@ -56,8 +56,13 @@ $r([\sy b^+(x), \sy b^-(x)]_{\sy b}) = \emptyconf + \emptyconf + \cdots$.
 % status: partly Lean: for [b^+(x), b^-(x)] on b, the infinitely many
 % classes and the single plain residual, Examples.Loop.not_finiteClasses,
 % Examples.Loop.execution_resolvent_eq_nil, Examples.Loop.cycle_accepted,
-% Examples.Loop.cycle_not_isomorphic, at main 8438f77d; by hand: the rest,
-% including that every class is a cycle, proof in the paper
+% Examples.Loop.cycle_not_isomorphic; and, on instances, the automorphisms of
+% its cycle of m instances, the cover of degree m of the loop
+% (Examples.Loop.cover_loop): each is the rotation by the image of one
+% instance, each of the m rotations is one, and they are distinct,
+% Examples.Loop.rotation, Examples.Loop.eq_rotation,
+% Examples.Loop.rotation_inj, Examples.Loop.aut_cyclic, at main 8438f77d; by
+% hand: the rest, including that every class is a cycle, proof in the paper
 
 \begin{figure}[tbp]
 \centering
@@ -981,11 +986,13 @@ Let $\gamma$ be a completion.
 % main c0bffab5; and (3) for presentations P and P' with equivalences over R_k
 % to X and to X' that keep weights and degrees, as a skeletal presentation
 % gives, Contraction.GroupoidOver.skeletal,
-% Contraction.GroupoidOver.skeletalMap and
+% Contraction.GroupoidOver.skeletalMap,
+% Contraction.GroupoidOver.skeletalMap_keeps and
 % Contraction.GroupoidOver.isEquivalence_skeletalMap: the residuals, whatever
 % the groups, weights and degrees of P and P',
 % Contraction.ContractionSystem.residuals_int_sum_presentation, and the counts
-% as cardinals when P and P' differ only at j_0,
+% as cardinals when P and P' differ only at j_0 and rho(G) and rho'(G') are
+% Gassmann equivalent,
 % Contraction.ContractionSystem.mk_classesOver_int_sum_presentation_congr, at
 % main c11c43bd; by hand: the stellar form, for R_c and Paper I's programmes,
 % through Lemma staging:lem:stellar-reading; the completions, through
