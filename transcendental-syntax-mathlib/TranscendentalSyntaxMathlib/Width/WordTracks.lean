@@ -1,21 +1,24 @@
-import TranscendentalSyntaxMathlib.Unification.UnifierHeight
 import TranscendentalSyntaxMathlib.Width.AddressAutomaton
 import TranscendentalSyntaxMathlib.Width.ProductsInStages
-import TranscendentalSyntaxMathlib.Width.ProgrammeWords
+import TranscendentalSyntaxMathlib.Width.WalkMatchings
 
 /-!
 # Tracks along words
 
 Proposition 7.24 "One orbit" (RES-132) of Paper IV (Resources), Section 7.9 ("Two positions per
-index"), with its proof (Appendix A.6), for the words of a one-symbol programme with the flows
-`E i = (t_i, t'_i)`: the steps of the proof that follow one more index. A word `w` has the flow
+index"), with its proof (Appendix A.6), for the words over indices `i` with pairs of terms
+`E i = (t_i, t'_i)`: those of a one-symbol programme with its flows, and the routes of every
+programme of the proposition, read as words of steps (R1). These are the steps of the proof that
+follow one more index. A word `w` has the flow
 `[L_w, R_w]`, defined up to renaming (`FlowOf`); a variable of `R_w` that also occurs in `L_w` is
 *shared*. Part (2) of the proposition follows the depths at which the shared variables sit in
 `L_w`.
 
-* **Part (1), its first sentence, on words** (`variant_args_of_step`): the right argument of the
-  flow of `w i` depends only on the right argument of the flow of `w` and on `i`, up to renaming;
-  so does the left argument of the flow of `i w` on the left argument of the flow of `w`.
+* **Part (1), its first sentence** (`variant_args_of_step`): the right argument of the flow of
+  `w i` depends only on the right argument of the flow of `w` and on `i`, up to renaming; so does
+  the left argument of the flow of `i w` on the left argument of the flow of `w`. On the words of
+  steps, this is the first sentence of part (1) for the routes of every programme of the
+  proposition (`variant_right_of_route_step`).
 * **One more index** (`flowOf_pathOf_pair`): with `σ` a principal unifier of `R_w ≐ t_i`, renamed
   apart for the places `0` and `1`, `L_{w i} = L_w[σ]` and `R_{w i} = t'_i[σ]`. The unifier sends
   a variable of `L_w` that `R_w` does not share to a fresh variable (`fresh_of_absent`), so the
@@ -37,24 +40,34 @@ index"), with its proof (Appendix A.6), for the words of a one-symbol programme 
   along a word `u` leads to a variable of `L_{w u}`, its address longer by the weight of the track
   (`exists_flowOf_of_trackChain`).
 
+Not proved here: the second sentence of part (1), and part (2); Proposition 7.24 stays by hand
+until they are.
+
 Readings.
 
 * (R1) The words are those of `Width/ProgrammeWords.lean`, `j :: js` with the path of their flows
-  (`pathOfWord`). The routes of part (1) are read as the words, whose steps go from the negative
-  position to the positive one, and as the words read backwards: in a one-symbol programme a
-  route goes one way or the other, and the flow of a word read backwards is the flow of the word
-  with its arguments exchanged. One more step backwards after a word read backwards is one more
-  index at the front of the word.
+  (`pathOfWord`), over any indices `i` with pairs of terms `E i`. For every programme of the
+  proposition, take for indices the steps `s = (r, r')` of `Width/WalkMatchings.lean` (`Step`),
+  with `E s = (t_r, t_{r'})` (`argAt`), the arguments of the step flow `E_s` of Section 7.9; the
+  symbol of `E_s` plays no part in products. A route `s_1 ⋯ s_n` is then a word of steps, and
+  its flow is a flow of the path of that word. In a one-symbol programme the routes are also
+  read as the words of indices, whose steps go from the negative position to the positive one,
+  and as the words read backwards: a route goes one way or the other, and the flow of a word
+  read backwards is the flow of the word with its arguments exchanged. One more step backwards
+  after a word read backwards is one more index at the front of the word.
 * (R2) "Renamed apart" renames a term for the place `j` by `z ↦ Nat.pair j z` (`renameAt`), as
-  `apartFrom` does. [Lean] The proof says that "the unifier changes in L_w only the shared
-  variables". An arbitrary principal unifier may also rename the others; Lean shows that it
-  renames them to fresh variables (`fresh_of_absent`), which is all that the proof uses.
+  `apartFrom` does. A variable of `L_w` that is not shared lies outside the equation, and every
+  principal unifier sends it to a variable that occurs in no other of its values
+  (`fresh_of_absent`), as the proof says with Paper I's Lemma A.1, "Variables outside the
+  equations".
 * (R3) A state of the proof is "the term R_w with its shared variables marked", and a vertex of
   its depth graph a state with one marked variable. Here a vertex is the flow `[z, R]`; the other
   shared variables need no mark, as a step marks only a variable that the next right argument
-  shares, and every shared variable of `L_{w i}` is so marked from one of `L_w`.
+  shares, and every shared variable of `L_{w i}` is so marked from one of `L_w`. A step may mark
+  `z'` at any address of `Z`, with the length of that address as weight, while an edge of the
+  proof takes the largest depth; the largest weights agree.
 
-Uses, from the core: `GroundBasis.Instance`, `Instance.refl` and `GroundBasis.Variant`;
+Uses, from the core: `Clause`; `GroundBasis.Instance`, `Instance.refl` and `GroundBasis.Variant`;
 `ProtectedFork.height`; `Term` with `pair`, `symbol`, `var` and `subst`, `Term.pair.injEq`,
 `Term.subst_comp`, `Term.subst_pair`, `Term.subst_var` and `Term.var.inj`; `Term.Absent` and
 `Term.absent_subst_var`; `FiniteUnification.Principal`, `Unused`, `Principal.injective_unused` and
@@ -71,7 +84,8 @@ Uses, from the core: `GroundBasis.Instance`, `Instance.refl` and `GroundBasis.Va
 `height_of_variant`), `Width/DisjointProducts.lean` (`variant_left`, `instance_iff_of_variant`,
 `realizes_one_iff`), `Width/ProductsInStages.lean` (`absent_subst_iff`, `principal_unused_absent`),
 `Width/ProgrammeWords.lean` (`pathOfWord`, `pathOfWord_append`, `flowOf_appendPath_iff`,
-`instance_right`).
+`instance_right`), `Width/WalkMatchings.lean` (`Step` with `index`, `entry` and `exit`),
+`Width/RouteFlows.lean` (`argAt`).
 -/
 
 namespace Contraction
@@ -169,7 +183,7 @@ theorem flowOf_pathOf_pair (a b c d : Term Symbol) {σ : Nat → Term Symbol}
   flowOf_product (w := apartFrom 0 (pathOf (a, b) [(c, d)])) (freshScopes_apartFrom _ 0)
     (fun x y => (realizes_of_renamed (renamed_apartFrom _ 0) x y).symm) hσ
 
-/-- **Variables outside the equation are renamed to fresh ones** ([Lean], reading (R2)): let `σ`
+/-- **Variables outside the equation are renamed to fresh ones** (reading (R2)): let `σ`
 be a principal unifier of `b ≐ c`, renamed apart for the places `0` and `1`. A variable `z` that
 is absent from `b` is sent, from the place `0`, to a variable `w` that occurs in no term renamed
 for the place `1` and then substituted by `σ`. -/
@@ -377,11 +391,12 @@ theorem exists_flowOf_of_trackChain {E : ι → Term Symbol × Term Symbol} {y :
 
 /-! ## Part (1), its first sentence -/
 
-/-- **Proposition 7.24(1), its first sentence, on words** (RES-132; reading (R1)): the right
+/-- **Proposition 7.24(1), its first sentence** (RES-132; reading (R1)): the right
 argument of the flow of a word `w i` depends, up to renaming, only on the right argument of the
 flow of `w` and on `i`; and the left argument of the flow of `i w`, the right argument of the flow
 of `w` read backwards followed by `i` read backwards, only on the left argument of the flow of `w`
-and on `i`. -/
+and on `i`. For the routes of every programme, read as words of steps, see
+`variant_right_of_route_step`. -/
 theorem variant_args_of_step {E : ι → Term Symbol × Term Symbol} {i j j₂ : ι} {js js₂ : List ι}
     {L R L₂ R₂ : Term Symbol} (hf : FlowOf (pathOfWord E j js) L R)
     (hf₂ : FlowOf (pathOfWord E j₂ js₂) L₂ R₂) :
@@ -436,6 +451,23 @@ theorem variant_args_of_step {E : ι → Term Symbol × Term Symbol} {i j j₂ :
           ((instance_iff_of_variant hL).trans (hleft hf₂ m)))).trans
           ((hcons' _ _ _ x).symm.trans (hleft h₂ x).symm)))
     exact ⟨(key L').mp (Instance.refl _), (key L₂').mpr (Instance.refl _)⟩
+
+/-- **Proposition 7.24(1), its first sentence, for every programme** (RES-132; reading (R1)):
+take for indices the steps `s = (r, r')` of a programme `P` (`Step`), with the arguments
+`E s = (t_r, t_{r'})` of the step flow `E_s` (`argAt`), so that a route is a word of steps. The
+right argument of the flow of a route `ρ s` depends, up to renaming, only on the right argument
+of the flow of `ρ` and on `s`. -/
+theorem variant_right_of_route_step (P : ι → Clause Symbol) {s₁ s₂ s : Step ι}
+    {ss₁ ss₂ : List (Step ι)} {L₁ R₁ L₂ R₂ L₁' R₁' L₂' R₂' : Term Symbol}
+    (hf₁ : FlowOf (pathOfWord (fun x => (argAt P x.index x.entry, argAt P x.index x.exit)) s₁
+      ss₁) L₁ R₁)
+    (hf₂ : FlowOf (pathOfWord (fun x => (argAt P x.index x.entry, argAt P x.index x.exit)) s₂
+      ss₂) L₂ R₂) (hv : Variant R₁ R₂)
+    (h₁ : FlowOf (pathOfWord (fun x => (argAt P x.index x.entry, argAt P x.index x.exit)) s₁
+      (ss₁ ++ [s])) L₁' R₁')
+    (h₂ : FlowOf (pathOfWord (fun x => (argAt P x.index x.entry, argAt P x.index x.exit)) s₂
+      (ss₂ ++ [s])) L₂' R₂') : Variant R₁' R₂' :=
+  (variant_args_of_step hf₁ hf₂).1 hv L₁' R₁' L₂' R₂' h₁ h₂
 
 end GradedFlows
 end Contraction
