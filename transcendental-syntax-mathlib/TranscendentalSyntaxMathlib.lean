@@ -533,6 +533,7 @@ import TranscendentalSyntaxMathlib.Width.MonadicDecision
 import TranscendentalSyntaxMathlib.Width.MonadicGains
 import TranscendentalSyntaxMathlib.Width.MonadicLevels
 import TranscendentalSyntaxMathlib.Width.MonadicLinks
+import TranscendentalSyntaxMathlib.Width.OneOrbit
 import TranscendentalSyntaxMathlib.Width.OneSidedSharing
 import TranscendentalSyntaxMathlib.Width.OneSidedSharingDecision
 import TranscendentalSyntaxMathlib.Width.OneSymbolData
@@ -541,6 +542,7 @@ import TranscendentalSyntaxMathlib.Width.OneVariableLinks
 import TranscendentalSyntaxMathlib.Width.OneVariablePumping
 import TranscendentalSyntaxMathlib.Width.OneVariableTerms
 import TranscendentalSyntaxMathlib.Width.OneVariableWords
+import TranscendentalSyntaxMathlib.Width.OrbitPumping
 import TranscendentalSyntaxMathlib.Width.OrderValues
 import TranscendentalSyntaxMathlib.Width.PartnerSetMatchings
 import TranscendentalSyntaxMathlib.Width.PartnerSetPumping
@@ -613,3 +615,4 @@ import TranscendentalSyntaxMathlib.Width.WalkMatchings
 import TranscendentalSyntaxMathlib.Width.WitnessFlows
 import TranscendentalSyntaxMathlib.Width.WordMatchings
 import TranscendentalSyntaxMathlib.Width.WordStates
+import TranscendentalSyntaxMathlib.Width.WordTracks
