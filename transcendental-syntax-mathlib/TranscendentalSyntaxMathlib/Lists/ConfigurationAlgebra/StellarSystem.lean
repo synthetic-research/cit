@@ -120,7 +120,9 @@ open Classical
 
 /- Inside this section every decidable equality is `Classical.decEq`, also on sums: instance
 search then never takes a sum apart, so the products of nested sums carry the same instances
-in the definitions and in the proofs. -/
+in the definitions and in the proofs. Only the bodies of `mul` and `contract` keep it: the
+lemmas that state them (`mul_config`, `contract_eq_some`, `contract_eq_none`) hold for every
+decidable equality. -/
 attribute [local instance 2000] Classical.decEq
 
 /-- The product (Paper I, Lemma 4.5(3)): the two labelled lists side by side on `S ⊕ S'`, the
@@ -137,11 +139,12 @@ noncomputable def mul (C : StellarConfiguration Symbol S) (C' : StellarConfigura
     · exact Or.inr (Finset.mem_map_of_mem _ (C'.mem_positions p))
 
 /-- The labelled configuration of a product is Paper II's product of the two factors moved along
-the two tags. -/
-@[simp] theorem mul_config (C : StellarConfiguration Symbol S)
+the two tags, for every decidable equality on `S ⊕ S'`. -/
+@[simp] theorem mul_config [inst : DecidableEq (S ⊕ S')] (C : StellarConfiguration Symbol S)
     (C' : StellarConfiguration Symbol S') :
     (C.mul C').config =
-      C.config.map Function.Embedding.inl * C'.config.map Function.Embedding.inr :=
+      C.config.map Function.Embedding.inl * C'.config.map Function.Embedding.inr := by
+  obtain rfl : inst = Classical.decEq _ := Subsingleton.elim _ _
   rfl
 
 /-- The types of a product are those of the first factor through the first tag and those of the
@@ -204,8 +207,8 @@ theorem one_mul (C : StellarConfiguration Symbol S) :
 /-! ## Contraction -/
 
 /-- Every position outside `⋃ N` is a position of Paper II's contraction of a configuration
-along `N`. -/
-theorem mem_positions_of_contract_eq_some {C : StellarConfiguration Symbol S}
+along `N`, for every decidable equality on `S`. -/
+theorem mem_positions_of_contract_eq_some [DecidableEq S] {C : StellarConfiguration Symbol S}
     {N : Finset (Sym2 S)} {D : PlacedLabelledConfiguration Symbol S}
     (h : C.config.contract N = some D) (r : Unmatched N) : r.1 ∈ D.positions := by
   rw [PlacedLabelledConfiguration.positions_of_contract_eq_some h, Finset.mem_sdiff,
@@ -224,18 +227,21 @@ noncomputable def contract (C : StellarConfiguration Symbol S) (N : Finset (Sym2
         PlacedLabelledConfiguration.mem_positions_comap.2 (h r)⟩
     else none
 
-/-- `C/N` is undefined when Paper II's contraction is. -/
-theorem contract_eq_none {C : StellarConfiguration Symbol S} {N : Finset (Sym2 S)}
-    (h : C.config.contract N = none) : C.contract N = none := by
+/-- `C/N` is undefined when Paper II's contraction is, for every decidable equality on `S`. -/
+theorem contract_eq_none [inst : DecidableEq S] {C : StellarConfiguration Symbol S}
+    {N : Finset (Sym2 S)} (h : C.config.contract N = none) : C.contract N = none := by
+  obtain rfl : inst = Classical.decEq S := Subsingleton.elim _ _
   rw [contract, h, Option.bind_none]
 
 /-- When Paper II's contraction of `C` along `N` is `D`, `C/N` is `D` read on the positions
-outside `⋃ N`. -/
-theorem contract_eq_some {C : StellarConfiguration Symbol S} {N : Finset (Sym2 S)}
-    {D : PlacedLabelledConfiguration Symbol S} (h : C.config.contract N = some D) :
+outside `⋃ N`, for every decidable equality on `S`. -/
+theorem contract_eq_some [inst : DecidableEq S] {C : StellarConfiguration Symbol S}
+    {N : Finset (Sym2 S)} {D : PlacedLabelledConfiguration Symbol S}
+    (h : C.config.contract N = some D) :
     C.contract N = some ⟨D.comap (Unmatched.embedding N), fun r =>
       PlacedLabelledConfiguration.mem_positions_comap.2
         (mem_positions_of_contract_eq_some h r)⟩ := by
+  obtain rfl : inst = Classical.decEq S := Subsingleton.elim _ _
   rw [contract, h, Option.bind_some, dite_eq_left (mem_positions_of_contract_eq_some h)]
 
 end Product
