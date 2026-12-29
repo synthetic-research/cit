@@ -17,6 +17,11 @@ beside the context `V + W`.
   functors are equivalences is an equivalence, through the sums of faithful and of full functors
   (`faithful_sum`, `full_sum`) and `MapOver.essImage_sum`; the functor of the identity map over
   `B` is an equivalence (`MapOver.isEquivalence_id`).
+* `MapOver.copair`: the copairing `[G, G']` of two maps over `B` with one target, for Corollary
+  "Sums" of Paper I (STR-065); it keeps weights and degrees when both maps do
+  (`MapOver.copair_keeps`), its functor is faithful when both functors are
+  (`MapOver.faithful_copair`), and full when both are and no morphism joins an image of the
+  first to an image of the second (`MapOver.full_copair`).
 * `MapOver.sumAssoc`: the associativity `(X + Y) + Z → X + (Y + Z)` over the identity of `B`, an
   equivalence that keeps weights and degrees (`MapOver.sumAssoc_keeps`);
   `GroupoidOver.Bundled.sumAssoc`, the same for bundled groupoids over `B`.
@@ -77,6 +82,44 @@ instance isEquivalence_sum {φ : MapOver X X'} {ψ : MapOver V V'} [φ.functor.I
   full := full_sum φ.functor ψ.functor
   essSurj := ⟨essImage_sum (fun y => Functor.EssSurj.mem_essImage φ.functor y)
     fun z => Functor.EssSurj.mem_essImage ψ.functor z⟩
+
+/-! ## Copairing -/
+
+/-- **The copairing of two maps over `B` with one target**: the functor `[G, G']` on `Y ⊕ Z`,
+with the natural isomorphisms of the two maps on the two parts. -/
+noncomputable def copair (φ : MapOver X X') (ψ : MapOver V X') : MapOver (X.sum V) X' where
+  functor := φ.functor.sum' ψ.functor
+  iso := Functor.sumIsoExt φ.iso ψ.iso
+
+/-- The copairing of two maps that keep weights and degrees keeps them. -/
+theorem copair_keeps {φ : MapOver X X'} {ψ : MapOver V X'} (h : φ.Keeps) (h' : ψ.Keeps) :
+    (φ.copair ψ).Keeps where
+  weight a := by rcases a with a | a; exacts [h.weight a, h'.weight a]
+  degree a := by rcases a with a | a; exacts [h.degree a, h'.degree a]
+
+/-- The functor of the copairing of two maps with faithful functors is faithful: no morphism
+joins the two parts of `Y ⊕ Z`. -/
+instance faithful_copair {φ : MapOver X X'} {ψ : MapOver V X'} [φ.functor.Faithful]
+    [ψ.functor.Faithful] : (φ.copair ψ).functor.Faithful where
+  map_injective {a b} {f g} h := by
+    rcases a with a | a <;> rcases b with b | b
+    · cases f; cases g
+      exact congrArg ULift.up (φ.functor.map_injective h)
+    · exact PEmpty.elim f
+    · exact PEmpty.elim f
+    · cases f; cases g
+      exact congrArg ULift.up (ψ.functor.map_injective h)
+
+/-- The functor of the copairing of two maps with full functors is full when no morphism joins
+an image of the first functor to an image of the second. -/
+theorem full_copair {φ : MapOver X X'} {ψ : MapOver V X'} [φ.functor.Full] [ψ.functor.Full]
+    (h : ∀ y z, IsEmpty (φ.functor.obj y ⟶ ψ.functor.obj z)) : (φ.copair ψ).functor.Full where
+  map_surjective {a b} f := by
+    rcases a with a | a <;> rcases b with b | b
+    · exact ⟨ULift.up (φ.functor.preimage f), φ.functor.map_preimage f⟩
+    · exact (h a b).elim f
+    · exact (h b a).elim (Groupoid.inv f)
+    · exact ⟨ULift.up (ψ.functor.preimage f), ψ.functor.map_preimage f⟩
 
 /-! ## Associativity -/
 
