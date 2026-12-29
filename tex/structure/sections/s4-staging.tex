@@ -2401,7 +2401,19 @@ Let $m$ be a multiplicity and $X$ a groupoid over $\Rk$.
   \end{leftdisplay}
 \end{enumerate}
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: (1), for every contraction system with (C2), and
+% (2), for every contraction system with (C1)–(C4), both for every groupoid
+% X over R_k: (1)
+% Contraction.ContractionSystem.tsum_one_div_natCard_forgetStageMarks, with
+% U_m Contraction.ContractionSystem.forgetStageMarks and N_m
+% Contraction.ContractionSystem.Execution.stageMarkCount; (2) for n ≥ 1
+% Contraction.ContractionSystem.classMass_symbolStages and for n = 0
+% Contraction.ContractionSystem.classMass_eq_tsum_symbolSelection_empty,
+% with μ Contraction.GroupoidOver.classMass, at a34a11c3; U_m is U_{(m, R)}
+% read into Int_{(|m|, R)}(X) by the identity on executions, the sums are
+% unordered sums in [0, ∞], and in (2) the sets A_i are a list; by hand:
+% (3), on stellar resolution, which rests on Lemmas "Stellar resolution is
+% a contraction system" and "The stellar reading"
 
 Item (1) is Proposition~\ref{staging:prop:compare}(2) for $(m, \selr)$,
 whose markings are the choices of stage marks, so that

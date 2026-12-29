@@ -4115,9 +4115,40 @@
    "end_line": 2403,
    "section": "4.5",
    "section_title": "Multiplicities",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: (1), for every contraction system with (C2), and (2), for every contraction system with (C1)–(C4), both for every groupoid X over R_k: (1) Contraction.ContractionSystem.tsum_one_div_natCard_forgetStageMarks, with U_m Contraction.ContractionSystem.forgetStageMarks and N_m Contraction.ContractionSystem.Execution.stageMarkCount; (2) for n ≥ 1 Contraction.ContractionSystem.classMass_symbolStages and for n = 0 Contraction.ContractionSystem.classMass_eq_tsum_symbolSelection_empty, with μ Contraction.GroupoidOver.classMass, at a34a11c3; U_m is U_{(m, R)} read into Int_{(|m|, R)}(X) by the identity on executions, the sums are unordered sums in [0, ∞], and in (2) the sets A_i are a list; by hand: (3), on stellar resolution, which rests on Lemmas \"Stellar resolution is a contraction system\" and \"The stellar reading\"",
+   "lean": [
+    {
+     "name": "Contraction.ContractionSystem.tsum_one_div_natCard_forgetStageMarks",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean",
+     "line": 296
+    },
+    {
+     "name": "Contraction.ContractionSystem.forgetStageMarks",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean",
+     "line": 218
+    },
+    {
+     "name": "Contraction.ContractionSystem.Execution.stageMarkCount",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean",
+     "line": 232
+    },
+    {
+     "name": "Contraction.ContractionSystem.classMass_symbolStages",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean",
+     "line": 420
+    },
+    {
+     "name": "Contraction.ContractionSystem.classMass_eq_tsum_symbolSelection_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean",
+     "line": 442
+    },
+    {
+     "name": "Contraction.GroupoidOver.classMass",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean",
+     "line": 111
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
@@ -4148,8 +4179,8 @@
    "title": "Two stages",
    "label": "cor:two-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2416,
-   "end_line": 2435,
+   "line": 2428,
+   "end_line": 2447,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4158,8 +4189,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2438,
-     "end_line": 2446
+     "line": 2450,
+     "end_line": 2458
     }
    ],
    "cites": [
@@ -4183,8 +4214,8 @@
    "title": "Exactness",
    "label": "thm:exactness",
    "file": "sections/s4-staging.tex",
-   "line": 2452,
-   "end_line": 2466,
+   "line": 2464,
+   "end_line": 2478,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4193,8 +4224,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2469,
-     "end_line": 2478
+     "line": 2481,
+     "end_line": 2490
     }
    ],
    "cites": [
@@ -4220,8 +4251,8 @@
    "title": "Unique factorisation",
    "label": "cor:factorisation",
    "file": "sections/s4-staging.tex",
-   "line": 2491,
-   "end_line": 2514,
+   "line": 2503,
+   "end_line": 2526,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4255,8 +4286,8 @@
    "title": "Idempotence",
    "label": "thm:idempotence",
    "file": "sections/s4-staging.tex",
-   "line": 2537,
-   "end_line": 2569,
+   "line": 2549,
+   "end_line": 2581,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4292,8 +4323,8 @@
    "title": "Where multiplicities matter",
    "label": "rem:multiplicity-scope",
    "file": "sections/s4-staging.tex",
-   "line": 2593,
-   "end_line": 2631,
+   "line": 2605,
+   "end_line": 2643,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "none",
@@ -4326,8 +4357,8 @@
    "title": "Each property is needed",
    "label": "prop:staging-witnesses",
    "file": "sections/s4-staging.tex",
-   "line": 2709,
-   "end_line": 2810,
+   "line": 2721,
+   "end_line": 2822,
    "section": "4.6",
    "section_title": "What staging uses",
    "status_class": "by hand",
