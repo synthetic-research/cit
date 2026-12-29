@@ -262,7 +262,7 @@ For every $D \ge 0$, the scanner $\sigma_D$ has the following properties.
 % ResourceScanner.scanner_execution: one class under completeness, a path
 % through 5 * 2^D - 2 instances from the entry to the exit with no
 % automorphism but the identity, whose residual is a variant of E_fine
-% (ResourceScanner.fineFlow), of rank 2^D, and
+% (ResourceScanner.fineFlow), balanced and of rank 2^D, and
 % Contraction.QuantitativeZeta.scanner_groupoidWeight_one, the weight 1;
 % (3) ResourceScanner.scanner_size, with the exact counts
 % ResourceScanner.scannerNodes_eq and ResourceScanner.bits_eq, and
@@ -403,11 +403,14 @@ where either
 % for three distinct new symbols and ground ballasts: one class under
 % completeness, a path through 5 * 2^D - 2 instances from the entry to the
 % exit with no automorphism but the identity, whose residual is a variant
-% of E_fine (ResourceScanner.fineFlow) with the same replacements, of rank
-% 2^D, and Contraction.QuantitativeZeta.codes_groupoidWeight_one, the
-% weight 1; (3) ResourceScanner.codes_size, the sizes being equalities for
-% this count of bits; the hidden symbol e is written p; at main dbe261d1
-% for (1) and (3), and at main 34894def for (2)
+% of E_fine (ResourceScanner.fineFlow) with the same replacements,
+% balanced and of rank 2^D, and
+% Contraction.QuantitativeZeta.codes_groupoidWeight_one, the weight 1; (3)
+% ResourceScanner.codes_size, with the bits counted as in Definition
+% def:problems and an identifier of four bits for each symbol and variable
+% of an argument and for the symbol of each literal, the sizes being
+% equalities for this count; the hidden symbol e is written p; at main
+% dbe261d1 for (1) and (3), and at main 34894def for (2)
 
 The exponent in~(b) is an integer, since one of $D - i$ and $3D + 3i +
 1$ is even. The proof (Appendix~\ref{app:proofs-composition}) compares
