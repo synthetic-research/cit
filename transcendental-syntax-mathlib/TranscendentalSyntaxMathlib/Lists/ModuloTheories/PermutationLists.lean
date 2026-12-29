@@ -30,7 +30,8 @@ characteristic `0` and with infinitely many positions. From (A1)–(A4)
   a principal unifier counts every ground unifier once
   (`EquationalTheory.chi_eq_indicator_of_principal`), and the indicator system contracts to
   `0` or one configuration (`RankedConfiguration.indicatorContract_eq_zero_or_single`). With
-  `π ≠ 1` in `G f`, on the list `[a⁺(f(x₁, …, x_k)), a⁻(f(y₁, …, y_k)), x₁, …, x_k, y₁, …, y_k]`
+  `π ≠ 1` in `G f`, on the list
+  `[a⁺(f(x₁, …, x_{ar f})), a⁻(f(y₁, …, y_{ar f})), x₁, …, x_{ar f}, y₁, …, y_{ar f}]`
   (`RankedList.exists_unitarityWitness`), it contracts the pair to neither
   (`RankedConfiguration.indicatorContract_ne_of_ne_one`): one configuration would be the class
   of one unifier, and the ground unifiers of the identity and of `π`, with distinct fresh
@@ -40,7 +41,8 @@ characteristic `0` and with infinitely many positions. From (A1)–(A4)
   and four distinct variables, such a contraction contracts a pair with the arguments `f(x, y)`
   and `f(u, v)`, with the list `L` of the other positions, to `[Lθ₁] + [Lθ₂] - [Lθ₁₂]` for the
   printed maps `θ₁ = {x ↦ u, y ↦ v}`, `θ₂ = {x ↦ v, y ↦ u}` and `θ₁₂ = {x ↦ u, y ↦ u, v ↦ u}`,
-  renamings that fix the other variables (`LinearContractionSystem.permutationLists_display`).
+  substitutions of variables for variables that fix the other variables
+  (`LinearContractionSystem.permutationLists_display`).
   They are composites of single substitutions (`RankedSubst.single_var_single_var_apply`,
   `RankedSubst.single_var_three_apply`), with which the display holds
   (`LinearContractionSystem.permutationLists_contract_commPair`), as for the indicator system
@@ -266,16 +268,17 @@ theorem indicatorContract_eq_zero_or_single [Nonempty Symbol] {E : EquationalThe
     exact Or.inr ⟨_, rfl⟩
 
 /-- **Theorem 3.44**, (U) fails with a nontrivial group, for the indicator system (Paper II at main
-c21fa109, ALG-193): over a field of characteristic `0`, for a permutation theory over a signature
-with infinitely many constants and `π ≠ 1` in `G f`, the indicator system contracts a pair of
-positions with the terms `f(x₁, …, x_k)` and `f(y₁, …, y_k)`, for the variables `i` and `k + i` with
-`i : Fin k`, where every variable of the list stands alone at a position outside the pair, to
+c21fa109, ALG-193): for a count-faithful permutation theory over a signature with infinitely many
+constants and `π ≠ 1` in `G f`, the indicator system contracts a pair of positions with the terms
+`f(x₁, …, x_{ar f})` and `f(y₁, …, y_{ar f})`, for the variables `i` and `ar f + i` with
+`i : Fin (ar f)`, where every variable of the list stands alone at a position outside the pair, to
 neither `0` nor one configuration. One configuration would be the class of a unifier `θ` whose count
 is the indicator function of the ground unifiers (`EquationalTheory.propertyFList`); `θ` makes every
 `x_i` equal to `y_{σ(i)}` for one `σ` in `G f`
 (`EquationalTheory.permutationTheory_eqv_subst_ofFn_iff`), and the ground unifiers of the identity
 and of `π`, with distinct fresh constants, both factor through it, so `σ = 1` and `σ = π`. -/
-theorem indicatorContract_ne_of_ne_one [CharZero k] (hc : {c : Symbol | ar c = 0}.Infinite)
+theorem indicatorContract_ne_of_ne_one (hc : {c : Symbol | ar c = 0}.Infinite)
+    (hcf : (EquationalTheory.permutationTheory G).CountFaithful k)
     {f : Symbol} {π : Equiv.Perm (Fin (ar f))} (hπ : π ∈ G f) (hπ1 : π ≠ 1)
     {M : RankedList Symbol Pos} (hM : M.Ranked ar) {p q : Pos} {τ τ' : Option (Sign × Symbol)}
     (hp : p ∈ M.positions) (hq : q ∈ M.positions)
@@ -287,9 +290,8 @@ theorem indicatorContract_ne_of_ne_one [CharZero k] (hc : {c : Symbol | ar c = 0
       ∀ D, indicatorContract (EquationalTheory.permutationTheory G) k (mk M hM) {s(p, q)} ≠
         Finsupp.single D 1 := by
   classical
-  obtain ⟨h1, hE, h3, h4E⟩ := EquationalTheory.permutationTheory_conditions G hc
+  obtain ⟨h1, hE, h3, -⟩ := EquationalTheory.permutationTheory_conditions G hc
   have hF := EquationalTheory.permutationTheory_propertyF G k
-  have hcf := EquationalTheory.countFaithful h1 h3 h4E k
   have hpq2 : ({p, q} : Finset Pos) = pairSupport {s(p, q)} := by
     rw [pairSupport_singleton, Sym2.toFinset_mk_eq]
   have hpos : pairSupport {s(p, q)} ⊆ M.positions := by
@@ -407,9 +409,9 @@ end RankedConfiguration
 namespace RankedList
 
 /-- The list of the proof of (U) in Theorem 3.44 (Paper II at main c21fa109, ALG-193), with
-infinitely many positions: `a⁺(f(x₁, …, x_k))`, `a⁻(f(y₁, …, y_k))` and the plain terms
-`x₁, …, x_k, y₁, …, y_k`, for the variables `x_i = i` and `y_i = k + i` with `i : Fin k`. It is
-ranked, and every variable stands alone at a position other than the two of the pair. -/
+infinitely many positions: `a⁺(f(x₁, …, x_{ar f}))`, `a⁻(f(y₁, …, y_{ar f}))` and the plain terms
+`x₁, …, x_{ar f}, y₁, …, y_{ar f}`, for the variables `i` and `ar f + i` with `i : Fin (ar f)`. It
+is ranked, and every variable stands alone at a position other than the two of the pair. -/
 theorem exists_unitarityWitness [DecidableEq Pos] [Infinite Pos] (f a : Symbol) :
     ∃ (M : RankedList Symbol Pos) (_ : M.Ranked ar) (p q : Pos) (r : ℕ → Pos),
       p ∈ M.positions ∧ q ∈ M.positions ∧ p ≠ q ∧
@@ -586,9 +588,9 @@ theorem permutationLists_contract_commPair [Infinite Pos] [CharZero k]
 under the same hypotheses, for a commutative `f` and four distinct variables, every such
 contraction contracts a pair with the arguments `f(x, y)` and `f(u, v)`, with the list `L` of the
 other positions, to `[Lθ₁] + [Lθ₂] - [Lθ₁₂]` for `θ₁ = {x ↦ u, y ↦ v}`, `θ₂ = {x ↦ v, y ↦ u}`
-and `θ₁₂ = {x ↦ u, y ↦ u, v ↦ u}`, renamings that fix the other variables. They are the
-composites of `permutationLists_contract_commPair` (`RankedSubst.single_var_single_var_apply`,
-`RankedSubst.single_var_three_apply`). -/
+and `θ₁₂ = {x ↦ u, y ↦ u, v ↦ u}`, substitutions of variables for variables that fix the other
+variables. They are the composites of `permutationLists_contract_commPair`
+(`RankedSubst.single_var_single_var_apply`, `RankedSubst.single_var_three_apply`). -/
 theorem permutationLists_display [Infinite Pos] [CharZero k]
     (hc : {c : Symbol | ar c = 0}.Infinite) (hK : OnRankedLists.Exact K)
     (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
@@ -656,7 +658,7 @@ theorem permutationLists_unitary_iff [Infinite Pos] [CharZero k]
       RankedList.exists_unitarityWitness (ar := ar) (Pos := Pos) f f
     have hN := K.isMatching_singleton (hK.toOnRankedLists.isPair (hM := hM) hp hq hpq
       (congrArg RankedItem.head hip) (congrArg RankedItem.head hiq))
-    have hne := RankedConfiguration.indicatorContract_ne_of_ne_one (k := k) G hc hπ hπ1 hM hp hq
+    have hne := RankedConfiguration.indicatorContract_ne_of_ne_one G hc hcf hπ hπ1 hM hp hq
       hip hiq hr
     rw [← permutationLists_contract_eq_indicator hc hK hU h3 h4 hH1 hH2 hN] at hne
     rcases hKU hN with h | ⟨D, h⟩
