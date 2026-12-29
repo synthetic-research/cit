@@ -1617,9 +1617,11 @@ terms of sizes at most $m$ has a value of height less than $2m$. For (2), a
 ground unifier of the matching of $\rho$, given to every copy of $\rho$,
 solves the path of $\rho^n$, as in the proof of
 Proposition~\ref{frag:prop-repeat}, and so bounds the heights of its flow.
-Part (3) is Proposition~\ref{frag:prop-low-rank} read on these programmes,
-whose connected matchings of cycle rank at most $1$ are paths of words
-and matchings of closed routes. Part (4) is an induction
+Part (3) is Proposition~\ref{frag:prop-low-rank} read on these programmes.
+A matching without a link has no equation and is solvable; in a connected
+matching with a link, every instance meets a link and so has a position on
+$R$, and the connected matchings of cycle rank at most $1$ with a link are
+paths of words and matchings of closed routes. Part (4) is an induction
 on a set $X$ of steps, as in Kleene's theorem: a route through $X$ that
 uses a step $s \in X$ returns to $s$ along routes through $X \setminus
 \{s\}$, and the flows of these returns, read as clauses on $\sy b$, form a
