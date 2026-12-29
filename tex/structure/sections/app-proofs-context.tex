@@ -1803,7 +1803,12 @@ in each degree, and
 \end{leftdisplay}
 the sum running over one object $x$ in each class of degree $n$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.LabelledLists.twistedInertia, at main f2f38184,
+% for X over Rc = Contraction.LabelledLists with degrees at least 1, finitely
+% many automorphisms and finitely many classes of each degree, the identities
+% read in Q, that of series coefficientwise; over any groupoid with finite
+% hom-sets: Contraction.GroupoidOver.twistedInertia, at main f2f38184; both
+% for every choice of the objects x
 
 \begin{proof}
 Fix $x$, with $G := \Aut(x)$ and $N$ the kernel of $p$ on $G$. By the proof
@@ -1847,7 +1852,13 @@ degree.
 \item $\chi_{X + W} = \chi_X + \chi_W$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.LabelledLists.characterInvariance, at main
+% f2f38184, for X and W over Rc = Contraction.LabelledLists with finitely
+% many classes of each degree, (1) with no finiteness; the "in particular"
+% is (1), as characters read neither weights nor requirements; for Paper
+% II's programmes over Rc, with weights in a field:
+% Contraction.LabelledProgramme.character_eq_of_equivalence, at main
+% f2f38184
 
 \begin{proof}
 (1) The map from $F_X(n, K)$ to $F_{X'}(n, K)$ that sends the class of
@@ -2014,7 +2025,15 @@ instance $v_1$. For a programme $X$ finite in each degree, the character of
 $X_A$ is the case $\selr = \Req(X)$, and that of $X^{\cp}_A$ the case
 $\selr = \selr_{\cp}$.
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: in every contraction system with (C2), over R_k,
+% for every requirement R, set of symbols A and groupoid X over R_k with
+% degrees at least 1 and finitely many classes of each degree,
+% Int_{(A, R)}(X) is finite in each degree and the identity holds, read in
+% Q, coefficientwise, for every choice of the shapes,
+% Contraction.ContractionSystem.charactersOfExecutions at
+% Contraction.ContractionSystem.symbolSelection, at main 7f7513c5; by
+% hand: the stellar form, through Lemma staging:lem:stellar-reading, and
+% the last sentence, on X_A and X^cp_A
 
 \begin{proof}
 The polynomial $\Pol_{A,\selr}$ is locally finite. A shape has finitely many

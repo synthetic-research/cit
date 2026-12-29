@@ -54,12 +54,14 @@ The package declarations used are `LinearContractionSystem`, `pairSupport`, `mem
 (`TranscendentalSyntaxMathlib/ContractionSystems/BondedSets.lean`); `typesKept_of_local`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Witnesses.lean`); `SignedType`,
 `SignedType.Compl`, `SignedType.compl_symm`, `SignedType.compl_plus_minus`, `SignedType.sym`,
-`signedPair`, `isMatchingOf_singleton_mk` and `isMatchingOf_signedPair_union` (`TranscendentalSyntaxMathlib/ContractionSystems/SignedSets.lean`);
+`signedPair`, `isMatchingOf_singleton_mk` and `isMatchingOf_signedPair_union`
+(`TranscendentalSyntaxMathlib/ContractionSystems/SignedSets.lean`);
 and `TypedSet` with `TypedSet.union`, `TypedSet.erase`, `TypedSet.single`, `TypedSet.empty`,
 `TypedSet.smul_eq_self`, `TypedSet.smul_union`, `TypedSet.union_comm_of_disjoint`,
 `TypedSet.union_assoc`, `TypedSet.empty_union`, `TypedSet.erase_empty`, `TypedSet.erase_erase`,
 `TypedSet.smul_erase`, `TypedSet.eq_empty_of_positions_eq_empty`, `pairSupport_empty`,
-`pairSupport_union`, `pairSupport_singleton` and `pairSupport_image_map`
+`pairSupport_union`, `pairSupport_singleton`, `pairSupport_image_map` and
+`disjoint_pairSupport_of_isMatchingOf`
 (`TranscendentalSyntaxMathlib/ContractionSystems/TypedSets.lean`). No core declaration is used.
 -/
 
@@ -213,18 +215,6 @@ theorem smul_mergeRest (π : Equiv.Perm Pos) (C : TypedSet (SignedType Sym) Pos)
       TypedSet.smul_erase, pairSupport_image_map]
   · rw [mergeRest_of_not_exists h, mergeRest_of_not_exists (mt hcond.1 h), TypedSet.smul_erase,
       pairSupport_image_map]
-
-/-- The positions of two disjoint parts of a matching are disjoint. -/
-theorem disjoint_pairSupport_of_isMatchingOf {Ty : Type*} {Compl : Ty → Ty → Prop} {S : Finset Pos}
-    {t : Pos → Ty} {N N' : Finset (Sym2 Pos)} (hdisj : Disjoint N N')
-    (h : IsMatchingOf Compl S t (N ∪ N')) : Disjoint (pairSupport N) (pairSupport N') := by
-  rw [disjoint_left]
-  intro p hp hp'
-  obtain ⟨P, hP, hpP⟩ := mem_pairSupport.1 hp
-  obtain ⟨Q, hQ, hpQ⟩ := mem_pairSupport.1 hp'
-  have hPQ : P ≠ Q := fun e => disjoint_left.1 hdisj hP (e ▸ hQ)
-  exact disjoint_left.1 (h.2 P (mem_union_left _ hP) Q (mem_union_right _ hQ) hPQ)
-    (Sym2.mem_toFinset.2 hpP) (Sym2.mem_toFinset.2 hpQ)
 
 /-- The rest of a matching is a matching of what contracting its first part leaves: merging keeps
 complementarity. -/
