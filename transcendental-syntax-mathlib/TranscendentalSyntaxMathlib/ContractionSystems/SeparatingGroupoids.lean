@@ -9,10 +9,11 @@ import TranscendentalSyntaxMathlib.ContractionSystems.Realisation
 
 Paper I (Structure) at main 63647c06, Sections 4.3 and 4.4, for contraction systems: Proposition
 4.20(4) (*Comparing selections*, `staging:prop:compare`, STR-402), and (ii) of Theorem 4.24 (*The
-staging theorem*, `thm:staging`, STR-066) as printed on main, with the proofs of the paper, but
-shorter ones for the first sentence of (4), which needs neither the count of instances and links
-nor connectedness, and for the last clause of its second sentence, which needs one automorphism
-where the paper takes `j`.
+staging theorem*, `thm:staging`, STR-066) as printed on main, except for its remark "as in stellar
+resolution", which rests on Lemma "Stellar resolution is a contraction system" and stays by hand;
+with the proofs of the paper, but shorter ones for the first sentence of (4), which needs neither
+the count of instances and links nor connectedness, and for the last clause of its second sentence,
+which needs one automorphism where the paper takes `j`.
 Realisation provides groupoids with one object on which selections that differ on `L` execute
 differently.
 
@@ -781,16 +782,16 @@ theorem exists_not_isEquivalence_of_not_stagingConditionA (hR : K.RealisedZeroOn
 
 include h1 h3 h4 in
 /-- **(b) fails at two types** (Paper I, the proof of Theorem 4.24(ii), `thm:staging`, STR-066):
-if the system satisfies (C1)–(C4) and (R_L), and two complementary types `a, b ∈ L`, `a` on
-`A ∩ B`, have no end in `R₁`, there is a groupoid `X` over `R_k^L` with one object and one
-morphism, and its object of degree `1`, for which no equivalence over `R_k` that keeps degrees
-relates the two stages `Int_{(B, R₂)}(Int_{(A, R₁)}(X))` and the direct execution
-`Int_{(A ∪ B, R₂)}(X)`; and none at all if neither type is complementary to itself. Expand relates
-the two stages and `Int_σ(X)` for the composite `σ`, keeping degrees, and the composite gives the
-pair two marks, the direct execution one. -/
-theorem exists_not_keepsDegrees_of_not_coveringAt (hR : K.RealisedOn L) {a b : Ty} (ha : a ∈ L)
-    (hbL : b ∈ L) (hab : K.Compl a b) (haAB : a ∈ K.typesOn (A ∩ B)) (haR : a ∉ R₁)
-    (hbR : b ∉ R₁) :
+if the system satisfies (C1)–(C4) and (R_L), and (b) fails at two types `a` and `b`
+(`¬ CoveringAt L (A ∩ B) R₁ a b`: they lie in `L` and are complementary, `a` lies on `A ∩ B`, and
+neither lies in `R₁`), there is a groupoid `X` over `R_k^L` with one object and one morphism, and
+its object of degree `1`, for which no equivalence over `R_k` that keeps degrees relates the two
+stages `Int_{(B, R₂)}(Int_{(A, R₁)}(X))` and the direct execution `Int_{(A ∪ B, R₂)}(X)`; and none
+at all if neither type is complementary to itself. Expand relates the two stages and `Int_σ(X)`
+for the composite `σ`, keeping degrees, and the composite gives the pair two marks, the direct
+execution one. -/
+theorem exists_not_keepsDegrees_of_not_coveringAt (hR : K.RealisedOn L) {a b : Ty}
+    (hnc : ¬ K.CoveringAt L (A ∩ B) R₁ a b) :
     ∃ X : GroupoidOver.{u, v, w, w', x, x'} K, OverTypes L X ∧ Nonempty (Unique X.Obj) ∧
       (∀ z z' : X.Obj, Subsingleton (z ⟶ z')) ∧ (∀ z, X.over.degree z = 1) ∧
       (∀ F : MapOver (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X))
@@ -809,6 +810,8 @@ theorem exists_not_keepsDegrees_of_not_coveringAt (hR : K.RealisedOn L) {a b : T
         ∀ F : MapOver (int h2 (K.symbolSelection R₂ (A ∪ B)) X)
           (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)),
             ¬ F.functor.IsEquivalence) := by
+  simp only [CoveringAt, Classical.not_imp, not_or] at hnc
+  obtain ⟨ha, hbL, hab, haAB, haR, hbR⟩ := hnc
   obtain ⟨h2m, h1m⟩ := marks_of_not_coveringOn (R₂ := R₂) hab haAB haR hbR
   obtain ⟨C, r, q, hne, hrq, hr, hq, D, hD⟩ := hR.2 a ha b hbL hab
   have hp : K.IsPair C.C s(r, q) := ⟨r, q, hne, rfl, by rw [hr, hq]; exact hab⟩
@@ -876,23 +879,22 @@ theorem exists_not_keepsDegrees_of_not_coveringOn (hR : K.RealisedOn L)
             ¬ ∀ e, (int h2 (K.symbolSelection R₂ B)
               (int h2 (K.symbolSelection R₁ A) X)).over.degree (F.functor.obj e) =
                 (int h2 (K.symbolSelection R₂ (A ∪ B)) X).over.degree e) ∧
-      ((∃ a ∈ L, ∃ b ∈ L, K.Compl a b ∧ a ∈ K.typesOn (A ∩ B) ∧ a ∉ R₁ ∧ b ∉ R₁ ∧
-          ¬ K.Compl a a ∧ ¬ K.Compl b b) →
+      ((∃ a b, ¬ K.CoveringAt L (A ∩ B) R₁ a b ∧ ¬ K.Compl a a ∧ ¬ K.Compl b b) →
         (∀ F : MapOver (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X))
           (int h2 (K.symbolSelection R₂ (A ∪ B)) X), ¬ F.functor.IsEquivalence) ∧
         ∀ F : MapOver (int h2 (K.symbolSelection R₂ (A ∪ B)) X)
           (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)),
             ¬ F.functor.IsEquivalence) := by
-  by_cases hgood : ∃ a ∈ L, ∃ b ∈ L, K.Compl a b ∧ a ∈ K.typesOn (A ∩ B) ∧ a ∉ R₁ ∧ b ∉ R₁ ∧
-      ¬ K.Compl a a ∧ ¬ K.Compl b b
-  · obtain ⟨a, ha, b, hbL, hab, haAB, haR, hbR, haa, hbb⟩ := hgood
+  by_cases hgood : ∃ a b, ¬ K.CoveringAt L (A ∩ B) R₁ a b ∧ ¬ K.Compl a a ∧ ¬ K.Compl b b
+  · obtain ⟨a, b, hnc, haa, hbb⟩ := hgood
     obtain ⟨X, hX₁, hX₂, hX₃, hX₄, hX₅, hX₆, hX₇⟩ :=
-      exists_not_keepsDegrees_of_not_coveringAt h1 h2 h3 h4 (R₂ := R₂) hR ha hbL hab haAB haR hbR
+      exists_not_keepsDegrees_of_not_coveringAt h1 h2 h3 h4 (R₂ := R₂) hR hnc
     exact ⟨X, hX₁, hX₂, hX₃, hX₄, hX₅, hX₆, fun _ => hX₇ haa hbb⟩
-  · simp only [CoveringOn, not_forall, not_or] at hb
-    obtain ⟨a, ha, b, hbL, hab, haAB, haR, hbR⟩ := hb
+  · have hb' := mt K.coveringOn_iff_forall_coveringAt.2 hb
+    simp only [not_forall] at hb'
+    obtain ⟨a, b, hnc⟩ := hb'
     obtain ⟨X, hX₁, hX₂, hX₃, hX₄, hX₅, hX₆, -⟩ :=
-      exists_not_keepsDegrees_of_not_coveringAt h1 h2 h3 h4 (R₂ := R₂) hR ha hbL hab haAB haR hbR
+      exists_not_keepsDegrees_of_not_coveringAt h1 h2 h3 h4 (R₂ := R₂) hR hnc
     exact ⟨X, hX₁, hX₂, hX₃, hX₄, hX₅, hX₆, fun h => absurd h hgood⟩
 
 end Staging
