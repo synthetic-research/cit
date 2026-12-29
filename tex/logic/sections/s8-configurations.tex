@@ -2299,6 +2299,35 @@ Lemma~\ref{cfg:lem-merging}, $\sum_T J_T \circ Q_T = \mathrm{id}_{B_j}$,
 summed over the trees of depth $j$, and $Q_T \circ u_j = u^{\otimes
 |T|}$ (Appendix~\ref{cfg:app-trees}). Trees with a bijection $\sigma$
 give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
+% status: partly Lean: for Sym infinite, with any object P over at most one
+% symbol in place of A, B_j := !^j P, Contraction.AtOne.KarCfg.expPow, from
+% the cofree comonoids of Contraction.AtOne.KarCfg.cofree, the trees of depth
+% j as families indexed by Fin k, Contraction.DepthTree, and A^{tensor |T|}
+% and u^{tensor |T|} up to unitors and bracketing, Contraction.DepthTree.obj
+% and Contraction.DepthTree.point. At 50b38ac5: J_T and Q_T,
+% Contraction.AtOne.KarCfg.treeMerge and Contraction.AtOne.KarCfg.treeSplit,
+% with the families J^{B_j}_k of Lemma 8.34,
+% Contraction.AtOne.KarCfg.expPowMerge, which merge copies,
+% Contraction.AtOne.KarCfg.isMerging_expPowMerge; the sum over the trees of
+% depth j of J_T Q_T is the identity of B_j,
+% Contraction.AtOne.KarCfg.sum_treeSplit_comp_treeMerge; and
+% Q_T u_j = u^{tensor |T|}, with u_j, Contraction.AtOne.KarCfg.expPowPoint,
+% Contraction.AtOne.KarCfg.expPowPoint_comp_treeSplit. At main b0899394, on
+% the trees TranscendentalSyntax.ProofNets.ListTree: the reorderings with
+% their permutations of the leaves,
+% TranscendentalSyntax.ProofNets.ListTree.Reorder and
+% TranscendentalSyntax.ProofNets.ListTree.Reorder.perm, and the groups G_T,
+% TranscendentalSyntax.ProofNets.ListTree.reorderGroup. At 040bc4e4, for
+% B = (R, chi_1): J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies for
+% the cofree comonoid (R, id_R) of Theorem 8.7 (1),
+% Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, moves to any other
+% cofree comonoid on B, Contraction.AtOne.KarCfg.IsMerging.retract, and is the
+% only such family, so it is J^B_n, Contraction.AtOne.KarCfg.IsMerging.unique.
+% By hand: that mu_R^{(n)} merges n configurations; that the trees of depth j
+% of ListTree are those of DepthTree j; J_{T'} = J_T pi and
+% Q_{T'} = pi^{-1} Q_T; that the object and the point of a tree are
+% A^{tensor |T|} and u^{tensor |T|} up to unitors and bracketing; and the last
+% sentence, Lemma 8.35.
 
 \begin{lemma}[Proofs with tensor conclusions]\label{cfg:lem-tensor-proofs}
 Let $j_1, \dots, j_n \ge 0$ and $k \ge 1$, and let $\alpha^{\otimes k}$

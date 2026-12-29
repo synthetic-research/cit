@@ -327,59 +327,59 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-662](#log-662) | Remark 8.32 | The unit | by hand |  | [sections/s8-configurations.tex:2069](../sections/s8-configurations.tex#L2069) |
 | [LOG-663](#log-663) | Theorem 8.33 | The crossed linking at finite foci | by hand |  | [sections/s8-configurations.tex:2149](../sections/s8-configurations.tex#L2149) |
 | [LOG-470](#log-470) | Lemma 8.34 | Merging copies | partly Lean | 16 | [sections/s8-configurations.tex:2227](../sections/s8-configurations.tex#L2227) |
-| [LOG-471](#log-471) | Lemma 8.35 | Proofs with tensor conclusions | by hand |  | [sections/s8-configurations.tex:2303](../sections/s8-configurations.tex#L2303) |
-| [LOG-472](#log-472) | Theorem 8.36 | The count lift | by hand |  | [sections/s8-configurations.tex:2314](../sections/s8-configurations.tex#L2314) |
-| [LOG-473](#log-473) | Remark 8.37 | Sharpness | by hand |  | [sections/s8-configurations.tex:2351](../sections/s8-configurations.tex#L2351) |
-| [LOG-474](#log-474) | Proposition 8.38 | Sequents without uniform points, and classical MELL | by hand |  | [sections/s8-configurations.tex:2369](../sections/s8-configurations.tex#L2369) |
-| [LOG-475](#log-475) | Lemma 8.39 | Proofs with an exponential conclusion | by hand |  | [sections/s8-configurations.tex:2411](../sections/s8-configurations.tex#L2411) |
-| [LOG-476](#log-476) | Theorem 8.40 | Four lifts suffice | by hand |  | [sections/s8-configurations.tex:2434](../sections/s8-configurations.tex#L2434) |
-| [LOG-477](#log-477) | Theorem 8.41 | One lift for each focus with four scalars | by hand |  | [sections/s8-configurations.tex:2475](../sections/s8-configurations.tex#L2475) |
-| [LOG-478](#log-478) | Theorem 8.42 | Single lifts | by hand |  | [sections/s8-configurations.tex:2504](../sections/s8-configurations.tex#L2504) |
-| [LOG-479](#log-479) | Theorem 8.43 | Deeper exponentials | by hand |  | [sections/s8-configurations.tex:2534](../sections/s8-configurations.tex#L2534) |
-| [LOG-531](#log-531) | Lemma 8.44 | Trees of a formula | by hand |  | [sections/s8-configurations.tex:2596](../sections/s8-configurations.tex#L2596) |
-| [LOG-532](#log-532) | Definition 8.45 | Patterns and templates |  |  | [sections/s8-configurations.tex:2660](../sections/s8-configurations.tex#L2660) |
-| [LOG-533](#log-533) | Lemma 8.46 | Proofs act through their responses | by hand |  | [sections/s8-configurations.tex:2691](../sections/s8-configurations.tex#L2691) |
-| [LOG-534](#log-534) | Lemma 8.47 | Responses with templates come from proofs | by hand |  | [sections/s8-configurations.tex:2708](../sections/s8-configurations.tex#L2708) |
-| [LOG-535](#log-535) | Definition 8.48 | The forest and repetition lifts |  |  | [sections/s8-configurations.tex:2760](../sections/s8-configurations.tex#L2760) |
-| [LOG-536](#log-536) | Proposition 8.49 | The forest and repetition lifts are lifts | by hand |  | [sections/s8-configurations.tex:2778](../sections/s8-configurations.tex#L2778) |
-| [LOG-537](#log-537) | Theorem 8.50 | Two lifts for positive sequents | by hand |  | [sections/s8-configurations.tex:2787](../sections/s8-configurations.tex#L2787) |
-| [LOG-538](#log-538) | Remark 8.51 | Both lifts are needed | by hand |  | [sections/s8-configurations.tex:2822](../sections/s8-configurations.tex#L2822) |
-| [LOG-539](#log-539) | Proposition 8.52 | Rational means do not suffice | by hand |  | [sections/s8-configurations.tex:2844](../sections/s8-configurations.tex#L2844) |
-| [LOG-480](#log-480) | Theorem 8.53 | `The exponential in the \intv\ and \tgt\ types` | by hand |  | [sections/s8-configurations.tex:2882](../sections/s8-configurations.tex#L2882) |
-| [LOG-570](#log-570) | Corollary 8.54 | Copies under the comonoid maps | by hand |  | [sections/s8-configurations.tex:2971](../sections/s8-configurations.tex#L2971) |
-| [LOG-571](#log-571) | Lemma 8.55 | Plain terms survive | by hand |  | [sections/s8-configurations.tex:3061](../sections/s8-configurations.tex#L3061) |
-| [LOG-572](#log-572) | Corollary 8.56 | Two ways to remove plain terms | by hand |  | [sections/s8-configurations.tex:3081](../sections/s8-configurations.tex#L3081) |
-| [LOG-573](#log-573) | Lemma 8.57 | Support and runs | by hand |  | [sections/s8-configurations.tex:3101](../sections/s8-configurations.tex#L3101) |
-| [LOG-574](#log-574) | Lemma 8.58 | Decoding at a generic input | by hand |  | [sections/s8-configurations.tex:3123](../sections/s8-configurations.tex#L3123) |
-| [LOG-575](#log-575) | Lemma 8.59 | Cut elimination with parameters | by hand |  | [sections/s8-configurations.tex:3135](../sections/s8-configurations.tex#L3135) |
-| [LOG-576](#log-576) | Lemma 8.60 | Exposing a name | by hand |  | [sections/s8-configurations.tex:3156](../sections/s8-configurations.tex#L3156) |
-| [LOG-577](#log-577) | Theorem 8.61 | Recognition at a generic point | by hand |  | [sections/s8-configurations.tex:3178](../sections/s8-configurations.tex#L3178) |
-| [LOG-578](#log-578) | Corollary 8.62 | Reading at fresh names | by hand |  | [sections/s8-configurations.tex:3202](../sections/s8-configurations.tex#L3202) |
-| [LOG-579](#log-579) | Lemma 8.63 | Points of a term interpretation | by hand |  | [sections/s8-configurations.tex:3241](../sections/s8-configurations.tex#L3241) |
-| [LOG-580](#log-580) | Lemma 8.64 | Points are derivations | by hand |  | [sections/s8-configurations.tex:3258](../sections/s8-configurations.tex#L3258) |
-| [LOG-581](#log-581) | Theorem 8.65 | Operations with atomic results | by hand |  | [sections/s8-configurations.tex:3270](../sections/s8-configurations.tex#L3270) |
-| [LOG-582](#log-582) | Corollary 8.66 | Definability | by hand |  | [sections/s8-configurations.tex:3285](../sections/s8-configurations.tex#L3285) |
-| [LOG-583](#log-583) | Lemma 8.67 | Removing a continuation | by hand |  | [sections/s8-configurations.tex:3321](../sections/s8-configurations.tex#L3321) |
-| [LOG-584](#log-584) | Lemma 8.68 | Readings at the foci | by hand |  | [sections/s8-configurations.tex:3337](../sections/s8-configurations.tex#L3337) |
-| [LOG-585](#log-585) | Theorem 8.69 | Two monoid foci | by hand |  | [sections/s8-configurations.tex:3359](../sections/s8-configurations.tex#L3359) |
-| [LOG-586](#log-586) | Theorem 8.70 | Two unit monoids | by hand |  | [sections/s8-configurations.tex:3399](../sections/s8-configurations.tex#L3399) |
-| [LOG-587](#log-587) | Remark 8.71 | What the observations supply | by hand |  | [sections/s8-configurations.tex:3420](../sections/s8-configurations.tex#L3420) |
-| [LOG-588](#log-588) | Remark 8.72 | Intrinsic observations | by hand |  | [sections/s8-configurations.tex:3486](../sections/s8-configurations.tex#L3486) |
-| [LOG-130](#log-130) | Proposition 8.73 | Distinct additives | by hand |  | [sections/s8-configurations.tex:3514](../sections/s8-configurations.tex#L3514) |
-| [LOG-481](#log-481) | Definition 8.74 | Series of proofs with additives |  |  | [sections/s8-configurations.tex:3577](../sections/s8-configurations.tex#L3577) |
-| [LOG-482](#log-482) | Lemma 8.75 | Cut elimination with additives | by hand |  | [sections/s8-configurations.tex:3600](../sections/s8-configurations.tex#L3600) |
-| [LOG-483](#log-483) | Theorem 8.76 | Gustave's function | by hand |  | [sections/s8-configurations.tex:3617](../sections/s8-configurations.tex#L3617) |
-| [LOG-650](#log-650) | Definition 8.77 | Proof structures |  |  | [sections/s8-configurations.tex:3723](../sections/s8-configurations.tex#L3723) |
-| [LOG-651](#log-651) | Theorem 8.78 | Equal series, equal structures | by hand |  | [sections/s8-configurations.tex:3754](../sections/s8-configurations.tex#L3754) |
-| [LOG-652](#log-652) | Lemma 8.79 | Structures and relations | by hand |  | [sections/s8-configurations.tex:3791](../sections/s8-configurations.tex#L3791) |
-| [LOG-653](#log-653) | Lemma 8.80 | A structure fixes the series | by hand |  | [sections/s8-configurations.tex:3846](../sections/s8-configurations.tex#L3846) |
-| [LOG-654](#log-654) | Lemma 8.81 | The series of a proof fixes its relation | by hand |  | [sections/s8-configurations.tex:3915](../sections/s8-configurations.tex#L3915) |
-| [LOG-655](#log-655) | Remark 8.82 | Proofs with cuts | by hand |  | [sections/s8-configurations.tex:3959](../sections/s8-configurations.tex#L3959) |
-| [LOG-656](#log-656) | Remark 8.83 | Finite sets | by hand |  | [sections/s8-configurations.tex:3976](../sections/s8-configurations.tex#L3976) |
-| [LOG-657](#log-657) | Proposition 8.84 | Two elements do not separate | by hand |  | [sections/s8-configurations.tex:4001](../sections/s8-configurations.tex#L4001) |
-| [LOG-658](#log-658) | Lemma 8.85 | Configurations are relational points | by hand |  | [sections/s8-configurations.tex:4050](../sections/s8-configurations.tex#L4050) |
-| [LOG-659](#log-659) | Corollary 8.86 | Two configurations identify a proof | by hand |  | [sections/s8-configurations.tex:4069](../sections/s8-configurations.tex#L4069) |
-| [LOG-660](#log-660) | Remark 8.87 | One configuration does not suffice | by hand |  | [sections/s8-configurations.tex:4100](../sections/s8-configurations.tex#L4100) |
+| [LOG-471](#log-471) | Lemma 8.35 | Proofs with tensor conclusions | by hand |  | [sections/s8-configurations.tex:2332](../sections/s8-configurations.tex#L2332) |
+| [LOG-472](#log-472) | Theorem 8.36 | The count lift | by hand |  | [sections/s8-configurations.tex:2343](../sections/s8-configurations.tex#L2343) |
+| [LOG-473](#log-473) | Remark 8.37 | Sharpness | by hand |  | [sections/s8-configurations.tex:2380](../sections/s8-configurations.tex#L2380) |
+| [LOG-474](#log-474) | Proposition 8.38 | Sequents without uniform points, and classical MELL | by hand |  | [sections/s8-configurations.tex:2398](../sections/s8-configurations.tex#L2398) |
+| [LOG-475](#log-475) | Lemma 8.39 | Proofs with an exponential conclusion | by hand |  | [sections/s8-configurations.tex:2440](../sections/s8-configurations.tex#L2440) |
+| [LOG-476](#log-476) | Theorem 8.40 | Four lifts suffice | by hand |  | [sections/s8-configurations.tex:2463](../sections/s8-configurations.tex#L2463) |
+| [LOG-477](#log-477) | Theorem 8.41 | One lift for each focus with four scalars | by hand |  | [sections/s8-configurations.tex:2504](../sections/s8-configurations.tex#L2504) |
+| [LOG-478](#log-478) | Theorem 8.42 | Single lifts | by hand |  | [sections/s8-configurations.tex:2533](../sections/s8-configurations.tex#L2533) |
+| [LOG-479](#log-479) | Theorem 8.43 | Deeper exponentials | by hand |  | [sections/s8-configurations.tex:2563](../sections/s8-configurations.tex#L2563) |
+| [LOG-531](#log-531) | Lemma 8.44 | Trees of a formula | by hand |  | [sections/s8-configurations.tex:2625](../sections/s8-configurations.tex#L2625) |
+| [LOG-532](#log-532) | Definition 8.45 | Patterns and templates |  |  | [sections/s8-configurations.tex:2689](../sections/s8-configurations.tex#L2689) |
+| [LOG-533](#log-533) | Lemma 8.46 | Proofs act through their responses | by hand |  | [sections/s8-configurations.tex:2720](../sections/s8-configurations.tex#L2720) |
+| [LOG-534](#log-534) | Lemma 8.47 | Responses with templates come from proofs | by hand |  | [sections/s8-configurations.tex:2737](../sections/s8-configurations.tex#L2737) |
+| [LOG-535](#log-535) | Definition 8.48 | The forest and repetition lifts |  |  | [sections/s8-configurations.tex:2789](../sections/s8-configurations.tex#L2789) |
+| [LOG-536](#log-536) | Proposition 8.49 | The forest and repetition lifts are lifts | by hand |  | [sections/s8-configurations.tex:2807](../sections/s8-configurations.tex#L2807) |
+| [LOG-537](#log-537) | Theorem 8.50 | Two lifts for positive sequents | by hand |  | [sections/s8-configurations.tex:2816](../sections/s8-configurations.tex#L2816) |
+| [LOG-538](#log-538) | Remark 8.51 | Both lifts are needed | by hand |  | [sections/s8-configurations.tex:2851](../sections/s8-configurations.tex#L2851) |
+| [LOG-539](#log-539) | Proposition 8.52 | Rational means do not suffice | by hand |  | [sections/s8-configurations.tex:2873](../sections/s8-configurations.tex#L2873) |
+| [LOG-480](#log-480) | Theorem 8.53 | `The exponential in the \intv\ and \tgt\ types` | by hand |  | [sections/s8-configurations.tex:2911](../sections/s8-configurations.tex#L2911) |
+| [LOG-570](#log-570) | Corollary 8.54 | Copies under the comonoid maps | by hand |  | [sections/s8-configurations.tex:3000](../sections/s8-configurations.tex#L3000) |
+| [LOG-571](#log-571) | Lemma 8.55 | Plain terms survive | by hand |  | [sections/s8-configurations.tex:3090](../sections/s8-configurations.tex#L3090) |
+| [LOG-572](#log-572) | Corollary 8.56 | Two ways to remove plain terms | by hand |  | [sections/s8-configurations.tex:3110](../sections/s8-configurations.tex#L3110) |
+| [LOG-573](#log-573) | Lemma 8.57 | Support and runs | by hand |  | [sections/s8-configurations.tex:3130](../sections/s8-configurations.tex#L3130) |
+| [LOG-574](#log-574) | Lemma 8.58 | Decoding at a generic input | by hand |  | [sections/s8-configurations.tex:3152](../sections/s8-configurations.tex#L3152) |
+| [LOG-575](#log-575) | Lemma 8.59 | Cut elimination with parameters | by hand |  | [sections/s8-configurations.tex:3164](../sections/s8-configurations.tex#L3164) |
+| [LOG-576](#log-576) | Lemma 8.60 | Exposing a name | by hand |  | [sections/s8-configurations.tex:3185](../sections/s8-configurations.tex#L3185) |
+| [LOG-577](#log-577) | Theorem 8.61 | Recognition at a generic point | by hand |  | [sections/s8-configurations.tex:3207](../sections/s8-configurations.tex#L3207) |
+| [LOG-578](#log-578) | Corollary 8.62 | Reading at fresh names | by hand |  | [sections/s8-configurations.tex:3231](../sections/s8-configurations.tex#L3231) |
+| [LOG-579](#log-579) | Lemma 8.63 | Points of a term interpretation | by hand |  | [sections/s8-configurations.tex:3270](../sections/s8-configurations.tex#L3270) |
+| [LOG-580](#log-580) | Lemma 8.64 | Points are derivations | by hand |  | [sections/s8-configurations.tex:3287](../sections/s8-configurations.tex#L3287) |
+| [LOG-581](#log-581) | Theorem 8.65 | Operations with atomic results | by hand |  | [sections/s8-configurations.tex:3299](../sections/s8-configurations.tex#L3299) |
+| [LOG-582](#log-582) | Corollary 8.66 | Definability | by hand |  | [sections/s8-configurations.tex:3314](../sections/s8-configurations.tex#L3314) |
+| [LOG-583](#log-583) | Lemma 8.67 | Removing a continuation | by hand |  | [sections/s8-configurations.tex:3350](../sections/s8-configurations.tex#L3350) |
+| [LOG-584](#log-584) | Lemma 8.68 | Readings at the foci | by hand |  | [sections/s8-configurations.tex:3366](../sections/s8-configurations.tex#L3366) |
+| [LOG-585](#log-585) | Theorem 8.69 | Two monoid foci | by hand |  | [sections/s8-configurations.tex:3388](../sections/s8-configurations.tex#L3388) |
+| [LOG-586](#log-586) | Theorem 8.70 | Two unit monoids | by hand |  | [sections/s8-configurations.tex:3428](../sections/s8-configurations.tex#L3428) |
+| [LOG-587](#log-587) | Remark 8.71 | What the observations supply | by hand |  | [sections/s8-configurations.tex:3449](../sections/s8-configurations.tex#L3449) |
+| [LOG-588](#log-588) | Remark 8.72 | Intrinsic observations | by hand |  | [sections/s8-configurations.tex:3515](../sections/s8-configurations.tex#L3515) |
+| [LOG-130](#log-130) | Proposition 8.73 | Distinct additives | by hand |  | [sections/s8-configurations.tex:3543](../sections/s8-configurations.tex#L3543) |
+| [LOG-481](#log-481) | Definition 8.74 | Series of proofs with additives |  |  | [sections/s8-configurations.tex:3606](../sections/s8-configurations.tex#L3606) |
+| [LOG-482](#log-482) | Lemma 8.75 | Cut elimination with additives | by hand |  | [sections/s8-configurations.tex:3629](../sections/s8-configurations.tex#L3629) |
+| [LOG-483](#log-483) | Theorem 8.76 | Gustave's function | by hand |  | [sections/s8-configurations.tex:3646](../sections/s8-configurations.tex#L3646) |
+| [LOG-650](#log-650) | Definition 8.77 | Proof structures |  |  | [sections/s8-configurations.tex:3752](../sections/s8-configurations.tex#L3752) |
+| [LOG-651](#log-651) | Theorem 8.78 | Equal series, equal structures | by hand |  | [sections/s8-configurations.tex:3783](../sections/s8-configurations.tex#L3783) |
+| [LOG-652](#log-652) | Lemma 8.79 | Structures and relations | by hand |  | [sections/s8-configurations.tex:3820](../sections/s8-configurations.tex#L3820) |
+| [LOG-653](#log-653) | Lemma 8.80 | A structure fixes the series | by hand |  | [sections/s8-configurations.tex:3875](../sections/s8-configurations.tex#L3875) |
+| [LOG-654](#log-654) | Lemma 8.81 | The series of a proof fixes its relation | by hand |  | [sections/s8-configurations.tex:3944](../sections/s8-configurations.tex#L3944) |
+| [LOG-655](#log-655) | Remark 8.82 | Proofs with cuts | by hand |  | [sections/s8-configurations.tex:3988](../sections/s8-configurations.tex#L3988) |
+| [LOG-656](#log-656) | Remark 8.83 | Finite sets | by hand |  | [sections/s8-configurations.tex:4005](../sections/s8-configurations.tex#L4005) |
+| [LOG-657](#log-657) | Proposition 8.84 | Two elements do not separate | by hand |  | [sections/s8-configurations.tex:4030](../sections/s8-configurations.tex#L4030) |
+| [LOG-658](#log-658) | Lemma 8.85 | Configurations are relational points | by hand |  | [sections/s8-configurations.tex:4079](../sections/s8-configurations.tex#L4079) |
+| [LOG-659](#log-659) | Corollary 8.86 | Two configurations identify a proof | by hand |  | [sections/s8-configurations.tex:4098](../sections/s8-configurations.tex#L4098) |
+| [LOG-660](#log-660) | Remark 8.87 | One configuration does not suffice | by hand |  | [sections/s8-configurations.tex:4129](../sections/s8-configurations.tex#L4129) |
 | [LOG-116](#log-116) | Lemma A.1 | Requirement rules and completeness | by hand |  | [sections/app-proofs-interfaces.tex:181](../sections/app-proofs-interfaces.tex#L181) |
 | [LOG-117](#log-117) | Lemma A.2 | Identities under a requirement rule | by hand |  | [sections/app-proofs-interfaces.tex:219](../sections/app-proofs-interfaces.tex#L219) |
 | [LOG-118](#log-118) | Lemma A.3 | Composites within the hom-sets | by hand |  | [sections/app-proofs-interfaces.tex:299](../sections/app-proofs-interfaces.tex#L299) |
@@ -9785,7 +9785,7 @@ and ${!f} \circ J^B_n = J^C_n \circ f^{\otimes n}$ for every morphism $f
 
 <a id="log-471"></a>
 
-- Label `cfg:lem-tensor-proofs`; [sections/s8-configurations.tex:2303–2311](../sections/s8-configurations.tex#L2303); Section 8.6 (Copies and the count lift).
+- Label `cfg:lem-tensor-proofs`; [sections/s8-configurations.tex:2332–2340](../sections/s8-configurations.tex#L2332); Section 8.6 (Copies and the count lift).
 - Proofs: [sections/app-proofs-configurations.tex:2654–2678](../sections/app-proofs-configurations.tex#L2654).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.22](#log-530).
@@ -9806,7 +9806,7 @@ leaves to the atoms of the conclusion.
 
 <a id="log-472"></a>
 
-- Label `cfg:thm-count-depth`; [sections/s8-configurations.tex:2314–2326](../sections/s8-configurations.tex#L2314); Section 8.6 (Copies and the count lift).
+- Label `cfg:thm-count-depth`; [sections/s8-configurations.tex:2343–2355](../sections/s8-configurations.tex#L2343); Section 8.6 (Copies and the count lift).
 - Proofs: [sections/app-proofs-configurations.tex:2681–2792](../sections/app-proofs-configurations.tex#L2681).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.35](#log-471), [Proposition 8.18](#log-458), [Lemma A.13](#log-484), [Lemma 8.22](#log-530), [Definition 8.13](#log-453), [Lemma 8.34](#log-470), [Remark 8.6](#log-450).
@@ -9832,7 +9832,7 @@ Consider \slack\ types over $\Kar(\Cfg)$, and $d, m \ge 1$.
 
 <a id="log-473"></a>
 
-- Label `cfg:rem-count-sharp`; [sections/s8-configurations.tex:2351–2361](../sections/s8-configurations.tex#L2351); Section 8.6 (Copies and the count lift).
+- Label `cfg:rem-count-sharp`; [sections/s8-configurations.tex:2380–2390](../sections/s8-configurations.tex#L2380); Section 8.6 (Copies and the count lift).
 - Status: by hand, proof in the paper
 - Cited by: [Remark 8.51](#log-538), [Proposition 8.52](#log-539), [Remark 8.71](#log-587).
 - Fingerprint `89f5a6e7170716a0`.
@@ -9853,7 +9853,7 @@ admissible, and every test of ${!!A}$ is allowed.
 
 <a id="log-474"></a>
 
-- Label `cfg:prop-no-points`; [sections/s8-configurations.tex:2369–2383](../sections/s8-configurations.tex#L2369); Section 8.6 (Copies and the count lift).
+- Label `cfg:prop-no-points`; [sections/s8-configurations.tex:2398–2412](../sections/s8-configurations.tex#L2398); Section 8.6 (Copies and the count lift).
 - Proofs: [sections/app-proofs-configurations.tex:2795–2833](../sections/app-proofs-configurations.tex#L2795).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.18](#log-458), [Theorem 8.20](#log-460), [Lemma 8.22](#log-530), [Lemma A.13](#log-484), [Lemma 8.34](#log-470), [Proposition 8.15](#log-455), [Lemma 8.16](#log-456), [Lemma 7.34](#log-700).
@@ -9879,7 +9879,7 @@ Consider \slack\ types over $\Kar(\Cfg)$.
 
 <a id="log-475"></a>
 
-- Label `cfg:lem-promotion-proofs`; [sections/s8-configurations.tex:2411–2416](../sections/s8-configurations.tex#L2411); Section 8.7 (Every lift at once).
+- Label `cfg:lem-promotion-proofs`; [sections/s8-configurations.tex:2440–2445](../sections/s8-configurations.tex#L2440); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:2863–2897](../sections/app-proofs-configurations.tex#L2863).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.35](#log-471), [Theorem 8.20](#log-460), [Lemma 8.44](#log-531).
@@ -9897,7 +9897,7 @@ of depth $d$.
 
 <a id="log-476"></a>
 
-- Label `cfg:thm-four-lifts`; [sections/s8-configurations.tex:2434–2454](../sections/s8-configurations.tex#L2434); Section 8.7 (Every lift at once).
+- Label `cfg:thm-four-lifts`; [sections/s8-configurations.tex:2463–2483](../sections/s8-configurations.tex#L2463); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:2900–2977](../sections/app-proofs-configurations.tex#L2900).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.20](#log-460), [Lemma 8.39](#log-475), [Lemma 8.44](#log-531), [Lemma 8.34](#log-470).
@@ -9931,7 +9931,7 @@ Theorem~\ref{cfg:thm-sound}(3).
 
 <a id="log-477"></a>
 
-- Label `cfg:thm-one-lift`; [sections/s8-configurations.tex:2475–2487](../sections/s8-configurations.tex#L2475); Section 8.7 (Every lift at once).
+- Label `cfg:thm-one-lift`; [sections/s8-configurations.tex:2504–2516](../sections/s8-configurations.tex#L2504); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:2980–3022](../sections/app-proofs-configurations.tex#L2980).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.24](#log-463), [Proposition 8.25](#log-464), [Theorem 8.36](#log-472), [Lemma 8.35](#log-471), [Theorem 8.20](#log-460), [Theorem 8.40](#log-476).
@@ -9956,7 +9956,7 @@ scalars.
 
 <a id="log-478"></a>
 
-- Label `cfg:thm-single-lifts`; [sections/s8-configurations.tex:2504–2525](../sections/s8-configurations.tex#L2504); Section 8.7 (Every lift at once).
+- Label `cfg:thm-single-lifts`; [sections/s8-configurations.tex:2533–2554](../sections/s8-configurations.tex#L2533); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:3025–3098](../sections/app-proofs-configurations.tex#L3025).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.20](#log-460), [Theorem 8.40](#log-476), [Theorem 8.36](#log-472), [Lemma 8.34](#log-470), [Lemma 8.44](#log-531), [Lemma 8.22](#log-530).
@@ -9990,7 +9990,7 @@ test $t$ of every ${!A}$ with $c := t \circ J_0 \ne \zs$ has $(t - c
 
 <a id="log-479"></a>
 
-- Label `cfg:thm-deeper`; [sections/s8-configurations.tex:2534–2556](../sections/s8-configurations.tex#L2534); Section 8.7 (Every lift at once).
+- Label `cfg:thm-deeper`; [sections/s8-configurations.tex:2563–2585](../sections/s8-configurations.tex#L2563); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:3101–3229](../sections/app-proofs-configurations.tex#L3101).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.40](#log-476), [Lemma 7.34](#log-700), [Lemma 8.39](#log-475).
@@ -10025,7 +10025,7 @@ ${!^d\alpha} \vdash {!\alpha}$.
 
 <a id="log-531"></a>
 
-- Label `cfg:lem-formula-trees`; [sections/s8-configurations.tex:2596–2615](../sections/s8-configurations.tex#L2596); Section 8.7 (Every lift at once).
+- Label `cfg:lem-formula-trees`; [sections/s8-configurations.tex:2625–2644](../sections/s8-configurations.tex#L2625); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:3232–3280](../sections/app-proofs-configurations.tex#L3232).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.3](#log-127), [Lemma 8.34](#log-470).
@@ -10058,7 +10058,7 @@ Let $X$ be a positive formula with units, or a list of them.
 
 <a id="log-532"></a>
 
-- Label `cfg:def-templates`; [sections/s8-configurations.tex:2660–2685](../sections/s8-configurations.tex#L2660); Section 8.7 (Every lift at once).
+- Label `cfg:def-templates`; [sections/s8-configurations.tex:2689–2714](../sections/s8-configurations.tex#L2689); Section 8.7 (Every lift at once).
 - Fingerprint `7323d79efd5b4ed6`.
 
 ```latex
@@ -10092,7 +10092,7 @@ Let $X$ be a positive formula with units, or a list of them, and $r \ge
 
 <a id="log-533"></a>
 
-- Label `cfg:lem-responses`; [sections/s8-configurations.tex:2691–2701](../sections/s8-configurations.tex#L2691); Section 8.7 (Every lift at once).
+- Label `cfg:lem-responses`; [sections/s8-configurations.tex:2720–2730](../sections/s8-configurations.tex#L2720); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:3283–3331](../sections/app-proofs-configurations.tex#L3283).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.22](#log-530), [Lemma 8.44](#log-531), [Lemma 8.35](#log-471).
@@ -10115,7 +10115,7 @@ Let $\pi$ be a cut-free proof of a positive sequent with units $\Gamma
 
 <a id="log-534"></a>
 
-- Label `cfg:lem-reconstruction`; [sections/s8-configurations.tex:2708–2712](../sections/s8-configurations.tex#L2708); Section 8.7 (Every lift at once).
+- Label `cfg:lem-reconstruction`; [sections/s8-configurations.tex:2737–2741](../sections/s8-configurations.tex#L2737); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:3445–3700](../sections/app-proofs-configurations.tex#L3445).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.14](#log-540).
@@ -10133,7 +10133,7 @@ $\pi$ of $\Gamma \vdash C$ with atomic axioms.
 
 <a id="log-535"></a>
 
-- Label `cfg:def-forest-lifts`; [sections/s8-configurations.tex:2760–2773](../sections/s8-configurations.tex#L2760); Section 8.7 (Every lift at once).
+- Label `cfg:def-forest-lifts`; [sections/s8-configurations.tex:2789–2802](../sections/s8-configurations.tex#L2789); Section 8.7 (Every lift at once).
 - Cites: [Example 8.28](#log-467).
 - Fingerprint `9d4ea342a530d98f`.
 
@@ -10156,7 +10156,7 @@ G$ the laws generated from the chosen count laws.
 
 <a id="log-536"></a>
 
-- Label `cfg:prop-forest-lifts`; [sections/s8-configurations.tex:2778–2784](../sections/s8-configurations.tex#L2778); Section 8.7 (Every lift at once).
+- Label `cfg:prop-forest-lifts`; [sections/s8-configurations.tex:2807–2813](../sections/s8-configurations.tex#L2807); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:3703–3729](../sections/app-proofs-configurations.tex#L3703).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.24](#log-463), [Example 8.28](#log-467).
@@ -10176,7 +10176,7 @@ $L_{\mathrm F}$ and $L_{\mathrm R}$ are lifts.
 
 <a id="log-537"></a>
 
-- Label `cfg:thm-two-lifts`; [sections/s8-configurations.tex:2787–2801](../sections/s8-configurations.tex#L2787); Section 8.7 (Every lift at once).
+- Label `cfg:thm-two-lifts`; [sections/s8-configurations.tex:2816–2830](../sections/s8-configurations.tex#L2816); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:4110–4181](../sections/app-proofs-configurations.tex#L4110).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.22](#log-530), [Proposition 8.49](#log-536), [Lemma A.16](#log-542), [Lemma A.15](#log-541), [Lemma 8.44](#log-531), [Lemma A.19](#log-545), [Lemma A.20](#log-546), [Lemma A.14](#log-540), [Lemma 8.47](#log-534), [Lemma 8.46](#log-533).
@@ -10203,7 +10203,7 @@ with units $\Gamma \vdash C$, and a morphism $h \colon \lb \Gamma \rb \to
 
 <a id="log-538"></a>
 
-- Label `cfg:rem-both-lifts`; [sections/s8-configurations.tex:2822–2838](../sections/s8-configurations.tex#L2822); Section 8.7 (Every lift at once).
+- Label `cfg:rem-both-lifts`; [sections/s8-configurations.tex:2851–2867](../sections/s8-configurations.tex#L2851); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:4184–4263](../sections/app-proofs-configurations.tex#L4184).
 - Status: by hand, proof in the paper
 - Cites: [Remark 8.37](#log-473), [Theorem 8.40](#log-476), [Theorem 8.42](#log-478), [Lemma 8.44](#log-531), [Proposition 8.18](#log-458), [Lemma A.15](#log-541), [Lemma 8.22](#log-530), [Proposition 8.15](#log-455), [Theorem 8.50](#log-537), [Lemma A.18](#log-544).
@@ -10233,7 +10233,7 @@ neither is the series of a proof.
 
 <a id="log-539"></a>
 
-- Label `cfg:prop-rational-means`; [sections/s8-configurations.tex:2844–2852](../sections/s8-configurations.tex#L2844); Section 8.7 (Every lift at once).
+- Label `cfg:prop-rational-means`; [sections/s8-configurations.tex:2873–2881](../sections/s8-configurations.tex#L2873); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:4352–4465](../sections/app-proofs-configurations.tex#L4352).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.22](#log-548), [Remark 8.37](#log-473), [Theorem 8.43](#log-479), [Lemma 8.46](#log-533), [Lemma 8.44](#log-531), [Proposition 8.18](#log-458), [Lemma 8.34](#log-470), [Remark 8.51](#log-538), [Lemma A.21](#log-547), [Theorem 8.50](#log-537).
@@ -10253,7 +10253,7 @@ S}$ include continuum many that are the series of no proof.
 
 <a id="log-480"></a>
 
-- Label `cfg:thm-closure-kinds`; [sections/s8-configurations.tex:2882–2901](../sections/s8-configurations.tex#L2882); Section 8.8 (The \intv\ and \tgt\ kinds).
+- Label `cfg:thm-closure-kinds`; [sections/s8-configurations.tex:2911–2930](../sections/s8-configurations.tex#L2911); Section 8.8 (The \intv\ and \tgt\ kinds).
 - Proofs: [sections/app-proofs-configurations.tex:4468–4512](../sections/app-proofs-configurations.tex#L4468).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.17](#log-457), [Proposition 8.18](#log-458), [Proposition 8.19](#log-459), [Theorem 8.21](#log-461), [Lemma 8.16](#log-456), [Lemma 7.34](#log-700), [Lemma 3.9](#log-017), [Theorem 8.20](#log-460), [Theorem 8.36](#log-472), [Lemma 8.44](#log-531).
@@ -10285,8 +10285,8 @@ and MELL is sound for each, Theorem~\ref{cfg:thm-sound-closure}).
 
 <a id="log-570"></a>
 
-- Label `cfg:cor-merging`; [sections/s8-configurations.tex:2971–2981](../sections/s8-configurations.tex#L2971); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/s8-configurations.tex:2984–2993](../sections/s8-configurations.tex#L2984).
+- Label `cfg:cor-merging`; [sections/s8-configurations.tex:3000–3010](../sections/s8-configurations.tex#L3000); Section 8.9 (Recognition at a generic point).
+- Proofs: [sections/s8-configurations.tex:3013–3022](../sections/s8-configurations.tex#L3013).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.34](#log-470), [Lemma 8.44](#log-531).
 - Cited by: [Lemma 8.57](#log-573).
@@ -10308,7 +10308,7 @@ so that $\dup \circ J_n = \sum_{a + b = n} (J_a \otimes J_b) \circ P_n$.
 
 <a id="log-571"></a>
 
-- Label `cfg:lem-survive`; [sections/s8-configurations.tex:3061–3073](../sections/s8-configurations.tex#L3061); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-survive`; [sections/s8-configurations.tex:3090–3102](../sections/s8-configurations.tex#L3090); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4515–4535](../sections/app-proofs-configurations.tex#L4515).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.34](#log-470).
@@ -10333,8 +10333,8 @@ plain term of $h$. Every generic input has the form of $x$.
 
 <a id="log-572"></a>
 
-- Label `cfg:cor-clean`; [sections/s8-configurations.tex:3081–3093](../sections/s8-configurations.tex#L3081); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/s8-configurations.tex:3096–3099](../sections/s8-configurations.tex#L3096).
+- Label `cfg:cor-clean`; [sections/s8-configurations.tex:3110–3122](../sections/s8-configurations.tex#L3110); Section 8.9 (Recognition at a generic point).
+- Proofs: [sections/s8-configurations.tex:3125–3128](../sections/s8-configurations.tex#L3125).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.55](#log-571).
 - Cited by: [Theorem 8.65](#log-581), [Theorem 8.70](#log-586), [Remark 8.71](#log-587).
@@ -10358,7 +10358,7 @@ Let $h$ be a series from $\Gamma$ to $B$.
 
 <a id="log-573"></a>
 
-- Label `cfg:lem-runs`; [sections/s8-configurations.tex:3101–3114](../sections/s8-configurations.tex#L3101); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-runs`; [sections/s8-configurations.tex:3130–3143](../sections/s8-configurations.tex#L3130); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4538–4570](../sections/app-proofs-configurations.tex#L4538).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.34](#log-470), [Lemma 8.44](#log-531), [Corollary 8.54](#log-570).
@@ -10384,7 +10384,7 @@ Let $d$ be a cut-free derivation with parameters.
 
 <a id="log-574"></a>
 
-- Label `cfg:lem-decode`; [sections/s8-configurations.tex:3123–3128](../sections/s8-configurations.tex#L3123); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-decode`; [sections/s8-configurations.tex:3152–3157](../sections/s8-configurations.tex#L3152); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4573–4610](../sections/app-proofs-configurations.tex#L4573).
 - Status: by hand, proof in the paper
 - Cites sections: `cfg:generic`.
@@ -10402,7 +10402,7 @@ for every expansion $S$ of $B$, then $h = h'$.
 
 <a id="log-575"></a>
 
-- Label `cfg:lem-cut`; [sections/s8-configurations.tex:3135–3139](../sections/s8-configurations.tex#L3135); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-cut`; [sections/s8-configurations.tex:3164–3168](../sections/s8-configurations.tex#L3164); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4613–4795](../sections/app-proofs-configurations.tex#L4613).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.22](#log-530), [Theorem 8.7](#log-132), [Theorem 8.5](#log-129), [Corollary 8.8](#log-451), [Remark 7.35](#log-701).
@@ -10420,7 +10420,7 @@ parameter rules may be copied or erased.
 
 <a id="log-576"></a>
 
-- Label `cfg:lem-expose`; [sections/s8-configurations.tex:3156–3171](../sections/s8-configurations.tex#L3156); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-expose`; [sections/s8-configurations.tex:3185–3200](../sections/s8-configurations.tex#L3185); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4798–4810](../sections/app-proofs-configurations.tex#L4798).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.7](#log-132), [Corollary 8.8](#log-451).
@@ -10448,7 +10448,7 @@ and $j$ a name.
 
 <a id="log-577"></a>
 
-- Label `cfg:thm-generic`; [sections/s8-configurations.tex:3178–3189](../sections/s8-configurations.tex#L3178); Section 8.9 (Recognition at a generic point).
+- Label `cfg:thm-generic`; [sections/s8-configurations.tex:3207–3218](../sections/s8-configurations.tex#L3207); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4813–4839](../sections/app-proofs-configurations.tex#L4813).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.59](#log-575), [Lemma 8.57](#log-573), [Lemma 8.60](#log-576), [Lemma 8.58](#log-574).
@@ -10472,8 +10472,8 @@ G$ is the series of a derivation with parameters.
 
 <a id="log-578"></a>
 
-- Label `cfg:cor-fresh`; [sections/s8-configurations.tex:3202–3210](../sections/s8-configurations.tex#L3202); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/s8-configurations.tex:3213–3218](../sections/s8-configurations.tex#L3213).
+- Label `cfg:cor-fresh`; [sections/s8-configurations.tex:3231–3239](../sections/s8-configurations.tex#L3231); Section 8.9 (Recognition at a generic point).
+- Proofs: [sections/s8-configurations.tex:3242–3247](../sections/s8-configurations.tex#L3242).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.55](#log-571), [Theorem 8.61](#log-577).
 - Cited by: [Lemma 8.68](#log-584).
@@ -10493,7 +10493,7 @@ names are in $N$.
 
 <a id="log-579"></a>
 
-- Label `cfg:lem-term-points`; [sections/s8-configurations.tex:3241–3252](../sections/s8-configurations.tex#L3241); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-term-points`; [sections/s8-configurations.tex:3270–3281](../sections/s8-configurations.tex#L3270); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4842–4863](../sections/app-proofs-configurations.tex#L4842).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.13](#log-453), [Proposition 8.15](#log-455), [Proposition 8.18](#log-458), [Lemma 8.55](#log-571).
@@ -10517,7 +10517,7 @@ In the term interpretation of $a$:
 
 <a id="log-580"></a>
 
-- Label `cfg:lem-term-define`; [sections/s8-configurations.tex:3258–3263](../sections/s8-configurations.tex#L3258); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-term-define`; [sections/s8-configurations.tex:3287–3292](../sections/s8-configurations.tex#L3287); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4866–4886](../sections/app-proofs-configurations.tex#L4866).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.57](#log-573), [Lemma 8.63](#log-579), [Theorem 8.61](#log-577).
@@ -10535,7 +10535,7 @@ names in $N$.
 
 <a id="log-581"></a>
 
-- Label `cfg:thm-atomic`; [sections/s8-configurations.tex:3270–3275](../sections/s8-configurations.tex#L3270); Section 8.9 (Recognition at a generic point).
+- Label `cfg:thm-atomic`; [sections/s8-configurations.tex:3299–3304](../sections/s8-configurations.tex#L3299); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4889–4904](../sections/app-proofs-configurations.tex#L4889).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.20](#log-460), [Lemma 8.63](#log-579), [Lemma 8.55](#log-571), [Corollary 8.56](#log-572), [Lemma 8.64](#log-580), [Theorem 8.61](#log-577).
@@ -10554,8 +10554,8 @@ $\Gamma \vdash Y$. The term interpretations of two alphabets suffice.
 
 <a id="log-582"></a>
 
-- Label `cfg:cor-term-define`; [sections/s8-configurations.tex:3285–3289](../sections/s8-configurations.tex#L3285); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/s8-configurations.tex:3292–3301](../sections/s8-configurations.tex#L3292).
+- Label `cfg:cor-term-define`; [sections/s8-configurations.tex:3314–3318](../sections/s8-configurations.tex#L3314); Section 8.9 (Recognition at a generic point).
+- Proofs: [sections/s8-configurations.tex:3321–3330](../sections/s8-configurations.tex#L3321).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.63](#log-579), [Lemma 8.64](#log-580), [Lemma 8.59](#log-575), [Lemma 8.60](#log-576), [Theorem 8.20](#log-460).
 - Fingerprint `4dcef41957a5d92f`, proofs `0464fe64ce75a885`.
@@ -10570,7 +10570,7 @@ derivations suffice.
 
 <a id="log-583"></a>
 
-- Label `cfg:lem-continuation`; [sections/s8-configurations.tex:3321–3330](../sections/s8-configurations.tex#L3321); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-continuation`; [sections/s8-configurations.tex:3350–3359](../sections/s8-configurations.tex#L3350); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4907–4930](../sections/app-proofs-configurations.tex#L4907).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 8.68](#log-584), [Theorem 8.69](#log-585).
@@ -10591,7 +10591,7 @@ C$ with the names of $w$ such that, up to symmetries,
 
 <a id="log-584"></a>
 
-- Label `cfg:lem-foci`; [sections/s8-configurations.tex:3337–3352](../sections/s8-configurations.tex#L3337); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-foci`; [sections/s8-configurations.tex:3366–3381](../sections/s8-configurations.tex#L3366); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4933–4977](../sections/app-proofs-configurations.tex#L4933).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.16](#log-456), [Lemma 8.59](#log-575), [Lemma 8.57](#log-573), [Corollary 8.62](#log-578), [Lemma 8.67](#log-583).
@@ -10619,7 +10619,7 @@ In the interpretation $c$:
 
 <a id="log-585"></a>
 
-- Label `cfg:thm-monoid-foci`; [sections/s8-configurations.tex:3359–3369](../sections/s8-configurations.tex#L3359); Section 8.9 (Recognition at a generic point).
+- Label `cfg:thm-monoid-foci`; [sections/s8-configurations.tex:3388–3398](../sections/s8-configurations.tex#L3388); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4980–5007](../sections/app-proofs-configurations.tex#L4980).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.68](#log-584), [Lemma 8.67](#log-583), [Lemma 8.59](#log-575), [Lemma 8.60](#log-576), [Theorem 8.21](#log-461), [Lemma 8.57](#log-573), [Lemma 8.16](#log-456).
@@ -10642,7 +10642,7 @@ Let $\Gamma$ be a list of formulas $H$, and $B$ a formula of the form $B$.
 
 <a id="log-586"></a>
 
-- Label `cfg:thm-unit-monoids`; [sections/s8-configurations.tex:3399–3411](../sections/s8-configurations.tex#L3399); Section 8.9 (Recognition at a generic point).
+- Label `cfg:thm-unit-monoids`; [sections/s8-configurations.tex:3428–3440](../sections/s8-configurations.tex#L3428); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:5010–5033](../sections/app-proofs-configurations.tex#L5010).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.68](#log-584), [Lemma 8.59](#log-575), [Lemma 8.57](#log-573), [Lemma 8.55](#log-571), [Corollary 8.56](#log-572), [Theorem 8.61](#log-577).
@@ -10666,7 +10666,7 @@ $H'_1, \dots, H'_l$ of the form $H$.
 
 <a id="log-587"></a>
 
-- Label `cfg:rem-supply`; [sections/s8-configurations.tex:3420–3454](../sections/s8-configurations.tex#L3420); Section 8.9 (Recognition at a generic point).
+- Label `cfg:rem-supply`; [sections/s8-configurations.tex:3449–3483](../sections/s8-configurations.tex#L3449); Section 8.9 (Recognition at a generic point).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.61](#log-577), [Corollary 8.56](#log-572), [Theorem 8.53](#log-480), [Remark 8.37](#log-473), [Theorem 8.65](#log-581).
 - Fingerprint `448307e92fee601d`.
@@ -10711,7 +10711,7 @@ both; their points are not closed under convex combinations.
 
 <a id="log-588"></a>
 
-- Label `cfg:rem-intrinsic`; [sections/s8-configurations.tex:3486–3491](../sections/s8-configurations.tex#L3486); Section 8.9 (Recognition at a generic point).
+- Label `cfg:rem-intrinsic`; [sections/s8-configurations.tex:3515–3520](../sections/s8-configurations.tex#L3515); Section 8.9 (Recognition at a generic point).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.50](#log-537), [Theorem 8.61](#log-577), [Lemma 8.47](#log-534).
 - Fingerprint `9bba4e683e022bcd`.
@@ -10727,7 +10727,7 @@ function with property~(P) (Lemma~\ref{cfg:lem-reconstruction}).
 
 <a id="log-130"></a>
 
-- Label `copying:prop-additives`; [sections/s8-configurations.tex:3514–3545](../sections/s8-configurations.tex#L3514); Section 8.10 (The additives).
+- Label `copying:prop-additives`; [sections/s8-configurations.tex:3543–3574](../sections/s8-configurations.tex#L3543); Section 8.10 (The additives).
 - Proofs: [sections/app-proofs-configurations.tex:5036–5144](../sections/app-proofs-configurations.tex#L5036).
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.9](#log-036), [Theorem 8.5](#log-129), [Lemma 3.9](#log-017), [Lemma 3.10](#log-018).
@@ -10771,7 +10771,7 @@ closure for \intv\ and \tgt\ types.
 
 <a id="log-481"></a>
 
-- Label `cfg:def-mall-series`; [sections/s8-configurations.tex:3577–3598](../sections/s8-configurations.tex#L3577); Section 8.10 (The additives).
+- Label `cfg:def-mall-series`; [sections/s8-configurations.tex:3606–3627](../sections/s8-configurations.tex#L3606); Section 8.10 (The additives).
 - Cites: [Proposition 8.73](#log-130), [Theorem 8.20](#log-460).
 - Cited by: [Lemma 7.34](#log-700), [Lemma 8.75](#log-482), [Theorem 8.76](#log-483).
 - Fingerprint `035230652e250906`.
@@ -10803,7 +10803,7 @@ a cut reads the same from either side.
 
 <a id="log-482"></a>
 
-- Label `cfg:lem-mall-cut`; [sections/s8-configurations.tex:3600–3605](../sections/s8-configurations.tex#L3600); Section 8.10 (The additives).
+- Label `cfg:lem-mall-cut`; [sections/s8-configurations.tex:3629–3634](../sections/s8-configurations.tex#L3629); Section 8.10 (The additives).
 - Proofs: [sections/app-proofs-configurations.tex:5147–5198](../sections/app-proofs-configurations.tex#L5147).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.74](#log-481).
@@ -10821,7 +10821,7 @@ proof of a sequent is the series of a cut-free proof of it.
 
 <a id="log-483"></a>
 
-- Label `cfg:thm-gustave`; [sections/s8-configurations.tex:3617–3639](../sections/s8-configurations.tex#L3617); Section 8.10 (The additives).
+- Label `cfg:thm-gustave`; [sections/s8-configurations.tex:3646–3668](../sections/s8-configurations.tex#L3646); Section 8.10 (The additives).
 - Proofs: [sections/app-proofs-configurations.tex:5201–5274](../sections/app-proofs-configurations.tex#L5201).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.73](#log-130), [Theorem 8.5](#log-129), [Definition 8.74](#log-481), [Definition 8.13](#log-453), [Lemma 8.75](#log-482).
@@ -10855,7 +10855,7 @@ arguments that contain its leaves, and let $f := \sum_\ell e^\ell$.
 
 <a id="log-650"></a>
 
-- Label `cfg:def-structures`; [sections/s8-configurations.tex:3723–3752](../sections/s8-configurations.tex#L3723); Section 8.11 (Which proofs have equal series).
+- Label `cfg:def-structures`; [sections/s8-configurations.tex:3752–3781](../sections/s8-configurations.tex#L3752); Section 8.11 (Which proofs have equal series).
 - Cited by: [Proposition 8.84](#log-657).
 - Fingerprint `c1a1735ec013f3a7`.
 
@@ -10894,7 +10894,7 @@ $\mathrm{Tay}(R)$ of a structure is a set of simple differential nets
 
 <a id="log-651"></a>
 
-- Label `cfg:thm-equal-series`; [sections/s8-configurations.tex:3754–3768](../sections/s8-configurations.tex#L3754); Section 8.11 (Which proofs have equal series).
+- Label `cfg:thm-equal-series`; [sections/s8-configurations.tex:3783–3797](../sections/s8-configurations.tex#L3783); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5277–5323](../sections/app-proofs-configurations.tex#L5277).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.80](#log-653), [Lemma 8.81](#log-654), [Lemma 8.79](#log-652).
@@ -10921,7 +10921,7 @@ implies them.
 
 <a id="log-652"></a>
 
-- Label `cfg:lem-structure-relation`; [sections/s8-configurations.tex:3791–3796](../sections/s8-configurations.tex#L3791); Section 8.11 (Which proofs have equal series).
+- Label `cfg:lem-structure-relation`; [sections/s8-configurations.tex:3820–3825](../sections/s8-configurations.tex#L3820); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5326–5348](../sections/app-proofs-configurations.tex#L5326).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 8.78](#log-651), [Corollary 8.86](#log-659).
@@ -10938,7 +10938,7 @@ de Carvalho's experiments on $\mathcal N(\pi)$
 
 <a id="log-653"></a>
 
-- Label `cfg:lem-structure-series`; [sections/s8-configurations.tex:3846–3849](../sections/s8-configurations.tex#L3846); Section 8.11 (Which proofs have equal series).
+- Label `cfg:lem-structure-series`; [sections/s8-configurations.tex:3875–3878](../sections/s8-configurations.tex#L3875); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5351–5413](../sections/app-proofs-configurations.tex#L5351).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.1](#log-125), [Theorem 8.3](#log-127), [Lemma 8.22](#log-530), [Lemma 8.44](#log-531), [Theorem 8.7](#log-132), [Corollary 8.8](#log-451).
@@ -10955,7 +10955,7 @@ For every cut-free proof $\pi$ with atomic axioms, $\lb \pi \rb = \lb
 
 <a id="log-654"></a>
 
-- Label `cfg:lem-series-relation`; [sections/s8-configurations.tex:3915–3930](../sections/s8-configurations.tex#L3915); Section 8.11 (Which proofs have equal series).
+- Label `cfg:lem-series-relation`; [sections/s8-configurations.tex:3944–3959](../sections/s8-configurations.tex#L3944); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5416–5509](../sections/app-proofs-configurations.tex#L5416).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.44](#log-531), [Lemma 8.34](#log-470), [Lemma 8.22](#log-530).
@@ -10984,7 +10984,7 @@ For every cut-free proof $\pi$ with atomic axioms, $\lb \pi \rb = \lb
 
 <a id="log-655"></a>
 
-- Label `cfg:rem-equal-series-cuts`; [sections/s8-configurations.tex:3959–3973](../sections/s8-configurations.tex#L3959); Section 8.11 (Which proofs have equal series).
+- Label `cfg:rem-equal-series-cuts`; [sections/s8-configurations.tex:3988–4002](../sections/s8-configurations.tex#L3988); Section 8.11 (Which proofs have equal series).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.81](#log-654), [Lemma 8.59](#log-575).
 - Fingerprint `0831015fdd3b0cf8`.
@@ -11009,7 +11009,7 @@ with cuts, with $\beta$-equivalence in place of equal series
 
 <a id="log-656"></a>
 
-- Label `cfg:rem-finite-sets`; [sections/s8-configurations.tex:3976–3998](../sections/s8-configurations.tex#L3976); Section 8.11 (Which proofs have equal series).
+- Label `cfg:rem-finite-sets`; [sections/s8-configurations.tex:4005–4027](../sections/s8-configurations.tex#L4005); Section 8.11 (Which proofs have equal series).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.84](#log-657).
 - Fingerprint `5d3cf993ff7e47c9`.
@@ -11042,7 +11042,7 @@ nor whether sets of any one finite size do.
 
 <a id="log-657"></a>
 
-- Label `cfg:prop-two-elements`; [sections/s8-configurations.tex:4001–4017](../sections/s8-configurations.tex#L4001); Section 8.11 (Which proofs have equal series).
+- Label `cfg:prop-two-elements`; [sections/s8-configurations.tex:4030–4046](../sections/s8-configurations.tex#L4030); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5512–5640](../sections/app-proofs-configurations.tex#L5512).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.77](#log-650).
@@ -11071,7 +11071,7 @@ at most two elements.
 
 <a id="log-658"></a>
 
-- Label `cfg:lem-relational-points`; [sections/s8-configurations.tex:4050–4059](../sections/s8-configurations.tex#L4050); Section 8.11 (Which proofs have equal series).
+- Label `cfg:lem-relational-points`; [sections/s8-configurations.tex:4079–4088](../sections/s8-configurations.tex#L4079); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5643–5760](../sections/app-proofs-configurations.tex#L5643).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.7](#log-132), [Lemma 8.34](#log-470), [Lemma 8.81](#log-654).
@@ -11094,7 +11094,7 @@ of the configurations of positive weight of $\lb \pi \rb$ form $\lb \pi
 
 <a id="log-659"></a>
 
-- Label `cfg:cor-two-configurations`; [sections/s8-configurations.tex:4069–4076](../sections/s8-configurations.tex#L4069); Section 8.11 (Which proofs have equal series).
+- Label `cfg:cor-two-configurations`; [sections/s8-configurations.tex:4098–4105](../sections/s8-configurations.tex#L4098); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5763–5799](../sections/app-proofs-configurations.tex#L5763).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.59](#log-575), [Theorem 8.78](#log-651), [Lemma 8.79](#log-652), [Lemma 8.85](#log-658).
@@ -11114,7 +11114,7 @@ series both $c_1$ and $c_2$ have positive weight has $\lb \pi' \rb = \lb
 
 <a id="log-660"></a>
 
-- Label `cfg:rem-one-configuration`; [sections/s8-configurations.tex:4100–4126](../sections/s8-configurations.tex#L4100); Section 8.11 (Which proofs have equal series).
+- Label `cfg:rem-one-configuration`; [sections/s8-configurations.tex:4129–4155](../sections/s8-configurations.tex#L4129); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5802–5927](../sections/app-proofs-configurations.tex#L5802).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.39](#log-475), [Corollary 8.8](#log-451), [Lemma 8.85](#log-658), [Lemma 8.44](#log-531), [Lemma 8.34](#log-470), [Theorem 8.78](#log-651), [Lemma 8.59](#log-575), [Corollary 8.86](#log-659), [Lemma 8.57](#log-573).
@@ -11677,6 +11677,41 @@ $P_1$.
 ## Claims in prose
 
 Paragraphs that carry a status comment but are not numbered. They have no id; their place is the paragraph above the comment.
+
+### sections/s8-configurations.tex:2277
+
+- [sections/s8-configurations.tex:2277–2301](../sections/s8-configurations.tex#L2277); Section 8.6 (Copies and the count lift).
+- Status: partly Lean: for Sym infinite, with any object P over at most one symbol in place of A, B_j := !^j P, Contraction.AtOne.KarCfg.expPow, from the cofree comonoids of Contraction.AtOne.KarCfg.cofree, the trees of depth j as families indexed by Fin k, Contraction.DepthTree, and A^{tensor |T|} and u^{tensor |T|} up to unitors and bracketing, Contraction.DepthTree.obj and Contraction.DepthTree.point. At 50b38ac5: J_T and Q_T, Contraction.AtOne.KarCfg.treeMerge and Contraction.AtOne.KarCfg.treeSplit, with the families J^{B_j}_k of Lemma 8.34, Contraction.AtOne.KarCfg.expPowMerge, which merge copies, Contraction.AtOne.KarCfg.isMerging_expPowMerge; the sum over the trees of depth j of J_T Q_T is the identity of B_j, Contraction.AtOne.KarCfg.sum_treeSplit_comp_treeMerge; and Q_T u_j = u^{tensor |T|}, with u_j, Contraction.AtOne.KarCfg.expPowPoint, Contraction.AtOne.KarCfg.expPowPoint_comp_treeSplit. At main b0899394, on the trees TranscendentalSyntax.ProofNets.ListTree: the reorderings with their permutations of the leaves, TranscendentalSyntax.ProofNets.ListTree.Reorder and TranscendentalSyntax.ProofNets.ListTree.Reorder.perm, and the groups G_T, TranscendentalSyntax.ProofNets.ListTree.reorderGroup. At 040bc4e4, for B = (R, chi_1): J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies for the cofree comonoid (R, id_R) of Theorem 8.7 (1), Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, moves to any other cofree comonoid on B, Contraction.AtOne.KarCfg.IsMerging.retract, and is the only such family, so it is J^B_n, Contraction.AtOne.KarCfg.IsMerging.unique. By hand: that mu_R^{(n)} merges n configurations; that the trees of depth j of ListTree are those of DepthTree j; J_{T'} = J_T pi and Q_{T'} = pi^{-1} Q_T; that the object and the point of a tree are A^{tensor |T|} and u^{tensor |T|} up to unitors and bracketing; and the last sentence, Lemma 8.35.
+- Lean: [`Contraction.AtOne.KarCfg.expPow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/MergingTrees.lean#L131), [`Contraction.AtOne.KarCfg.cofree`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean#L423), [`Contraction.DepthTree`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/DepthTrees.lean#L107), [`Contraction.DepthTree.obj`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/DepthTrees.lean#L118), [`Contraction.DepthTree.point`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/DepthTrees.lean#L127), [`Contraction.AtOne.KarCfg.treeMerge`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/MergingTrees.lean#L154), [`Contraction.AtOne.KarCfg.treeSplit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/MergingTrees.lean#L161), [`Contraction.AtOne.KarCfg.expPowMerge`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/MergingTrees.lean#L144), [`Contraction.AtOne.KarCfg.isMerging_expPowMerge`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/MergingTrees.lean#L149), [`Contraction.AtOne.KarCfg.sum_treeSplit_comp_treeMerge`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/MergingTrees.lean#L169), [`Contraction.AtOne.KarCfg.expPowPoint`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/MergingTrees.lean#L204), [`Contraction.AtOne.KarCfg.expPowPoint_comp_treeSplit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/MergingTrees.lean#L211), [`ProofNets.ListTree`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Trees.lean#L45), [`ProofNets.ListTree.Reorder`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Trees.lean#L140), [`ProofNets.ListTree.Reorder.perm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Trees.lean#L150), [`ProofNets.ListTree.reorderGroup`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Trees.lean#L275), [`Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/MergingCopies.lean#L250), [`Contraction.AtOne.KarCfg.IsMerging.retract`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/MergingCopies.lean#L271), [`Contraction.AtOne.KarCfg.IsMerging.unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/MergingCopies.lean#L343).
+- Fingerprint `108633318153b231`.
+
+```latex
+For $B = (R, \chi_1)$, $J^B_n$ merges $n$ one-literal copies into one
+configuration and divides by $n!$, up to the isomorphism between ${!B}$
+and the cofree comonoid $(R, \emptyconf, e^{\Delta_R})$ of
+Theorem~\ref{copying:thm-lafont}(1) (Appendix~\ref{cfg:app-merging}).
+Iterating gives trees. Let $A :=
+(\{\sy a\}, e^{w_{\sy a}})$ be the object of an atom, $B_j := {!^j A}$,
+and, for a point $u$ of $A$, $u_0 := u$ and $u_j := (u_{j - 1})^!$. We
+write $J_n$ and $Q_n$ for $J^A_n$ and $Q^A_n$. A \emph{tree of depth}~$0$ is a leaf, and a tree of depth $j \ge 1$ is a
+list $T = (T_1, \dots, T_k)$, $k \ge 0$, of trees of depth $j - 1$; the
+empty list is allowed. Write $|T|$ for the number of leaves, and let
+$J_T := Q_T := \mathrm{id}_A$ for a leaf and
+\begin{leftdisplay}
+&J_T := J^{B_{j - 1}}_k \circ (J_{T_1} \otimes \dots \otimes J_{T_k})
+  \colon A^{\otimes |T|} \to B_j,\\
+&Q_T := (Q_{T_1} \otimes \dots \otimes Q_{T_k}) \circ Q^{B_{j - 1}}_k
+  \colon B_j \to A^{\otimes |T|}.
+\end{leftdisplay}
+Reordering the lists of $T$ at its nodes gives a tree $T'$ of the same
+\emph{shape}, and a permutation $\pi$ of the leaves, with $J_{T'} = J_T
+\circ \pi$ and $Q_{T'} = \pi^{-1} \circ Q_T$; the permutations of the
+reorderings with $T' = T$ form a group $G_T$. By
+Lemma~\ref{cfg:lem-merging}, $\sum_T J_T \circ Q_T = \mathrm{id}_{B_j}$,
+summed over the trees of depth $j$, and $Q_T \circ u_j = u^{\otimes
+|T|}$ (Appendix~\ref{cfg:app-trees}). Trees with a bijection $\sigma$
+give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
+```
 
 ### sections/s8-scope.tex:274
 
