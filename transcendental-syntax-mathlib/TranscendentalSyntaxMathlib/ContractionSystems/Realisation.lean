@@ -14,8 +14,9 @@ for the map `Θ` of Theorem 4.24 (*The staging theorem*, `thm:staging`, STR-066)
 * `toLoneFamily`: the isomorphism `r ↦ (1, r)` of `R_k` from the configuration of an object `y` to
   that of the family `(y)_{v ∈ {1}}` of one instance.
 * `pairExecution`: **the one instance with its pair linked**: for an object `y` over a
-  configuration on two positions `r` and `q` that form a pair with `C_y/{{r, q}}` defined, the
-  execution `((y)_{v ∈ {1}}, {{(1, r), (1, q)}}, 1)`, solvable by (C2), complete and connected.
+  configuration on two positions `r` and `q` that form a pair with `C_y/{{r, q}}` defined, and a
+  mark `m` between `1` and the marks of the pair, the execution
+  `((y)_{v ∈ {1}}, {{(1, r), (1, q)}}, m)`, solvable by (C2), complete and connected.
 * `marks_le_one_of_marksAtMostOne`: if `σ` gives every link of every object of `Int_{|σ|}(X)` at
   most one mark, it gives the types of such a pair at most one mark.
 * `simpleOn_of_marksAtMostOne_genericOver`: **Proposition 4.20(3)**, its last sentence: under
@@ -119,21 +120,22 @@ noncomputable def toLoneFamily (y : X.Obj) :
   ⟨(Equiv.uniqueSigma fun _ : PUnit => (X.over.proj.obj y).S).symm,
     (K.prod_unique (fun _ : PUnit => (X.over.proj.obj y).S) fun _ => (X.over.proj.obj y).C).symm⟩
 
-/-- **The one instance of `y` with its pair linked** (Paper I, Appendix, the proof of Proposition
-4.20(3)): for an object `y` of `X` over a configuration `C_y` on two positions `r` and `q` that form
-a pair, with `C_y/{{r, q}}` defined, and a selection `σ` that gives the pair a mark, the execution
-`((y)_{v ∈ {1}}, {{(1, r), (1, q)}}, 1)`: solvable by (C2), complete, as its pair covers every
-position, and connected, as it has one instance. -/
+/-- **The one instance of `y` with its pair linked** (Paper I, Appendix, the proofs of Proposition
+4.20(3) and (4)): for an object `y` of `X` over a configuration `C_y` on two positions `r` and `q`
+that form a pair, with `C_y/{{r, q}}` defined, and a mark `m` between `1` and the marks that the
+selection `σ` gives the pair, the execution `((y)_{v ∈ {1}}, {{(1, r), (1, q)}}, m)`: solvable by
+(C2), complete, as its pair covers every position, and connected, as it has one instance. -/
 noncomputable def pairExecution (y : X.Obj) {r q : (X.over.proj.obj y).S}
     (hp : K.IsPair (X.over.proj.obj y).C s(r, q)) (hrq : ∀ r', r' = r ∨ r' = q)
     {D : Conf (Unmatched ({s(r, q)} : Finset (Sym2 (X.over.proj.obj y).S)))}
     (hD : K.contract (X.over.proj.obj y).C {s(r, q)} = some D)
-    (hσ : 1 ≤ σ.marks (K.pairTypes (X.over.proj.obj y).C s(r, q))) : Execution σ X where
+    {m : ℕ} (hm : 1 ≤ m) (hσ : m ≤ σ.marks (K.pairTypes (X.over.proj.obj y).C s(r, q))) :
+    Execution σ X where
   toMarked :=
     { y := loneFamily y
       N := ({s(r, q)} : Finset _).map (sym2Equiv (toLoneFamily y).toEquiv).toEmbedding
       c := Set.indicator
-        ↑(({s(r, q)} : Finset _).map (sym2Equiv (toLoneFamily y).toEquiv).toEmbedding) 1
+        ↑(({s(r, q)} : Finset _).map (sym2Equiv (toLoneFamily y).toEquiv).toEmbedding) fun _ => m
       res := K.transport (Unmatched.mapEquiv (toLoneFamily y).toEquiv {s(r, q)}) D
       isMatching := isMatching_map (toLoneFamily y) (isMatching_singleton hp)
       contract_eq := by
@@ -144,12 +146,14 @@ noncomputable def pairExecution (y : X.Obj) {r q : (X.over.proj.obj y).S}
         rcases hrq p with h | h
         · exact Sym2.mem_map.2 ⟨r, Sym2.mem_mk_left _ _, by rw [h]; rfl⟩
         · exact Sym2.mem_map.2 ⟨q, Sym2.mem_mk_right _ _, by rw [h]; rfl⟩⟩
-      one_le := fun _ ht => (Set.indicator_of_mem (Finset.mem_coe.2 ht) 1).ge
+      one_le := fun _ ht => by
+        rw [Set.indicator_of_mem (Finset.mem_coe.2 ht)]
+        exact hm
       le_marks := fun t ht => by
         obtain ⟨t₀, ht₀, rfl⟩ := Finset.mem_map.1 ht
         obtain rfl := Finset.mem_singleton.1 ht₀
-        rw [Set.indicator_of_mem (Finset.mem_coe.2 ht), Pi.one_apply]
-        show 1 ≤ σ.marks (K.pairTypes _ (Sym2.map (toLoneFamily y).toEquiv s(r, q)))
+        rw [Set.indicator_of_mem (Finset.mem_coe.2 ht)]
+        show m ≤ σ.marks (K.pairTypes _ (Sym2.map (toLoneFamily y).toEquiv s(r, q)))
         rw [pairTypes_toEquiv]
         exact hσ
       eq_zero := fun _ ht => Set.indicator_of_notMem (fun h => ht (Finset.mem_coe.1 h)) _ }
@@ -174,7 +178,7 @@ theorem marks_le_one_of_marksAtMostOne (hm : MarksAtMostOne σ X) (y : X.Obj)
       omega
     have h : σ.marks (K.pairTypes ((fam X).over.proj.obj (loneFamily y)).C
         (Sym2.map (toLoneFamily y).toEquiv s(r, q))) ≤ 1 :=
-      hm (pairExecution h2 y hp hrq hD hσ) _
+      hm (pairExecution h2 y hp hrq hD le_rfl hσ) _
         (Finset.mem_map_of_mem _ (Finset.mem_singleton_self _))
     rwa [pairTypes_toEquiv] at h
 

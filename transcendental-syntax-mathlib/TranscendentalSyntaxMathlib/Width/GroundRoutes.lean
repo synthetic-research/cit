@@ -12,7 +12,9 @@ its instances, one step of a flow at each instance and each value passed on alon
 * **Values along a word** (`ValueStep`, `valuePairs`): for a property `V` of values,
   `valuePairs E V w g g'` holds when there are values with `V` from `g` to `g'`, one step of the
   flow `E_j` of each letter `j` of `w` after the other. `GroundWithin d` is the property of the
-  ground terms of height at most `d`.
+  ground terms of height at most `d`. Values along a word are realized by its path, and the last
+  of them has the property of the values (`GradedFlows.realizes_of_valuePairs`,
+  `GradedFlows.valuePairs_last`).
 * **`H_d` on the routes** (`OneSymbol.satisfiesHeight_iff_valuePairs`): a one-symbol programme
   satisfies `H_d` on `R` exactly when every route has ground values of height at most `d` along
   it, and every closed route has such values that end where they begin. From `H_d`, the values
@@ -29,7 +31,8 @@ the first step of the decision of `H_d` in `Width/HeightDecision.lean`.
 
 Uses, from the core: `ResourceInteraction.programme`, `Edge`, `Order`, `order_exists`, `leftArg`,
 `rightArg`, `leftArg_eq`, `rightArg_eq`, `neg_item`, `pos_item`, `readPath`, `read_equations`,
-`read_solves_iff`; `Interaction.literal_eq_some`, `moveOccurrence_inst`, `Reaches`; `slot`,
+`read_solves_iff`; `ResourcePath.Path.cons`, `Path.realizes`; `Interaction.literal_eq_some`,
+`moveOccurrence_inst`, `Reaches`; `slot`,
 `unslot`, `unslot_slot`; `FiniteUnification.Solves`, `solves_cons_iff`; `ProtectedFork.height`;
 `Term.subst_rename`. From this package: `Width/Matchings.lean` (`IsMatching`, `Connected`,
 `admissible_iff`, `SatisfiesHeight`), `Width/RouteFlows.lean` (`OneSymbol`, `HasPosition`,
@@ -39,7 +42,7 @@ Uses, from the core: `ResourceInteraction.programme`, `Edge`, `Order`, `order_ex
 (`flowsOn`, `wordMatching`, `admissible_wordMatching`, `order_wordMatching`,
 `edge_wordMatching_iff`, `wordMatching_getElem?`, `read_solves_iff_cycle`,
 `exists_word_of_order`, `isRoute_of_order`, `isClosedRoute_of_order`), `Width/ProgrammeWords.lean`
-(`IsRoute`, `IsClosedRoute`, `Partners`) and `Width/RouteHeights.lean`
+(`IsRoute`, `IsClosedRoute`, `Partners`, `pathOfWord`) and `Width/RouteHeights.lean`
 (`satisfiesHeight_of_connected`, `OneSymbol.ground_of_values`).
 -/
 
@@ -348,4 +351,29 @@ theorem OneSymbol.satisfiesHeight_iff_valuePairs (hP : OneSymbol P R b E negAt p
 end OneSymbol
 
 end Matchings
+
+namespace GradedFlows
+
+open TranscendentalSyntax ResourcePath
+
+variable {Symbol : Type*} {ι : Type*}
+
+/-- **Values along a word are realized by its path.** -/
+theorem realizes_of_valuePairs {E : ι → Term Symbol × Term Symbol} {V : Term Symbol → Prop} :
+    ∀ (j : ι) (js : List ι) {g g' : Term Symbol}, Matchings.valuePairs E V (j :: js) g g' →
+      (pathOfWord E j js).realizes g g'
+  | _, [], _, _, ⟨_, ⟨_, _, τ, h₁, h₂⟩, he⟩ => ⟨τ, h₁, h₂.trans he⟩
+  | j, j' :: js, _, _, ⟨_, ⟨_, _, τ, h₁, h₂⟩, hrest⟩ => by
+    change (Path.cons (E j).1 (E j).2 (pathOfWord E j' js)).realizes _ _
+    refine ⟨τ, h₁, ?_⟩
+    rw [h₂]
+    exact realizes_of_valuePairs j' js hrest
+
+/-- The last of the values along a word has the property of the values. -/
+theorem valuePairs_last {E : ι → Term Symbol × Term Symbol} {V : Term Symbol → Prop} :
+    ∀ (j : ι) (js : List ι) {g g' : Term Symbol}, Matchings.valuePairs E V (j :: js) g g' → V g'
+  | _, [], _, _, ⟨_, ⟨_, h, _⟩, he⟩ => he ▸ h
+  | _, j' :: js, _, _, ⟨_, _, hrest⟩ => valuePairs_last j' js hrest
+
+end GradedFlows
 end Contraction
