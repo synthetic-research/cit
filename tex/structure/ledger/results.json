@@ -5216,7 +5216,7 @@
    "section": "5.4",
    "section_title": "Fibred cardinality",
    "status_class": "Lean",
-   "status": "Lean Contraction.fibredCardinality, at main f2f38184, and for the weighted cardinalities Contraction.fibredCardinality_weighted and, without the finiteness of classes, Contraction.fibredCardinality_weighted_tsum, at main f2f38184. Degrees lie in N; the identities are read in each degree, the unweighted one in Q, the weighted ones in [0, inf]",
+   "status": "Lean Contraction.fibredCardinality, at main f2f38184, and for the weighted cardinalities Contraction.fibredCardinality_weighted and, without the finiteness of classes, Contraction.fibredCardinality_weighted_tsum, at main f2f38184. Degrees lie in N; the identities are read in each degree, the unweighted one in Q, the weighted ones in [0, inf], for every choice of the objects c",
    "lean": [
     {
      "name": "Contraction.fibredCardinality",
@@ -6670,8 +6670,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1880,
-     "end_line": 2004
+     "line": 1881,
+     "end_line": 2005
     }
    ],
    "cites": [
@@ -6702,7 +6702,7 @@
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "partly Lean",
-   "status": "partly Lean: in every contraction system with (C2), over R_k, for groupoids with degrees at least 1 and any selections in place of (A_k, R_k): (1), each stage finite in each degree, with its character, residuals and counts determined by chi_X, the W^(i) and the selections, Contraction.ContractionSystem.stages, Contraction.ContractionSystem.finite_stages, Contraction.ContractionSystem.characterSeries_stages_congr, Contraction.ContractionSystem.residuals_stages_congr, Contraction.ContractionSystem.natCard_classesOver_stages_congr and the count, Contraction.ContractionSystem.natCard_classesOver_stages; (2), the counts as cardinals for every selection, Contraction.ContractionSystem.mk_classesOver_int_sum_congr, and in N u {oo}, Contraction.ContractionSystem.encard_classesOver_int_sum_congr, at main 143f8608; the count of (1) over Rc, Contraction.LabelledLists.natCard_classesOver_eq, at main 96635271; by hand: the stellar form, the requirements and the completion gamma",
+   "status": "partly Lean: in every contraction system with (C2), over R_k, for groupoids with degrees at least 1 and any selections in place of (A_k, R_k): (1), each stage finite in each degree, with its character, residuals and counts determined by chi_X, the W^(i) and the selections, Contraction.ContractionSystem.stages, Contraction.ContractionSystem.finite_stages, Contraction.ContractionSystem.characterSeries_stages_congr, Contraction.ContractionSystem.residuals_stages_congr, Contraction.ContractionSystem.natCard_classesOver_stages_congr and the count, read in Q, Contraction.ContractionSystem.natCard_classesOver_stages; (2), the counts as cardinals for every selection, Contraction.ContractionSystem.mk_classesOver_int_sum_congr, and in N u {oo}, Contraction.ContractionSystem.encard_classesOver_int_sum_congr, at main 143f8608; the count of (1) over Rc, read in Q, Contraction.LabelledLists.natCard_classesOver_eq, at main 96635271; by hand: the stellar form, the requirements and the completion gamma, and so in (1) \"under completeness its character does not depend on Req(X)\" and in (2) the hypothesis \"under structural maximality, Req(X) = Req(X')\"",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.stages",
@@ -6753,8 +6753,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2513,
-     "end_line": 2549
+     "line": 2514,
+     "end_line": 2550
     }
    ],
    "cites": [
@@ -6789,8 +6789,8 @@
    "title": "Cycle types do not suffice",
    "label": "prop:cycle-types",
    "file": "sections/s6-context.tex",
-   "line": 1721,
-   "end_line": 1756,
+   "line": 1723,
+   "end_line": 1758,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -6799,8 +6799,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2553,
-     "end_line": 2620
+     "line": 2554,
+     "end_line": 2621
     }
    ],
    "cites": [
@@ -6824,8 +6824,8 @@
    "title": "The Gassmann obstruction",
    "label": "thm:gassmann",
    "file": "sections/s6-context.tex",
-   "line": 1771,
-   "end_line": 1791,
+   "line": 1773,
+   "end_line": 1793,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "partly Lean",
@@ -6834,12 +6834,12 @@
     {
      "name": "Contraction.GroupoidOver.isEquivalence_skeletalMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Presentations.lean",
-     "line": 319
+     "line": 322
     },
     {
      "name": "Contraction.GroupoidOver.skeletalMap_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Presentations.lean",
-     "line": 311
+     "line": 314
     },
     {
      "name": "Contraction.ContractionSystem.residuals_int_sum_presentation",
@@ -6860,8 +6860,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2624,
-     "end_line": 2657
+     "line": 2625,
+     "end_line": 2658
     }
    ],
    "cites": [
@@ -6890,8 +6890,8 @@
    "title": "Sixteen positions",
    "label": "ex:sixteen",
    "file": "sections/s6-context.tex",
-   "line": 1856,
-   "end_line": 1887,
+   "line": 1858,
+   "end_line": 1889,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -6919,8 +6919,8 @@
    "title": "Wheels",
    "label": "thm:wheels",
    "file": "sections/s6-context.tex",
-   "line": 1903,
-   "end_line": 1920,
+   "line": 1905,
+   "end_line": 1922,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -6929,8 +6929,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2661,
-     "end_line": 2750
+     "line": 2662,
+     "end_line": 2751
     }
    ],
    "cites": [
@@ -6956,8 +6956,8 @@
    "title": "Full abstraction for counts",
    "label": "thm:full-counts",
    "file": "sections/s6-context.tex",
-   "line": 1973,
-   "end_line": 1995,
+   "line": 1975,
+   "end_line": 1997,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -6966,8 +6966,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3102,
-     "end_line": 3201
+     "line": 3103,
+     "end_line": 3202
     }
    ],
    "cites": [
@@ -7004,8 +7004,8 @@
    "title": "Unit twists",
    "label": "context:prop-twists",
    "file": "sections/s6-context.tex",
-   "line": 2079,
-   "end_line": 2094,
+   "line": 2081,
+   "end_line": 2096,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -7014,8 +7014,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3233,
-     "end_line": 3361
+     "line": 3234,
+     "end_line": 3362
     }
    ],
    "cites": [
@@ -7045,8 +7045,8 @@
    "title": "When twists change nothing",
    "label": "context:prop-twist-condition",
    "file": "sections/s6-context.tex",
-   "line": 2103,
-   "end_line": 2116,
+   "line": 2105,
+   "end_line": 2118,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -7055,8 +7055,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3363,
-     "end_line": 3382
+     "line": 3364,
+     "end_line": 3383
     }
    ],
    "cites": [
@@ -7077,8 +7077,8 @@
    "title": "Contexts with groups see more",
    "label": "context:thm-groups-see-more",
    "file": "sections/s6-context.tex",
-   "line": 2128,
-   "end_line": 2154,
+   "line": 2130,
+   "end_line": 2156,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -7087,8 +7087,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3384,
-     "end_line": 3447
+     "line": 3385,
+     "end_line": 3448
     }
    ],
    "cites": [
@@ -7115,8 +7115,8 @@
    "title": "Plain contexts see the semiregular part",
    "label": "context:prop-semiregular-part",
    "file": "sections/s6-context.tex",
-   "line": 2188,
-   "end_line": 2201,
+   "line": 2190,
+   "end_line": 2203,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -7125,8 +7125,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3449,
-     "end_line": 3537
+     "line": 3450,
+     "end_line": 3538
     }
    ],
    "cites": [
@@ -7150,8 +7150,8 @@
    "title": "Plain contexts see more than the semiregular part",
    "label": "context:ex-semiregular-part",
    "file": "sections/s6-context.tex",
-   "line": 2214,
-   "end_line": 2239,
+   "line": 2216,
+   "end_line": 2241,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -7174,8 +7174,8 @@
    "title": "Support twists",
    "label": "context:thm-support-twists",
    "file": "sections/s6-context.tex",
-   "line": 2349,
-   "end_line": 2371,
+   "line": 2351,
+   "end_line": 2373,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -7184,8 +7184,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3883,
-     "end_line": 4094
+     "line": 3884,
+     "end_line": 4095
     }
    ],
    "cites": [
@@ -7212,8 +7212,8 @@
    "title": "Admissibility on the support",
    "label": "context:ex-support-twist",
    "file": "sections/s6-context.tex",
-   "line": 2414,
-   "end_line": 2488,
+   "line": 2416,
+   "end_line": 2490,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -7241,8 +7241,8 @@
    "title": "Finitely many levels",
    "label": "context:prop-levels",
    "file": "sections/s6-context.tex",
-   "line": 2508,
-   "end_line": 2538,
+   "line": 2510,
+   "end_line": 2540,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -7251,8 +7251,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4096,
-     "end_line": 4316
+     "line": 4097,
+     "end_line": 4317
     }
    ],
    "cites": [
@@ -7273,8 +7273,8 @@
    "title": "Linked closure",
    "label": "context:def-linked-closure",
    "file": "sections/s6-context.tex",
-   "line": 2597,
-   "end_line": 2604,
+   "line": 2599,
+   "end_line": 2606,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -7297,8 +7297,8 @@
    "title": "Counts under structural maximality",
    "label": "context:thm-sm-counts",
    "file": "sections/s6-context.tex",
-   "line": 2615,
-   "end_line": 2645,
+   "line": 2617,
+   "end_line": 2647,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -7307,8 +7307,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4550,
-     "end_line": 4795
+     "line": 4551,
+     "end_line": 4796
     }
    ],
    "cites": [
@@ -7342,8 +7342,8 @@
    "title": "A linked closure",
    "label": "context:ex-linked-closure",
    "file": "sections/s6-context.tex",
-   "line": 2670,
-   "end_line": 2686,
+   "line": 2672,
+   "end_line": 2688,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -7366,8 +7366,8 @@
    "title": "Labels at required positions",
    "label": "context:lem-required-labels",
    "file": "sections/s6-context.tex",
-   "line": 2708,
-   "end_line": 2718,
+   "line": 2710,
+   "end_line": 2720,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "Lean",
@@ -7407,8 +7407,8 @@
    "proofs": [
     {
      "file": "sections/s6-context.tex",
-     "line": 2728,
-     "end_line": 2741
+     "line": 2730,
+     "end_line": 2743
     }
    ],
    "cites": [
@@ -7433,8 +7433,8 @@
    "title": "Labels that do not follow values",
    "label": "context:ex-labels-values",
    "file": "sections/s6-context.tex",
-   "line": 2747,
-   "end_line": 2784,
+   "line": 2749,
+   "end_line": 2786,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -7459,8 +7459,8 @@
    "title": "Narrow contexts",
    "label": "context:prop-narrow",
    "file": "sections/s6-context.tex",
-   "line": 2803,
-   "end_line": 2818,
+   "line": 2805,
+   "end_line": 2820,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -7469,8 +7469,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4797,
-     "end_line": 4873
+     "line": 4798,
+     "end_line": 4874
     }
    ],
    "cites": [
@@ -7493,8 +7493,8 @@
    "title": "Counts and weights together",
    "label": "cor:counts-weights",
    "file": "sections/s6-context.tex",
-   "line": 2839,
-   "end_line": 2846,
+   "line": 2841,
+   "end_line": 2848,
    "section": "6.5",
    "section_title": "Counts and weights together",
    "status_class": "by hand",
@@ -7503,8 +7503,8 @@
    "proofs": [
     {
      "file": "sections/s6-context.tex",
-     "line": 2849,
-     "end_line": 2857
+     "line": 2851,
+     "end_line": 2859
     }
    ],
    "cites": [
@@ -10201,7 +10201,7 @@
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "Lean",
-   "status": "Lean Contraction.LabelledLists.twistedInertia, at main f2f38184, for X over Rc = Contraction.LabelledLists with degrees at least 1, finitely many automorphisms and finitely many classes of each degree, the identities read in Q, that of series coefficientwise; over any groupoid with finite hom-sets: Contraction.GroupoidOver.twistedInertia, at main f2f38184",
+   "status": "Lean Contraction.LabelledLists.twistedInertia, at main f2f38184, for X over Rc = Contraction.LabelledLists with degrees at least 1, finitely many automorphisms and finitely many classes of each degree, the identities read in Q, that of series coefficientwise; over any groupoid with finite hom-sets: Contraction.GroupoidOver.twistedInertia, at main f2f38184; both for every choice of the objects x",
    "lean": [
     {
      "name": "Contraction.LabelledLists.twistedInertia",
@@ -10222,8 +10222,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1812,
-     "end_line": 1840
+     "line": 1813,
+     "end_line": 1841
     }
    ],
    "cites": [
@@ -10247,8 +10247,8 @@
    "title": null,
    "label": "lem:character-invariance",
    "file": "sections/app-proofs-context.tex",
-   "line": 1844,
-   "end_line": 1853,
+   "line": 1845,
+   "end_line": 1854,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "Lean",
@@ -10273,8 +10273,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1862,
-     "end_line": 1876
+     "line": 1863,
+     "end_line": 1877
     }
    ],
    "cites": [
@@ -10299,8 +10299,8 @@
    "title": "Characters of executions",
    "label": "cor:characters-executions",
    "file": "sections/app-proofs-context.tex",
-   "line": 2009,
-   "end_line": 2026,
+   "line": 2010,
+   "end_line": 2027,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "partly Lean",
@@ -10320,8 +10320,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2037,
-     "end_line": 2053
+     "line": 2038,
+     "end_line": 2054
     }
    ],
    "cites": [
@@ -10352,8 +10352,8 @@
    "title": "Linked positions",
    "label": "context:lem-linked",
    "file": "sections/app-proofs-context.tex",
-   "line": 2058,
-   "end_line": 2078,
+   "line": 2059,
+   "end_line": 2079,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10362,8 +10362,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2081,
-     "end_line": 2106
+     "line": 2082,
+     "end_line": 2107
     }
    ],
    "cites": [
@@ -10390,8 +10390,8 @@
    "title": "Linked closures",
    "label": "context:lem-closure",
    "file": "sections/app-proofs-context.tex",
-   "line": 2138,
-   "end_line": 2160,
+   "line": 2139,
+   "end_line": 2161,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10400,8 +10400,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2163,
-     "end_line": 2220
+     "line": 2164,
+     "end_line": 2221
     }
    ],
    "cites": [
@@ -10426,8 +10426,8 @@
    "title": "Closed sets",
    "label": "context:lem-closed-sets",
    "file": "sections/app-proofs-context.tex",
-   "line": 2230,
-   "end_line": 2241,
+   "line": 2231,
+   "end_line": 2242,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10436,8 +10436,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2244,
-     "end_line": 2262
+     "line": 2245,
+     "end_line": 2263
     }
    ],
    "cites": [
@@ -10460,8 +10460,8 @@
    "title": "Averaging",
    "label": "context:lem-averaging",
    "file": "sections/app-proofs-context.tex",
-   "line": 2264,
-   "end_line": 2276,
+   "line": 2265,
+   "end_line": 2277,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10470,8 +10470,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2279,
-     "end_line": 2284
+     "line": 2280,
+     "end_line": 2285
     }
    ],
    "cites": [],
@@ -10492,8 +10492,8 @@
    "title": "Requirements are seen",
    "label": "context:lem-requirements-seen",
    "file": "sections/app-proofs-context.tex",
-   "line": 2286,
-   "end_line": 2291,
+   "line": 2287,
+   "end_line": 2292,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10502,8 +10502,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2294,
-     "end_line": 2304
+     "line": 2295,
+     "end_line": 2305
     }
    ],
    "cites": [],
@@ -10525,8 +10525,8 @@
    "title": "Shapes beside a context",
    "label": "context:lem-shapes",
    "file": "sections/app-proofs-context.tex",
-   "line": 2321,
-   "end_line": 2346,
+   "line": 2322,
+   "end_line": 2347,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10535,8 +10535,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2349,
-     "end_line": 2387
+     "line": 2350,
+     "end_line": 2388
     }
    ],
    "cites": [
@@ -10563,8 +10563,8 @@
    "title": "Block contexts",
    "label": "context:lem-block-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 2420,
-   "end_line": 2431,
+   "line": 2421,
+   "end_line": 2432,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10573,8 +10573,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2434,
-     "end_line": 2482
+     "line": 2435,
+     "end_line": 2483
     }
    ],
    "cites": [
@@ -10597,8 +10597,8 @@
    "title": "Contracted fibres",
    "label": "context:lem-contracted",
    "file": "sections/app-proofs-context.tex",
-   "line": 2812,
-   "end_line": 2836,
+   "line": 2813,
+   "end_line": 2837,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10607,8 +10607,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2839,
-     "end_line": 2895
+     "line": 2840,
+     "end_line": 2896
     }
    ],
    "cites": [],
@@ -10630,8 +10630,8 @@
    "title": "Readings",
    "label": "context:lem-readings",
    "file": "sections/app-proofs-context.tex",
-   "line": 2960,
-   "end_line": 2987,
+   "line": 2961,
+   "end_line": 2988,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10640,8 +10640,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2990,
-     "end_line": 3100
+     "line": 2991,
+     "end_line": 3101
     }
    ],
    "cites": [
@@ -10669,8 +10669,8 @@
    "title": "Orbit lengths",
    "label": "context:lem-orbit-lengths",
    "file": "sections/app-proofs-context.tex",
-   "line": 3208,
-   "end_line": 3218,
+   "line": 3209,
+   "end_line": 3219,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10679,8 +10679,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3221,
-     "end_line": 3231
+     "line": 3222,
+     "end_line": 3232
     }
    ],
    "cites": [],
@@ -10703,8 +10703,8 @@
    "title": "Cover contexts",
    "label": "context:lem-cover-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 3642,
-   "end_line": 3675,
+   "line": 3643,
+   "end_line": 3676,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10713,8 +10713,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3678,
-     "end_line": 3790
+     "line": 3679,
+     "end_line": 3791
     }
    ],
    "cites": [
@@ -10738,8 +10738,8 @@
    "title": "Unit sums",
    "label": "context:lem-unit-sums",
    "file": "sections/app-proofs-context.tex",
-   "line": 3792,
-   "end_line": 3833,
+   "line": 3793,
+   "end_line": 3834,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10748,8 +10748,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3836,
-     "end_line": 3881
+     "line": 3837,
+     "end_line": 3882
     }
    ],
    "cites": [
@@ -10772,8 +10772,8 @@
    "title": null,
    "label": "rem:terms",
    "file": "sections/app-proofs-context.tex",
-   "line": 4878,
-   "end_line": 4896,
+   "line": 4879,
+   "end_line": 4897,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10798,8 +10798,8 @@
    "title": "An invisible label",
    "label": "ex:invisible-label",
    "file": "sections/app-proofs-context.tex",
-   "line": 4899,
-   "end_line": 4930,
+   "line": 4900,
+   "end_line": 4931,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -10808,8 +10808,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4932,
-     "end_line": 4962
+     "line": 4933,
+     "end_line": 4963
     }
    ],
    "cites": [
@@ -10835,8 +10835,8 @@
    "title": "Redistributed weights",
    "label": "ex:redistributed-weights",
    "file": "sections/app-proofs-context.tex",
-   "line": 4964,
-   "end_line": 4978,
+   "line": 4965,
+   "end_line": 4979,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
