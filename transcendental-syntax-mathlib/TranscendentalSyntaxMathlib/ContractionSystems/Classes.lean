@@ -21,12 +21,14 @@ and `E_{(τ,B),R}` (Definition 3.7, ALG-015, and Definition 5.4, ALG-045), well 
   orbits of the configurations under the permutations of positions, under (C1), (C2) and (C4); and
   `classExpectation_mul_classExpectation` (**Theorem 5.7** on `Λ(𝕂)`).
 
-The package declarations used are `LinearContractionSystem` and, from
-`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`, `pairs`, `edge`, `weighted`, `project`, `forced`,
-`free`, `Kept`, `Required`, `multiplicityOperators` and `linearMap_ext_single`;
-`MultiplicityOperators` (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); `LocallyNilpotent`,
-`locExp`, `locExp_apply`, `expSum` and `locExp_comm` (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`). No core
-declaration is used.
+The package declarations used are `LinearContractionSystem` with `mem_positions_smul` and
+`isPair_smul_map` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`) and,
+from `TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`, `pairs`, `edge`,
+`weighted`, `project`, `forced`, `free`, `Kept`, `Required`, `multiplicityOperators` and
+`linearMap_ext_single`; `MultiplicityOperators`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); `LocallyNilpotent`,
+`locExp`, `locExp_apply`, `expSum` and `locExp_comm`
+(`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`). No core declaration is used.
 -/
 
 namespace Contraction
@@ -215,27 +217,6 @@ namespace LinearContractionSystem
 
 variable {k : Type*} [Field k] {Sym Ty Pos Conf : Type*} [DecidableEq Pos]
   [MulAction (Equiv.Perm Pos) Conf] (K : LinearContractionSystem k Sym Ty Pos Conf)
-
-theorem mem_positions_smul {π : Equiv.Perm Pos} {C : Conf} {p : Pos} :
-    π p ∈ K.positions (π • C) ↔ p ∈ K.positions C := by
-  rw [K.positions_smul, Finset.mem_map_equiv, Equiv.symm_apply_apply]
-
-theorem isPair_smul_map (π : Equiv.Perm Pos) (C : Conf) (P : Sym2 Pos) :
-    K.IsPair (π • C) (Sym2.map π P) ↔ K.IsPair C P := by
-  simp only [IsPair, IsPairOf, Sym2.isDiag_map π.injective, Sym2.mem_map]
-  refine and_congr Iff.rfl (and_congr ?_ ?_)
-  · constructor
-    · intro h p hp
-      exact K.mem_positions_smul.1 (h (π p) ⟨p, hp, rfl⟩)
-    · rintro h _ ⟨p, hp, rfl⟩
-      exact K.mem_positions_smul.2 (h p hp)
-  · constructor
-    · intro h p hp q hq hpq
-      have := h (π p) ⟨p, hp, rfl⟩ (π q) ⟨q, hq, rfl⟩ (π.injective.ne hpq)
-      rwa [K.typ_smul, K.typ_smul] at this
-    · rintro h _ ⟨p, hp, rfl⟩ _ ⟨q, hq, rfl⟩ hpq
-      rw [K.typ_smul, K.typ_smul]
-      exact h p hp q hq fun h' => hpq (h' ▸ rfl)
 
 theorem pairs_smul (π : Equiv.Perm Pos) (C : Conf) :
     K.pairs (π • C) = (K.pairs C).image (Sym2.map π) := by
