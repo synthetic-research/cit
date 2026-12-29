@@ -4,7 +4,8 @@
 Which results of this paper has a machine checked? A Lean~4 library
 \cite{TSRepo}, at commit \texttt{8438f77d}, and at commit
 \texttt{07c0a0c4} for Theorems~\ref{thm:staging}, \ref{thm:forgetting}
-and~\ref{thm:weights}, and at commit \texttt{0f77330f} for
+and~\ref{thm:weights} and Lemma~\ref{lem:orbit-stabiliser}, and at commit
+\texttt{0f77330f} for
 Theorem~\ref{thm:one-configuration} and Lemma~\ref{staging:lem:maps}, and at
 commit \texttt{c5167492} for Lemma~\ref{lem:selection-monoid}(1), and at
 commit \texttt{4310187b} for
@@ -28,7 +29,6 @@ and at commit \texttt{9fe74891} for Theorem~\ref{thm:representation} and
 Corollary~\ref{cor:executions}, and at commit \texttt{95884f02} for
 Theorem~\ref{thm:substitution}, and at commit \texttt{55304f30} for
 Lemma~\ref{lem:rerouting} and Theorem~\ref{thm:masking},
-and at commit \texttt{07c0a0c4} for Lemma~\ref{lem:orbit-stabiliser},
 and at commit \texttt{6afc9a01} for Lemmas~\ref{lem:transport},
 \ref{context:lem-required-labels}, \ref{context:lem-merging}
 and~\ref{context:lem-labels}, and at commit \texttt{3db005e6} for the
@@ -97,6 +97,8 @@ section on the second package.}
 \endlastfoot
 Facts~\ref{fact:descent} and~\ref{fact:staged-unification} & F31, F33 &
   as stated, with lists of equations for sets \\
+Lemma~\ref{proofs-calculus:outside} & --- &
+  (1) and~(2), with lists of equations for sets; (3) is by hand \\
 Definitions~\ref{def:completion}, \ref{def:execution}
   and~\ref{def:forget}, for plain programmes & F7 &
   execution, for every completion; the plain residual of a class does not
@@ -110,6 +112,11 @@ Lemma~\ref{lem:transport} & package &
   each index a renaming of its list that keeps the labels; (2) read as
   residuals that are variants, with a permutation of the unlinked
   occurrences \\
+Proposition~\ref{prop:groupoid} & F7 &
+  for plain programmes, the plain residuals of isomorphic interactions are
+  variants; the rest is by hand \\
+Proposition~\ref{prop:private-execution} & F45 &
+  the labelled lists; the requirement and its pruning are by hand \\
 \midrule
 Lemma~\ref{staging:lem:products} & package &
   as stated; with the product formed along a list of the indices and closed
@@ -175,8 +182,11 @@ Lemma~\ref{lem:inert}; Corollary~\ref{cor:sums} & package &
   contraction system with \textup{(C2)} and $C/\emptyset = C$ and $X$ and
   $W$ in universes that $\Int_\sel$ keeps, read as
   Lemma~\ref{staging:lem:lone} is, the disjoint union through a description
-  of the objects and the equivalence; the sentences on stellar resolution
-  are by hand \\
+  of the objects and the equivalence; in the lemma's sentence on stellar
+  resolution, for programmes whose clauses carry no groups and requirements
+  that contain what their labels require, that the label of a survivor of a
+  class representative is not in the requirement; the rest of the sentences
+  on stellar resolution is by hand \\
 Theorem~\ref{thm:multiplicities}(1), (2) and~(4) & package &
   as stated, for every contraction system with \textup{(C1)}--\textup{(C4)}
   and every groupoid over $\Rk$; with $\Expand$ and $\Collapse$ those of
@@ -214,6 +224,9 @@ Theorem~\ref{thm:staging} & package &
   equivalence of groupoids from $\Int_B(X_A + W)$ onto
   $\Int_{A \cup B}(X + W)$, with collapse as its quasi-inverse, that keeps
   weights and degrees, and residuals up to variants \\
+Corollary~\ref{cor:one-execution} & package &
+  for programmes whose groups are trivial and whose requirements are
+  presented, with (2) and~(3) for $A \subseteq B$; the rest is by hand \\
 Theorem~\ref{thm:algebra}, for trivial groups & F47, F49 &
   with the groups of the classes forgotten: sums, congruence, executing
   twice, associativity and idempotence \\
@@ -274,6 +287,9 @@ Theorem~\ref{thm:substitution};
 Definition~\ref{def:readings}; Remark~\ref{rem:finite} & F8, F9, F13 &
   the comparisons of executions on sets and on counts; the covers of the
   loop, pairwise not isomorphic, and their automorphisms, the rotations \\
+Example~\ref{ex:readings} & F11, C6 &
+  the last two executions, under structural maximality and closure; the
+  first programme, alone and beside $[\sy c^-(\sy b)]$, is by hand \\
 Theorem~\ref{thm:forgetting} & F46, package &
   for trivial groups and every $A$ and $B$: (1); (2), the fibres and the
   counts, also refined by degree; (3), with plain programmes as probes,
@@ -282,7 +298,7 @@ Corollary~\ref{cor:modules-counts} & F45, F46 &
   for plain contexts, on counts: the equality of~(1) under
   $\rigpub{H}{\Sym}$, and in~(2) the injectivity of~$q$ from agreeing
   counts; the rest is by hand \\
-Corollary~\ref{cor:forgetting-laws} & F47, F49, package &
+Corollary~\ref{cor:forgetting-laws} & F47, F49 &
   for programmes whose groups are trivial and whose requirements are
   presented, (i)--(iv), with the contextual equivalences of~(ii) read on
   plain residuals, which forget the labels; the criterion in~(i) and the
@@ -368,13 +384,19 @@ Examples~\ref{ex:competition}, \ref{ex:eligibility}, \ref{ex:symmetry}
   F10--F15, F35, C1 &
   the witnesses of the mechanisms, under each completion, and the stuck
   list behind drop-out \\
+Example~\ref{ex:stranding} & C1 & as stated \\
+Lemma~\ref{lem:stuck} & F35 & as stated \\
+Proposition~\ref{prop:inclusion} & C1 & as stated \\
 Theorems~\ref{thm:closure} and~\ref{thm:closure-counting} & C2--C5 &
   as stated, and the witnesses that their hypotheses are needed \\
+Corollary~\ref{cor:closure-tests} & C3 & as stated \\
 Example~\ref{ex:roots-staging} & C4 & as stated \\
 Proposition~\ref{prop:H}; Remark~\ref{rem:mll} & F50, C6 & as stated \\
 Proposition~\ref{prop:redundancy} & F29 &
   the conclusion; its derivation from Proposition~\ref{prop:H} is by
   hand \\
+Proposition~\ref{prop:symmetric-boundary} & F15 &
+  (1) under structural maximality; the rest is by hand \\
 \midrule
 Fact~\ref{fact:maximality} & F32 & as stated \\
 Definition~\ref{def:expansion}, Theorem~\ref{thm:surjection},
