@@ -25,12 +25,12 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-009](#str-009) | Definition 2.5 | Complementary literals |  |  | [sections/s2-calculus.tex:194](../sections/s2-calculus.tex#L194) |
 | [STR-010](#str-010) | Fact 2.6 | Complementarity descends from instances | Lean | 1 | [sections/s2-calculus.tex:233](../sections/s2-calculus.tex#L233) |
 | [STR-011](#str-011) | Definition 2.7 | Contraction along a matching |  |  | [sections/s2-calculus.tex:248](../sections/s2-calculus.tex#L248) |
-| [STR-012](#str-012) | Lemma 2.8 | Locality | Lean | 10 | [sections/s2-calculus.tex:341](../sections/s2-calculus.tex#L341) |
-| [STR-013](#str-013) | Definition 2.9 | Plain programmes |  |  | [sections/s2-calculus.tex:391](../sections/s2-calculus.tex#L391) |
-| [STR-014](#str-014) | Definition 2.10 | Interactions over a plain programme |  |  | [sections/s2-calculus.tex:424](../sections/s2-calculus.tex#L424) |
-| [STR-015](#str-015) | Definition 2.11 | Plain residuals |  |  | [sections/s2-calculus.tex:456](../sections/s2-calculus.tex#L456) |
-| [STR-016](#str-016) | Definition 2.12 | Isomorphisms |  |  | [sections/s2-calculus.tex:489](../sections/s2-calculus.tex#L489) |
-| [STR-017](#str-017) | Definition 2.13 | Completeness |  |  | [sections/s2-calculus.tex:517](../sections/s2-calculus.tex#L517) |
+| [STR-012](#str-012) | Lemma 2.8 | Locality | Lean | 11 | [sections/s2-calculus.tex:341](../sections/s2-calculus.tex#L341) |
+| [STR-013](#str-013) | Definition 2.9 | Plain programmes |  |  | [sections/s2-calculus.tex:393](../sections/s2-calculus.tex#L393) |
+| [STR-014](#str-014) | Definition 2.10 | Interactions over a plain programme |  |  | [sections/s2-calculus.tex:426](../sections/s2-calculus.tex#L426) |
+| [STR-015](#str-015) | Definition 2.11 | Plain residuals |  |  | [sections/s2-calculus.tex:458](../sections/s2-calculus.tex#L458) |
+| [STR-016](#str-016) | Definition 2.12 | Isomorphisms |  |  | [sections/s2-calculus.tex:491](../sections/s2-calculus.tex#L491) |
+| [STR-017](#str-017) | Definition 2.13 | Completeness |  |  | [sections/s2-calculus.tex:519](../sections/s2-calculus.tex#L519) |
 | [STR-018](#str-018) | Definition 3.1 | Labelled expressions |  |  | [sections/s3-remember.tex:109](../sections/s3-remember.tex#L109) |
 | [STR-019](#str-019) | Definition 3.2 | Requirement |  |  | [sections/s3-remember.tex:136](../sections/s3-remember.tex#L136) |
 | [STR-020](#str-020) | Definition 3.3 | `The groupoid $\Rc$` |  |  | [sections/s3-remember.tex:184](../sections/s3-remember.tex#L184) |
@@ -543,7 +543,7 @@ $\sigma$.
 
 - Label `lem:principal-unique`; [sections/s2-calculus.tex:121–128](../sections/s2-calculus.tex#L121); Section 2.2 (Solving equations).
 - Proofs: [sections/s2-calculus.tex:134–146](../sections/s2-calculus.tex#L134).
-- Status: Lean, with lists of equations for sets and items for expressions: the first sentence Contraction.principal_factor_renaming, the second Contraction.principal_subst_variant, for families on any index type, at f925aa18
+- Status: Lean, for finite sets of equations, read as lists, and items for expressions: the first sentence Contraction.principal_factor_renaming, the second Contraction.principal_subst_variant, for families on any index type, at f925aa18
 - Lean: [`Contraction.principal_factor_renaming`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L217), [`Contraction.principal_subst_variant`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PrincipalUnifiers.lean#L39).
 - Cited by: [Lemma 3.13](#str-030), [Theorem 9.1](#str-171), [Lemma B.6](#str-216).
 - Fingerprint `ad5dc322c0b24501`, proofs `30306d5c66d43118`.
@@ -647,8 +647,8 @@ If $E(N)$ is not solvable, $K/N$ is undefined.
 
 - Label `lem:locality`; [sections/s2-calculus.tex:341–352](../sections/s2-calculus.tex#L341); Section 2.3 (Links and contraction).
 - Proofs: [sections/app-proofs-calculus.tex:154–175](../sections/app-proofs-calculus.tex#L154).
-- Status: Lean Contraction.PlacedList.locality, at f925aa18, with lists of equations for sets, reading a list as a Contraction.PlacedList: the indices of the list are its field positions, its expression at r is the item at r, and two lists are equal when they have the same positions and the same item at each; K ⊔ K' is Contraction.PlacedList.glue, "no variable in common" is Contraction.PlacedList.Apart, a matching is Contraction.PlacedList.IsMatching, E(N) is Contraction.PlacedList.equations, K/N computed with θ_N is Contraction.PlacedList.contractWith, and the variables of a list are Contraction.PlacedList.itemVars; the last sentence by another route, Contraction.PlacedList.principal_renames_apart: from the first sentence of Lemma "Principal unifiers" and a principal unifier that fixes the variables outside E(N), Contraction.exists_tidy_principal, not the proof's Lemma "Variables outside the equations"
-- Lean: [`Contraction.PlacedList.locality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L153), [`Contraction.PlacedList`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L109), [`Contraction.PlacedList.glue`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L304), [`Contraction.PlacedList.Apart`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L269), [`Contraction.PlacedList.IsMatching`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L46), [`Contraction.PlacedList.equations`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean#L100), [`Contraction.PlacedList.contractWith`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean#L210), [`Contraction.PlacedList.itemVars`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L202), [`Contraction.PlacedList.principal_renames_apart`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L114), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199).
+- Status: Lean Contraction.PlacedList.locality, at f925aa18, with lists of equations for sets, reading a list as a Contraction.PlacedList: the indices of the list are its field positions, its expression at r is the item at r, and two lists are equal when they have the same positions and the same item at each; K ⊔ K' is Contraction.PlacedList.glue, "no variable in common" is Contraction.PlacedList.Apart, a matching is Contraction.PlacedList.IsMatching, E(N) is Contraction.PlacedList.equations, K/N computed with θ_N is Contraction.PlacedList.contractWith, K'[θ_N] is Contraction.PlacedList.subst, and the variables of a list are Contraction.PlacedList.itemVars; the last sentence by another route, Contraction.PlacedList.principal_renames_apart: from the first sentence of Lemma "Principal unifiers" and a principal unifier that fixes the variables outside E(N) and maps those of E(N) to terms in them, Contraction.exists_tidy_principal, not the proof's Lemma "Variables outside the equations"
+- Lean: [`Contraction.PlacedList.locality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L153), [`Contraction.PlacedList`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L109), [`Contraction.PlacedList.glue`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L304), [`Contraction.PlacedList.Apart`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L269), [`Contraction.PlacedList.IsMatching`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L46), [`Contraction.PlacedList.equations`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean#L100), [`Contraction.PlacedList.contractWith`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean#L210), [`Contraction.PlacedList.subst`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L124), [`Contraction.PlacedList.itemVars`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L202), [`Contraction.PlacedList.principal_renames_apart`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L114), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199).
 - Cites: [Definition 2.7](#str-011), [Lemma A.1](#str-178).
 - Cited by: [Lemma 4.5](#str-048), [Remark 4.6](#str-049), [Lemma A.14](#str-188).
 - Fingerprint `62917c6891473134`, proofs `91d0449414fcba36`.
@@ -670,7 +670,7 @@ not occur in $K/N$.
 
 <a id="str-013"></a>
 
-- Label `calculus:plain`; [sections/s2-calculus.tex:391–407](../sections/s2-calculus.tex#L391); Section 2.4 (Plain programmes and interactions).
+- Label `calculus:plain`; [sections/s2-calculus.tex:393–409](../sections/s2-calculus.tex#L393); Section 2.4 (Plain programmes and interactions).
 - Cited by: [Definition 3.6](#str-023).
 - Fingerprint `912a5e8a0affec77`.
 
@@ -696,7 +696,7 @@ has a partner in $\lit(P)$.
 
 <a id="str-014"></a>
 
-- Label `calculus:interaction`; [sections/s2-calculus.tex:424–451](../sections/s2-calculus.tex#L424); Section 2.4 (Plain programmes and interactions).
+- Label `calculus:interaction`; [sections/s2-calculus.tex:426–453](../sections/s2-calculus.tex#L426); Section 2.4 (Plain programmes and interactions).
 - Cited by: [Definition 3.7](#str-024).
 - Fingerprint `5c122b84a23d2277`.
 
@@ -732,7 +732,7 @@ two links between the same two instances, are allowed.
 
 <a id="str-015"></a>
 
-- Label `calculus:residual`; [sections/s2-calculus.tex:456–464](../sections/s2-calculus.tex#L456); Section 2.4 (Plain programmes and interactions).
+- Label `calculus:residual`; [sections/s2-calculus.tex:458–466](../sections/s2-calculus.tex#L458); Section 2.4 (Plain programmes and interactions).
 - Fingerprint `f55ae2edae6200f2`.
 
 ```latex
@@ -749,7 +749,7 @@ r(\Gamma) := \bigl(\, e_o[\theta_\Gamma] \,\bigr)_{o \in \occ(\Gamma)
 
 <a id="str-016"></a>
 
-- Label `calculus:iso`; [sections/s2-calculus.tex:489–496](../sections/s2-calculus.tex#L489); Section 2.4 (Plain programmes and interactions).
+- Label `calculus:iso`; [sections/s2-calculus.tex:491–498](../sections/s2-calculus.tex#L491); Section 2.4 (Plain programmes and interactions).
 - Cited by: [Example 1.4](#str-004).
 - Fingerprint `9ba626ed2ac0699e`.
 
@@ -766,7 +766,7 @@ class of interactions.
 
 <a id="str-017"></a>
 
-- Label `calculus:completeness`; [sections/s2-calculus.tex:517–526](../sections/s2-calculus.tex#L517); Section 2.5 (Completeness).
+- Label `calculus:completeness`; [sections/s2-calculus.tex:519–528](../sections/s2-calculus.tex#L519); Section 2.5 (Completeness).
 - Fingerprint `82b13d5444d169a1`.
 
 ```latex
