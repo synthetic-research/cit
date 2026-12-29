@@ -33,6 +33,14 @@ and at commit \texttt{6afc9a01} for Lemmas~\ref{lem:transport},
 \ref{context:lem-required-labels}, \ref{context:lem-merging}
 and~\ref{context:lem-labels}, and at commit \texttt{3db005e6} for the
 ``if'' of Theorem~\ref{thm:full-weights}(1),
+and at commit \texttt{96635271} for Lemma~\ref{lem:cosets}, and at
+commit \texttt{f2f38184} for Lemmas~\ref{lem:fibred-cardinality},
+\ref{lem:inertia} and~\ref{lem:character-invariance}, and at commit
+\texttt{428daba6} for the first claim of Theorem~\ref{thm:counts-compose}
+and at commit \texttt{e6feedd8} for the rest of it, and at commit
+\texttt{7f7513c5} for Corollary~\ref{cor:characters-executions}, and at
+commit \texttt{143f8608} for Corollary~\ref{cor:factoring}, and at commits
+\texttt{c0bffab5} and \texttt{c11c43bd} for Corollary~\ref{thm:gassmann},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -52,7 +60,11 @@ their cartesian morphisms, the polynomial of execution and the expansion
 morphism; and the derivation systems of Section~\ref{sec:masking}, with
 their normal forms; and, for the executions of programmes, the transport
 of interactions along renamings of their lists, the merging of indices,
-and the labels at required positions and under completeness.
+and the labels at required positions and under completeness; and the
+framed fibres and characters of groupoids over $\Rc$, with Gassmann
+equivalence, the cardinality of groupoids with degrees and the twisted
+inertia groupoids, and the presentations of groupoids over a groupoid,
+with the skeletal ones.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -298,6 +310,47 @@ Theorem~\ref{thm:full-weights}(1), the ``if'' & package &
   labelled lists up to variants that keep the labels, through a coloured
   form of the identity of Lemma~\ref{context:lem-sparse}; the ``only if'',
   that plain contexts suffice, and~(2) are by hand \\
+Definition~\ref{def:character}; Lemma~\ref{lem:cosets} & package &
+  for every groupoid over $\Rc$ with degrees and finitely many classes of the
+  degree at hand; the lemma for every choice of the $x_\kappa$ and
+  $\psi_\kappa$, its formula read in $\mathbb{Q}$ \\
+Lemma~\ref{lem:fibred-cardinality} & package &
+  as stated, in each degree, with degrees in $\mathbb{N}$: the unweighted
+  identity in $\mathbb{Q}$, the weighted ones in $[0, \infty]$, with
+  unordered sums without the finiteness of classes \\
+Lemmas~\ref{lem:inertia} and~\ref{lem:character-invariance} & package &
+  as stated, the identities of Lemma~\ref{lem:inertia} read in
+  $\mathbb{Q}$; (1) of Lemma~\ref{lem:character-invariance} with no
+  finiteness, and for programmes without the equality of requirements \\
+Theorem~\ref{thm:counts-compose} & package &
+  as stated, for every locally finite polynomial between groupoids with
+  finite hom-sets; the identity in each degree, in $\mathbb{Q}$, for
+  every choice of the shapes~$b$ \\
+Corollary~\ref{cor:characters-executions} & package &
+  for every contraction system with \textup{(C2)}, with $\Rk$ in place of
+  $\Rc$, every selection in place of $(A, \selr)$ and every groupoid over
+  $\Rk$ with degrees at least~$1$, finite in each degree; the identity in
+  each degree, in $\mathbb{Q}$, for every choice of the shapes~$\Gamma$;
+  read as for Theorems~\ref{thm:representation}
+  and~\ref{thm:counts-compose}; the stellar form and the last sentence are
+  by hand \\
+Corollary~\ref{cor:factoring} & package &
+  for every contraction system with \textup{(C2)}, with $\Rk$ in place of
+  $\Rc$, selections in place of the pairs $(A_k, \selr_k)$ and groupoids
+  over $\Rk$ with degrees at least~$1$; (2) first for every locally finite
+  polynomial, with the counts as cardinals, the paper's inclusion and
+  exclusion solved by strong induction, and in
+  $\mathbb{N} \cup \{\infty\}$; the count displayed in (1) also over
+  $\Rc$; the stellar form, the requirements and the completion are by
+  hand \\
+Corollary~\ref{thm:gassmann} & package &
+  for every contraction system with \textup{(C2)}, with $\Rk$ in place of
+  $\Rc$ and a selection in place of $B$ and the requirement, for $X$ and
+  $X'$ equivalent over $\Rk$ to presentations with the same labelled lists,
+  as every programme is to its skeletal presentations; (1) along every map
+  over $\Rk$ whose functor is essentially surjective; (2) with the counts
+  as cardinals; the remark of (3); (3) itself, the stellar form, the
+  completions and the contextual equivalences are by hand \\
 \midrule
 Examples~\ref{ex:competition}, \ref{ex:eligibility}, \ref{ex:symmetry}
   and~\ref{ex:tripleA}; Proposition~\ref{prop:irredundance} &
