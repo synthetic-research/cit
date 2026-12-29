@@ -30,7 +30,9 @@ Theorem 3.43 (*Decomposable theories*, ALG-200), so Theorem 3.43 gives it proper
 
 For the display of the theorem: at a commutative symbol, one with two places whose group `G f`
 is all of `S_2`, two applications are equal exactly when their arguments are, in order or
-crosswise (`EquationalTheory.permutationTheory_eqv_comm_iff`).
+crosswise (`EquationalTheory.permutationTheory_eqv_comm_iff`). For (U): under a substitution `θ`,
+`f(x₁, …, x_k)θ` and `f(y₁, …, y_k)θ` are equal exactly when, for one `σ` in `G f`, every `x_iθ`
+equals `y_{σ(i)}θ` (`EquationalTheory.permutationTheory_eqv_subst_ofFn_iff`).
 
 Readings. The sets `S_π` are lists of the equations at the places `Fin (ar f)`, and the
 permutations of `G f` are listed in any order.
@@ -241,6 +243,24 @@ theorem permutationTheory_eqv_comm_iff {f : Symbol} (hf : ar f = 2) (hG : G f = 
       obtain rfl | rfl : i = 0 ∨ i = 1 := by omega
       · simpa [Equiv.swap_apply_left] using e1
       · simpa [Equiv.swap_apply_right] using e2
+
+/-- Equality modulo a permutation theory of two applications of `f` to variables, under a
+substitution `θ`: `f(x₁, …, x_k)θ` and `f(y₁, …, y_k)θ` are equal exactly when, for one `σ` in
+`G f`, every `x_iθ` equals `y_{σ(i)}θ` (`permutationTheory_eqv_app_iff`). Only the values at the
+`x_i` need respect arities. -/
+theorem permutationTheory_eqv_subst_ofFn_iff {f : Symbol} (x y : Fin (ar f) → ℕ)
+    {θ : ℕ → RankedTerm Symbol} (hθ : ∀ i, RespectsArity ar (θ (x i))) :
+    (permutationTheory G).Eqv (subst θ (.app f (List.ofFn fun i => .var (x i))))
+        (subst θ (.app f (List.ofFn fun i => .var (y i)))) ↔
+      ∃ σ ∈ G f, ∀ i, (permutationTheory G).Eqv (θ (x i)) (θ (y (σ i))) := by
+  rw [subst_app, subst_app, permutationTheory_eqv_app_iff G
+    (respectsArity_app_iff.2 ⟨by simp, by simp [hθ]⟩)]
+  constructor
+  · rintro ⟨ts, hts, hs, ht, σ, hσ, h⟩
+    obtain rfl := (RankedTerm.app.inj hts).2
+    exact ⟨σ, hσ, fun i => by simpa using h i⟩
+  · rintro ⟨σ, hσ, h⟩
+    exact ⟨_, rfl, by simp, by simp, σ, hσ, fun i => by simpa using h i⟩
 
 end EquationalTheory
 

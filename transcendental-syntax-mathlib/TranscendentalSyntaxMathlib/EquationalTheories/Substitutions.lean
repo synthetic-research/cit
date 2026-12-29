@@ -241,12 +241,13 @@ theorem eqv_rep_iff {N : Finset ℕ} (γ : N → E.Ground) {z : ℕ} (h : z ∈ 
       rw [Quotient.out_eq, he]
     exact Quotient.exact h'
 
-/-- The representatives of two ground substitutions are related at a variable exactly when
+/-- The representatives of two ground substitutions are related at two variables exactly when
 their values there are equal. -/
-theorem eqv_rep_rep_iff {N N' : Finset ℕ} (γ : N → E.Ground) (γ' : N' → E.Ground) {z : ℕ}
-    (h : z ∈ N) (h' : z ∈ N') : E.Eqv (E.rep γ z) (E.rep γ' z) ↔ γ ⟨z, h⟩ = γ' ⟨z, h'⟩ := by
-  rw [eqv_rep_iff γ h ((E.rep γ').respectsArity z) (vars_rep γ' h')]
-  have : E.groundMk (E.rep γ' z) ((E.rep γ').respectsArity z) (vars_rep γ' h') = γ' ⟨z, h'⟩ := by
+theorem eqv_rep_rep_iff {N N' : Finset ℕ} (γ : N → E.Ground) (γ' : N' → E.Ground) {z z' : ℕ}
+    (h : z ∈ N) (h' : z' ∈ N') : E.Eqv (E.rep γ z) (E.rep γ' z') ↔ γ ⟨z, h⟩ = γ' ⟨z', h'⟩ := by
+  rw [eqv_rep_iff γ h ((E.rep γ').respectsArity z') (vars_rep γ' h')]
+  have : E.groundMk (E.rep γ' z') ((E.rep γ').respectsArity z') (vars_rep γ' h') =
+      γ' ⟨z', h'⟩ := by
     simp only [groundMk, rep_of_mem γ' h']
     exact Quotient.out_eq _
   rw [this]
