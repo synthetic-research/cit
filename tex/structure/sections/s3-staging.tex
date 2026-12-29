@@ -832,21 +832,32 @@ Consider the conditions
 % Contraction.ContractionSystem.stagingTheta_keeps; (i), each conclusion under
 % its own condition, Contraction.ContractionSystem.staging_of_coveringOn and
 % Contraction.ContractionSystem.staging_of_conditionA, the identification read
-% as in Proposition staging:prop:compare(1); and the first sentence of (ii)
+% as in Proposition staging:prop:compare(1), and both together, Theta
+% followed by that identification an equivalence onto
+% Int_{(A union B, R_2)}(X), Contraction.ContractionSystem.stagingMap and
+% Contraction.ContractionSystem.staging_of_conditionA_of_coveringOn; and the
+% first sentence of (ii)
 % but its last clause, with every groupoid in the universes of R_k^L,
 % Contraction.ContractionSystem.stagingTheta_isEquivalence_genericOver_iff, at
 % main 9a2492b8; that last clause, under (R_L),
 % Contraction.ContractionSystem.coveringOn_of_stagingTheta_isEquivalence and
 % Contraction.ContractionSystem.stagingTheta_genericOver_tfae, at main
-% e645ce71; by hand: the equivalence over Rc on isomorphisms (Lean compares
-% the residuals of objects), the composites isomorphic to the identities by
+% e645ce71; the second sentence of (ii), on (a) under (R0_L),
+% Contraction.ContractionSystem.exists_not_isEquivalence_of_not_stagingConditionA,
+% and its third sentence, on (b) under (R_L), but its remark "as in stellar
+% resolution",
+% Contraction.ContractionSystem.exists_not_keepsDegrees_of_not_coveringOn, at
+% main 502f1644; by hand: the equivalence over Rc on isomorphisms (Lean
+% compares the residuals of objects), the composites isomorphic to the
+% identities by
 % renamings of instances alone (Lean reads X_A on a skeletal presentation, so
 % collapse chooses an isomorphism onto the representative of each block), the
 % consequences (X_A + W)_B equivalent to (X + W)_{A union B}, (X_A)_B
 % equivalent to X_{A union B} and X_{empty} equivalent to X, the general case,
 % with clauses with groups, contexts that are private on A minus B and
-% separated on the intersection, the rest of the separation part, and (ii) of
-% the exactness part but its first sentence, proof in the paper
+% separated on the intersection, the rest of the separation part, and the
+% remark of (ii) of the exactness part "as in stellar resolution", which
+% rests on Lemma lem:stellar-system, proof in the paper
 
 By Theorem~\ref{thm:marked-stage} the two stages are one execution of the
 composite selection, and by Proposition~\ref{staging:prop:compare} the
