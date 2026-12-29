@@ -29,7 +29,8 @@ exponential `Σ_n x^n / n!` sends sums of commuting elements to products.
   last also keeps the sums of families and the multiples (`KarCfg.postcompAddHom_convSum`,
   `KarCfg.postcompAddHom_smul`). Tensoring on either side with any morphism is an additive map
   too (`KarCfg.tensorHomRight`, `KarCfg.tensorHomLeft`), at main 63647c06, for Lemma 8.34
-  (LOG-470) (`Cfg/OneLiteralCopies.lean`).
+  (LOG-470) (`Cfg/OneLiteralCopies.lean`), and composing first keeps the multiples
+  (`KarCfg.precompAddHom_smul`), for the same lemma (`Cfg/MergingCopies.lean`).
 
 Package declarations used: `Convolution.postcomp`, `Convolution.precomp` (from
 `Algebra/Convolution.lean`); `CalculusCfg.sum` (from `Lists/AtOne/Cfg/Category.lean`);
@@ -243,6 +244,11 @@ noncomputable def precompAddHom {M' : KarCfg Sym} (u : M' ⟶ M) : Conv M N →+
 theorem precompAddHom_hom {M' : KarCfg Sym} (u : M' ⟶ M) (f : Conv M N) :
     (precompAddHom u f).hom = u ≫ f.hom :=
   rfl
+
+/-- Composing first keeps multiples. -/
+theorem precompAddHom_smul {M' : KarCfg Sym} (u : M' ⟶ M) (c : ℝ≥0∞) (f : Conv M N) :
+    precompAddHom u (c • f) = c • precompAddHom u f :=
+  Conv.ext (comp_smul _ _ _)
 
 /-- **Composing last** with any morphism, as an additive map. -/
 noncomputable def postcompAddHom {N' : KarCfg Sym} (v : N ⟶ N') : Conv M N →+ Conv M N' where
