@@ -1,5 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.ModuloTheories.IndicatorSystem
-import TranscendentalSyntaxMathlib.ContractionSystems.MergingSets
+import TranscendentalSyntaxMathlib.ContractionSystems.TypedSets
 import TranscendentalSyntaxMathlib.Lists.ModuloTheories.IndicatorRule
 
 /-!
@@ -27,9 +27,7 @@ Uses, from the core: from `Interactions/Sign.lean`, `Sign` with `flip`; from
 `Sources/RankedTerms.lean`, `RankedTerm` with `RespectsArity`, `subst`, `subst_var` and `var`. From
 this package: from `ContractionSystems/ContractionSystem.lean`, `mem_pairSupport`, `pairSupport`,
 and, in `LinearContractionSystem`, `Local`, `Natural`, `Realised`, `Staged` and `TypesKept`; from
-`ContractionSystems/MergingSets.lean`, `disjoint_pairSupport_of_isMatchingOf`; from
-`ContractionSystems/SelectedContractions.lean`, in `LinearContractionSystem`,
-`pairSupport_singleton`; from `ContractionSystems/TypedSets.lean`, `pairSupport_empty`,
+`ContractionSystems/TypedSets.lean`, `disjoint_pairSupport_of_isMatchingOf`, `pairSupport_empty`,
 `pairSupport_image_map`, `pairSupport_singleton`, `pairSupport_union`, and, in `IsMatchingOf`,
 `pairSupport_subset`; from `EquationalTheories/Terms.lean`, in `RankedTerm`, `mem_vars_subst`,
 `subst_congr`, `subst_var_self`, `vars` and `vars_var`; from `EquationalTheories/Theories.lean`,
