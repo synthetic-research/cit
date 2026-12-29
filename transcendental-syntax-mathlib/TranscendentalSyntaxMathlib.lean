@@ -460,6 +460,7 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Groupoids
 import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
 import TranscendentalSyntaxMathlib.Lists.ModuloTheories.CompleteSets
+import TranscendentalSyntaxMathlib.Lists.ModuloTheories.FreeListEncoding
 import TranscendentalSyntaxMathlib.Lists.ModuloTheories.PermutationLists
 import TranscendentalSyntaxMathlib.Unification.CutHeights
 import TranscendentalSyntaxMathlib.Unification.UnifierHeight

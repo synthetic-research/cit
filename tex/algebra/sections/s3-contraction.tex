@@ -3238,13 +3238,13 @@ Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
   lists, the contraction of Proposition~\ref{prop:contraction-stellar}(2).
 \end{enumerate}
 \end{corollary}
-% status: partly Lean: (1), under (A1), that the unifiers with a nonzero
+% status: Lean: (1), under (A1), that the unifiers with a nonzero
 % weight in the indicator rule are a finite complete set of unifiers,
 % Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that
 % E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce,
 % and, under (A1)-(A4), that the indicator rule is the sum over the set,
 % Contraction.EquationalTheory.isIndicatorRule_eq_sum; the last sentence of
-% (2), in part: the free theory, Contraction.EquationalTheory.free,
+% (2): the free theory, Contraction.EquationalTheory.free,
 % satisfies (A1)-(A4) over a signature with infinitely many constants,
 % Contraction.EquationalTheory.free_conditions, every ground unifier
 % factors in exactly one way through the set of one principal unifier,
@@ -3255,7 +3255,10 @@ Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
 % Contraction.EquationalTheory.free_isIndicatorRule, and, on ranked lists, its
 % indicator system contracts to [L theta] for a principal unifier theta, or
 % to 0,
-% Contraction.RankedConfiguration.free_indicatorContract_eq_zero_or_single;
+% Contraction.RankedConfiguration.free_indicatorContract_eq_zero_or_single,
+% which is the contraction of Proposition prop:contraction-stellar(2) on
+% their encodings as lists,
+% Contraction.RankedConfiguration.free_indicatorContract_encode;
 % departures, one line each:
 % weaker hypotheses: (1) assumes only (A1), over any field;
 % weaker hypotheses: in (2), property (F) assumes only (A2), over any field;
@@ -3263,9 +3266,7 @@ Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
 % a reading: unifiers are renaming classes, instances read on representatives;
 % ranked terms are the core's trees RankedTerm, arguments in a list;
 % substitutions map all variables to ranked terms, read on V and modulo E;
-% by hand: the rest of the last sentence of (2), that this rule gives, on
-% ranked lists, the contraction of Proposition prop:contraction-stellar(2),
-% as the library builds that system on the core's Term; proof in the paper
+% a reading: ranked lists are read as lists by an encoding, with a symbol nil
 
 So property~(F) lies between finite complete sets that factor every
 unifier in one way and finite complete sets, and the examples above
