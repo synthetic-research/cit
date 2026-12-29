@@ -4907,12 +4907,12 @@
     {
      "name": "Contraction.MultiplicityOperators.multiplicityExpectation_add",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 225
+     "line": 234
     },
     {
      "name": "Contraction.MultiplicityOperators.multiplicityExpectation_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 235
+     "line": 244
     },
     {
      "name": "Contraction.LinearContractionSystem.classOperators",
@@ -5001,32 +5001,32 @@
     {
      "name": "Contraction.MultiplicityOperators.execution_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 321
+     "line": 378
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 329
+     "line": 386
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_stages",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 352
+     "line": 409
     },
     {
      "name": "Contraction.MultiplicityOperators.foldl_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 340
+     "line": 397
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 360
+     "line": 417
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_execution_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 369
+     "line": 426
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraExecution_algebraExecution_eq_classContraction",

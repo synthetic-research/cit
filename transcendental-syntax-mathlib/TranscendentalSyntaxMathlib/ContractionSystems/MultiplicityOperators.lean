@@ -40,11 +40,20 @@ selection `σ_R(τ, B)`: it requires `R ∩ 𝕋_B` and marks a forced complemen
   `m = 1_{A₁} + ⋯ + 1_{Aₙ}`, so staging commutes (`execution_comm`);
   `execution_execution_indicator` (**Corollary 5.8(3)**):
   `(S_A)_B = log cp_{A ∪ B,R} e^{D_{A ∪ B} + D^free_{A ∩ B}} e^S`.
+* `MultiplicityOperators.coefficientwise`, an operator applied coefficientwise to series, and its
+  calculus, for the direct proof of Theorem 7.6 of Paper II at main 34894defa: it commutes with
+  the derivative in `z` (`coefficientwise_derivative`) and with the multiplication by a series of
+  scalars (`coefficientwise_map_mul`), the multiplication by `p` becomes the multiplication by the
+  constant series `p` (`coefficientwise_mulLeft`), a derivation stays a derivation
+  (`coefficientwise_derivation_mul`) with the chain rule `D(e^Q) = D(Q) e^Q` for `Q` without
+  constant term (`coefficientwise_seriesExp`), and the coefficient of degree `n` of `a T(G)`
+  depends only on those of `G` of degree at most `n` (`coeff_mul_coefficientwise_congr`).
 
 The package declarations used are `LocallyNilpotent`, `locExp`, `locExp_apply_of_apply_eq_zero`,
 `locExp_apply_congr`, `locExp_comm` and `locExp_add_of_commute` (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`),
 and `seriesExp`, `seriesLog`, `constantCoeff_seriesExp`, `constantCoeff_seriesLog`,
-`seriesExp_seriesLog` and `seriesLog_seriesExp` (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`).
+`derivative_seriesExp`, `eq_of_derivative_eq_of_causal`, `seriesExp_seriesLog` and
+`seriesLog_seriesExp` (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`).
 No core declaration is used.
 -/
 
@@ -293,6 +302,54 @@ theorem coefficientwise_comm_of_commute {T T' : Module.End k A} (h : Commute T T
     coefficientwise T (coefficientwise T' F) = coefficientwise T' (coefficientwise T F) := by
   rw [← coefficientwise_mul, ← coefficientwise_mul, h.eq]
 
+/-- An operator applied coefficientwise commutes with the derivative in `z`. -/
+theorem coefficientwise_derivative (T : Module.End k A) (F : PowerSeries A) :
+    coefficientwise T (d⁄dX F) = d⁄dX (coefficientwise T F) := by
+  ext n
+  have hn : ∀ a : A, a * ((n : A) + 1) = (n + 1) • a := fun a => by
+    rw [nsmul_eq_mul, Nat.cast_succ, mul_comm]
+  rw [coeff_coefficientwise, coeff_derivative, coeff_derivative, coeff_coefficientwise, hn, hn,
+    map_nsmul]
+
+theorem coefficientwise_C (T : Module.End k A) (p : A) :
+    coefficientwise T (C p) = C (T p) := by
+  ext n
+  rw [coeff_coefficientwise, coeff_C, coeff_C]
+  split_ifs <;> simp
+
+theorem coefficientwise_add (T : Module.End k A) (F G : PowerSeries A) :
+    coefficientwise T (F + G) = coefficientwise T F + coefficientwise T G := by
+  ext n
+  simp
+
+theorem coefficientwise_sum {ι : Type*} (T : Module.End k A) (s : Finset ι)
+    (F : ι → PowerSeries A) :
+    coefficientwise T (∑ i ∈ s, F i) = ∑ i ∈ s, coefficientwise T (F i) := by
+  ext n
+  simp [map_sum]
+
+theorem coefficientwise_add_left (S T : Module.End k A) (F : PowerSeries A) :
+    coefficientwise (S + T) F = coefficientwise S F + coefficientwise T F := by
+  ext n
+  simp
+
+theorem coefficientwise_zero_left (F : PowerSeries A) :
+    coefficientwise (0 : Module.End k A) F = 0 := by
+  ext n
+  simp
+
+/-- The coefficient of degree `n` of `a T(G)` depends only on the coefficients of `G` of degree at
+most `n`. -/
+theorem coeff_mul_coefficientwise_congr (a : PowerSeries A) (T : Module.End k A)
+    {G H : PowerSeries A} {n : ℕ} (h : ∀ m ≤ n, coeff m G = coeff m H) :
+    coeff n (a * coefficientwise T G) = coeff n (a * coefficientwise T H) := by
+  rw [coeff_mul, coeff_mul]
+  refine Finset.sum_congr rfl fun p hp => ?_
+  have hp2 : p.2 ≤ n := by
+    have := Finset.mem_antidiagonal.1 hp
+    omega
+  rw [coeff_coefficientwise, coeff_coefficientwise, h p.2 hp2]
+
 variable (O : MultiplicityOperators k A Sym (Sym → k))
 
 /-- The expectations fix `1` when the contraction operators kill it and the projections keep it,
@@ -382,6 +439,62 @@ theorem execution_execution_indicator (hone : ∀ m, O.multiplicityExpectation m
     support_indicator, support_indicator, expectation, operator, operator, hτ, map_add, add_assoc]
 
 end Series
+
+/-! ## Calculus of coefficientwise operators -/
+
+section SeriesCalculus
+
+variable {A : Type*} [CommRing A] [Algebra k A]
+
+/-- An operator applied coefficientwise is linear over the series of scalars. -/
+theorem coefficientwise_map_mul (T : Module.End k A) (a : PowerSeries k) (F : PowerSeries A) :
+    coefficientwise T (map (algebraMap k A) a * F) =
+      map (algebraMap k A) a * coefficientwise T F := by
+  ext n
+  simp only [coeff_coefficientwise, coeff_mul, coeff_map, ← Algebra.smul_def, map_sum, map_smul]
+
+/-- The multiplication by `p`, applied coefficientwise, is the multiplication by the constant
+series `p`. -/
+theorem coefficientwise_mulLeft (p : A) (F : PowerSeries A) :
+    coefficientwise (LinearMap.mulLeft k p) F = C p * F := by
+  ext n
+  rw [coeff_coefficientwise, coeff_C_mul, LinearMap.mulLeft_apply]
+
+/-- A derivation applied coefficientwise is a derivation of the series. -/
+theorem coefficientwise_derivation_mul (D : Derivation k A A) (F G : PowerSeries A) :
+    coefficientwise (D : Module.End k A) (F * G) =
+      coefficientwise (D : Module.End k A) F * G + F * coefficientwise (D : Module.End k A) G := by
+  ext n
+  simp only [coeff_coefficientwise, coeff_mul, map_add, map_sum, Derivation.coeFn_coe,
+    Derivation.leibniz, smul_eq_mul, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun p _ => by ring
+
+/-- **The chain rule for the exponential.** A derivation applied coefficientwise takes `e^Q` to
+`D(Q) e^Q`, for a series `Q` without constant term. -/
+theorem coefficientwise_seriesExp [Algebra ℚ A] (D : Derivation k A A) {Q : PowerSeries A}
+    (hQ : constantCoeff Q = 0) :
+    coefficientwise (D : Module.End k A) (seriesExp Q) =
+      coefficientwise (D : Module.End k A) Q * seriesExp Q := by
+  refine eq_of_derivative_eq_of_causal
+    (L := fun G => G * d⁄dX Q + seriesExp Q * coefficientwise (D : Module.End k A) (d⁄dX Q))
+    ?_ ?_ ?_ ?_
+  · intro G H n hGH
+    simp only [map_add, coeff_mul]
+    congr 1
+    refine Finset.sum_congr rfl fun p hp => ?_
+    have hp1 : p.1 ≤ n := by
+      have := Finset.mem_antidiagonal.1 hp
+      omega
+    rw [hGH p.1 hp1]
+  · rw [← coefficientwise_derivative, derivative_seriesExp hQ, coefficientwise_derivation_mul]
+  · rw [Derivation.leibniz, derivative_seriesExp hQ, ← coefficientwise_derivative, smul_eq_mul,
+      smul_eq_mul]
+    ring
+  · rw [constantCoeff_coefficientwise, constantCoeff_seriesExp hQ, map_mul,
+      constantCoeff_coefficientwise, hQ, constantCoeff_seriesExp hQ, Derivation.coeFn_coe,
+      Derivation.map_one_eq_zero, map_zero, zero_mul]
+
+end SeriesCalculus
 
 end MultiplicityOperators
 
