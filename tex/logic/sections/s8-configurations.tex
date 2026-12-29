@@ -485,11 +485,14 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
 \end{enumerate}
 \end{theorem}
 % status: partly Lean: (1) for every interface R, by another route:
-% convolution in the bimonoid (R, id_R), not the proof's Steps 4 to 6; the
-% first sentence of (2) for the empty interface and the interfaces with one
-% symbol other than b; the first sentence of (3); and, on the objects over
-% interfaces with at most one symbol, the second sentence of (2) and the
-% cofree commutative comonoids of the second sentence of (3). At main
+% convolution in the bimonoid (R, id_R), not the proof's Steps 4 to 6; in
+% the first sentence of (2), adec(R) enc(R) = id_R for every interface R
+% without b, and enc(R) adec(R) = symm(R) for the empty interface and the
+% interfaces with one symbol other than b; the second sentence of (2); and
+% (3). Like Paper III from Definition 2.7 on, Lean assumes that Sym is
+% infinite, except for R empty in the first sentence of (2), where Lean
+% assumes nothing for adec(R) enc(R) = id_R and two symbols for
+% enc(R) adec(R) = symm(R). At main
 % f5f6ab99, for every interface R and Sym infinite: (R, id_R),
 % with the comonoid (R, [ ], e^{Delta_R}) and chi_1 : (R, id_R) -> (R, chi_1),
 % is a cofree commutative comonoid on (R, chi_1) in Kar(Cfg),
@@ -547,15 +550,36 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
 % isomorphism ({b'}, chi_1) -> ({b}, chi_1) of Kar(Cfg) for any two symbols,
 % Contraction.AtOne.KarCfg.codeIso; so an object (R, phi) with at most one
 % symbol in R is a retract of ({b}, chi_1) for every symbol b,
-% Contraction.AtOne.KarCfg.retractCode. By hand: in (1), that the iterated
-% multiplication is, up to unitors and
-% bracketing, the paper's mu_R^{(n)}, which Lean defines only for n <= 2; (4)
-% and (5); the first sentence of (2) for two or more symbols and for R = {b}
-% with either sign; the second sentence of (2) for two or more symbols; the
-% second sentence of (3) for
-% two or more symbols, and that Kar(Cfg) is a Lafont category; the closure of
-% Kar(Cfg) that this also uses is Lean at main a5527dd5,
-% Contraction.AtOne.KarCfg.monoidalClosed.
+% Contraction.AtOne.KarCfg.retractCode. At 7fe8bc09, by Step 7 (a) of the
+% proof, for every interface R without b and Sym infinite, with the codes of
+% the size lists of Definition 7.9: adec(R) enc(R) = id_R,
+% Contraction.AtOne.CfgCodes.enc_comp_adec, for the encoder and the averaged
+% decoder, Contraction.AtOne.CfgCodes.enc and Contraction.AtOne.CfgCodes.adec.
+% At a31ca429, by Steps 7 (c) and 8 of the proof, for Sym infinite: for every
+% interface R without b, each configuration of enc(R) and of adec(R) has
+% exactly one literal on b, Contraction.AtOne.CfgCodes.literalCount_encClause
+% and Contraction.AtOne.CfgCodes.literalCount_adecClause, so
+% chi_1 enc(R) = enc(R) and adec(R) chi_1 = adec(R),
+% Contraction.AtOne.CfgCodes.enc_comp_chiOne and
+% Contraction.AtOne.CfgCodes.chiOne_comp_adec, and enc(R) and adec(R) are
+% morphisms of Kar(Cfg) between R and ({b}, chi_1),
+% Contraction.AtOne.KarCfg.encHom and Contraction.AtOne.KarCfg.adecHom; so
+% every object (R, phi) is a retract of ({b}, chi_1) for every symbol b not in
+% R, through phi and the codes, Contraction.AtOne.KarCfg.retractOfNotMem, and
+% for every symbol b, through a symbol not in R and
+% Contraction.AtOne.KarCfg.codeIso, Contraction.AtOne.KarCfg.retractCodeObj:
+% the second sentence of (2); every object (R, phi) has a cofree commutative
+% comonoid, split out of the one of (1) on ({b}, chi_1) by Step 8, for a
+% symbol b not in R, Contraction.AtOne.KarCfg.cofreeOf; and Kar(Cfg),
+% symmetric monoidal closed, Contraction.AtOne.KarCfg.symmetricCategory and
+% Contraction.AtOne.KarCfg.monoidalClosed, is a Lafont category as defined in
+% Section 7.5, Contraction.IsLafont and Contraction.AtOne.KarCfg.isLafont: the
+% second sentence of (3). By hand: in (1), that the iterated multiplication
+% is, up to unitors and bracketing, the paper's mu_R^{(n)}, which Lean defines
+% only for n <= 2; (4) and (5); and, in the first sentence of (2),
+% adec(R) enc(R) = id_R for the interfaces R that contain b, and
+% enc(R) adec(R) = symm(R) for two or more symbols and for R = {b} with either
+% sign.
 
 The proof of~(1) computes with copies (Appendix~\ref{copying:app-lafont}).
 The configurations of the term $n$ of $f^\sharp$ have exactly $n$
@@ -601,8 +625,9 @@ u^! := {!u} \circ m_I = u^\sharp = e^{\enc(R) \circ u},
 and $\der \circ u^! = u$, $\weak \circ u^! = \emptyconf$ and $\dup \circ
 u^! = u^! \otimes u^!$.
 \end{corollary}
-% status: partly Lean: all but m and what uses it, and, in Kar(Cfg), on the
-% objects over interfaces with at most one symbol. At 4166745e, for every
+% status: partly Lean: all but m and what uses it, and, in Kar(Cfg), on
+% every object, with the cofree commutative comonoids of Theorem 8.7(3) in
+% place of those of 8.7(5). At 4166745e, for every
 % braided monoidal category, in particular every symmetric one, with cofree
 % commutative comonoids on the objects at hand, Contraction.CofreeCommComon: !f
 % := (f d)^sharp, Contraction.CofreeCommComon.map, is a morphism of comonoids,
@@ -636,11 +661,15 @@ u^! = u^! \otimes u^!$.
 % Contraction.AtOne.KarCfg.atMostOneSymbol_unit, and are closed under !,
 % Contraction.AtOne.KarCfg.atMostOneSymbol_cofree, so the declarations above
 % apply on them, and (!, d, dig) is a comonad on their full subcategory,
-% Contraction.AtOne.KarCfg.expComonad. By hand: m := (d tensor d)^sharp and
-% the monoidal half of the linear exponential comonad, with the coalgebra law
-% of Delta and the half of the monoidality of dig, w and Delta that uses m;
-% and, in Kar(Cfg), the objects over two symbols or more, the comonoids of
-% Theorem 8.7(5) and u^sharp = e^{enc(R) u}, which use Theorem 8.7.
+% Contraction.AtOne.KarCfg.expComonad. At a31ca429, in Kar(Cfg), for Sym
+% infinite, with the cofree commutative comonoids of Theorem 8.7(3) on every
+% object, Contraction.AtOne.KarCfg.cofreeOf: the declarations above apply on
+% every object, and (!, d, dig) is a comonad on Kar(Cfg),
+% Contraction.AtOne.KarCfg.freeExpComonad. By hand: m := (d tensor d)^sharp
+% and the monoidal half of the linear exponential comonad, with the coalgebra
+% law of Delta and the half of the monoidality of dig, w and Delta that uses
+% m; and, in Kar(Cfg), the comonoids of Theorem 8.7(5) and u^sharp =
+% e^{enc(R) u}, which use Theorem 8.7.
 
 On the unit, the free exponential is a countable biproduct, and its
 points are the sequences of scalars.
@@ -2238,9 +2267,9 @@ So $u^! = \sum_n J^B_n \circ u^{\otimes n}$ for every point $u$ of $B$,
 and ${!f} \circ J^B_n = J^C_n \circ f^{\otimes n}$ for every morphism $f
 \colon B \to C$.
 \end{lemma}
-% status: partly Lean: for Sym infinite, on every (R, chi_1) and its retracts
-% with a cofree commutative comonoid, among them the objects over interfaces
-% with at most one symbol, with Lean's tensor powers, n-fold comultiplication
+% status: partly Lean: for Sym infinite, on every object of Kar(Cfg) and
+% every cofree commutative comonoid on it, with Lean's tensor powers,
+% n-fold comultiplication
 % and symmetries, up to unitors and bracketing. At main 2073b711: a family
 % J_n : B^{tensor n} -> !B merges copies, Contraction.AtOne.KarCfg.IsMerging,
 % if it is invariant under the symmetries, with the sum over n of J_n Q_n the
@@ -2267,13 +2296,13 @@ and ${!f} \circ J^B_n = J^C_n \circ f^{\otimes n}$ for every morphism $f
 % Contraction.AtOne.KarCfg.IsMerging.promotion_eq_sum, and
 % !f J^B_n = J^C_n f^{tensor n} for every morphism f,
 % Contraction.AtOne.KarCfg.IsMerging.comp_map, so the family is unique,
-% Contraction.AtOne.KarCfg.IsMerging.unique. By hand: the retract onto
-% ({b}, chi_1) of the second sentence of Theorem 8.7 (2) on the objects over
-% two or more symbols, from which the first sentence of Theorem 8.7 (3),
-% Contraction.CofreeCommComon.nonempty_of_retract, and
-% Contraction.AtOne.KarCfg.exists_isMerging_of_retract give the lemma on them;
-% and that the symmetries of Lean, Contraction.Comonoids.symmetry, are the
-% paper's, each once, so that P_n is the paper's P_n.
+% Contraction.AtOne.KarCfg.IsMerging.unique. At a31ca429: every object is a
+% retract of some (R, chi_1), by Step 7 (c) of the proof of Theorem 8.7,
+% Contraction.AtOne.KarCfg.retractOfNotMem, so every cofree commutative
+% comonoid on every object has a family that merges copies,
+% Contraction.AtOne.KarCfg.exists_isMerging_every. By hand: that the
+% symmetries of Lean, Contraction.Comonoids.symmetry, are the paper's, each
+% once, so that P_n is the paper's P_n.
 
 For $B = (R, \chi_1)$, $J^B_n$ merges $n$ one-literal copies into one
 configuration and divides by $n!$, up to the isomorphism between ${!B}$
@@ -2321,9 +2350,9 @@ give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
 % TranscendentalSyntax.ProofNets.ListTree.reorderGroup. At main 966752fb: the
 % trees of depth j of ListTree are those of DepthTree j, with the same numbers
 % of leaves, Contraction.DepthTree.equivListTree and
-% Contraction.DepthTree.leaves_toListTree. At 7271de0d: for a reordering r of
-% T into T', a morphism pi_r from the object of T' to that of T, built from
-% the symmetries at each node, Contraction.DepthTree.reorderMap;
+% Contraction.DepthTree.leaves_toListTree. At main 9bb1e4d6: for a reordering
+% r of T into T', a morphism pi_r from the object of T' to that of T, built
+% from the symmetries at each node, Contraction.DepthTree.reorderMap;
 % J_{T'} = J_T pi_r and pi_r Q_{T'} = Q_T, by induction on r from the
 % invariance of J_k and Q_k under the symmetries,
 % Contraction.AtOne.KarCfg.reorderMap_comp_treeMerge and
@@ -2332,8 +2361,8 @@ give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
 % Contraction.AtOne.KarCfg.treeSplit_eq_comp_reorderMap_symm, and
 % J_{T'} Q_{T'} = J_T pi_r Q_{T'} = J_T Q_T for every reordering T' of T,
 % Contraction.AtOne.KarCfg.treeSplit_comp_treeMerge_of_reorder. At
-% c2716db3: pi_r is an isomorphism, Contraction.DepthTree.isIso_reorderMap,
-% so Q_{T'} = pi_r^{-1} Q_T,
+% main 78c95bbc: pi_r is an isomorphism,
+% Contraction.DepthTree.isIso_reorderMap, so Q_{T'} = pi_r^{-1} Q_T,
 % Contraction.AtOne.KarCfg.treeSplit_eq_comp_inv_reorderMap. At main 2073b711,
 % for B = (R, chi_1): J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies
 % for the cofree comonoid (R, id_R) of Theorem 8.7 (1),
