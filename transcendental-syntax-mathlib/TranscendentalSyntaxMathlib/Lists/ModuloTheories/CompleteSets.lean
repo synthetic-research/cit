@@ -15,22 +15,29 @@ ALG-196), its parts (1) and (2), for an equation `s ≐ t` with its variables in
   (F); `isIndicatorRule_eq_sum`: under (A1)-(A4), over a field of characteristic `0`, the
   indicator rule is the sum over that set. Paper II asks every unifier to factor in exactly one
   way; ground unifiers are enough.
+* `chi_eq_indicator_of_principal`: when equality modulo `E` is syntactic, as in the free theory,
+  the count of a principal unifier is the indicator function of the ground unifiers; so a list of
+  equations has no ground unifier or a unifier that counts each of them once
+  (`exists_chi_eq_indicator`). Theorem 3.44 (ALG-193) uses this for (U).
 
 The last sentence of (2), on the free theory and Proposition 3.17(2), is not proved here.
 
-Uses, from the core: from `Sources/RankedTerms.lean`, `RankedTerm` with `Equation`, `RespectsArity`,
-`app`, `respectsArity_subst` and `subst`. From this package: from `EquationalTheories/Terms.lean`,
-in `RankedTerm`, `finite_symbols`, `mem_vars_subst`, `respectsArity_app_iff`, `subst_subst`,
-`symbols` and `vars`; from `EquationalTheories/Theories.lean`, `EquationalTheory` with `Eqv`,
-`Eqv.symm`, `Eqv.trans`, `Regular`, `eqv_subst` and `eqv_subst_of_vars`; from
-`EquationalTheories/Substitutions.lean`, `RankedSubst` with `newVars`, `respectsArity` and `toFun`,
-and, in `EquationalTheory`, `FreshConstants`, `Ground`, `GroundMatchingFinite`, `IsInstance`,
-`RenamingClass`, `RenamingsOfEquivalent`, `Sol`, `Unifies`, `eqv_rep_iff`, `groundMk` and `rep`;
-from `EquationalTheories/Counts.lean`, in `EquationalTheory`, `Factorises`, `PropertyF`, `chi`,
+Uses, from the core: from `Sources/RankedTerms.lean`, `RankedTerm` with `Equation`, `Principal`,
+`RespectsArity`, `Solves`, `app`, `exists_principal_respectsArity`, `respectsArity_subst` and
+`subst`. From this package: from `EquationalTheories/Terms.lean`, in `RankedTerm`,
+`eq_on_vars_of_subst_eq`, `finite_symbols`, `mem_vars_subst`, `respectsArity_app_iff`,
+`respectsArity_of_respectsArity_subst`, `subst_subst`, `symbols` and `vars`; from
+`EquationalTheories/Theories.lean`, `EquationalTheory` with `Eqv`, `Eqv.refl`, `Eqv.symm`,
+`Eqv.trans`, `Regular`, `eqv_subst` and `eqv_subst_of_vars`; from
+`EquationalTheories/Substitutions.lean`, `RankedSubst` with `mem_newVars`, `newVars`,
+`respectsArity`, `toFun` and `vars_subset_newVars`, and, in `EquationalTheory`, `FreshConstants`,
+`Ground`, `GroundMatchingFinite`, `IsInstance`, `RenamingClass`, `RenamingsOfEquivalent`, `Sol`,
+`Unifies`, `eqv_rep_iff`, `eqv_rep_rep_iff`, `groundMk`, `rep` and `vars_rep`; from
+`EquationalTheories/Counts.lean`, in `EquationalTheory`, `Factorises`, `PropertyF`, `chi`,
 `chiComb`, `chiComb_apply`, `chiComb_single`, `chi_eq_zero`, `chi_out`, `countFaithful`,
-`exists_factorises_of_chi_ne_zero`, `exists_freshConstants` and
-`isInstance_of_eqv_subst_constants`; from `Rules.lean`, `IsEquationOn` with `vars_left` and
-`vars_right`, and, in `EquationalTheory`, `Rule` and `Rule.IsIndicatorRule`.
+`exists_factorises_of_chi_ne_zero`, `exists_freshConstants` and `isInstance_of_eqv_subst_constants`;
+from `Rules.lean`, `IsEquationOn` with `vars_left` and `vars_right`, and, in `EquationalTheory`,
+`Rule` and `Rule.IsIndicatorRule`.
 
 From Mathlib, the main notions only: `Nat.card_eq_one_iff_unique` and `Set.indicator`.
 -/
@@ -220,6 +227,68 @@ theorem isIndicatorRule_eq_sum [CharZero k] (h1 : E.FreshConstants) (hE : E.Regu
   refine sub_eq_zero.1 (countFaithful h1 h3 h4 k V _ fun η => ?_)
   rw [map_sub, Pi.sub_apply, (hI h).2 η, chiComb_sum_single, sum_chi_of_factorsOnce hE hS hU,
     sub_self]
+
+/-! ## A principal unifier when equality is syntactic -/
+
+/-- **A principal unifier counts once** (Paper II at main c21fa109, Theorem 3.44, ALG-193, with
+trivial groups): when equality modulo `E` is syntactic, as in the free theory, the count `χ_θ` of
+a principal unifier `θ` of `S`, for `S` with its variables in `V`, is the indicator function of
+the ground unifiers of `S` on `V`. Every ground unifier factors through `θ`, and in one way, since
+`xθγ = xθ'` fixes `γ` at every variable of `xθ` (`RankedTerm.eq_on_vars_of_subst_eq`). -/
+theorem chi_eq_indicator_of_principal (hfree : ∀ {s t}, E.Eqv s t → s = t) {V : Finset ℕ}
+    {S : List (Equation Symbol)} (hS : ∀ e ∈ S, vars e.1 ⊆ V ∧ vars e.2 ⊆ V)
+    {θ : RankedSubst ar} (hθ : Principal S θ) (η : V → E.Ground) :
+    E.chi V θ η = (E.Sol V S).indicator 1 η := by
+  classical
+  by_cases hη : η ∈ E.Sol V S
+  · obtain ⟨τ, hτ⟩ := hθ.2 _ fun e he => hfree (hη e he)
+    have hτz : ∀ z : newVars V θ, RespectsArity ar (τ z) ∧ vars (τ z) = ∅ := by
+      rintro ⟨z, hz⟩
+      obtain ⟨x, hx, hzx⟩ := RankedSubst.mem_newVars.1 hz
+      have hr : RespectsArity ar (subst τ (θ x)) := by
+        rw [← hτ x]
+        exact (E.rep η).respectsArity x
+      have hg : vars (subst τ (θ x)) = ∅ := by
+        rw [← hτ x]
+        exact vars_rep η hx
+      refine ⟨respectsArity_of_respectsArity_subst hr hzx, Finset.subset_empty.1 fun y hy => ?_⟩
+      rw [← hg]
+      exact mem_vars_subst.2 ⟨z, hzx, hy⟩
+    let γ₀ : newVars V θ → E.Ground := fun z => E.groundMk (τ z) (hτz z).1 (hτz z).2
+    have hγ₀ : E.Factorises V θ η γ₀ := fun x hx => by
+      rw [hτ x]
+      exact eqv_subst_of_vars _ fun z hz =>
+        (eqv_rep_iff γ₀ (RankedSubst.vars_subset_newVars hx hz)
+          (hτz ⟨z, RankedSubst.vars_subset_newVars hx hz⟩).1
+          (hτz ⟨z, RankedSubst.vars_subset_newVars hx hz⟩).2).2 rfl
+    have hone : E.chi V θ η = 1 := by
+      refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun γ γ' => Subtype.ext (funext fun z => ?_)⟩,
+        ⟨⟨γ₀, hγ₀⟩⟩⟩
+      obtain ⟨x, hx, hzx⟩ := RankedSubst.mem_newVars.1 z.2
+      have h := eq_on_vars_of_subst_eq ((hfree (γ.2 x hx)).trans (hfree (γ'.2 x hx)).symm) hzx
+      exact (eqv_rep_rep_iff γ.1 γ'.1 z.2 z.2).1 (h ▸ Eqv.refl _)
+    rw [hone, Set.indicator_of_mem hη, Pi.one_apply]
+  · rw [Set.indicator_of_notMem hη, chi_eq_zero fun γ hγ => hη (mem_sol_of_factorises hS
+      (fun e he => by rw [hθ.1 e he]; exact Eqv.refl _) hγ)]
+
+/-- **A solvable list has a unifier that counts once** (Paper II at main c21fa109, Theorem 3.44,
+ALG-193, with trivial groups): when equality modulo `E` is syntactic, a list of equations whose
+terms respect arities and whose variables lie in `V` has no ground unifier on `V`, or a unifier
+whose count is the indicator function of its ground unifiers on `V`, a principal one
+(`RankedTerm.exists_principal_respectsArity`, `chi_eq_indicator_of_principal`). -/
+theorem exists_chi_eq_indicator [Nonempty Symbol] (hfree : ∀ {s t}, E.Eqv s t → s = t)
+    {V : Finset ℕ} {S : List (Equation Symbol)}
+    (hSr : ∀ e ∈ S, RespectsArity ar e.1 ∧ RespectsArity ar e.2)
+    (hS : ∀ e ∈ S, vars e.1 ⊆ V ∧ vars e.2 ⊆ V) :
+    E.Sol V S = ∅ ∨ ∃ θ : RankedSubst ar, E.Unifies S θ ∧
+      ∀ η, E.chi V θ η = (E.Sol V S).indicator 1 η := by
+  by_cases h : ∃ ρ, Solves S ρ
+  · obtain ⟨θ, hθ, hθr⟩ := exists_principal_respectsArity ar hSr h
+    refine Or.inr ⟨⟨θ, hθr⟩, fun e he => ?_, chi_eq_indicator_of_principal hfree hS hθ⟩
+    show E.Eqv (subst θ e.1) (subst θ e.2)
+    rw [hθ.1 e he]
+    exact Eqv.refl _
+  · exact Or.inl (Set.eq_empty_of_forall_notMem fun η hη => h ⟨_, fun e he => hfree (hη e he)⟩)
 
 end EquationalTheory
 
