@@ -36,10 +36,10 @@ rule for the derivation `⟨C, ·⟩_r`, and part (2) for a series is part (2) f
 The package declarations used are `LinearContractionSystem` with its fields `contract`,
 `positions_contract`, `positions_smul`, `smul_eq_self`, `positions_mul`, `smul_mul`,
 `mul_assoc_of_disjoint` and `mul_comm_of_disjoint`, and with `TypesKept`, `Natural`, `Local`,
-`Staged`, `IsPair` and `isMatching_singleton`
+`Staged`, `IsPair`, `isMatching_singleton` and `isPair_smul_map`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `locExp`
 (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`); `toOrbits`, `toOrbits_transport`,
-`transport`, `descend_toOrbits`, `isPair_smul_map` and `classExpectation`
+`transport`, `descend_toOrbits` and `classExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `Required`, `contraction`,
 `expectation` and `project`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`);
