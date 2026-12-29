@@ -14,16 +14,18 @@ under (C1), the corollary under (C2) and `C/∅ = C`.
   its type in `q` (`Marked.typ_res_not_mem_required`, `Execution.typ_res_not_mem_required`).
 * **Corollary 4.23**: let `X` and `W` be groupoids over `R_k` such that no type of `W` is in `q`,
   and no type of `W` is complementary to a type of `W` (`Inert`) or of `X` (`InertAgainst`) by a
-  pair with a mark. No pair of an execution on `X + W` has an end at an instance on `W`
-  (`isRight_eq_false_of_mem_N`), so an execution with an instance on `W` is that instance alone,
-  with no pair (`eq_of_isRight`), and `Int_σ(X + W)` is the disjoint union of `Int_σ(X)` and of
-  the lone instances of the objects of `W` (`execution_sum_cases`, with
-  `exists_intMapObj_inl_eq`); these steps use the conditions on marks alone, `InertAgainst σ W W`
-  and `InertAgainst σ W X`. The inclusion with `ι_W`
-  (`sumLone`), the copairing of `Int_σ(inl)` and of `ι_W` followed by `Int_σ(inr)`, is an
-  equivalence over `R_k` `Int_σ(X) + W ≃ Int_σ(X + W)` (`sumLone_isEquivalence`) that keeps
-  weights and degrees (`sumLone_keeps`); it is full and faithful whenever `W` is inert
-  (`sumLone_full`, `sumLone_faithful`).
+  pair with a mark. Two complementary types of `X + W`, one of them a type of `W`, have no mark
+  (`marks_eq_zero_of_isRight`), so no pair of an execution on `X + W` has an end at an instance
+  on `W` (`isRight_eq_false_of_mem_N`), and an execution with an instance on `W` is that instance
+  alone, with no pair (`eq_of_isRight`). So an execution on `X + W` is the image of one on `X`
+  under `Int_σ(inl)` or one instance, on an object of `W`, with no pair (`execution_sum_cases`,
+  with `exists_intMapObj_inl_eq`); these steps use the conditions on marks alone,
+  `InertAgainst σ W W` and `InertAgainst σ W X`. The inclusion with `ι_W` (`sumLone`), the
+  copairing of `Int_σ(inl)` and of `ι_W` followed by `Int_σ(inr)`, is an equivalence over `R_k`
+  `Int_σ(X) + W ≃ Int_σ(X + W)` (`sumLone_isEquivalence`) that keeps weights and degrees
+  (`sumLone_keeps`); it is full and faithful whenever `W` is inert (`sumLone_full`,
+  `sumLone_faithful`), and essentially surjective under the conditions of the corollary
+  (`sumLone_essSurj`).
 
 Lean reads the text as for Lemma 4.19 (Lone instances, in `Multiplicities.lean`): selections give
 marks to every pair of types, read only on the complementary pairs, and the index set `{1}` of a

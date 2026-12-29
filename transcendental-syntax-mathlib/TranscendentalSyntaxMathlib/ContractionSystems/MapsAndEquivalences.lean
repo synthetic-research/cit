@@ -27,9 +27,9 @@ part (2) are in `MarkedMatchings.lean` and `Families.lean`.
   `intMapIso_hom_app_base`, `intMap_isoOverBy`); on families every natural isomorphism `β`
   induces a natural isomorphism, and it is over `R_k` when `β` is.
 * Equivalences: `markedMap_isEquivalence`, `famMap_isEquivalence`, `intMap_isEquivalence`.
-* Full and faithful maps, for Corollary "Sums" (STR-065): `markedMap_faithful`,
-  `markedMap_full`, `famMap_faithful`, `famMap_full`, `intMap_faithful`, `intMap_full`; the
-  induced maps are faithful, or full, when `G` is.
+* Full and faithful maps, for Paper I (Structure) at main 2d3b8b5d, Corollary 4.23 (STR-065),
+  *Sums*: `markedMap_faithful`, `markedMap_full`, `famMap_faithful`, `famMap_full`,
+  `intMap_faithful`, `intMap_full`; the induced maps are faithful, or full, when `G` is.
 
 An equivalence over `R_k` is a map over `R_k` whose functor is an equivalence of groupoids, read as
 Mathlib's `Functor.IsEquivalence`: full, faithful and essentially surjective.

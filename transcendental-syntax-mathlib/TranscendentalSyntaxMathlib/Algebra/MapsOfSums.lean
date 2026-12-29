@@ -17,9 +17,9 @@ beside the context `V + W`.
   functors are equivalences is an equivalence, through the sums of faithful and of full functors
   (`faithful_sum`, `full_sum`) and `MapOver.essImage_sum`; the functor of the identity map over
   `B` is an equivalence (`MapOver.isEquivalence_id`).
-* `MapOver.copair`: the copairing `[G, G']` of two maps over `B` with one target, for Corollary
-  "Sums" of Paper I (STR-065); it keeps weights and degrees when both maps do
-  (`MapOver.copair_keeps`), its functor is faithful when both functors are
+* `MapOver.copair`: the copairing `[G, G']` of two maps over `B` with one target, for Paper I
+  (Structure) at main 2d3b8b5d, Corollary 4.23 (STR-065), *Sums*; it keeps weights and degrees
+  when both maps do (`MapOver.copair_keeps`), its functor is faithful when both functors are
   (`MapOver.faithful_copair`), and full when both are and no morphism joins an image of the
   first to an image of the second (`MapOver.full_copair`).
 * `MapOver.sumAssoc`: the associativity `(X + Y) + Z → X + (Y + Z)` over the identity of `B`, an
