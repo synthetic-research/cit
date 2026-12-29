@@ -119,9 +119,10 @@ it, and $\theta$ a principal unifier of $E$.
   does not occur in the term $x[\theta]$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: (1) FiniteUnification.Principal.var_of_unused,
+% status: Lean: (1) FiniteUnification.Principal.var_of_unused,
 % (2) FiniteUnification.Principal.injective_unused, at main 8438f77d;
-% (3) by hand, proof in the paper
+% (3), with y[theta] a variable by (1),
+% Contraction.GradedFlows.principal_unused_absent, at main 084f6474
 
 \begin{proof}
 Each part changes $\theta$ outside $V$. A substitution $\tau$ that agrees

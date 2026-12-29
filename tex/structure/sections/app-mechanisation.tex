@@ -4,7 +4,9 @@
 Which results of this paper has a machine checked? A Lean~4 library
 \cite{TSRepo}, at commit \texttt{8438f77d}, and at commit
 \texttt{07c0a0c4} for Theorems~\ref{thm:staging}, \ref{thm:forgetting}
-and~\ref{thm:weights}, and at commit \texttt{0f77330f} for
+and~\ref{thm:weights}, and at commits \texttt{9a2492b8}, \texttt{e645ce71}
+and \texttt{1ee3840b0} for Proposition~\ref{staging:prop:compare} and the
+general form of Theorem~\ref{thm:staging}, and at commit \texttt{0f77330f} for
 Theorem~\ref{thm:one-configuration} and Lemma~\ref{staging:lem:maps}, and at
 commit \texttt{c5167492} for Lemma~\ref{lem:selection-monoid}(1), and at
 commit \texttt{4310187b} for
@@ -181,11 +183,23 @@ Proposition~\ref{prop:coherence};
   selections that give marks to every pair of types; the equality of the
   other composites, with more stages or more units, and the statement for
   programmes are by hand \\
+Proposition~\ref{staging:prop:compare} & package &
+  for every contraction system with \textup{(C2)}, selections with marks
+  in $\mathbb{N}$ and every groupoid $X$ over $\Rk^L$: (1), (2) and (3),
+  with the last sentence of (3) under \textup{(R$_L$)}, and (4), with
+  ``a groupoid with one object and one morphism'' read as a groupoid over
+  $\Rk$ whose types lie in $L$, with one object and at most one morphism
+  between two objects; the groupoid of the pairs $(\Gamma, \xi)$ and the
+  sum over classes in (2) are by hand \\
 Theorem~\ref{thm:staging} & package &
   for $X$ whose groups are trivial and $W$ free of $A$: expansion is an
   equivalence of groupoids from $\Int_B(X_A + W)$ onto
   $\Int_{A \cup B}(X + W)$, with collapse as its quasi-inverse, that keeps
-  weights and degrees, and residuals up to variants \\
+  weights and degrees, and residuals up to variants; and the general form,
+  $\Theta$, (i) and (ii), for every contraction system with
+  \textup{(C1)}--\textup{(C4)} and every groupoid $X$ over $\Rk^L$; the
+  remark of (ii) on stellar resolution rests on
+  Lemma~\ref{lem:stellar-system} and is by hand \\
 Theorem~\ref{thm:algebra}, for trivial groups & F47, F49 &
   with the groups of the classes forgotten: sums, congruence, executing
   twice, associativity and idempotence \\

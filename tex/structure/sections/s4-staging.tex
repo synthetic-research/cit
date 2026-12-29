@@ -1182,7 +1182,22 @@ $\Rk^L$.
   type is complementary to itself.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: for every contraction system with (C2), selections
+% with marks in N and every groupoid X over R_k^L: (1),
+% Contraction.ContractionSystem.intAgree with
+% Contraction.ContractionSystem.intAgree_isEquivalence; (2) but its last
+% sentence, Contraction.ContractionSystem.forgetMarks with
+% Contraction.ContractionSystem.forgetMarks_naturality; (3),
+% Contraction.ContractionSystem.forgetMarks_tfae,
+% Contraction.ContractionSystem.marksAtMostOne_of_simpleOn and
+% Contraction.ContractionSystem.forgetMarks_isEquivalence_of_genericOver,
+% at main 9a2492b8, and its last sentence, under (R_L),
+% Contraction.ContractionSystem.forgetMarks_genericOver_tfae, at main
+% e645ce71; (4),
+% Contraction.ContractionSystem.exists_not_isEquivalence_of_required_ne
+% and Contraction.ContractionSystem.exists_not_keepsDegrees_of_marks_ne,
+% at 1ee3840b0; by hand: the groupoid of the pairs (Γ, ξ) and the sum
+% over classes in (2), proof in the paper
 
 Execution reads a selection only at the pairs that links join and at the
 types of positions, and the groupoids of (4) sit over the smallest
@@ -1427,13 +1442,23 @@ that keeps weights and degrees.
 % Contraction.interactionWeight_collapse,
 % Contraction.interactionDegree_collapse; expansion keeps residuals up to
 % variants, Contraction.residual_expansionFunctor, and is a bijection on
-% classes, Contraction.SymmetricClass.expansionEquivOr; at main 07c0a0c4; by
-% hand: the equivalence over Rc on isomorphisms (Lean compares the residuals
-% of objects), the composites isomorphic to the identities by renamings of
+% classes, Contraction.SymmetricClass.expansionEquivOr; at main 07c0a0c4;
+% the general form, Θ, (i) and (ii), for every contraction system with
+% (C1)-(C4) and every groupoid X over R_k^L,
+% Contraction.ContractionSystem.stagingTheta,
+% Contraction.ContractionSystem.stagingTheta_keeps and
+% Contraction.ContractionSystem.staging_of_conditionA_of_coveringOn, at
+% main 9a2492b8, and
+% Contraction.ContractionSystem.exists_not_isEquivalence_of_not_stagingConditionA
+% and Contraction.ContractionSystem.exists_not_keepsDegrees_of_not_coveringOn,
+% at 1ee3840b0; by hand: the remark of (ii) "as in stellar resolution",
+% which rests on Lemma "Stellar resolution is a contraction system"; the
+% equivalence over Rc on isomorphisms (Lean compares the residuals of
+% objects), the composites isomorphic to the identities by renamings of
 % instances alone (Lean reads X_A on a skeletal presentation, so collapse
 % chooses an isomorphism onto the representative of each block), the
-% consequences (X_A)_B ≃ X_{A ∪ B} and X_∅ ≃ X, the general case, with
-% clauses with groups, and the general form (i) and (ii), proof in the paper
+% consequences (X_A)_B ≃ X_{A ∪ B} and X_∅ ≃ X, and the general case, with
+% clauses with groups, proof in the paper
 
 \begin{proof}
 \emph{The general form.} Let $\sel := (A, \selr_1) \cdot (B, \selr_2)$
