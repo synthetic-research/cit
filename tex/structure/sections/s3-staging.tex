@@ -218,7 +218,14 @@ The functor $E \colon \Rc \to \Rk$ that sends a labelled list to its class
 and a morphism to its bijection is full, faithful and surjective on
 objects.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: the last sentence, with R_k the configurations of
+% Paper II's linear contraction system of labelled configurations, its
+% Proposition "Stellar resolution"(1), on positions in one type:
+% Contraction.toConfigurations, with
+% Contraction.toConfigurationsFullyFaithful and
+% Contraction.toConfigurations_surjective, at main 27cd76cd; by hand: that
+% the data (1)-(4) form a contraction system that satisfies (C1)-(C4) and
+% (R), with no type complementary to itself, proof in the paper
 
 Each axiom is a fact of Section~\ref{sec:calculus} read on labelled lists:
 (C1) holds because residuals keep their labels, (C2) is

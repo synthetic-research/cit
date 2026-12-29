@@ -967,9 +967,25 @@
    "end_line": 220,
    "section": "3.1",
    "section_title": "Contraction systems",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: the last sentence, with R_k the configurations of Paper II's linear contraction system of labelled configurations, its Proposition \"Stellar resolution\"(1), on positions in one type: Contraction.toConfigurations, with Contraction.toConfigurationsFullyFaithful and Contraction.toConfigurations_surjective, at main 27cd76cd; by hand: that the data (1)-(4) form a contraction system that satisfies (C1)-(C4) and (R), with no type complementary to itself, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.toConfigurations",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean",
+     "line": 263
+    },
+    {
+     "name": "Contraction.toConfigurationsFullyFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean",
+     "line": 286
+    },
+    {
+     "name": "Contraction.toConfigurations_surjective",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean",
+     "line": 294
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
@@ -1005,8 +1021,8 @@
    "title": "Selections",
    "label": "def:selection",
    "file": "sections/s3-staging.tex",
-   "line": 312,
-   "end_line": 335,
+   "line": 319,
+   "end_line": 342,
    "section": "3.2",
    "section_title": "Selections",
    "status_class": "none",
@@ -1031,8 +1047,8 @@
    "title": "Multiplicities",
    "label": "def:multiplicities",
    "file": "sections/s3-staging.tex",
-   "line": 352,
-   "end_line": 369,
+   "line": 359,
+   "end_line": 376,
    "section": "3.2",
    "section_title": "Selections",
    "status_class": "none",
@@ -1057,8 +1073,8 @@
    "title": "The two groupoids of a selection",
    "label": "def:two-groupoids",
    "file": "sections/s3-staging.tex",
-   "line": 391,
-   "end_line": 425,
+   "line": 398,
+   "end_line": 432,
    "section": "3.3",
    "section_title": "Two stages are one",
    "status_class": "none",
@@ -1087,8 +1103,8 @@
    "title": "Expansion and collapse",
    "label": "def:expand",
    "file": "sections/s3-staging.tex",
-   "line": 461,
-   "end_line": 496,
+   "line": 468,
+   "end_line": 503,
    "section": "3.3",
    "section_title": "Two stages are one",
    "status_class": "none",
@@ -1111,8 +1127,8 @@
    "title": "Two stages are one marked stage",
    "label": "thm:marked-stage",
    "file": "sections/s3-staging.tex",
-   "line": 504,
-   "end_line": 535,
+   "line": 511,
+   "end_line": 542,
    "section": "3.3",
    "section_title": "Two stages are one",
    "status_class": "Lean",
@@ -1335,8 +1351,8 @@
    "title": "Modules and contexts",
    "label": "def:contexts",
    "file": "sections/s3-staging.tex",
-   "line": 662,
-   "end_line": 672,
+   "line": 669,
+   "end_line": 679,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1359,8 +1375,8 @@
    "title": "The staging theorem",
    "label": "thm:staging",
    "file": "sections/s3-staging.tex",
-   "line": 742,
-   "end_line": 810,
+   "line": 749,
+   "end_line": 817,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -1505,8 +1521,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 989,
-     "end_line": 1102
+     "line": 1024,
+     "end_line": 1137
     }
    ],
    "cites": [
@@ -1540,8 +1556,8 @@
    "title": "Executing twice",
    "label": "ex:executing-twice",
    "file": "sections/s3-staging.tex",
-   "line": 972,
-   "end_line": 1026,
+   "line": 979,
+   "end_line": 1033,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1569,8 +1585,8 @@
    "title": "Contextual equivalence",
    "label": "def:ctx-equiv",
    "file": "sections/s3-staging.tex",
-   "line": 1101,
-   "end_line": 1117,
+   "line": 1108,
+   "end_line": 1124,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1593,8 +1609,8 @@
    "title": "The laws",
    "label": "cor:laws",
    "file": "sections/s3-staging.tex",
-   "line": 1161,
-   "end_line": 1190,
+   "line": 1168,
+   "end_line": 1197,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -1659,8 +1675,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1156,
-     "end_line": 1199
+     "line": 1191,
+     "end_line": 1234
     }
    ],
    "cites": [
@@ -1689,8 +1705,8 @@
    "title": "Staging adds multiplicities",
    "label": "thm:multiplicities",
    "file": "sections/s3-staging.tex",
-   "line": 1240,
-   "end_line": 1281,
+   "line": 1247,
+   "end_line": 1288,
    "section": "3.5",
    "section_title": "Multiplicities",
    "status_class": "partly Lean",
@@ -1905,8 +1921,8 @@
    "proofs": [
     {
      "file": "sections/s3-staging.tex",
-     "line": 1351,
-     "end_line": 1369
+     "line": 1358,
+     "end_line": 1376
     }
    ],
    "cites": [
@@ -4986,7 +5002,7 @@
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
-   "status": "partly Lean: for every contraction system with (C2) and every groupoid X over R_k^L: the first sentence of (1), read as a map over R_k that is the identity on families, matchings, marks, residuals and morphisms, bijective on objects and an equivalence, Contraction.ContractionSystem.intAgree, Contraction.ContractionSystem.intAgree_pos, Contraction.ContractionSystem.intAgree_keeps, Contraction.ContractionSystem.intAgree_bijective and Contraction.ContractionSystem.intAgree_isEquivalence; (2) but its last sentence, Contraction.ContractionSystem.forgetMarks, Contraction.ContractionSystem.forgetMarks_pos, Contraction.ContractionSystem.forgetMarks_keeps, Contraction.ContractionSystem.forgetMarks_naturality, Contraction.ContractionSystem.forgetMarks_faithful and Contraction.ContractionSystem.forgetMarks_surjective; and (3) but its last sentence, with an isomorphism read as a functor bijective on objects and fully faithful, Contraction.ContractionSystem.forgetMarks_tfae, Contraction.ContractionSystem.forgetMarks_isEquivalence_of_genericOver and Contraction.ContractionSystem.marksAtMostOne_of_simpleOn, at main 9a2492b8; the last sentence of (3), under (R_L), Contraction.ContractionSystem.simpleOn_of_marksAtMostOne_genericOver and Contraction.ContractionSystem.forgetMarks_genericOver_tfae, at main e645ce71; (4), its first sentence Contraction.ContractionSystem.exists_not_isEquivalence_of_required_ne and its second Contraction.ContractionSystem.exists_not_keepsDegrees_of_marks_ne, at main 502f1644; by hand: the last two sentences of (1), on a set Pi of pairs to which sigma gives no mark, and the last sentence of (2), on the groupoid of the pairs (Gamma, xi) and the sum over classes, proof in the paper",
+   "status": "partly Lean: for every contraction system with (C2) and every groupoid X over R_k^L: the first sentence of (1), read as a map over R_k that is the identity on families, matchings, marks, residuals and morphisms, bijective on objects and an equivalence, Contraction.ContractionSystem.intAgree, Contraction.ContractionSystem.intAgree_pos, Contraction.ContractionSystem.intAgree_keeps, Contraction.ContractionSystem.intAgree_bijective and Contraction.ContractionSystem.intAgree_isEquivalence; (2) but its last sentence, Contraction.ContractionSystem.forgetMarks, Contraction.ContractionSystem.forgetMarks_pos, Contraction.ContractionSystem.forgetMarks_keeps, Contraction.ContractionSystem.forgetMarks_naturality, Contraction.ContractionSystem.forgetMarks_faithful and Contraction.ContractionSystem.forgetMarks_surjective; and (3) but its last sentence, with an isomorphism read as a functor bijective on objects and fully faithful, Contraction.ContractionSystem.forgetMarks_tfae, Contraction.ContractionSystem.forgetMarks_isEquivalence_of_genericOver and Contraction.ContractionSystem.marksAtMostOne_of_simpleOn, at main 9a2492b8; the last sentence of (3), under (R_L), Contraction.ContractionSystem.simpleOn_of_marksAtMostOne_genericOver and Contraction.ContractionSystem.forgetMarks_genericOver_tfae, at main e645ce71; (4), its first sentence Contraction.ContractionSystem.exists_not_isEquivalence_of_required_ne and its second Contraction.ContractionSystem.exists_not_keepsDegrees_of_marks_ne, at main 502f1644; the last sentence of (2), for selections with marks in N and every groupoid X over R_k, with the groupoid of the pairs read as the costructured arrows of U_sigma over Delta, |Aut(Gamma)| as the number of morphisms Gamma -> Gamma and the sum as an unordered sum in [0, infinity], Contraction.ContractionSystem.pairsToMarkings_isEquivalence, with Contraction.ContractionSystem.pairsEquivMarkings, and Contraction.ContractionSystem.tsum_one_div_natCard_forgetMarks, at main 5080b81e; by hand: the last two sentences of (1), on a set Pi of pairs to which sigma gives no mark, proof in the paper",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.intAgree",
@@ -5077,13 +5093,28 @@
      "name": "Contraction.ContractionSystem.exists_not_keepsDegrees_of_marks_ne",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SeparatingGroupoids.lean",
      "line": 666
+    },
+    {
+     "name": "Contraction.ContractionSystem.pairsToMarkings_isEquivalence",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Markings.lean",
+     "line": 330
+    },
+    {
+     "name": "Contraction.ContractionSystem.pairsEquivMarkings",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Markings.lean",
+     "line": 336
+    },
+    {
+     "name": "Contraction.ContractionSystem.tsum_one_div_natCard_forgetMarks",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Markings.lean",
+     "line": 403
     }
    ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 762,
-     "end_line": 854
+     "line": 767,
+     "end_line": 859
     }
    ],
    "cites": [
@@ -5108,13 +5139,23 @@
    "title": "Inert survivors",
    "label": "lem:inert",
    "file": "sections/app-proofs-staging.tex",
-   "line": 861,
-   "end_line": 889,
+   "line": 866,
+   "end_line": 894,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
-   "status": "partly Lean: (3) for programmes whose clauses carry no groups, with every requirement, Programme.labelsNotRequired_hide, Programme.LabelsNotRequired.union, Programme.required_or_iff, Programme.admissible_or_iff, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 0e8f3800; by hand: (1), (2), and (3) for clauses with groups, proof in the paper",
+   "status": "partly Lean: (1), for every contraction system with (C1) and every groupoid Y over R_k, Contraction.ContractionSystem.Marked.typ_res_not_mem_required and Contraction.ContractionSystem.Execution.typ_res_not_mem_required, at main 4b5682b5; there the positions of the residual are those outside the pairs, a subtype; in (2), that the label of a survivor on A is not in the requirement, for programmes whose clauses carry no groups, requirements that contain what their labels require, and the class representatives, Programme.labelsNotRequired_hide, at main 0e8f3800; (3) for programmes whose clauses carry no groups, with every requirement, Programme.labelsNotRequired_hide, Programme.LabelsNotRequired.union, Programme.required_or_iff, Programme.admissible_or_iff, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 0e8f3800; by hand: the rest of (2), that is, its first claim for clauses with groups, which rests on Lemmas \"Stellar resolution is a contraction system\" and \"The stellar reading\", that no label of X is complementary to the label of a survivor, by the representation invariant, and its last sentence, on literals; and (3) for clauses with groups, proof in the paper",
    "lean": [
+    {
+     "name": "Contraction.ContractionSystem.Marked.typ_res_not_mem_required",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
+     "line": 58
+    },
+    {
+     "name": "Contraction.ContractionSystem.Execution.typ_res_not_mem_required",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
+     "line": 66
+    },
     {
      "name": "Programme.labelsNotRequired_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
@@ -5149,8 +5190,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 897,
-     "end_line": 928
+     "line": 915,
+     "end_line": 946
     }
    ],
    "cites": [
@@ -5178,18 +5219,44 @@
    "title": "Sums",
    "label": "cor:sums",
    "file": "sections/app-proofs-staging.tex",
-   "line": 930,
-   "end_line": 945,
+   "line": 948,
+   "end_line": 963,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: all but the last sentence, for every contraction system with (C2) and C/∅ = C, and X and W in universes that Int_σ keeps, so that Int_σ(X) + W is a sum of groupoids in one universe: Contraction.ContractionSystem.execution_sum_cases, with Contraction.ContractionSystem.InertAgainst, under the conditions on marks alone; Contraction.ContractionSystem.sumLone, Contraction.ContractionSystem.sumLone_isEquivalence and Contraction.ContractionSystem.sumLone_keeps; at main 4b5682b5. There the disjoint union is read as execution_sum_cases, every object the image under Int_σ(inl) of an object of Int_σ(X) or one instance, on an object of W, with no pair, together with the equivalence; the inclusion with ι_W is Int_σ(inl) on Int_σ(X) and ι_W followed by Int_σ(inr) on W; the index set {1} is a one-element type; the positions outside a matching form a subtype; selections give marks to every pair of types, read only on the complementary pairs; and an equivalence of groupoids is a functor that is full, faithful and essentially surjective; by hand: the last sentence, on stellar resolution, which rests on Lemma \"Stellar resolution is a contraction system\", proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.ContractionSystem.execution_sum_cases",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
+     "line": 178
+    },
+    {
+     "name": "Contraction.ContractionSystem.InertAgainst",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
+     "line": 79
+    },
+    {
+     "name": "Contraction.ContractionSystem.sumLone",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
+     "line": 198
+    },
+    {
+     "name": "Contraction.ContractionSystem.sumLone_isEquivalence",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
+     "line": 261
+    },
+    {
+     "name": "Contraction.ContractionSystem.sumLone_keeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
+     "line": 204
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 948,
-     "end_line": 960
+     "line": 983,
+     "end_line": 995
     }
    ],
    "cites": [
@@ -5213,8 +5280,8 @@
    "title": "The same clauses",
    "label": "prop:same-clauses",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1104,
-   "end_line": 1112,
+   "line": 1139,
+   "end_line": 1147,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -5223,8 +5290,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1115,
-     "end_line": 1154
+     "line": 1150,
+     "end_line": 1189
     }
    ],
    "cites": [
@@ -5251,8 +5318,8 @@
    "title": "Coherence",
    "label": "prop:coherence",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1320,
-   "end_line": 1349,
+   "line": 1355,
+   "end_line": 1384,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
@@ -5542,8 +5609,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1434,
-     "end_line": 1524
+     "line": 1469,
+     "end_line": 1559
     }
    ],
    "cites": [
@@ -5572,8 +5639,8 @@
    "title": "Forgetting stage marks",
    "label": "cor:forgetting-colours",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1536,
-   "end_line": 1561,
+   "line": 1571,
+   "end_line": 1596,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -5582,8 +5649,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1564,
-     "end_line": 1575
+     "line": 1599,
+     "end_line": 1610
     }
    ],
    "cites": [
@@ -7263,8 +7330,8 @@
   },
   {
    "file": "sections/s3-staging.tex",
-   "line": 889,
-   "end_line": 921,
+   "line": 896,
+   "end_line": 928,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -7326,8 +7393,8 @@
   },
   {
    "file": "sections/s3-staging.tex",
-   "line": 940,
-   "end_line": 952,
+   "line": 947,
+   "end_line": 959,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",

@@ -754,10 +754,15 @@ $\Rk^L$.
 % e645ce71; (4), its first sentence
 % Contraction.ContractionSystem.exists_not_isEquivalence_of_required_ne and
 % its second Contraction.ContractionSystem.exists_not_keepsDegrees_of_marks_ne,
-% at main 502f1644; by hand: the last two sentences of (1), on a set Pi of
-% pairs to which sigma gives no mark, and the last sentence of (2), on the
-% groupoid of the pairs (Gamma, xi) and the sum over classes, proof in the
-% paper
+% at main 502f1644; the last sentence of (2), for selections with marks in
+% N and every groupoid X over R_k, with the groupoid of the pairs read as
+% the costructured arrows of U_sigma over Delta, |Aut(Gamma)| as the number
+% of morphisms Gamma -> Gamma and the sum as an unordered sum in
+% [0, infinity], Contraction.ContractionSystem.pairsToMarkings_isEquivalence,
+% with Contraction.ContractionSystem.pairsEquivMarkings, and
+% Contraction.ContractionSystem.tsum_one_div_natCard_forgetMarks, at main
+% 5080b81e; by hand: the last two sentences of (1), on a set Pi of pairs to
+% which sigma gives no mark, proof in the paper
 
 \begin{proof}
 (1) As $X$ lies over $\Rk^L$, the pairs of an object of either execution
@@ -887,12 +892,25 @@ $E_0$ that keeps automorphism groups up to isomorphism.
   with the same objects and the same isomorphisms.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: (3) for programmes whose clauses carry no groups,
-% with every requirement, Programme.labelsNotRequired_hide,
-% Programme.LabelsNotRequired.union, Programme.required_or_iff,
-% Programme.admissible_or_iff, Programme.accepted_or_iff,
-% Contraction.accepted_union_hide_or_iff, at main 0e8f3800; by hand: (1),
-% (2), and (3) for clauses with groups, proof in the paper
+% status: partly Lean: (1), for every contraction system with (C1) and
+% every groupoid Y over R_k,
+% Contraction.ContractionSystem.Marked.typ_res_not_mem_required and
+% Contraction.ContractionSystem.Execution.typ_res_not_mem_required, at main
+% 4b5682b5; there the positions of the residual are those outside the
+% pairs, a subtype; in (2), that the label of a survivor on A is not in the
+% requirement, for programmes whose clauses carry no groups, requirements
+% that contain what their labels require, and the class representatives,
+% Programme.labelsNotRequired_hide, at main 0e8f3800; (3) for programmes
+% whose clauses carry no groups, with every requirement,
+% Programme.labelsNotRequired_hide, Programme.LabelsNotRequired.union,
+% Programme.required_or_iff, Programme.admissible_or_iff,
+% Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at
+% main 0e8f3800; by hand: the rest of (2), that is, its first claim for
+% clauses with groups, which rests on Lemmas "Stellar resolution is a
+% contraction system" and "The stellar reading", that no label of X is
+% complementary to the label of a survivor, by the representation
+% invariant, and its last sentence, on literals; and (3) for clauses with
+% groups, proof in the paper
 
 \begin{proof}
 (1) The positions of the residual are the positions outside the pairs,
@@ -943,7 +961,24 @@ selection $(A, \selr)$, for every requirement $\selr$, whenever no label of
 $W$ is a literal on $A$: for groupoids $X$ and $W$ over $\Rc$,
 $\Int_{A,\selr}(X) + W \simeq \Int_{A,\selr}(X + W)$ over $\Rc$.
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: all but the last sentence, for every contraction
+% system with (C2) and C/∅ = C, and X and W in universes that Int_σ keeps,
+% so that Int_σ(X) + W is a sum of groupoids in one universe:
+% Contraction.ContractionSystem.execution_sum_cases, with
+% Contraction.ContractionSystem.InertAgainst, under the conditions on marks
+% alone; Contraction.ContractionSystem.sumLone,
+% Contraction.ContractionSystem.sumLone_isEquivalence and
+% Contraction.ContractionSystem.sumLone_keeps; at main 4b5682b5. There the
+% disjoint union is read as execution_sum_cases, every object the image
+% under Int_σ(inl) of an object of Int_σ(X) or one instance, on an object
+% of W, with no pair, together with the equivalence; the inclusion with ι_W
+% is Int_σ(inl) on Int_σ(X) and ι_W followed by Int_σ(inr) on W; the index
+% set {1} is a one-element type; the positions outside a matching form a
+% subtype; selections give marks to every pair of types, read only on the
+% complementary pairs; and an equivalence of groupoids is a functor that is
+% full, faithful and essentially surjective; by hand: the last sentence, on
+% stellar resolution, which rests on Lemma "Stellar resolution is a
+% contraction system", proof in the paper
 
 \begin{proof}
 A link at an instance carrying an object of $W$ would be a pair with a mark
