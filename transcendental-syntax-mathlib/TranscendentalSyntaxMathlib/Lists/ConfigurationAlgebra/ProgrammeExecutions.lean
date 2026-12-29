@@ -55,8 +55,8 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 (`PlacedConfiguration.lean`); `Label`, `Label.mk`, `PlacedLabelledList.values` and
 `PlacedLabelledList.toConfiguration` (`PlacedLabelledConfiguration.lean`); and
 `labelledSystem_series_interactions` (`LabelledExecutions.lean`). From
-`TranscendentalSyntaxMathlib/ContractionSystems/`: `positions` and `pairSupport`
-(`ContractionSystem.lean`); `mem_positions_smul` (`Classes.lean`); `selectionOn`
+`TranscendentalSyntaxMathlib/ContractionSystems/`: `positions`, `pairSupport` and
+`mem_positions_smul` (`ContractionSystem.lean`); `selectionOn`
 (`SelectionLaw.lean`); `GroupoidOver.FamPos`, `posMap`, `positionsFunctor` and `IsFamMatching`
 (`PlacedFamilies.lean`); `GroupoidOver.interactionProperty` (`Interactions.lean`);
 `GroupoidOver.famContract`, `famContract_image`, `famResidual_eq_smul`, `placementPerm`,
