@@ -49,11 +49,11 @@ open scoped ENNReal
 
 /-- The graph `F` of the test: one edge, of weight `1`, from the vertex `1` to the vertex `0` of
 `Fin 2`. -/
-abbrev testF : WeightedGraph (Fin 2) Unit := WeightedGraph.oneEdge 1 0
+abbrev testF : WeightedGraph (Fin 2) Unit ℝ := WeightedGraph.oneEdge 1 0
 
 /-- The graph `G` of the test: `k` edges, from the vertex `0` to the vertex `1`, of weights
 `w`. -/
-abbrev testG {k : ℕ} (w : Fin k → ℝ) : WeightedGraph (Fin 2) (Fin k) :=
+abbrev testG {k : ℕ} (w : Fin k → ℝ) : WeightedGraph (Fin 2) (Fin k) ℝ :=
   WeightedGraph.parallel 0 1 w
 
 /-- The edge of `F` goes from `1` to `0`. -/
