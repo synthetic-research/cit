@@ -167,13 +167,13 @@ def execHome (v : V) : D :=
 
 /-- The graph of `𝔇` that a graph of `𝔇_{GH}` stands for at the vertex `v`: `h(v)` for
 `G ⋈ H`, and each other graph for itself. -/
-def lower (v : V) : ExecIndex d₀ d₁ → D
+def liftGraph (v : V) : ExecIndex d₀ d₁ → D
   | none => execHome G d₀ d₁ v
   | some d => d.1
 
 /-- The side of `v` in `𝔇` that a side of `v` in `𝔇_{GH}` stands for (Definition 7.12). -/
 def liftSide (v : V) : Option (ExecIndex d₀ d₁) → Option D :=
-  Option.map (lower G d₀ d₁ v)
+  Option.map (liftGraph G d₀ d₁ v)
 
 variable {G d₀ d₁}
 
@@ -189,7 +189,7 @@ theorem execHome_mem {v : V} (hv : v ∈ symmDiff (G d₀).vertices (G d₁).ver
     · exact h'.1
 
 /-- Distinct graphs of `𝔇_{GH}` stand for distinct graphs of `𝔇`, at every vertex. -/
-theorem lower_injective (v : V) : Function.Injective (lower G d₀ d₁ v) := by
+theorem liftGraph_injective (v : V) : Function.Injective (liftGraph G d₀ d₁ v) := by
   have hne : ∀ d : {d : D // d ≠ d₀ ∧ d ≠ d₁}, execHome G d₀ d₁ v ≠ d.1 := by
     intro d h
     unfold execHome at h
@@ -204,11 +204,11 @@ theorem lower_injective (v : V) : Function.Injective (lower G d₀ d₁ v) := by
 
 /-- Distinct sides of a vertex in `𝔇_{GH}` stand for distinct sides in `𝔇`. -/
 theorem liftSide_injective (v : V) : Function.Injective (liftSide G d₀ d₁ v) :=
-  Option.map_injective (lower_injective v)
+  Option.map_injective (liftGraph_injective v)
 
 /-- A vertex of a graph of `𝔇_{GH}` lies in the graph of `𝔇` that it stands for. -/
-theorem mem_lower {v : V} {a : ExecIndex d₀ d₁} (ha : v ∈ (execFamily G d₀ d₁ a).vertices) :
-    v ∈ (G (lower G d₀ d₁ v a)).vertices := by
+theorem mem_liftGraph {v : V} {a : ExecIndex d₀ d₁} (ha : v ∈ (execFamily G d₀ d₁ a).vertices) :
+    v ∈ (G (liftGraph G d₀ d₁ v a)).vertices := by
   rcases a with _ | d
   · exact execHome_mem ha
   · exact ha
@@ -217,10 +217,10 @@ theorem mem_lower {v : V} {a : ExecIndex d₀ d₁} (ha : v ∈ (execFamily G d�
 theorem noTripleVertices_execFamily (hG : NoTripleVertices G) :
     NoTripleVertices (execFamily G d₀ d₁) := by
   intro v a b c ha hb hc
-  rcases hG v _ _ _ (mem_lower ha) (mem_lower hb) (mem_lower hc) with h | h | h
-  · exact Or.inl (lower_injective v h)
-  · exact Or.inr (Or.inl (lower_injective v h))
-  · exact Or.inr (Or.inr (lower_injective v h))
+  rcases hG v _ _ _ (mem_liftGraph ha) (mem_liftGraph hb) (mem_liftGraph hc) with h | h | h
+  · exact Or.inl (liftGraph_injective v h)
+  · exact Or.inr (Or.inl (liftGraph_injective v h))
+  · exact Or.inr (Or.inr (liftGraph_injective v h))
 
 /-- A side of a vertex in `𝔇_{GH}` stands for a side of it in `𝔇`, for `G ≠ H`. -/
 theorem isSide_liftSide (hG : NoTripleVertices G) (h01 : d₀ ≠ d₁) {v : V}
@@ -229,7 +229,7 @@ theorem isSide_liftSide (hG : NoTripleVertices G) (h01 : d₀ ≠ d₁) {v : V}
   rcases a with _ | a
   · obtain ⟨d', hvd', huniq⟩ : ∃! d', v ∈ (execFamily G d₀ d₁ d').vertices := ha
     show ∃! d, v ∈ (G d).vertices
-    refine ⟨lower G d₀ d₁ v d', mem_lower hvd', fun d hd => ?_⟩
+    refine ⟨liftGraph G d₀ d₁ v d', mem_liftGraph hvd', fun d hd => ?_⟩
     by_cases hd01 : d ≠ d₀ ∧ d ≠ d₁
     · rw [← huniq (some ⟨d, hd01⟩) hd]
       rfl
@@ -260,7 +260,7 @@ theorem isSide_liftSide (hG : NoTripleVertices G) (h01 : d₀ ≠ d₁) {v : V}
     · rcases hd01' with rfl | rfl
       · exact absurd hd h0
       · rfl
-  · exact mem_lower ha
+  · exact mem_liftGraph ha
 
 end Inheritance
 
