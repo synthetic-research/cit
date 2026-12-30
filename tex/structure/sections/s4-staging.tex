@@ -253,14 +253,32 @@ The functor $E \colon \Rc \to \Rk$ that sends a labelled list to its class
 and a morphism to its bijection is full, faithful and surjective on
 objects.
 \end{lemma}
-% status: partly Lean: the last sentence, with R_k the configurations of
+% status: Lean, for Paper I's R_c on finite types of positions:
+% Contraction.stellarSystem_isContractionSystem, at 3f476b2c. The data (1)-(4)
+% are Contraction.stellarSystem: the finite sets of positions are finite
+% types, their disjoint union is Sum and the empty set PEmpty, and the
+% positions outside the pairs of N are the subtype Contraction.Unmatched N;
+% s_* is Contraction.StellarConfiguration.transport, the map along s, the
+% product is Contraction.StellarConfiguration.mul, the two factors side by
+% side through the two tags, and C/N is
+% Contraction.StellarConfiguration.contract, Paper II's contraction read
+% back on Unmatched N, with "undefined" read as none. (C1)-(C4) hold up to
+% the identifications Contraction.Unmatched.emptyEquiv,
+% Contraction.Unmatched.unionEquiv and Contraction.Unmatched.inlEquiv:
+% Contraction.stellarSystem_typesKept, Contraction.stellarSystem_natural,
+% Contraction.stellarSystem_local and Contraction.stellarSystem_staged;
+% (R) is Contraction.stellarSystem_realisedOn, and no type is
+% complementary to itself, Contraction.stellarSystem_not_compl_self. An
+% object of R_c is a finite type with a labelled list whose positions are
+% all of it, Contraction.StellarList, and E is
+% Contraction.StellarList.toConfigurations, with
+% Contraction.StellarList.toConfigurationsFullyFaithful and
+% Contraction.StellarList.toConfigurations_surjective. The last sentence
+% also holds on positions in one type, with R_k the configurations of
 % Paper II's linear contraction system of labelled configurations, its
-% Proposition "Stellar resolution"(1), on positions in one type:
-% Contraction.toConfigurations, with
+% Proposition "Stellar resolution"(1): Contraction.toConfigurations, with
 % Contraction.toConfigurationsFullyFaithful and
-% Contraction.toConfigurations_surjective, at main 27cd76cd; by hand: that
-% the data (1)-(4) form a contraction system that satisfies (C1)-(C4) and
-% (R), with no type complementary to itself, proof in the paper
+% Contraction.toConfigurations_surjective, at main 27cd76cd
 
 \begin{proof}
 Complementarity is symmetric and unchanged by renaming, a literal is not
