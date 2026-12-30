@@ -297,6 +297,7 @@ import TranscendentalSyntaxMathlib.Lists.Families.Orbits
 import TranscendentalSyntaxMathlib.Lists.Families.Relabelling
 import TranscendentalSyntaxMathlib.Lists.Families.StagedFamily
 import TranscendentalSyntaxMathlib.Lists.Families.StagingOnSets
+import TranscendentalSyntaxMathlib.Lists.Classical.DeterminantFormula
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Automorphisms
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Counts
