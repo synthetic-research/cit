@@ -5,9 +5,9 @@ import TranscendentalSyntax.Interactions.Grounding
 # Closed walks of words through ground terms
 
 Proposition 5.2 (RES-045), "Cycles and words", of Paper IV (Resources) at main 34894def, part
-(2): a word is solvable exactly when it has a closed walk (`solvable_iff_closedWalk`), so the
-rotations of a solvable word are solvable (`solvable_rotation`). The rules may be balanced or not,
-there may be any number of indices, and the set of symbols is any.
+(2): a word is solvable exactly when it has a closed walk (`solvable_iff_closedWalk`), and the
+rotations of a solvable word are solvable (`solvable_rotation`). The rules may be balanced or
+not, there may be any number of indices, and the set of symbols is any.
 
 As in the paper, a *step* of a rule `(t, t')` is a pair of ground terms `(t[θ], t'[θ])`
 (`GroundStep`), and a *closed walk* of a word `i₁ ⋯ iₙ` is a sequence of ground terms
@@ -20,16 +20,20 @@ exactly when its local equations, with one substitution at each position, have a
 (`solvable_iff_local`, `LocalSolves`). Sending the remaining variables of a solution to a symbol
 `c`, the paper's `nil`, keeps it a solution (`localSolves_ground`), whose terms are then ground: a
 closed walk (`closedWalk_of_localSolves`). Conversely, the substitutions of the steps of a closed
-walk solve the local equations (`localSolves_of_closedWalk`). The cycles of two words that differ
-by a rotation are isomorphic (`isomorphic_iff_rotation`), and isomorphic interactions are solvable
-together (`Interaction.Iso.solvable_iff`).
+walk solve the local equations (`localSolves_of_closedWalk`). These two lemmas do for closed walks
+what `Truncation.path_of_bounded` and `Truncation.local_of_path` (`Cycles/States.lean`) do for
+closed paths through bounded states.
+
+The first sentence of part (2) follows the appendix proof, through the local equations, which
+carry its renaming apart of the instances. The second does not: the appendix rotates the closed
+walk, while here the cycles of a word and of its rotation are isomorphic, by part (1)
+(`isomorphic_iff_rotation`), and isomorphic interactions are solvable together
+(`Interaction.Iso.solvable_iff`).
 
 Uses, from the core: `Term` with `var`, `symbol`, `subst` and `subst_comp`; `Cycles/Words.lean`
 (`LocalSolves`, `interaction`, `programme`, `solvable_iff_local`, `Preserves`,
 `isomorphic_iff_rotation`); `Interaction.Solvable`, `Interaction.Iso.solvable_iff`;
-`GroundSemantics.GroundTerm`, `constantSub`, `constant_ground`, `ground_term_subst`. From Lean's
-library: `List.getElem?_eq_getElem`, `List.getElem?_eq_some_iff`, `Option.some.inj`,
-`Nat.mod_lt`, `Nat.zero_lt_of_lt`, `Classical.choose`, `Classical.choose_spec`.
+`GroundSemantics.GroundTerm`, `constantSub`, `constant_ground`, `ground_term_subst`.
 -/
 
 namespace TranscendentalSyntax
@@ -112,25 +116,25 @@ theorem localSolves_of_closedWalk {R : ι → Term Symbol × Term Symbol} {w : L
     ((Classical.choose_spec (hex ((j + 1) % w.length))) k hk).1.symm
 
 /-- **Proposition 5.2(2) (RES-045)**, its first sentence: a word is solvable exactly when it has
-a closed walk. The symbol `c`, the paper's `nil`, grounds the walk. -/
-theorem solvable_iff_closedWalk (p c : Symbol) (P : ι → Term Symbol × Term Symbol)
+a closed walk. Any symbol grounds the walk, the paper's `nil` among them; the proof uses `p`. -/
+theorem solvable_iff_closedWalk (p : Symbol) (P : ι → Term Symbol × Term Symbol)
     (w : List ι) :
     (interaction w).Solvable (programme p P) ↔ ∃ g, ClosedWalk P w g := by
   rw [solvable_iff_local p P w]
   constructor
   · rintro ⟨σ, hs⟩
-    exact closedWalk_of_localSolves c hs
+    exact closedWalk_of_localSolves p hs
   · rintro ⟨g, hg⟩
     exact localSolves_of_closedWalk hg
 
 /-- **Proposition 5.2(2) (RES-045)**, its second sentence: the rotations of a solvable word are
-solvable. Here `z` is the rotation of the nonempty word `w` by `k`, and the two are solvable
+solvable. Here `z` is the rotation of the word `w` of length `n` by `k < n`: the letter of `w` at
+the position `j` is the letter of `z` at the position `(j + k) mod n`. The two words are solvable
 together. -/
 theorem solvable_rotation (p : Symbol) (P : ι → Term Symbol × Term Symbol) {w z : List ι}
-    (hn : 0 < w.length) (hl : w.length = z.length) {k : Nat} (hk : k < w.length)
-    (hp : Preserves w z k) :
+    (hl : w.length = z.length) {k : Nat} (hk : k < w.length) (hp : Preserves w z k) :
     (interaction w).Solvable (programme p P) ↔ (interaction z).Solvable (programme p P) := by
-  obtain ⟨e⟩ := (isomorphic_iff_rotation w z hn).mpr ⟨hl, k, hk, hp⟩
+  obtain ⟨e⟩ := (isomorphic_iff_rotation w z (Nat.zero_lt_of_lt hk)).mpr ⟨hl, k, hk, hp⟩
   exact e.solvable_iff (programme p P)
 
 end CyclicWord
