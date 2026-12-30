@@ -311,6 +311,7 @@ import TranscendentalSyntaxMathlib.Lists.Classical.GraphEncodings
 import TranscendentalSyntaxMathlib.Lists.Classical.GraphExecution
 import TranscendentalSyntaxMathlib.Lists.Classical.GraphInheritance
 import TranscendentalSyntaxMathlib.Lists.Classical.GraphMeasurement
+import TranscendentalSyntaxMathlib.Lists.Classical.GraphTrefoil
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Automorphisms
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Counts
