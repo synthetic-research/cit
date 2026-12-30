@@ -930,14 +930,15 @@ been formalised.
 
 See the [module index](#what-is-formalised) above.
 
-The spectral finiteness theorem assumes finite indexed rules, a selected port, the prescribed
-two-literal programme, degree one, nonnegative real weights, a finite alphabet
-with fallback symbol and compatible depth truncation (`Fits`), range restriction,
-and a finite type of bounded ground states. Its radius is taken over the complexified
-weighted adjacency matrix. The conclusion is an equivalence of finiteness, not
-equality of the two scalar values. The core supplies the cyclic-word, bounded-state,
-and truncation results in `transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean`, `States.lean` and
-`Truncation.lean`.
+The spectral finiteness theorem (`valueAtOne_hide_finite_iff_spectralRadius_of_witness`)
+assumes finitely many indexed rules on one selected symbol, the prescribed two-literal
+programme, degree one, nonnegative real weights, and relations on a finite type that are
+partial maps and whose closed walks detect the solvable words at every length;
+`bridge_finite_iff_spectralRadius` is its case for the steps inside a finite set of terms.
+Its radius is taken over the complexified weighted adjacency matrix. The conclusion is an
+equivalence of finiteness, not equality of the two scalar values. The core supplies the
+cyclic-word results and the closed walks of words in
+`transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean` and `GroundWalks.lean`.
 
 The mathematical proof was checked at commit
 [`a92169f`](https://github.com/synthetic-research/transcendental-syntax/commit/a92169fe8e958fe22146df3cb85e9dc1de55a42d)

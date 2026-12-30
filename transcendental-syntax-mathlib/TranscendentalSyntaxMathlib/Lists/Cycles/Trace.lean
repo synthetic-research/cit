@@ -24,8 +24,8 @@ open TranscendentalSyntax
 universe u v
 variable {ι : Type u} {Symbol : Type v}
 
-/-- Weighted mass of the solvable indexed tuples, counted once per
-word, not once per bounded ground-state realization. -/
+/-- The weighted mass of the solvable words of length `n + 1`, each word counted once, however
+many closed walks it has. -/
 noncomputable def tupleMass [Fintype ι] {K : Type*} [CommSemiring K]
     (R : ι → Term Symbol × Term Symbol) (weight : ι → K) (n : Nat) : K := by
   classical
@@ -79,8 +79,8 @@ theorem trace_bounds_of_witness [Fintype ι] {X : Type*} [Fintype X] [DecidableE
       (Finset.prod_nonneg fun j _ => hw (w j))
 
 open scoped Classical in
-/-- The tuple mass is exactly the existing accepted rooted-list mass.
-No ground state assignments or substitution witnesses are counted. -/
+/-- The tuple mass is exactly the existing accepted rooted-list mass. Each word is counted once;
+no closed walks or substitutions are counted. -/
 theorem tupleMass_eq_wordSum [Fintype ι] {K : Type*} [CommSemiring K]
     (p : Symbol) (R : ι → Term Symbol × Term Symbol)
     (A : Symbol → Prop) (hp : A p) (weight : ι → K) (n : Nat) :
