@@ -6,9 +6,9 @@ import TranscendentalSyntax.Width.BinaryClauses.Replacement
 Lemma 2.9 (RES-010), "Replacing instances", of Paper IV (Resources), part (1), its second
 sentence, for clauses written in either order. The paper reads the links of a path or a cycle by
 the signs of the literals: they go from the positive literal of an instance to the negative
-literal of the next (Proposition 2.10, "Paths and cycles"). The library's `Edge` and `Order` read
-the links at the positions `1` and `0`, where `Flow.clause` writes the positive and the negative
-literal, so `order_replace` takes the clauses in that form. Here:
+literal of the next (Proposition 2.8 (RES-009), "Paths and cycles"). The library's `Edge` and
+`Order` read the links at the positions `1` and `0`, where `Flow.clause` writes the positive and
+the negative literal, so `order_replace` takes the clauses in that form. Here:
 
 * `SignedEdge P δ a b`: a link of `δ` joins a positive literal of the instance `a` to a negative
   literal of the instance `b`;
@@ -47,7 +47,7 @@ variable {P : ι → Clause Symbol} {P' : ι' → Clause Symbol} {δ : Interacti
 
 /-- **A signed edge** from the instance `a` to the instance `b` of `δ`: a link of `δ` joins an
 occurrence of `a` that holds a positive literal to an occurrence of `b` that holds a negative
-literal. The paper reads the links of a path in this way (Proposition 2.10). -/
+literal. The paper reads the links of a path in this way (Proposition 2.8 (RES-009)). -/
 def SignedEdge (P : ι → Clause Symbol) (δ : Interaction ι) (a b : Nat) : Prop :=
   ∃ o o' : Occurrence, δ.Linked o o' ∧ o.inst = a ∧ o'.inst = b ∧
     (∃ c : Literal Symbol, δ.literal P o = some c ∧ c.sign = .pos) ∧
