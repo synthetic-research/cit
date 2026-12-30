@@ -638,7 +638,22 @@ degrees agree. So
 X_A = \Int_{(A, \Req(X))}(X).
 \end{leftdisplay}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: for Paper II's programmes over R_cat, with weights
+% in a field and positions in one infinite type, read over R_k of stellar
+% resolution (Contraction.LabelledProgramme.toProgramme), with
+% Int_{A,R}(X) Contraction.LabelledProgramme.InteractionGroupoid A R and
+% Int_{(A,R)}(X) Contraction.LinearContractionSystem.GroupoidOver.Accepted
+% A R: an interaction is accepted on A relative to R exactly when its links
+% are a connected interaction matching of (A, R) whose contraction is not
+% 0, Contraction.LabelledProgramme.acceptedOn_iff, and E carries its
+% residual to the residual of the contraction,
+% Contraction.LabelledProgramme.famResidual_eq, at main 27cd76cd; the
+% reading is a functor, Contraction.LabelledProgramme.toAccepted, full and
+% faithful, Contraction.LabelledProgramme.toAcceptedFullyFaithful, and a
+% bijection of the objects, Contraction.LabelledProgramme.acceptedEquiv,
+% with the weights and degrees equal by definition, at main 27a6d138; by
+% hand: the lemma for Paper I's R_c on finite types of positions and every
+% groupoid over R_c, proof in the paper
 
 \begin{proof}
 The selection $(A, \selr)$ gives a pair of complementary labels one mark
