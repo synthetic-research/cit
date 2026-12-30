@@ -100,8 +100,8 @@ class CheckTest(unittest.TestCase):
 
     def test_imports_follow_the_graph(self):
         modules = {
-            # Not permitted: the theory of cycles does not depend on width.
-            "Cycles/Loop": "import TranscendentalSyntax.Width.Chains.Path\n",
+            # Not permitted: the theory of cycles does not depend on binary clauses.
+            "Cycles/Loop": "import TranscendentalSyntax.Width.BinaryClauses.Size\n",
             # Permitted: Cycles/ReverseProbes -> Width/BinaryClauses.
             "Cycles/ReverseProbes/Sound": "import TranscendentalSyntax.Width.BinaryClauses.Size\n",
             # Not permitted: against the edges.
@@ -123,7 +123,8 @@ class CheckTest(unittest.TestCase):
         })
         self.assertEqual(check(repo), [
             "TranscendentalSyntax/Cycles/Loop.lean:1: imports "
-            "TranscendentalSyntax.Width.Chains.Path, but Cycles/ does not reach Width/Chains/",
+            "TranscendentalSyntax.Width.BinaryClauses.Size, but Cycles/ does not reach "
+            "Width/BinaryClauses/",
             "TranscendentalSyntax/Examples/Tools/Classes.lean:1: imports "
             "TranscendentalSyntax.Audit.Witnesses, but Examples/Tools/ does not reach Audit/",
             "TranscendentalSyntax/Terms/Term.lean:2: imports "
@@ -163,7 +164,7 @@ class CheckTest(unittest.TestCase):
             with self.subTest(folder=folder):
                 self.assertFalse(any(f.startswith(("Examples", "Audit")) for f in reach(folder)))
         self.assertEqual(reach("Cycles"), {"Cycles", "Execution", "Interactions",
-                                           "Terms/Unification", "Terms"})
+                                           "Width/Chains", "Terms/Unification", "Terms"})
 
     def test_reachability(self):
         repo = write_tree(self, {
@@ -404,13 +405,14 @@ class LeanImportsTest(unittest.TestCase):
         # Lean reads an import that this check's reading of the header does not show: it is
         # reported, and the graph is checked with Lean's imports.
         lean = self.lean(["TranscendentalSyntax.Execution.Execution",
-                          "TranscendentalSyntax.Width.Chains.Path"])
+                          "TranscendentalSyntax.Width.BinaryClauses.Size"])
         self.assertEqual(check(self.tree(), lean_imports=lean), [
             "TranscendentalSyntax/Cycles/Loop.lean: imports TranscendentalSyntax.Execution."
-            "Execution, TranscendentalSyntax.Width.Chains.Path of the project as Lean reads it, "
-            "but TranscendentalSyntax.Execution.Execution as this check reads it",
-            "TranscendentalSyntax/Cycles/Loop.lean: imports TranscendentalSyntax.Width.Chains.Path, "
-            "but Cycles/ does not reach Width/Chains/",
+            "Execution, TranscendentalSyntax.Width.BinaryClauses.Size of the project as Lean "
+            "reads it, but TranscendentalSyntax.Execution.Execution as this check reads it",
+            "TranscendentalSyntax/Cycles/Loop.lean: imports "
+            "TranscendentalSyntax.Width.BinaryClauses.Size, but Cycles/ does not reach "
+            "Width/BinaryClauses/",
         ])
 
     def test_file_and_main(self):
@@ -421,8 +423,8 @@ class LeanImportsTest(unittest.TestCase):
                         "TranscendentalSyntax.Execution.Execution\n"
                         "TranscendentalSyntax.Execution.Execution\tInit\n", encoding="utf-8")
         bad = repo / "bad.tsv"
-        bad.write_text("TranscendentalSyntax.Cycles.Loop\tTranscendentalSyntax.Width.Chains.Path\n",
-                       encoding="utf-8")
+        bad.write_text("TranscendentalSyntax.Cycles.Loop\t"
+                       "TranscendentalSyntax.Width.BinaryClauses.Size\n", encoding="utf-8")
         self.assertEqual(read_lean_imports(good)["TranscendentalSyntax.Execution.Execution"],
                          ["Init"])
         with contextlib.redirect_stdout(io.StringIO()):

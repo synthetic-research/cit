@@ -21,7 +21,7 @@ at commit \texttt{98951a7e} for the laws of their
 pseudo-actions, and
 at commit \texttt{beffe2d4} for the rest of these pseudo-actions, and
 at commit \texttt{27cd76cd} for the last sentence of
-Lemma~\ref{lem:stellar-system}, and at commit \texttt{c06995fe} for
+Lemma~\ref{lem:stellar-system}, and at commit \texttt{4b5682b5} for
 Lemma~\ref{lem:inert} and Corollary~\ref{cor:sums}, and
 at commit \texttt{47ff7be4} for Lemma~\ref{lem:extension}, and at commit
 \texttt{5a29b7ab} for Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian},
@@ -29,10 +29,18 @@ and at commit \texttt{9fe74891} for Theorem~\ref{thm:representation} and
 Corollary~\ref{cor:executions}, and at commit \texttt{95884f02} for
 Theorem~\ref{thm:substitution}, and at commit \texttt{55304f30} for
 Lemma~\ref{lem:rerouting} and Theorem~\ref{thm:masking},
+and at commit \texttt{3f476b2c} for all of Lemma~\ref{lem:stellar-system},
+on finite types of positions,
+and at commit \texttt{e49353fa} for the last sentence of
+Corollary~\ref{cor:sums}, on finite types of positions,
+and at commits \texttt{27cd76cd} and \texttt{27a6d138} for part of
+Lemma~\ref{staging:lem:stellar-reading},
 and at commit \texttt{6afc9a01} for Lemmas~\ref{lem:transport},
 \ref{context:lem-required-labels}, \ref{context:lem-merging}
 and~\ref{context:lem-labels}, and at commit \texttt{3db005e6} for the
-``if'' of Theorem~\ref{thm:full-weights}(1),
+``if'' of Theorem~\ref{thm:full-weights}(1), and at commit \texttt{e5cbbebc}
+for its ``only if'', its last sentence and
+Corollary~\ref{cor:weights-one-sided},
 and at commit \texttt{96635271} for Lemma~\ref{lem:cosets}, and at
 commit \texttt{f2f38184} for Lemmas~\ref{lem:fibred-cardinality},
 \ref{lem:inertia} and~\ref{lem:character-invariance}, and at commit
@@ -40,10 +48,10 @@ commit \texttt{f2f38184} for Lemmas~\ref{lem:fibred-cardinality},
 and at commit \texttt{e6feedd8} for the rest of it, and at commit
 \texttt{7f7513c5} for Corollary~\ref{cor:characters-executions}, and at
 commit \texttt{143f8608} for Corollary~\ref{cor:factoring}, and at commits
-and at commit \texttt{f925aa18} for Lemmas~\ref{lem:principal-unique}
-and~\ref{lem:locality},
 \texttt{c0bffab5} and \texttt{c11c43bd} for Corollary~\ref{thm:gassmann}, and at
-commit \texttt{a34a11c3} for Corollary~\ref{cor:counting-stages},
+commit \texttt{46dec5d5} for Corollary~\ref{cor:counting-stages},
+and at commit \texttt{ec680319} for Lemmas~\ref{lem:principal-unique}
+and~\ref{lem:locality},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -131,10 +139,19 @@ Lemma~\ref{staging:lem:products} & package &
   as stated; with the product formed along a list of the indices and closed
   by the unit, a product of contractions undefined when one of them is, and
   the positions outside the matchings a subtype \\
-Lemma~\ref{lem:stellar-system}, the last sentence & package &
-  with $\Rk$ the configurations of the linear contraction system of
-  labelled configurations of Paper~II \compII{}, on positions in one type;
-  that the data form a contraction system is by hand \\
+Lemma~\ref{lem:stellar-system} & package &
+  with $\Rc$ on finite types of positions, and the axioms up to the
+  canonical bijections of positions that they leave implicit; the last
+  sentence also on positions in one type, with $\Rk$ the configurations
+  of the linear contraction system of labelled configurations of
+  Paper~II \compII{} \\
+Lemma~\ref{staging:lem:stellar-reading} & package &
+  for the programmes of Paper~II \compII{}, with weights in a field and
+  positions in one infinite type, read over the $\Rk$ of its linear
+  contraction system of labelled configurations: the bijection of the
+  objects, the same morphisms and the residuals, the weights and degrees
+  equal by definition; the lemma for $\Rc$ on finite types of positions
+  and every groupoid over $\Rc$ is by hand \\
 Theorem~\ref{thm:one-configuration}; Lemma~\ref{lem:selection-monoid}(1);
   Lemma~\ref{staging:lem:maps}(1) and part of~(2), for $\Econf_\sel$ & package &
   the theorem as stated, for every contraction system with \textup{(C1)},
@@ -191,11 +208,13 @@ Lemma~\ref{lem:inert}; Corollary~\ref{cor:sums} & package &
   contraction system with \textup{(C2)} and $C/\emptyset = C$ and $X$ and
   $W$ in universes that $\Int_\sel$ keeps, read as
   Lemma~\ref{staging:lem:lone} is, the disjoint union through a description
-  of the objects and the equivalence; in the lemma's sentence on stellar
+  of the objects and the equivalence, and its last sentence with $\Rc$ on
+  finite types of positions, no label of $W$ a literal on $A$ read as no
+  type of $W$ in $\Types_A$; in the lemma's sentence on stellar
   resolution, for programmes whose clauses carry no groups and requirements
   that contain what their labels require, that the label of a survivor of a
-  class representative is not in the requirement; the rest of the sentences
-  on stellar resolution is by hand \\
+  class representative is not in the requirement; the rest of that
+  sentence is by hand \\
 Theorem~\ref{thm:multiplicities}(1), (2) and~(4) & package &
   as stated, for every contraction system with \textup{(C1)}--\textup{(C4)}
   and every groupoid over $\Rk$; with $\Expand$ and $\Collapse$ those of
@@ -348,12 +367,19 @@ Lemma~\ref{context:lem-labels} & package &
   for programmes whose groups are trivial, with $U^{\mathrm{v}}$ the
   embedding of the values of $U$, whose requirement the completion
   replaces \\
-Theorem~\ref{thm:full-weights}(1), the ``if'' & package &
+Theorem~\ref{thm:full-weights}(1) and its last sentence & package &
   for programmes whose groups are trivial, with degrees at least~$1$, as in
-  the paper: $\hat u_Z = \hat u_V$ gives $X \simeq^{H,\cp}_\mu Y$, also at
-  labelled lists up to variants that keep the labels, through a coloured
-  form of the identity of Lemma~\ref{context:lem-sparse}; the ``only if'',
-  that plain contexts suffice, and~(2) are by hand \\
+  the paper: $X \simeq^{H,\cp}_\mu Y$ if and only if $\hat u_Z = \hat u_V$,
+  also at labelled lists up to variants that keep the labels, the ``if''
+  through a coloured form of the identity of Lemma~\ref{context:lem-sparse}
+  and the ``only if'' through the probes $W_K$; the last sentence in a
+  stronger form, agreement at the probes' coefficients alone; (2) is by
+  hand \\
+Corollary~\ref{cor:weights-one-sided} & package &
+  for programmes whose groups are trivial, with degrees at least~$1$, and
+  no two literal values of $Z$ complementary, nor two of $V$, two values of
+  one list included; $\mu(Z^{\mathrm{v}}) = \mu(V^{\mathrm{v}})$ read as
+  $u_Z = u_V$ \\
 Definition~\ref{def:character}; Lemma~\ref{lem:cosets} & package &
   for every groupoid over $\Rc$ with degrees and finitely many classes of the
   degree at hand; the lemma for every choice of the $x_\kappa$ and

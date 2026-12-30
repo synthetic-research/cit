@@ -144,7 +144,7 @@ flowchart BT
     Ground --> Execution
     Width --> Ground
     Cycles --> Execution
-    Cycles -->|"ReverseProbes only"| Width
+    Cycles -->|"Chains, and BinaryClauses for ReverseProbes"| Width
     Sources --> Staging
     Examples --> Sources
     Examples --> Cycles
@@ -173,14 +173,14 @@ flowchart BT
   Connections -.->|"I3"| Types
 ```
 
-The picture shows top-level folders only. The check works on the finer graph below, and where the two differ the tables decide. The one labelled edge is an example: only `Cycles/ReverseProbes/` imports from `Width/`.
+The picture shows top-level folders only. The check works on the finer graph below, and where the two differ the tables decide. The one labelled edge is an example: `Cycles/` imports only `Width/Chains/` from `Width/`, and only `Cycles/ReverseProbes/` imports `Width/BinaryClauses/`.
 
 **The rule.** The check holds a list of permitted edges between the folders of the tables below. A module may import:
 - modules in its own folder;
 - modules in any folder that its folder reaches through permitted edges;
 - in the second package, Mathlib.
 
-This is a graph, not an order of folders. An order would let every folder import every earlier one. The graph allows only the dependencies the mathematics has. For example, `Cycles/` may import neither `Width/` nor `Ground/`. Only its sub-folder `Cycles/ReverseProbes/` imports `Width/BinaryClauses/`, for three of Paper IV's results on binary clauses. A new dependency means adding an edge to the list, in a reviewed change.
+This is a graph, not an order of folders. An order would let every folder import every earlier one. The graph allows only the dependencies the mathematics has. For example, `Cycles/` may import neither `Ground/` nor any of `Width/` but `Width/Chains/`, whose balanced flows Lemma 5.4 of Paper IV uses. Only its sub-folder `Cycles/ReverseProbes/` imports `Width/BinaryClauses/`, for three of Paper IV's results on binary clauses. A new dependency means adding an edge to the list, in a reviewed change.
 
 **How the tables were made.**
 - They are computed from today's imports between library modules (825 in the inventory).
@@ -206,7 +206,7 @@ This is a graph, not an order of folders. An order would let every folder import
 | Width/Patterns | Ground, Width/BinaryClauses |
 | Width/Scanner | Width/BinaryClauses |
 | Width/SplitScanner | Width/Scanner, Ground |
-| Cycles | Execution |
+| Cycles | Execution, Width/Chains |
 | Cycles/ReverseProbes | Cycles, Width/BinaryClauses |
 | Cycles/Counters | Cycles |
 | Sources | Execution |
@@ -217,6 +217,8 @@ This is a graph, not an order of folders. An order would let every folder import
 | Examples/Tests | Examples/Tools |
 | Examples/Encodings | Interactions |
 | Audit | Sources, Examples/Staging, Examples/Tests |
+
+The edge Cycles → Width/Chains was added for Lemma 5.4 of Paper IV, whose second sentence of part (1) is stated for balanced rules (Definition 2.3): the core's balanced flows, `ResourceClosure.balancedFlow`, live in Width/Chains. Only `Cycles/BoundedSteps.lean` uses the edge, through `Width/Chains/Composition.lean`. Width/Chains reaches only Terms/Unification and Terms, so the edge makes no cycle.
 
 **Permitted edges, second package.**
 
@@ -275,7 +277,7 @@ What the graph guarantees, checked on the computed graph:
   - So the abstract theory of contraction systems does not depend on unification.
 - **Neither ExecutionRules nor Types imports the other.** Their connection lives in Connections/, which imports both.
 - **No theory imports Examples or Audit.** No folder outside them reaches them.
-- **The theory of cycles does not depend on width.** `Cycles/` reaches only Execution, Interactions and Terms.
+- **The theory of cycles depends on width only through balanced flows, and its reverse probes also through binary clauses.** `Cycles/` reaches Execution, Interactions, Terms and, of `Width/`, only `Width/Chains/`; only `Cycles/ReverseProbes/` also reaches `Width/BinaryClauses/`.
 - **Inside Lists/,** Paper III's model (`Lists/AtOne/`) does not reach Paper IV's observation.
 - **`Width/` extends the core's `Width/Chains/` and `Width/Patterns/`.** It reaches those folders, with what they reach in the core (`Width/BinaryClauses`, `Ground`, `Execution`, `Interactions`, `Terms/Unification` and `Terms`), and the independent `Unification/` folder for principal-unifier height bounds. `Unification/` reaches only core terms and finite unification, not the execution or width model. The edge to `Width/Patterns` serves the finiteness of graded products, through `finite_variants` and `principal_over`. Like `Lists/`, it works on the core's terms, so the first guarantee above is about the folders outside both.
 
