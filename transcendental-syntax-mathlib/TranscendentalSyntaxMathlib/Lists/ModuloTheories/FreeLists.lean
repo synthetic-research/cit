@@ -26,7 +26,7 @@ other positions:
   (`RankedConfiguration.free_indicatorContract_eq_zero_or_single`).
 
 That this is the contraction of Proposition 3.17(2), which the library builds on the core's
-`Term`, is not proved here.
+`Term`, is proved in `FreeListEncoding.lean` (`RankedConfiguration.free_indicatorContract_encode`).
 
 Uses, from the core: from `Sources/RankedTerms.lean`, `RankedTerm` with `Equation`, `Principal`
 and `Solves`. From this package: from `ContractionSystems/ContractionSystem.lean`, `pairSupport`;
