@@ -33,13 +33,13 @@ from a vertex `v'` to a vertex `v`, and `G` has `k` edges from `v` to `v'` (`Wor
 The measurements of the test do not depend on the vertices: `Words.graphMeasurement_eq_tsum` and
 `Words.graphMeasurement_merged_parallel` of `InteractionGraphs` hold for any `v` and `v'`.
 
-Uses `Words.WeightedGraph`, `Words.WeightedGraph.oneEdge`, `Words.WeightedGraph.parallel`,
-`Words.WeightedGraph.merged`, `Words.Circuit`, `Words.circuitWeight`, `Words.graphMeasurement`,
-`Words.graphMeasurement_eq_tsum`, `Words.graphMeasurement_merged_parallel` and
-`Words.summable_circuit_iff` of `InteractionGraphs`, `Words.MergingKeeps` of `MeasurementWords`,
-`Words.MergingKeepsIn` of `BanachMeasurements`, `Words.determinant_forced` of
-`ForcedDeterminant`, and `Words.PrimitiveCycle` and `Words.weight` of `PrimitiveWords`. No
-declaration of the core is used.
+Uses `Words.WeightedGraph`, `Words.WeightedGraph.src`, `Words.WeightedGraph.tgt`,
+`Words.WeightedGraph.oneEdge`, `Words.WeightedGraph.parallel`, `Words.WeightedGraph.merged`,
+`Words.Circuit`, `Words.circuitWeight`, `Words.graphMeasurement`, `Words.graphMeasurement_eq_tsum`,
+`Words.graphMeasurement_merged_parallel` and `Words.summable_circuit_iff` of `InteractionGraphs`,
+`Words.MergingKeeps` of `MeasurementWords`, `Words.MergingKeepsIn` of `BanachMeasurements`,
+`Words.determinant_forced` of `ForcedDeterminant`, and `Words.PrimitiveCycle` and `Words.weight`
+of `PrimitiveWords`. No declaration of the core is used.
 -/
 
 namespace Contraction
@@ -49,11 +49,11 @@ open scoped ENNReal
 
 /-- The graph `F` of the test: one edge, of weight `1`, from the vertex `1` to the vertex `0` of
 `Fin 2`. -/
-abbrev testF : WeightedGraph (Fin 2) Unit := WeightedGraph.oneEdge 1 0
+abbrev testF : WeightedGraph (Fin 2) Unit ℝ := WeightedGraph.oneEdge 1 0
 
 /-- The graph `G` of the test: `k` edges, from the vertex `0` to the vertex `1`, of weights
 `w`. -/
-abbrev testG {k : ℕ} (w : Fin k → ℝ) : WeightedGraph (Fin 2) (Fin k) :=
+abbrev testG {k : ℕ} (w : Fin k → ℝ) : WeightedGraph (Fin 2) (Fin k) ℝ :=
   WeightedGraph.parallel 0 1 w
 
 /-- The edge of `F` goes from `1` to `0`. -/

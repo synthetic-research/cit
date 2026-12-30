@@ -639,7 +639,24 @@ degrees agree. So
 X_A = \Int_{(A, \Req(X))}(X).
 \end{leftdisplay}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: for Paper II's programmes over R_cat, with weights
+% in a field and positions in one infinite type, read over R_k of stellar
+% resolution (Contraction.LabelledProgramme.toProgramme), with
+% Int_{(A,R)}(X) Contraction.LinearContractionSystem.GroupoidOver.Accepted
+% A R: an interaction is accepted on A relative to R exactly when its links
+% are a connected interaction matching of (A, R) whose contraction is not
+% 0, Contraction.LabelledProgramme.acceptedOn_iff, and E carries its
+% residual to the residual of the contraction,
+% Contraction.LabelledProgramme.famResidual_eq, at main 27cd76cd; with
+% Int_{A,R}(X) Contraction.LabelledProgramme.InteractionGroupoid A R, the
+% reading is a functor, Contraction.LabelledProgramme.toAccepted, full and
+% faithful, Contraction.LabelledProgramme.toAcceptedFullyFaithful, and a
+% bijection of the objects, Contraction.LabelledProgramme.acceptedEquiv,
+% with the weights and degrees equal by definition, and the second display
+% is the reading with R = Req(X), X_A being
+% Contraction.LabelledProgramme.execution, at main 27a6d138; by hand: the
+% lemma for Paper I's R_c on finite types of positions and every groupoid
+% over R_c, proof in the paper
 
 \begin{proof}
 The selection $(A, \selr)$ gives a pair of complementary labels one mark
@@ -1299,7 +1316,7 @@ complementary to $\ell_o$.
 % system with (C1) and every groupoid Y over R_k,
 % Contraction.ContractionSystem.Marked.typ_res_not_mem_required and
 % Contraction.ContractionSystem.Execution.typ_res_not_mem_required, at
-% c06995fe; there the positions of the residual are those outside the
+% main 4b5682b5; there the positions of the residual are those outside the
 % pairs, a subtype; in the sentence on stellar resolution, that the label of
 % a survivor on A is not in R, for programmes whose clauses carry no groups,
 % requirements R that contain what their labels require, and the class
@@ -1369,14 +1386,14 @@ that keeps weights and degrees. In stellar resolution this holds for the
 selection $(A, \selr)$, for every requirement $\selr$, whenever no label of
 $W$ is a literal on $A$.
 \end{corollary}
-% status: partly Lean: all but the last sentence, for every contraction
+% status: Lean: all but the last sentence, for every contraction
 % system with (C2) and C/∅ = C, and X and W in universes that Int_σ keeps,
 % so that Int_σ(X) + W is a sum of groupoids in one universe:
 % Contraction.ContractionSystem.execution_sum_cases, with
 % Contraction.ContractionSystem.InertAgainst, under the conditions on marks
 % alone; Contraction.ContractionSystem.sumLone,
 % Contraction.ContractionSystem.sumLone_isEquivalence and
-% Contraction.ContractionSystem.sumLone_keeps; at c06995fe. There the
+% Contraction.ContractionSystem.sumLone_keeps; at main 4b5682b5. There the
 % disjoint union is read as execution_sum_cases, every object the image
 % under Int_σ(inl) of an object of Int_σ(X) or one instance, on an object
 % of W, with no pair, together with the equivalence; the inclusion with ι_W
@@ -1384,9 +1401,17 @@ $W$ is a literal on $A$.
 % set {1} is a one-element type; the positions outside a matching form a
 % subtype; selections give marks to every pair of types, read only on the
 % complementary pairs; and an equivalence of groupoids is a functor that is
-% full, faithful and essentially surjective; by hand: the last sentence, on
-% stellar resolution, which rests on Lemma "Stellar resolution is a
-% contraction system", proof in the paper
+% full, faithful and essentially surjective; and the last sentence, for
+% Paper I's R_c on finite types of positions, with these universes and
+% readings: Contraction.stellarSystem_execution_sum_cases,
+% Contraction.stellarSystem_sumLone_isEquivalence and
+% Contraction.stellarSystem_sumLone_keeps, at e49353fa, through
+% Contraction.ContractionSystem.inert_symbolSelection and
+% Contraction.ContractionSystem.inertAgainst_symbolSelection. There (A, R)
+% is Contraction.ContractionSystem.symbolSelection; that no label of W is
+% a literal on A reads: no type of W is in
+% Contraction.ContractionSystem.typesOn A; and C/∅ = C holds up to the
+% canonical bijection, Contraction.stellarSystem_contract_empty
 
 \begin{proof}
 A link at an instance carrying an object of $W$ would be a pair with a mark
@@ -2465,11 +2490,11 @@ Let $m$ be a multiplicity and $X$ a groupoid over $\Rk$.
 % Contraction.ContractionSystem.Execution.stageMarkCount; (2) for n ≥ 1
 % Contraction.ContractionSystem.classMass_symbolStages and for n = 0
 % Contraction.ContractionSystem.classMass_eq_tsum_symbolSelection_empty,
-% with μ Contraction.GroupoidOver.classMass, at a34a11c3; U_m is U_{(m, R)}
-% read into Int_{(|m|, R)}(X) by the identity on executions, the sums are
-% unordered sums in [0, ∞], and in (2) the sets A_i are a list; by hand:
-% (3), on stellar resolution, which rests on Lemmas "Stellar resolution is
-% a contraction system" and "The stellar reading"
+% with μ Contraction.GroupoidOver.classMass, at main 46dec5d5; U_m is
+% U_{(m, R)} read into Int_{(|m|, R)}(X) by the identity on executions,
+% the sums are unordered sums in [0, ∞], and in (2) the sets A_i are a
+% list; by hand: (3), on stellar resolution, which rests on Lemmas
+% "Stellar resolution is a contraction system" and "The stellar reading"
 
 Item (1) is Proposition~\ref{staging:prop:compare}(2) for $(m, \selr)$,
 whose markings are the choices of stage marks, so that
