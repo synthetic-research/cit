@@ -672,9 +672,13 @@ types.
   hom from $A$ to $\cunitm$ is $A^* \ctm \cunitm = A^*$.
 \end{enumerate}
 \end{proposition}
-% status: partly Lean: for a monoidal closed category with a focus in place of
-% Prog, with the par defined without duals and the par of A* and B read as the
-% internal hom Contraction.Logic.SlackType.linearHom, (1)
+% status: Lean: for the paper's own Prog, the monoidal category
+% Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its
+% scalars, by the theorems below, its parts for the paper's own Prog collected
+% in Contraction.AtOne.InterfaceProg.slackTensor at 0f268272: for a monoidal
+% closed category with a focus in place of Prog, with the par defined without
+% duals and the par of A* and B read as the internal hom
+% Contraction.Logic.SlackType.linearHom, (1)
 % Contraction.Logic.SlackType.tensor and
 % Contraction.Logic.SlackType.mem_linearHom_points, (2) currying the
 % other factor, Contraction.Logic.SlackType.isMap_tensor_iff and
@@ -732,12 +736,27 @@ types.
 % equality of slack types, the unitor being the identity of R tensor I = R in
 % Prog, Contraction.AtOne.InterfaceProg.tensor_tensorUnit, and the last
 % sentence of (4) as an equality of slack types,
-% Contraction.AtOne.InterfaceProg.linearHom_slackParUnit, at c3618fe6; by
-% another route: in (4), the par of maps without duals,
-% Contraction.Logic.SlackType.IsMap.par, at main 01d262a2, not the proof's
-% duals, and its last sentence through the unitor, the identity of R* tensor
-% I = R* in Prog, not the proof's (A tensor 1s)* = A*; by hand: (2) on the
-% same series and in the paper's factor
+% Contraction.AtOne.InterfaceProg.linearHom_slackParUnit, at c3618fe6; and (2)
+% in the paper's factor,
+% Contraction.AtOne.InterfaceProg.isMap_par_curryRight_iff, the morphism
+% Contraction.AtOne.InterfaceProg.curryRight f : R -> S* tensor Q having the
+% series of f : R tensor S -> Q, read along placements of the symbols of R, S
+% and Q in disjoint symbols,
+% Contraction.AtOne.InterfaceProg.relabel_curryRight, so (2) on the same
+% series: f is a map from A tensor B to C exactly when a morphism R -> S*
+% tensor Q with the series of f is a map from A to the par of B* and C,
+% Contraction.AtOne.InterfaceProg.isMap_tensor_iff_isMap_par, and (i) to (iii)
+% as executions, Contraction.AtOne.InterfaceProg.isMap_tensor_iff_execute,
+% at 0f268272; by another route: in (2), the equality of the two predicates
+% through the currying of the other factor,
+% Contraction.Logic.SlackType.isMap_curry_iff, at main 01d262a2, and the
+% symmetry, a map of slack types,
+% Contraction.Logic.SlackType.isMap_braiding_hom and
+% Contraction.Logic.SlackType.isMap_braiding_inv, at main 9b38ea4a, not the
+% proof's unfolding of both readings to (i) to (iii); in (4), the par of maps
+% without duals, Contraction.Logic.SlackType.IsMap.par, at main 01d262a2, not
+% the proof's duals, and its last sentence through the unitor, the identity of
+% R* tensor I = R* in Prog, not the proof's (A tensor 1s)* = A*
 
 \begin{proof}
 (1) By staging (Lemma~\ref{lem:at-one}), $z \circ (u + v) = (z \circ u +

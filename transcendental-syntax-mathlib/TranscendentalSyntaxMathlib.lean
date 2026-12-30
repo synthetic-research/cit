@@ -415,6 +415,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.OneSetModel
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PartWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgClosedPredicates
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgCurrying
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgFoci
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPars
