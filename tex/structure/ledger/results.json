@@ -3141,12 +3141,12 @@
     {
      "name": "Contraction.ContractionSystem.Marked.typ_res_not_mem_required",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 58
+     "line": 64
     },
     {
      "name": "Contraction.ContractionSystem.Execution.typ_res_not_mem_required",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 66
+     "line": 72
     },
     {
      "name": "Programme.labelsNotRequired_hide",
@@ -3192,52 +3192,52 @@
     {
      "name": "Contraction.ContractionSystem.execution_sum_cases",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 178
+     "line": 215
     },
     {
      "name": "Contraction.ContractionSystem.InertAgainst",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 79
+     "line": 85
     },
     {
      "name": "Contraction.ContractionSystem.sumLone",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 198
+     "line": 235
     },
     {
      "name": "Contraction.ContractionSystem.sumLone_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 261
+     "line": 298
     },
     {
      "name": "Contraction.ContractionSystem.sumLone_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 204
+     "line": 241
     },
     {
      "name": "Contraction.stellarSystem_execution_sum_cases",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSums.lean",
-     "line": 110
+     "line": 73
     },
     {
      "name": "Contraction.stellarSystem_sumLone_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSums.lean",
-     "line": 128
+     "line": 91
     },
     {
      "name": "Contraction.stellarSystem_sumLone_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSums.lean",
-     "line": 139
+     "line": 102
     },
     {
      "name": "Contraction.ContractionSystem.inert_symbolSelection",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSums.lean",
-     "line": 74
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
+     "line": 106
     },
     {
      "name": "Contraction.ContractionSystem.inertAgainst_symbolSelection",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSums.lean",
-     "line": 83
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
+     "line": 115
     },
     {
      "name": "Contraction.ContractionSystem.symbolSelection",
@@ -3252,7 +3252,7 @@
     {
      "name": "Contraction.stellarSystem_contract_empty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSums.lean",
-     "line": 96
+     "line": 59
     }
    ],
    "proofs": [
