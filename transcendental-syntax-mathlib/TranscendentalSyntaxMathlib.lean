@@ -282,7 +282,9 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ProgrammeStaging
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ProgrammeStagingCounts
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Series
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Staging
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSums
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSystem
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSystemAxioms
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Unifier
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Wick
 import TranscendentalSyntaxMathlib.Lists.Families.Classes
@@ -298,6 +300,9 @@ import TranscendentalSyntaxMathlib.Lists.Families.Orbits
 import TranscendentalSyntaxMathlib.Lists.Families.Relabelling
 import TranscendentalSyntaxMathlib.Lists.Families.StagedFamily
 import TranscendentalSyntaxMathlib.Lists.Families.StagingOnSets
+import TranscendentalSyntaxMathlib.Lists.Classical.DeterminantFormula
+import TranscendentalSyntaxMathlib.Lists.Classical.GradedGraphs
+import TranscendentalSyntaxMathlib.Lists.Classical.GraphEncodings
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Automorphisms
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Counts
@@ -410,9 +415,12 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.OneSetModel
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PartWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgClosedPredicates
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgCurrying
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgFoci
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgSlackTensor
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgStarAutonomy
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Records
@@ -435,7 +443,9 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.DisjointInterfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Evaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.FullAbstractionWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InnerColours
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceCurrying
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceDuals
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceEvaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceScalars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Interfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.LabelledConfigurations
