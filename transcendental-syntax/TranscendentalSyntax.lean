@@ -32,6 +32,8 @@ import TranscendentalSyntax.Execution.Invariance
 import TranscendentalSyntax.Execution.Maximality
 import TranscendentalSyntax.Execution.Readings
 import TranscendentalSyntax.Execution.Reindexing
+import TranscendentalSyntax.Execution.Replacement
+import TranscendentalSyntax.Execution.ReplacementResolvent
 import TranscendentalSyntax.Execution.Restriction
 import TranscendentalSyntax.Execution.Rigidity
 import TranscendentalSyntax.Execution.Roles
@@ -75,6 +77,7 @@ import TranscendentalSyntax.Width.Chains.Composition
 import TranscendentalSyntax.Width.Chains.OverlayAddresses
 import TranscendentalSyntax.Width.Chains.PathClosure
 import TranscendentalSyntax.Width.BinaryClauses.CappedProgrammes
+import TranscendentalSyntax.Width.BinaryClauses.Replacement
 import TranscendentalSyntax.Width.BinaryClauses.Size
 import TranscendentalSyntax.Width.Patterns.FiniteSupport
 import TranscendentalSyntax.Width.Patterns.ProbeShape
