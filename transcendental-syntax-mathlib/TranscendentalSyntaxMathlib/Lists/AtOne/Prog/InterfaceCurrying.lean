@@ -414,25 +414,9 @@ theorem ne_tensorAt {R S : InterfaceProg Sym} {T : Type u} {i : T ↪ Ω} {j : R
 
 /-- The placement of the symbols of `R ⊗ S` covers those of `R` and `S`. -/
 theorem range_tensorAt {R S : InterfaceProg Sym} (j : R.symbols ↪ Ω) (j' : S.symbols ↪ Ω)
-    (h : ∀ a b, j a ≠ j' b) : Set.range (tensorAt j j' h) = Set.range j ∪ Set.range j' := by
-  ext w
-  constructor
-  · rintro ⟨c, rfl⟩
-    change sumElimEmbedding j j' h ((Interface.tensorRelabelling R S).toEquiv c) ∈ _
-    generalize (Interface.tensorRelabelling R S).toEquiv c = y
-    rcases y with a | b
-    exacts [.inl ⟨a, rfl⟩, .inr ⟨b, rfl⟩]
-  · rintro (⟨a, rfl⟩ | ⟨b, rfl⟩)
-    · refine ⟨(Interface.tensorRelabelling R S).toEquiv.symm (Sum.inl a), ?_⟩
-      change sumElimEmbedding j j' h ((Interface.tensorRelabelling R S).toEquiv
-        ((Interface.tensorRelabelling R S).toEquiv.symm (Sum.inl a))) = _
-      rw [Equiv.apply_symm_apply]
-      rfl
-    · refine ⟨(Interface.tensorRelabelling R S).toEquiv.symm (Sum.inr b), ?_⟩
-      change sumElimEmbedding j j' h ((Interface.tensorRelabelling R S).toEquiv
-        ((Interface.tensorRelabelling R S).toEquiv.symm (Sum.inr b))) = _
-      rw [Equiv.apply_symm_apply]
-      rfl
+    (h : ∀ a b, j a ≠ j' b) : Set.range (tensorAt j j' h) = Set.range j ∪ Set.range j' :=
+  ((Interface.tensorRelabelling R S).toEquiv.surjective.range_comp _).trans
+    (Set.Sum.elim_range _ _)
 
 /-- The symbols of `R ⊗ S` and of `Q`, the ports of the morphisms `R ⊗ S ⟶ Q`, placed along
 placements of the symbols of `R`, `S` and `Q` in disjoint symbols. -/
@@ -545,7 +529,8 @@ theorem relabel_braiding_hom_comp {R S Q : InterfaceProg Sym} (jR : R.symbols �
     _ = _ := relabel_μIso_hom_comp_hom jR jS jQ hRS hRQ hSQ f
 
 /-- **Currying the first factor**, Paper III's: a morphism `f : R ⊗ S ⟶ Q` and the morphism
-`R ⟶ S* ⊗ Q`, the curried composite of the symmetry `S ⊗ R ⟶ R ⊗ S` and `f`. -/
+`R ⟶ S* ⊗ Q`, the curried composite of the symmetry `S ⊗ R ⟶ R ⊗ S` and `f`. Right: the right
+factor `S` moves into the hom. -/
 noncomputable def curryRight {R S Q : InterfaceProg Sym} : (R ⊗ S ⟶ Q) ≃ (R ⟶ S.dual ⊗ Q) where
   toFun f := curry ((β_ S R).hom ≫ f)
   invFun g := (β_ S R).inv ≫ uncurry g

@@ -259,6 +259,11 @@ theorem slackTensor :
       relabel (testAt (dualLeftAt R S)) (evalTest (S := S) u y).hom.series =
         relabel (pointAt (inlAt R S)) u.hom.series +
           relabel (testAt (inrAt R S)) y.hom.series) ∧
+    (∀ {R S Q : InterfaceProg Sym} {Ω : Type u} (jR : R.symbols ↪ Ω) (jS : S.symbols ↪ Ω)
+      (jQ : Q.symbols ↪ Ω) (hRS : ∀ a b, jR a ≠ jS b) (hRQ : ∀ a b, jR a ≠ jQ b)
+      (hSQ : ∀ a b, jS a ≠ jQ b) (f : R ⊗ S ⟶ Q),
+      relabel (intoTensorAt (S := S.dual) jR jS jQ hRS hRQ hSQ) (curryRight f).hom.series =
+        relabel (fromTensorAt jR jS jQ hRS hRQ hSQ) f.hom.series) ∧
     (∀ {A B C : SlackType q} {Ω : Type u} (jR : A.interface.symbols ↪ Ω)
       (jS : B.interface.symbols ↪ Ω) (jQ : C.interface.symbols ↪ Ω)
       (hRS : ∀ a b, jR a ≠ jS b) (hRQ : ∀ a b, jR a ≠ jQ b) (hSQ : ∀ a b, jS a ≠ jQ b)
@@ -290,7 +295,7 @@ theorem slackTensor :
     IsDualising (slackParUnit q) ∧
     (∀ A : SlackType q, linearHom A (slackParUnit q) = dualType q A) :=
   ⟨par_dualType_eq_linearHom q, fun _ => mem_linearHom_points, relabel_pointHom,
-    relabel_evalTest,
+    relabel_evalTest, fun jR jS jQ hRS hRQ hSQ f => relabel_curryRight jR jS jQ hRS hRQ hSQ f,
     fun jR jS jQ hRS hRQ hSQ f g h => isMap_tensor_iff_isMap_par q jR jS jQ hRS hRQ hSQ f g h,
     fun jR jS jQ hRS hRQ hSQ f => isMap_tensor_iff_execute q jR jS jQ hRS hRQ hSQ f,
     tensor_tensorUnit q, (starAutonomy q).1, linearHom_slackParUnit q⟩
