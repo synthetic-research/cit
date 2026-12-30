@@ -43,6 +43,7 @@ import TranscendentalSyntaxMathlib.Algebra.Matrix.HarmonicTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.IndexedTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.LogLeadingCoefficient
 import TranscendentalSyntaxMathlib.Algebra.Matrix.PolynomialResponse
+import TranscendentalSyntaxMathlib.Algebra.Matrix.ProductTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.RationalPrefix
 import TranscendentalSyntaxMathlib.Algebra.Matrix.SeriesEquiv
 import TranscendentalSyntaxMathlib.Algebra.Matrix.SeriesGeometric
@@ -282,7 +283,9 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ProgrammeStaging
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ProgrammeStagingCounts
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Series
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Staging
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSums
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSystem
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSystemAxioms
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Unifier
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Wick
 import TranscendentalSyntaxMathlib.Lists.Families.Classes
@@ -298,6 +301,9 @@ import TranscendentalSyntaxMathlib.Lists.Families.Orbits
 import TranscendentalSyntaxMathlib.Lists.Families.Relabelling
 import TranscendentalSyntaxMathlib.Lists.Families.StagedFamily
 import TranscendentalSyntaxMathlib.Lists.Families.StagingOnSets
+import TranscendentalSyntaxMathlib.Lists.Classical.DeterminantFormula
+import TranscendentalSyntaxMathlib.Lists.Classical.GradedGraphs
+import TranscendentalSyntaxMathlib.Lists.Classical.GraphEncodings
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Automorphisms
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Counts
@@ -464,6 +470,7 @@ import TranscendentalSyntaxMathlib.Lists.Observation.ScannerObservation
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerSize
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerTransport
 import TranscendentalSyntaxMathlib.Lists.Observation.Zeta
+import TranscendentalSyntaxMathlib.Lists.Cycles.Bridge
 import TranscendentalSyntaxMathlib.Lists.Cycles.Execution
 import TranscendentalSyntaxMathlib.Lists.Cycles.Grading
 import TranscendentalSyntaxMathlib.Lists.Cycles.Multiplicity

@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Algebra.Matrix.IndexedTrace
+import TranscendentalSyntaxMathlib.Algebra.Matrix.ProductTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.HarmonicTrace
 import TranscendentalSyntaxMathlib.Lists.Cycles.Execution
 import TranscendentalSyntaxMathlib.Lists.Cycles.Multiplicity
@@ -9,6 +10,12 @@ import TranscendentalSyntaxMathlib.Lists.Cycles.Multiplicity
 A finite tuple of source indices represents the original list obtained
 by List.ofFn. Transporting finite positions along its length equality
 identifies the generic trace witness with the existing PathWitness.
+
+The weighted mass of the solvable words of length `n + 1` bounds `trace(Ω^(n+1))` from below,
+and `|X|` times it bounds it from above, for any relations on a finite set `X` that are partial
+maps and whose closed walks detect the solvable words (`trace_bounds_of_witness`): the display of
+Theorem 5.5 and of Lemma "Supports" (Section 6) of Paper IV. The ground terms of bounded height
+over a finite list of symbols are a case (`tupleMass_trace_bounds`).
 -/
 
 namespace Contraction
@@ -97,8 +104,54 @@ noncomputable def tupleMass [Fintype ι] {K : Type*} [CommSemiring K]
     (if ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
       then 1 else 0 : K) * ∏ j, weight (w j)
 
+/-- The display of Theorem 5.5 (RES-048) and of Lemma "Supports" (Section 6) of Paper IV, for
+any relations `E i` on a finite set `X` that are partial maps and whose closed walks detect the
+solvable words: with weights in `[0, ∞)`, the weighted mass of the solvable words of length
+`n + 1` is at most `trace(Ω^(n+1))`, which is at most `|X|` times it. -/
+theorem trace_bounds_of_witness [Fintype ι] {X : Type*} [Fintype X] [DecidableEq X]
+    (R : ι → Term Symbol × Term Symbol) (E : ι → X → X → Prop) (weight : ι → ℝ)
+    (hw : ∀ i, 0 ≤ weight i) (n : Nat) (hf : ∀ i g g₁ g₂, E i g g₁ → E i g g₂ → g₁ = g₂)
+    (hK : ∀ w : Fin (n + 1) → ι, Nonempty (Trace.Witness E w) ↔
+      ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ) :
+    tupleMass R weight n ≤ Matrix.trace (Trace.adjacency E weight ^ (n + 1)) ∧
+      Matrix.trace (Trace.adjacency E weight ^ (n + 1)) ≤
+        (Nat.card X : ℝ) * tupleMass R weight n := by
+  classical
+  rw [Trace.trace_indexed_card]
+  unfold tupleMass
+  rw [Finset.mul_sum]
+  have hbounds : ∀ w : Fin (n + 1) → ι,
+      let a : ℝ := if ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
+        then 1 else 0
+      a ≤ (Nat.card (Trace.Witness E w) : ℝ) ∧
+        (Nat.card (Trace.Witness E w) : ℝ) ≤ (Nat.card X : ℝ) * a := by
+    intro w
+    dsimp only
+    have hle := Trace.card_witness_le E hf w
+    have hpos : 0 < Nat.card (Trace.Witness E w) ↔
+        ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ := by
+      rw [Nat.card_pos_iff, ← hK w]
+      exact ⟨fun h => h.1, fun h => ⟨h, inferInstance⟩⟩
+    by_cases hs : ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
+    · simp only [ite_eq_left hs, mul_one]
+      exact ⟨by exact_mod_cast hpos.mpr hs, by exact_mod_cast hle⟩
+    · simp only [ite_eq_right hs, mul_zero]
+      have hz : Nat.card (Trace.Witness E w) = 0 := by
+        have h := mt hpos.mp hs
+        omega
+      simp [hz]
+  constructor
+  · refine Finset.sum_le_sum fun w _ => ?_
+    exact mul_le_mul_of_nonneg_right (hbounds w).1
+      (Finset.prod_nonneg fun j _ => hw (w j))
+  · refine Finset.sum_le_sum fun w _ => ?_
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (hbounds w).2
+      (Finset.prod_nonneg fun j _ => hw (w j))
+
 /-- The uniform bounded-multiplicity estimate transfers to the
-weighted trace at each positive length. No spectral assertion is used. -/
+weighted trace at each positive length. No spectral assertion is used. It is the case of
+`trace_bounds_of_witness` for the steps between the ground terms of bounded height. -/
 theorem tupleMass_trace_bounds [Fintype ι]
     (R : ι → Term Symbol × Term Symbol) (alphabet : List Symbol)
     (H : Nat) (weight : ι → ℝ) (hw : ∀ i, 0 ≤ weight i) (n : Nat)
@@ -110,33 +163,12 @@ theorem tupleMass_trace_bounds [Fintype ι]
     tupleMass R weight n ≤
       Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) weight ^ (n + 1)) ∧
     Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) weight ^ (n + 1)) ≤
-      (Nat.card (State (· ∈ alphabet) H) : ℝ) * tupleMass R weight n := by
-  classical
-  rw [trace_groundPaths]
-  unfold tupleMass
-  rw [Finset.mul_sum]
-  have hbounds (w : Fin (n + 1) → ι) :
-      let a : ℝ := if ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
-        then 1 else 0
-      a ≤ (Nat.card (PathWitness R (· ∈ alphabet) H (List.ofFn w)) : ℝ) ∧
-        (Nat.card (PathWitness R (· ∈ alphabet) H (List.ofFn w)) : ℝ) ≤
-          (Nat.card (State (· ∈ alphabet) H) : ℝ) * a := by
-    have h := bounded_multiplicity R alphabet H (List.ofFn w)
-      (by simp) f c hc hf b hfit hr
-    dsimp only at h ⊢
-    by_cases hs : ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
-    · simp only [ite_eq_left hs, mul_one] at h ⊢
-      exact ⟨by exact_mod_cast h.1, by exact_mod_cast h.2⟩
-    · simp only [ite_eq_right hs, mul_zero] at h ⊢
-      exact ⟨by exact_mod_cast h.1, by exact_mod_cast h.2⟩
-  constructor
-  · refine Finset.sum_le_sum fun w _ => ?_
-    exact mul_le_mul_of_nonneg_right (hbounds w).1
-      (Finset.prod_nonneg fun j _ => hw (w j))
-  · refine Finset.sum_le_sum fun w _ => ?_
-    rw [← mul_assoc]
-    exact mul_le_mul_of_nonneg_right (hbounds w).2
-      (Finset.prod_nonneg fun j _ => hw (w j))
+      (Nat.card (State (· ∈ alphabet) H) : ℝ) * tupleMass R weight n :=
+  trace_bounds_of_witness R (Step R (· ∈ alphabet) H) weight hw n
+    (fun i _ _ _ h₁ h₂ => step_functional R _ H i (hr i) h₁ h₂) fun w => by
+      rw [← card_pathWitness_pos_iff R alphabet H (List.ofFn w) f c hc hf b hfit,
+        ← card_traceWitness, Nat.card_pos_iff]
+      exact ⟨fun h => ⟨h, inferInstance⟩, fun h => h.1⟩
 
 open scoped Classical in
 /-- The tuple mass is exactly the existing accepted rooted-list mass.
