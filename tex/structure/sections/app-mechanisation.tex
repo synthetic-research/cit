@@ -21,7 +21,7 @@ at commit \texttt{98951a7e} for the laws of their
 pseudo-actions, and
 at commit \texttt{beffe2d4} for the rest of these pseudo-actions, and
 at commit \texttt{27cd76cd} for the last sentence of
-Lemma~\ref{lem:stellar-system}, and at commit \texttt{c06995fe} for
+Lemma~\ref{lem:stellar-system}, and at commit \texttt{4b5682b5} for
 Lemma~\ref{lem:inert} and Corollary~\ref{cor:sums}, and
 at commit \texttt{47ff7be4} for Lemma~\ref{lem:extension}, and at commit
 \texttt{5a29b7ab} for Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian},
@@ -32,7 +32,9 @@ Lemma~\ref{lem:rerouting} and Theorem~\ref{thm:masking},
 and at commit \texttt{6afc9a01} for Lemmas~\ref{lem:transport},
 \ref{context:lem-required-labels}, \ref{context:lem-merging}
 and~\ref{context:lem-labels}, and at commit \texttt{3db005e6} for the
-``if'' of Theorem~\ref{thm:full-weights}(1),
+``if'' of Theorem~\ref{thm:full-weights}(1), and at commit \texttt{e5cbbebc}
+for its ``only if'', its last sentence and
+Corollary~\ref{cor:weights-one-sided},
 and at commit \texttt{96635271} for Lemma~\ref{lem:cosets}, and at
 commit \texttt{f2f38184} for Lemmas~\ref{lem:fibred-cardinality},
 \ref{lem:inertia} and~\ref{lem:character-invariance}, and at commit
@@ -40,10 +42,10 @@ commit \texttt{f2f38184} for Lemmas~\ref{lem:fibred-cardinality},
 and at commit \texttt{e6feedd8} for the rest of it, and at commit
 \texttt{7f7513c5} for Corollary~\ref{cor:characters-executions}, and at
 commit \texttt{143f8608} for Corollary~\ref{cor:factoring}, and at commits
-and at commit \texttt{f925aa18} for Lemmas~\ref{lem:principal-unique}
-and~\ref{lem:locality},
 \texttt{c0bffab5} and \texttt{c11c43bd} for Corollary~\ref{thm:gassmann}, and at
-commit \texttt{a34a11c3} for Corollary~\ref{cor:counting-stages},
+commit \texttt{46dec5d5} for Corollary~\ref{cor:counting-stages},
+and at commit \texttt{ec680319} for Lemmas~\ref{lem:principal-unique}
+and~\ref{lem:locality},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -348,12 +350,19 @@ Lemma~\ref{context:lem-labels} & package &
   for programmes whose groups are trivial, with $U^{\mathrm{v}}$ the
   embedding of the values of $U$, whose requirement the completion
   replaces \\
-Theorem~\ref{thm:full-weights}(1), the ``if'' & package &
+Theorem~\ref{thm:full-weights}(1) and its last sentence & package &
   for programmes whose groups are trivial, with degrees at least~$1$, as in
-  the paper: $\hat u_Z = \hat u_V$ gives $X \simeq^{H,\cp}_\mu Y$, also at
-  labelled lists up to variants that keep the labels, through a coloured
-  form of the identity of Lemma~\ref{context:lem-sparse}; the ``only if'',
-  that plain contexts suffice, and~(2) are by hand \\
+  the paper: $X \simeq^{H,\cp}_\mu Y$ if and only if $\hat u_Z = \hat u_V$,
+  also at labelled lists up to variants that keep the labels, the ``if''
+  through a coloured form of the identity of Lemma~\ref{context:lem-sparse}
+  and the ``only if'' through the probes $W_K$; the last sentence in a
+  stronger form, agreement at the probes' coefficients alone; (2) is by
+  hand \\
+Corollary~\ref{cor:weights-one-sided} & package &
+  for programmes whose groups are trivial, with degrees at least~$1$, and
+  no two literal values of $Z$ complementary, nor two of $V$, two values of
+  one list included; $\mu(Z^{\mathrm{v}}) = \mu(V^{\mathrm{v}})$ read as
+  $u_Z = u_V$ \\
 Definition~\ref{def:character}; Lemma~\ref{lem:cosets} & package &
   for every groupoid over $\Rc$ with degrees and finitely many classes of the
   degree at hand; the lemma for every choice of the $x_\kappa$ and
