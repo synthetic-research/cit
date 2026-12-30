@@ -731,10 +731,13 @@ types.
 % series u + y, Contraction.AtOne.InterfaceProg.relabel_evalTest, (3) as an
 % equality of slack types, the unitor being the identity of R tensor I = R in
 % Prog, Contraction.AtOne.InterfaceProg.tensor_tensorUnit, and the last
-% sentence of (4) as an equality of slack types, by another route than the
-% proof's (A tensor 1s)* = A*: through the unitor, the identity of R* tensor I
-% = R* in Prog, Contraction.AtOne.InterfaceProg.linearHom_slackParUnit, at
-% c3618fe6; by hand: (2) on the same series and in the paper's factor
+% sentence of (4) as an equality of slack types,
+% Contraction.AtOne.InterfaceProg.linearHom_slackParUnit, at c3618fe6; by
+% another route: in (4), the par of maps without duals,
+% Contraction.Logic.SlackType.IsMap.par, at main 01d262a2, not the proof's
+% duals, and its last sentence through the unitor, the identity of R* tensor
+% I = R* in Prog, not the proof's (A tensor 1s)* = A*; by hand: (2) on the
+% same series and in the paper's factor
 
 \begin{proof}
 (1) By staging (Lemma~\ref{lem:at-one}), $z \circ (u + v) = (z \circ u +
@@ -803,7 +806,8 @@ types.
 % Contraction.Logic.SlackType.intervalTensor_eq_ival,
 % Contraction.Logic.SlackType.intervalPar_eq_ival,
 % Contraction.Logic.SlackType.intervalUnit_eq_ival and
-% Contraction.Logic.SlackType.parUnit_eq_ival, (2)
+% Contraction.Logic.SlackType.parUnit_eq_ival, (2) a map at both ends, by
+% Theorem thm:intervals(2), Contraction.Logic.SlackType.isMap_iff_testPolar,
 % Contraction.Logic.SlackType.setOf_isMap_eq,
 % Contraction.Logic.SlackType.linearHom_points_eq and
 % Contraction.Logic.SlackType.isInterval_intervalHom, and in (3) the
@@ -868,9 +872,9 @@ types.
 % interval types,
 % Contraction.AtOne.InterfaceProg.intervalPar_eq_dualType_intervalTensor and
 % Contraction.AtOne.InterfaceProg.parUnit_eq_dualType_intervalUnit, so that
-% (1) holds for the paper's par and its unit; in (2), the points of pol(K) par
-% W are the morphisms f that send K into W, the maps from the interval type
-% with both ends K to the one with both ends W,
+% (1) holds for the paper's par and its unit; in (2), for closed K and W, the
+% points of pol(K) par W are the morphisms f that send K into W, the maps from
+% the interval type with both ends K to the one with both ends W,
 % Contraction.AtOne.InterfaceProg.mem_par_polar_iff and
 % Contraction.AtOne.InterfaceProg.mem_par_polar_iff_isMap, each point with the
 % series of the morphism that it names, read along the placement of the
@@ -881,13 +885,17 @@ types.
 % hom from A to bot is A*, an equality of interval types,
 % Contraction.AtOne.InterfaceProg.intervalHom_parUnit, at c3618fe6; by another
 % route: in (1), the par and its unit computed without duals, not the proof's
-% duals of the formulas for A* tensor B* and for the unit; in (3), the
-% structure maps of the interval tensor through the point closures of the
-% slack tensors, Contraction.Logic.SlackType.tensorTests_closePointsObj_left
-% and Contraction.Logic.SlackType.tensorTests_closePointsObj_right, not the
-% proof's ends as in Proposition prop:ends-tensor(2), and the internal hom
-% from A to bot through the unitor, the identity of R* tensor I = R* in Prog,
-% not the proof's (A tensor 1)* = A*
+% duals of the formulas for A* tensor B* and for the unit; in (3), the tensor
+% of maps as the slack one with its points closed,
+% Contraction.Logic.SlackType.IsMap.intervalTensor, not the proof's ends, the
+% par of maps without duals, Contraction.Logic.SlackType.IsMap.intervalPar,
+% at main 01d262a2, not the proof's duals, the structure maps of the interval
+% tensor through the point closures of the slack tensors,
+% Contraction.Logic.SlackType.tensorTests_closePointsObj_left and
+% Contraction.Logic.SlackType.tensorTests_closePointsObj_right,
+% at main 9b38ea4a, not the proof's ends as in Proposition
+% prop:ends-tensor(2), and the internal hom from A to bot through the unitor,
+% the identity of R* tensor I = R* in Prog, not the proof's (A tensor 1)* = A*
 
 The proof (Appendix~\ref{app:interval-formulas}) unfolds the definitions
 by staging. For~(1), a test $z$ of $A \ctp B$, read as a morphism $R \to

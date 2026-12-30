@@ -3404,7 +3404,7 @@
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
-   "status": "partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as the internal hom Contraction.Logic.SlackType.linearHom, (1) Contraction.Logic.SlackType.tensor and Contraction.Logic.SlackType.mem_linearHom_points, (2) currying the other factor, Contraction.Logic.SlackType.isMap_tensor_iff and Contraction.Logic.SlackType.isMap_curry_iff, (3) up to the right unitor, Contraction.Logic.SlackType.tensorUnitIso, and in (4) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.tensor and Contraction.Logic.SlackType.IsMap.par, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2, and with the paper's own Prog as an instance, the monoidal closed category Contraction.AtOne.InterfaceProg of Theorem thm:prog, Contraction.AtOne.InterfaceProg.monoidalClosed, at main a5799d73; and, for a symmetric monoidal closed category whose unit is dualising, the rest of (4), with star-autonomy in Barr's formulation, Contraction.Logic.StarAutonomous: the symmetric monoidal closed structure with the slack tensor and unit and the structure maps of Prog, Contraction.Logic.SlackType.monoidalCategory, Contraction.Logic.SlackType.symmetricCategory and Contraction.Logic.SlackType.monoidalClosed, kept by the forgetful functor, the unit (I, q, (=0)) of the slack par as the dualising object, and the internal hom to it, the dual of A, with the points and tests of A*, collected in Contraction.Logic.SlackType.starAutonomy, with the paper's own Prog as an instance, whose unit is dualising, Contraction.AtOne.InterfaceProg.isDualising_unit and Contraction.AtOne.InterfaceProg.starAutonomy; Barr's formulation gives the paper's, an involution with natural bijections between the maps A tensor B to C* and the maps A to (B tensor C)*, Contraction.Logic.InvolutiveDuality and Contraction.Logic.involutiveDuality; and for the paper's own Prog, the dual A* = (R*, X, U) on R*, Contraction.AtOne.InterfaceProg.dualType, with the unitor from the internal hom from R to I, which is R* tensor I, to R*, Contraction.AtOne.InterfaceProg.ihomUnitIso, as an isomorphism of slack types from the internal hom from A to the unit of the slack par to A*, Contraction.AtOne.InterfaceProg.linearHomDualIso, a map f : A -> B acting on the duals as f : B* -> A*, the same series, Contraction.AtOne.InterfaceProg.transpose, Contraction.AtOne.InterfaceProg.toSym_transpose, Contraction.AtOne.InterfaceProg.pre_app_unit and Contraction.AtOne.InterfaceProg.dualTypeFunctor_map_hom, A** = A, Contraction.AtOne.InterfaceProg.dualTypeInvolution, and the paper's formulation with this involution, Contraction.AtOne.InterfaceProg.slackInvolutiveDuality, by Contraction.Logic.InvolutiveDuality.ofIso, collected in Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; and for the paper's own Prog, the par of A* and B, which Lean defines without duals, is the internal hom, as an equality of slack types on R* tensor S, Contraction.AtOne.InterfaceProg.par_dualType_eq_linearHom, at 2a1b6efc; the par is (A* tensor B*)* and its unit is (1s)*, as equalities of slack types, Contraction.AtOne.InterfaceProg.par_eq_dualType_tensor and Contraction.AtOne.InterfaceProg.slackParUnit_eq_dualType_tensorUnit, (1) on the same series, read along the placement of the symbols of R* tensor S in those of R and S: a point has the series of the morphism that it names, Contraction.AtOne.InterfaceProg.relabel_pointHom, and the test u + y the series u + y, Contraction.AtOne.InterfaceProg.relabel_evalTest, (3) as an equality of slack types, the unitor being the identity of R tensor I = R in Prog, Contraction.AtOne.InterfaceProg.tensor_tensorUnit, and the last sentence of (4) as an equality of slack types, by another route than the proof's (A tensor 1s)* = A*: through the unitor, the identity of R* tensor I = R* in Prog, Contraction.AtOne.InterfaceProg.linearHom_slackParUnit, at c3618fe6; by hand: (2) on the same series and in the paper's factor",
+   "status": "partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as the internal hom Contraction.Logic.SlackType.linearHom, (1) Contraction.Logic.SlackType.tensor and Contraction.Logic.SlackType.mem_linearHom_points, (2) currying the other factor, Contraction.Logic.SlackType.isMap_tensor_iff and Contraction.Logic.SlackType.isMap_curry_iff, (3) up to the right unitor, Contraction.Logic.SlackType.tensorUnitIso, and in (4) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.tensor and Contraction.Logic.SlackType.IsMap.par, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2, and with the paper's own Prog as an instance, the monoidal closed category Contraction.AtOne.InterfaceProg of Theorem thm:prog, Contraction.AtOne.InterfaceProg.monoidalClosed, at main a5799d73; and, for a symmetric monoidal closed category whose unit is dualising, the rest of (4), with star-autonomy in Barr's formulation, Contraction.Logic.StarAutonomous: the symmetric monoidal closed structure with the slack tensor and unit and the structure maps of Prog, Contraction.Logic.SlackType.monoidalCategory, Contraction.Logic.SlackType.symmetricCategory and Contraction.Logic.SlackType.monoidalClosed, kept by the forgetful functor, the unit (I, q, (=0)) of the slack par as the dualising object, and the internal hom to it, the dual of A, with the points and tests of A*, collected in Contraction.Logic.SlackType.starAutonomy, with the paper's own Prog as an instance, whose unit is dualising, Contraction.AtOne.InterfaceProg.isDualising_unit and Contraction.AtOne.InterfaceProg.starAutonomy; Barr's formulation gives the paper's, an involution with natural bijections between the maps A tensor B to C* and the maps A to (B tensor C)*, Contraction.Logic.InvolutiveDuality and Contraction.Logic.involutiveDuality; and for the paper's own Prog, the dual A* = (R*, X, U) on R*, Contraction.AtOne.InterfaceProg.dualType, with the unitor from the internal hom from R to I, which is R* tensor I, to R*, Contraction.AtOne.InterfaceProg.ihomUnitIso, as an isomorphism of slack types from the internal hom from A to the unit of the slack par to A*, Contraction.AtOne.InterfaceProg.linearHomDualIso, a map f : A -> B acting on the duals as f : B* -> A*, the same series, Contraction.AtOne.InterfaceProg.transpose, Contraction.AtOne.InterfaceProg.toSym_transpose, Contraction.AtOne.InterfaceProg.pre_app_unit and Contraction.AtOne.InterfaceProg.dualTypeFunctor_map_hom, A** = A, Contraction.AtOne.InterfaceProg.dualTypeInvolution, and the paper's formulation with this involution, Contraction.AtOne.InterfaceProg.slackInvolutiveDuality, by Contraction.Logic.InvolutiveDuality.ofIso, collected in Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; and for the paper's own Prog, the par of A* and B, which Lean defines without duals, is the internal hom, as an equality of slack types on R* tensor S, Contraction.AtOne.InterfaceProg.par_dualType_eq_linearHom, at 2a1b6efc; the par is (A* tensor B*)* and its unit is (1s)*, as equalities of slack types, Contraction.AtOne.InterfaceProg.par_eq_dualType_tensor and Contraction.AtOne.InterfaceProg.slackParUnit_eq_dualType_tensorUnit, (1) on the same series, read along the placement of the symbols of R* tensor S in those of R and S: a point has the series of the morphism that it names, Contraction.AtOne.InterfaceProg.relabel_pointHom, and the test u + y the series u + y, Contraction.AtOne.InterfaceProg.relabel_evalTest, (3) as an equality of slack types, the unitor being the identity of R tensor I = R in Prog, Contraction.AtOne.InterfaceProg.tensor_tensorUnit, and the last sentence of (4) as an equality of slack types, Contraction.AtOne.InterfaceProg.linearHom_slackParUnit, at c3618fe6; by another route: in (4), the par of maps without duals, Contraction.Logic.SlackType.IsMap.par, at main 01d262a2, not the proof's duals, and its last sentence through the unitor, the identity of R* tensor I = R* in Prog, not the proof's (A tensor 1s)* = A*; by hand: (2) on the same series and in the paper's factor",
    "lean": [
     {
      "name": "Contraction.Logic.SlackType.linearHom",
@@ -3584,39 +3584,39 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.par_eq_dualType_tensor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 175
+     "line": 176
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.slackParUnit_eq_dualType_tensorUnit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 181
+     "line": 182
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.relabel_pointHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 144
+     "line": 145
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.relabel_evalTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 153
+     "line": 154
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.tensor_tensorUnit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 199
+     "line": 200
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.linearHom_slackParUnit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 206
+     "line": 207
     }
    ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 739,
-     "end_line": 755
+     "line": 742,
+     "end_line": 758
     },
     {
      "file": "sections/app-proofs-types.tex",
@@ -3666,12 +3666,12 @@
    "title": "Interval formulas",
    "label": "thm:interval-formulas",
    "file": "sections/s4-types.tex",
-   "line": 767,
-   "end_line": 794,
+   "line": 770,
+   "end_line": 797,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "Lean",
-   "status": "Lean: for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, by the theorems below, those for the paper's own Prog at c3618fe6 collected in Contraction.AtOne.InterfaceProg.intervalFormulas: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as an internal hom, (1) Contraction.Logic.SlackType.tensorTests_eq, Contraction.Logic.SlackType.isTestClosed_tensorTests, Contraction.Logic.SlackType.intervalTensor_eq_ival, Contraction.Logic.SlackType.intervalPar_eq_ival, Contraction.Logic.SlackType.intervalUnit_eq_ival and Contraction.Logic.SlackType.parUnit_eq_ival, (2) Contraction.Logic.SlackType.setOf_isMap_eq, Contraction.Logic.SlackType.linearHom_points_eq and Contraction.Logic.SlackType.isInterval_intervalHom, and in (3) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.intervalTensor and Contraction.Logic.SlackType.IsMap.intervalPar, of tight types, Contraction.Logic.SlackType.isTight_intervalTensor and Contraction.Logic.SlackType.isTight_intervalPar, currying, Contraction.Logic.SlackType.isMap_curry_iff_intervalTensor, and its last sentence, Contraction.Logic.SlackType.isMap_intervalUnit_iff; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTensor_eq_ival and Contraction.Logic.Prog.intervalPar_eq_ival, (2) Contraction.Logic.Prog.setOf_isMap_eq, and currying, with the monoidal closed structure of the left duals, Contraction.Logic.Prog.monoidalClosed and Contraction.Logic.Prog.isMap_curry_iff_intervalTensor, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2, and the theorems of the first list with the paper's own Prog as an instance, the monoidal closed category Contraction.AtOne.InterfaceProg of Theorem thm:prog, Contraction.AtOne.InterfaceProg.monoidalClosed, at main a5799d73; and, for a symmetric monoidal closed category whose unit is dualising, the rest of (3), with star-autonomy in Barr's formulation, Contraction.Logic.StarAutonomous, for interval and tight types at once: the symmetric monoidal closed structures with the interval tensor, its unit, the internal hom clt(A -o B) and the structure maps of Prog, Contraction.Logic.SlackType.IntervalMonoidal.monoidalCategory, Contraction.Logic.SlackType.IntervalMonoidal.symmetricCategory and Contraction.Logic.SlackType.IntervalMonoidal.monoidalClosed, with tight types closed under the internal hom, Contraction.Logic.SlackType.isTight_intervalHom, kept by the forgetful functors and by iota, Contraction.Logic.SlackType.IntervalMonoidal.inclusionMonoidal, the unit (I, q, pol(q)) of the par as the dualising object, and the internal hom to it, the dual of A, with the points and tests of A*, collected in Contraction.Logic.SlackType.intervalStarAutonomy, with the paper's own Prog as an instance, whose unit is dualising, Contraction.AtOne.InterfaceProg.isDualising_unit and Contraction.AtOne.InterfaceProg.starAutonomy; Barr's formulation gives the paper's, Contraction.Logic.involutiveDuality; and for the paper's own Prog, the dual A* = (R*, X, U) on R* of an interval or a tight type, Contraction.AtOne.InterfaceProg.dualIntervalType and Contraction.AtOne.InterfaceProg.dualTightType, kept by iota and the forgetful functors, with the unitor from R* tensor I to R* as an isomorphism of interval types from the internal hom clt(A -o bot) to A*, Contraction.AtOne.InterfaceProg.intervalHomDualIso, a map acting on the duals as the same series, Contraction.AtOne.InterfaceProg.dualIntervalTypeFunctor_map_hom and Contraction.AtOne.InterfaceProg.dualTightTypeFunctor_map_hom, A** = A, Contraction.AtOne.InterfaceProg.dualIntervalTypeInvolution and Contraction.AtOne.InterfaceProg.dualTightTypeInvolution, and the paper's formulation with this involution, Contraction.AtOne.InterfaceProg.intervalInvolutiveDuality and Contraction.AtOne.InterfaceProg.tightInvolutiveDuality, collected in Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; and for the paper's own Prog, the interval par of A* and B, which Lean defines without duals, is the internal hom clt(A -o B), as an equality of interval types on R* tensor S, Contraction.AtOne.InterfaceProg.intervalPar_dualType_eq_intervalHom, at 2a1b6efc; the par is (A* tensor B*)* and its unit is 1*, as equalities of interval types, Contraction.AtOne.InterfaceProg.intervalPar_eq_dualType_intervalTensor and Contraction.AtOne.InterfaceProg.parUnit_eq_dualType_intervalUnit, so that (1) holds for the paper's par and its unit; in (2), the points of pol(K) par W are the morphisms f that send K into W, the maps from the interval type with both ends K to the one with both ends W, Contraction.AtOne.InterfaceProg.mem_par_polar_iff and Contraction.AtOne.InterfaceProg.mem_par_polar_iff_isMap, each point with the series of the morphism that it names, read along the placement of the symbols of R* tensor S in those of R and S, Contraction.AtOne.InterfaceProg.relabel_pointHom, and the maps from A to B are the points of (pol(U) par V) and (pol(U') par V'), Contraction.AtOne.InterfaceProg.setOf_isMap_eq_par; and in (3), the internal hom from A to bot is A*, an equality of interval types, Contraction.AtOne.InterfaceProg.intervalHom_parUnit, at c3618fe6; by another route: in (1), the par and its unit computed without duals, not the proof's duals of the formulas for A* tensor B* and for the unit; in (3), the structure maps of the interval tensor through the point closures of the slack tensors, Contraction.Logic.SlackType.tensorTests_closePointsObj_left and Contraction.Logic.SlackType.tensorTests_closePointsObj_right, not the proof's ends as in Proposition prop:ends-tensor(2), and the internal hom from A to bot through the unitor, the identity of R* tensor I = R* in Prog, not the proof's (A tensor 1)* = A*",
+   "status": "Lean: for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, by the theorems below, those for the paper's own Prog at c3618fe6 collected in Contraction.AtOne.InterfaceProg.intervalFormulas: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as an internal hom, (1) Contraction.Logic.SlackType.tensorTests_eq, Contraction.Logic.SlackType.isTestClosed_tensorTests, Contraction.Logic.SlackType.intervalTensor_eq_ival, Contraction.Logic.SlackType.intervalPar_eq_ival, Contraction.Logic.SlackType.intervalUnit_eq_ival and Contraction.Logic.SlackType.parUnit_eq_ival, (2) a map at both ends, by Theorem thm:intervals(2), Contraction.Logic.SlackType.isMap_iff_testPolar, Contraction.Logic.SlackType.setOf_isMap_eq, Contraction.Logic.SlackType.linearHom_points_eq and Contraction.Logic.SlackType.isInterval_intervalHom, and in (3) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.intervalTensor and Contraction.Logic.SlackType.IsMap.intervalPar, of tight types, Contraction.Logic.SlackType.isTight_intervalTensor and Contraction.Logic.SlackType.isTight_intervalPar, currying, Contraction.Logic.SlackType.isMap_curry_iff_intervalTensor, and its last sentence, Contraction.Logic.SlackType.isMap_intervalUnit_iff; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTensor_eq_ival and Contraction.Logic.Prog.intervalPar_eq_ival, (2) Contraction.Logic.Prog.setOf_isMap_eq, and currying, with the monoidal closed structure of the left duals, Contraction.Logic.Prog.monoidalClosed and Contraction.Logic.Prog.isMap_curry_iff_intervalTensor, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2, and the theorems of the first list with the paper's own Prog as an instance, the monoidal closed category Contraction.AtOne.InterfaceProg of Theorem thm:prog, Contraction.AtOne.InterfaceProg.monoidalClosed, at main a5799d73; and, for a symmetric monoidal closed category whose unit is dualising, the rest of (3), with star-autonomy in Barr's formulation, Contraction.Logic.StarAutonomous, for interval and tight types at once: the symmetric monoidal closed structures with the interval tensor, its unit, the internal hom clt(A -o B) and the structure maps of Prog, Contraction.Logic.SlackType.IntervalMonoidal.monoidalCategory, Contraction.Logic.SlackType.IntervalMonoidal.symmetricCategory and Contraction.Logic.SlackType.IntervalMonoidal.monoidalClosed, with tight types closed under the internal hom, Contraction.Logic.SlackType.isTight_intervalHom, kept by the forgetful functors and by iota, Contraction.Logic.SlackType.IntervalMonoidal.inclusionMonoidal, the unit (I, q, pol(q)) of the par as the dualising object, and the internal hom to it, the dual of A, with the points and tests of A*, collected in Contraction.Logic.SlackType.intervalStarAutonomy, with the paper's own Prog as an instance, whose unit is dualising, Contraction.AtOne.InterfaceProg.isDualising_unit and Contraction.AtOne.InterfaceProg.starAutonomy; Barr's formulation gives the paper's, Contraction.Logic.involutiveDuality; and for the paper's own Prog, the dual A* = (R*, X, U) on R* of an interval or a tight type, Contraction.AtOne.InterfaceProg.dualIntervalType and Contraction.AtOne.InterfaceProg.dualTightType, kept by iota and the forgetful functors, with the unitor from R* tensor I to R* as an isomorphism of interval types from the internal hom clt(A -o bot) to A*, Contraction.AtOne.InterfaceProg.intervalHomDualIso, a map acting on the duals as the same series, Contraction.AtOne.InterfaceProg.dualIntervalTypeFunctor_map_hom and Contraction.AtOne.InterfaceProg.dualTightTypeFunctor_map_hom, A** = A, Contraction.AtOne.InterfaceProg.dualIntervalTypeInvolution and Contraction.AtOne.InterfaceProg.dualTightTypeInvolution, and the paper's formulation with this involution, Contraction.AtOne.InterfaceProg.intervalInvolutiveDuality and Contraction.AtOne.InterfaceProg.tightInvolutiveDuality, collected in Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; and for the paper's own Prog, the interval par of A* and B, which Lean defines without duals, is the internal hom clt(A -o B), as an equality of interval types on R* tensor S, Contraction.AtOne.InterfaceProg.intervalPar_dualType_eq_intervalHom, at 2a1b6efc; the par is (A* tensor B*)* and its unit is 1*, as equalities of interval types, Contraction.AtOne.InterfaceProg.intervalPar_eq_dualType_intervalTensor and Contraction.AtOne.InterfaceProg.parUnit_eq_dualType_intervalUnit, so that (1) holds for the paper's par and its unit; in (2), for closed K and W, the points of pol(K) par W are the morphisms f that send K into W, the maps from the interval type with both ends K to the one with both ends W, Contraction.AtOne.InterfaceProg.mem_par_polar_iff and Contraction.AtOne.InterfaceProg.mem_par_polar_iff_isMap, each point with the series of the morphism that it names, read along the placement of the symbols of R* tensor S in those of R and S, Contraction.AtOne.InterfaceProg.relabel_pointHom, and the maps from A to B are the points of (pol(U) par V) and (pol(U') par V'), Contraction.AtOne.InterfaceProg.setOf_isMap_eq_par; and in (3), the internal hom from A to bot is A*, an equality of interval types, Contraction.AtOne.InterfaceProg.intervalHom_parUnit, at c3618fe6; by another route: in (1), the par and its unit computed without duals, not the proof's duals of the formulas for A* tensor B* and for the unit; in (3), the tensor of maps as the slack one with its points closed, Contraction.Logic.SlackType.IsMap.intervalTensor, not the proof's ends, the par of maps without duals, Contraction.Logic.SlackType.IsMap.intervalPar, at main 01d262a2, not the proof's duals, the structure maps of the interval tensor through the point closures of the slack tensors, Contraction.Logic.SlackType.tensorTests_closePointsObj_left and Contraction.Logic.SlackType.tensorTests_closePointsObj_right, at main 9b38ea4a, not the proof's ends as in Proposition prop:ends-tensor(2), and the internal hom from A to bot through the unitor, the identity of R* tensor I = R* in Prog, not the proof's (A tensor 1)* = A*",
    "lean": [
     {
      "name": "Contraction.AtOne.InterfaceProg",
@@ -3681,7 +3681,7 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.intervalFormulas",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 282
+     "line": 283
     },
     {
      "name": "Contraction.Logic.SlackType.tensorTests_eq",
@@ -3712,6 +3712,11 @@
      "name": "Contraction.Logic.SlackType.parUnit_eq_ival",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
      "line": 695
+    },
+    {
+     "name": "Contraction.Logic.SlackType.isMap_iff_testPolar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 121
     },
     {
      "name": "Contraction.Logic.SlackType.setOf_isMap_eq",
@@ -3911,37 +3916,37 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.intervalPar_eq_dualType_intervalTensor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 188
+     "line": 189
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.parUnit_eq_dualType_intervalUnit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 194
+     "line": 195
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.mem_par_polar_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 225
+     "line": 226
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.mem_par_polar_iff_isMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 253
+     "line": 254
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.relabel_pointHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 144
+     "line": 145
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.setOf_isMap_eq_par",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 265
+     "line": 266
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.intervalHom_parUnit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
-     "line": 213
+     "line": 214
     },
     {
      "name": "Contraction.Logic.SlackType.tensorTests_closePointsObj_left",
@@ -4019,8 +4024,8 @@
    "title": "The adjoints and the tensor",
    "label": "cor:adjoints-tensor",
    "file": "sections/s4-types.tex",
-   "line": 923,
-   "end_line": 949,
+   "line": 931,
+   "end_line": 957,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -4115,8 +4120,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 981,
-     "end_line": 1028
+     "line": 989,
+     "end_line": 1036
     }
    ],
    "cites": [
@@ -4146,8 +4151,8 @@
    "title": "The ends of a tensor",
    "label": "prop:ends-tensor",
    "file": "sections/s4-types.tex",
-   "line": 1038,
-   "end_line": 1059,
+   "line": 1046,
+   "end_line": 1067,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -4238,8 +4243,8 @@
    "title": "The comparisons need not be invertible",
    "label": "ex:comparisons",
    "file": "sections/s4-types.tex",
-   "line": 1090,
-   "end_line": 1117,
+   "line": 1098,
+   "end_line": 1125,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -4262,8 +4267,8 @@
    "title": "The slack tensor does not descend",
    "label": "ex:no-descent",
    "file": "sections/s4-types.tex",
-   "line": 1122,
-   "end_line": 1137,
+   "line": 1130,
+   "end_line": 1145,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -4288,8 +4293,8 @@
    "title": "Units",
    "label": "prop:units",
    "file": "sections/s4-types.tex",
-   "line": 1162,
-   "end_line": 1212,
+   "line": 1170,
+   "end_line": 1220,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "partly Lean",
@@ -4380,8 +4385,8 @@
    "title": "Not compact closed",
    "label": "prop:not-compact",
    "file": "sections/s4-types.tex",
-   "line": 1246,
-   "end_line": 1262,
+   "line": 1254,
+   "end_line": 1270,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
@@ -4419,8 +4424,8 @@
    "title": "Partitions",
    "label": "prop:partitions",
    "file": "sections/s4-types.tex",
-   "line": 1289,
-   "end_line": 1306,
+   "line": 1297,
+   "end_line": 1314,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
