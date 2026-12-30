@@ -21,6 +21,12 @@ onto the second (the text after Definition 2.1).
   is Lemma A.1(2). For a permutation `π` of the variables, read as a substitution, `θ` is a
   principal unifier of `E[π]` exactly when `πθ`, the substitution `x ↦ θ (π x)`, is a principal
   unifier of `E`. One direction is the core's `FiniteUnification.Principal.of_rename`.
+
+The package declaration used is `principal_factor_renaming`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean`). The core declarations used
+are `FiniteUnification.Equation`, `Solves`, `Principal`, `FactorsThrough`, `Principal.of_rename`,
+`renameEquations` and `solves_rename_iff`; `Item`, `Item.subst`, `Item.subst_comp`, `Item.vars` and
+`Item.mem_vars_subst`; and `Term`, `Term.var`, `Term.subst` and `Term.vars`.
 -/
 
 namespace Contraction

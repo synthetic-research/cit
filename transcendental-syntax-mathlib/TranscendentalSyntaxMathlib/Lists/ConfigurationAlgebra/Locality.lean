@@ -25,6 +25,21 @@ list `K ⊔ K'` of two lists on disjoint positions is `K.glue K'`, and "no varia
   the first sentence of Lemma 2.3 (`principal_factor_renaming`), `θ x = (τ x)[μ]` for a
   substitution `μ` that maps the variables of the terms `τ x` injectively to variables.
 * `PlacedList.locality`: the lemma as stated, from these.
+
+The package declarations used are `pairSupport`, `mem_pairSupport`, `IsPairOf` and `IsMatchingOf`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); the lists on positions,
+`PlacedList` with the fields `positions` and `item`, and `subst`, `glue` and `Apart`, and their
+variables, `PlacedList.itemVars` and `PlacedList.mem_itemVars`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
+`Complementary` and `mem_sym2_iff_out`, and `PlacedList.pairEquation`, `PlacedList.equations`,
+`PlacedList.exists_of_usedIn` and `PlacedList.contractWith`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean`); `Item.head` and
+`Item.arg` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`); and `UsedIn`,
+`Tidy`, `exists_tidy_principal` and `principal_factor_renaming`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean`). The core declarations used
+are `FiniteUnification.Equation`, `Solves`, `Principal` and `FactorsThrough`; `Item`, `Item.subst`,
+`Item.vars` and `Item.mem_vars_subst`; `Term`, `Term.var`, `Term.subst`, `Term.vars` and
+`Term.mem_vars_subst`; and `Sign`.
 -/
 
 namespace Contraction
