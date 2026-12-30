@@ -477,7 +477,7 @@
     {
      "name": "ResourceInteraction.order_replace",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Replacement.lean",
-     "line": 195
+     "line": 132
     },
     {
      "name": "ResourceInteraction.signedOrder_iff_order",
