@@ -4281,27 +4281,27 @@
     {
      "name": "Contraction.Logic.IntervalType.lowMonoidal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/TensorEnds.lean",
-     "line": 379
+     "line": 384
     },
     {
      "name": "Contraction.Logic.IntervalType.upOplaxMonoidal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/TensorEnds.lean",
-     "line": 409
+     "line": 415
     },
     {
      "name": "Contraction.Logic.IntervalType.Bracketing.ends",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/TensorEnds.lean",
-     "line": 333
+     "line": 338
     },
     {
      "name": "Contraction.Logic.IntervalType.Bracketing.points_unit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/TensorEnds.lean",
-     "line": 322
+     "line": 327
     },
     {
      "name": "Contraction.Logic.IntervalType.Bracketing.testPolar_unit_tests",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/TensorEnds.lean",
-     "line": 325
+     "line": 330
     }
    ],
    "proofs": [

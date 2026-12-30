@@ -15,7 +15,8 @@ focus on the scalars, for interval types `A_k = ⟨U_k, U'_k⟩`, with `low⟨U,
   (`Bracketing.points_unit`, `Bracketing.testPolar_unit_tests`); the term with every `i_k = 0`
   lies below the others (`Bracketing.term_zero_subset`), and for `n ≥ 1` the upper end is the
   join of the `n` tensors with one factor at its upper end
-  (`Bracketing.testPolar_tensor_tests_eq_one`); all in one statement, `Bracketing.ends`.
+  (`Bracketing.testPolar_tensor_tests_eq_one`); the formulas for every bracketing in one statement,
+  `Bracketing.ends`.
 * **(1)**, the tensor half of its last sentence: `low` is strict monoidal for the tensor, with
   identities as comparison maps (`lowMonoidal`, `low_μ_hom_hom`, `low_ε_hom_hom`), and `up` is
   oplax monoidal for it, with identities (`upOplaxMonoidal`, `up_δ_hom_hom`, `up_η_hom_hom`).
@@ -40,8 +41,11 @@ comparison maps are maps by `SlackType.low_intervalTensor`, `SlackType.isTight_i
 (`Strict`).
 
 It uses the interval monoidal structure of `TranscendentalSyntaxMathlib.Types.IntervalMonoidal`,
-the ends of `TranscendentalSyntaxMathlib.Types.Intervals` and the interval tensor of
-`TranscendentalSyntaxMathlib.Types.Tensor`, and no declaration of the core.
+the ends of `TranscendentalSyntaxMathlib.Types.Intervals`, the interval tensor of
+`TranscendentalSyntaxMathlib.Types.Tensor`, the slack, interval and tight types and their maps of
+`TranscendentalSyntaxMathlib.Types.Types`, the closures and polars of
+`TranscendentalSyntaxMathlib.Types.Polars` and the `Strict` coherence lemmas of
+`TranscendentalSyntaxMathlib.Types.Monoidal`, and no declaration of the core.
 -/
 
 universe v u
@@ -58,7 +62,8 @@ variable {K : C} {q : Focus (𝟙_ C) K}
 
 /-- **Theorem 4.11(1)**, the upper end: for interval types `A = ⟨U, U'⟩` and `B = ⟨V, V'⟩`,
 the allowed points of `A ⊗ B` are `cl((U ⊗s V') ∪ (U' ⊗s V))`, the join
-`(U ⊗ V') ∨ (U' ⊗ V)`. -/
+`(U ⊗ V') ∨ (U' ⊗ V)`. It restates the upper end in `SlackType.intervalTensor_eq_ival` as an
+equation of predicates, the form that the induction of Proposition 4.13(2) uses. -/
 theorem testPolar_intervalTensor_tests {A B : SlackType q} (hA : IsInterval q A)
     (hB : IsInterval q B) :
     q.testPolar (intervalTensor A B).tests =
@@ -396,7 +401,8 @@ instance lowMonoidal : (low q).Monoidal :=
 variable (q) in
 /-- **Proposition 4.13(1)**: the identity is a map `up(A ⊗ B) ⟶ up A ⊗ up B` of tight types, as
 the upper end of `A ⊗ B` lies below `U' ⊗ V'` (`SlackType.testPolar_intervalTensor_tests_subset`).
--/
+It restates `SlackType.isMap_up_intervalTensor` for the objects of `up q`, as the instance
+`upOplaxMonoidal` needs it. -/
 theorem isMap_up_obj_tensor (A B : IntervalType q) :
     IsMap ((up q).obj (A ⊗ B)).obj ((up q).obj A ⊗ (up q).obj B).obj (𝟙 _) := by
   have hU : ((up q).obj (A ⊗ B)).obj.points ⊆ ((up q).obj A ⊗ (up q).obj B).obj.points :=
