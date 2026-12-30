@@ -1368,7 +1368,7 @@ that keeps weights and degrees. In stellar resolution this holds for the
 selection $(A, \selr)$, for every requirement $\selr$, whenever no label of
 $W$ is a literal on $A$.
 \end{corollary}
-% status: partly Lean: all but the last sentence, for every contraction
+% status: Lean: all but the last sentence, for every contraction
 % system with (C2) and C/∅ = C, and X and W in universes that Int_σ keeps,
 % so that Int_σ(X) + W is a sum of groupoids in one universe:
 % Contraction.ContractionSystem.execution_sum_cases, with
@@ -1383,9 +1383,17 @@ $W$ is a literal on $A$.
 % set {1} is a one-element type; the positions outside a matching form a
 % subtype; selections give marks to every pair of types, read only on the
 % complementary pairs; and an equivalence of groupoids is a functor that is
-% full, faithful and essentially surjective; by hand: the last sentence, on
-% stellar resolution, which rests on Lemma "Stellar resolution is a
-% contraction system", proof in the paper
+% full, faithful and essentially surjective; and the last sentence, for
+% Paper I's R_c on finite types of positions, with these universes and
+% readings: Contraction.stellarSystem_execution_sum_cases,
+% Contraction.stellarSystem_sumLone_isEquivalence and
+% Contraction.stellarSystem_sumLone_keeps, at e49353fa, through
+% Contraction.ContractionSystem.inert_symbolSelection and
+% Contraction.ContractionSystem.inertAgainst_symbolSelection. There (A, R)
+% is Contraction.ContractionSystem.symbolSelection; that no label of W is
+% a literal on A reads: no type of W is in
+% Contraction.ContractionSystem.typesOn A; and C/∅ = C holds up to the
+% canonical bijection, Contraction.stellarSystem_contract_empty
 
 \begin{proof}
 A link at an instance carrying an object of $W$ would be a pair with a mark
