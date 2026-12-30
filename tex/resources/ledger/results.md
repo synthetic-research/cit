@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 271 numbered environments: 17 Corollary, 14 Definition, 18 Example, 2 Fact, 89 Lemma, 69 Proposition, 5 Remark, 57 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 26 Lean, 168 by hand, 1 cited, 39 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 28 Lean, 168 by hand, 1 cited, 37 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Proposition 5.7](#res-050), [Proposition 7.62](#res-150), [Lemma 8.2](#res-087), [Lemma 8.3](#res-088), [Proposition 8.5](#res-090), [Lemma 8.6](#res-302), [Theorem 8.18](#res-183), [Proposition 8.19](#res-184), [Proposition 8.20](#res-185), [Lemma 8.21](#res-186), [Theorem 8.22](#res-187), [Theorem 8.23](#res-196), [Corollary 8.24](#res-197), [Proposition 8.25](#res-198), [Proposition 8.26](#res-199), [Theorem 8.27](#res-260), [Proposition 8.28](#res-261), [Theorem 8.29](#res-207), [Lemma 8.30](#res-266), [Proposition 8.31](#res-200), [Proposition 8.32](#res-201), [Theorem 8.33](#res-188), [Proposition 8.35](#res-190).
 
@@ -97,30 +97,30 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-045](#res-045) | Proposition 5.2 | Cycles and words | partly Lean | 8 | [sections/s5-automaton.tex:95](../sections/s5-automaton.tex#L95) |
 | [RES-046](#res-046) | Theorem 5.3 | The symbolic automaton | by hand |  | [sections/s5-automaton.tex:157](../sections/s5-automaton.tex#L157) |
 | [RES-047](#res-047) | Lemma 5.4 | A finite set of ground terms | partly Lean | 6 | [sections/s5-automaton.tex:220](../sections/s5-automaton.tex#L220) |
-| [RES-048](#res-048) | Theorem 5.5 | The bridge | partly Lean | 6 | [sections/s5-automaton.tex:282](../sections/s5-automaton.tex#L282) |
-| [RES-049](#res-049) | Theorem 5.6 | Finiteness | partly Lean | 2 | [sections/s5-automaton.tex:369](../sections/s5-automaton.tex#L369) |
-| [RES-050](#res-050) | Proposition 5.7 |  | cited |  | [sections/s5-automaton.tex:420](../sections/s5-automaton.tex#L420) |
-| [RES-051](#res-051) | Lemma 5.8 |  | by hand |  | [sections/s5-automaton.tex:497](../sections/s5-automaton.tex#L497) |
-| [RES-052](#res-052) | Theorem 5.9 | Rational values | by hand |  | [sections/s5-automaton.tex:520](../sections/s5-automaton.tex#L520) |
-| [RES-222](#res-222) | Remark 5.10 | Signed weights |  |  | [sections/s5-automaton.tex:582](../sections/s5-automaton.tex#L582) |
-| [RES-053](#res-053) | Theorem 5.11 | Comparing with one | by hand |  | [sections/s5-automaton.tex:613](../sections/s5-automaton.tex#L613) |
-| [RES-054](#res-054) | Proposition 5.12 | One stack | by hand |  | [sections/s5-automaton.tex:672](../sections/s5-automaton.tex#L672) |
-| [RES-055](#res-055) | Lemma 5.13 |  | by hand |  | [sections/s5-automaton.tex:704](../sections/s5-automaton.tex#L704) |
-| [RES-056](#res-056) | Theorem 5.14 | Outside the fragment | by hand |  | [sections/s5-automaton.tex:736](../sections/s5-automaton.tex#L736) |
+| [RES-048](#res-048) | Theorem 5.5 | The bridge | Lean | 4 | [sections/s5-automaton.tex:282](../sections/s5-automaton.tex#L282) |
+| [RES-049](#res-049) | Theorem 5.6 | Finiteness | partly Lean | 1 | [sections/s5-automaton.tex:365](../sections/s5-automaton.tex#L365) |
+| [RES-050](#res-050) | Proposition 5.7 |  | cited |  | [sections/s5-automaton.tex:413](../sections/s5-automaton.tex#L413) |
+| [RES-051](#res-051) | Lemma 5.8 |  | by hand |  | [sections/s5-automaton.tex:490](../sections/s5-automaton.tex#L490) |
+| [RES-052](#res-052) | Theorem 5.9 | Rational values | by hand |  | [sections/s5-automaton.tex:513](../sections/s5-automaton.tex#L513) |
+| [RES-222](#res-222) | Remark 5.10 | Signed weights |  |  | [sections/s5-automaton.tex:575](../sections/s5-automaton.tex#L575) |
+| [RES-053](#res-053) | Theorem 5.11 | Comparing with one | by hand |  | [sections/s5-automaton.tex:606](../sections/s5-automaton.tex#L606) |
+| [RES-054](#res-054) | Proposition 5.12 | One stack | by hand |  | [sections/s5-automaton.tex:665](../sections/s5-automaton.tex#L665) |
+| [RES-055](#res-055) | Lemma 5.13 |  | by hand |  | [sections/s5-automaton.tex:697](../sections/s5-automaton.tex#L697) |
+| [RES-056](#res-056) | Theorem 5.14 | Outside the fragment | by hand |  | [sections/s5-automaton.tex:729](../sections/s5-automaton.tex#L729) |
 | [RES-057](#res-057) | Example 6.1 | `A cycle of $2^d$ instances` |  |  | [sections/s6-deciding.tex:19](../sections/s6-deciding.tex#L19) |
 | [RES-058](#res-058) | Definition 6.2 | The problems |  |  | [sections/s6-deciding.tex:125](../sections/s6-deciding.tex#L125) |
-| [RES-059](#res-059) | Lemma 6.3 | Supports | partly Lean | 2 | [sections/s6-deciding.tex:226](../sections/s6-deciding.tex#L226) |
-| [RES-060](#res-060) | Lemma 6.4 | A sign test | by hand |  | [sections/s6-deciding.tex:269](../sections/s6-deciding.tex#L269) |
-| [RES-061](#res-061) | Lemma 6.5 | A succinct sign test | by hand |  | [sections/s6-deciding.tex:293](../sections/s6-deciding.tex#L293) |
-| [RES-062](#res-062) | Theorem 6.6 | The cost of deciding | partly Lean | 4 | [sections/s6-deciding.tex:320](../sections/s6-deciding.tex#L320) |
-| [RES-063](#res-063) | Remark 6.7 | Comparing and deciding |  |  | [sections/s6-deciding.tex:377](../sections/s6-deciding.tex#L377) |
-| [RES-064](#res-064) | Lemma 6.8 | Frames | by hand |  | [sections/s6-deciding.tex:503](../sections/s6-deciding.tex#L503) |
-| [RES-065](#res-065) | Theorem 6.9 | Finiteness at one variable | by hand |  | [sections/s6-deciding.tex:576](../sections/s6-deciding.tex#L576) |
-| [RES-066](#res-066) | Lemma 6.10 | Pivots | by hand |  | [sections/s6-deciding.tex:592](../sections/s6-deciding.tex#L592) |
-| [RES-067](#res-067) | Lemma 6.11 | A sign filter | by hand |  | [sections/s6-deciding.tex:617](../sections/s6-deciding.tex#L617) |
-| [RES-068](#res-068) | Proposition 6.12 | One weight | by hand |  | [sections/s6-deciding.tex:666](../sections/s6-deciding.tex#L666) |
-| [RES-069](#res-069) | Lemma 6.13 | A polynomial support | partly Lean | 4 | [sections/s6-deciding.tex:727](../sections/s6-deciding.tex#L727) |
-| [RES-070](#res-070) | Theorem 6.14 | Deciding the rank | by hand |  | [sections/s6-deciding.tex:839](../sections/s6-deciding.tex#L839) |
+| [RES-059](#res-059) | Lemma 6.3 | Supports | Lean | 5 | [sections/s6-deciding.tex:226](../sections/s6-deciding.tex#L226) |
+| [RES-060](#res-060) | Lemma 6.4 | A sign test | by hand |  | [sections/s6-deciding.tex:278](../sections/s6-deciding.tex#L278) |
+| [RES-061](#res-061) | Lemma 6.5 | A succinct sign test | by hand |  | [sections/s6-deciding.tex:302](../sections/s6-deciding.tex#L302) |
+| [RES-062](#res-062) | Theorem 6.6 | The cost of deciding | partly Lean | 4 | [sections/s6-deciding.tex:329](../sections/s6-deciding.tex#L329) |
+| [RES-063](#res-063) | Remark 6.7 | Comparing and deciding |  |  | [sections/s6-deciding.tex:386](../sections/s6-deciding.tex#L386) |
+| [RES-064](#res-064) | Lemma 6.8 | Frames | by hand |  | [sections/s6-deciding.tex:512](../sections/s6-deciding.tex#L512) |
+| [RES-065](#res-065) | Theorem 6.9 | Finiteness at one variable | by hand |  | [sections/s6-deciding.tex:585](../sections/s6-deciding.tex#L585) |
+| [RES-066](#res-066) | Lemma 6.10 | Pivots | by hand |  | [sections/s6-deciding.tex:601](../sections/s6-deciding.tex#L601) |
+| [RES-067](#res-067) | Lemma 6.11 | A sign filter | by hand |  | [sections/s6-deciding.tex:626](../sections/s6-deciding.tex#L626) |
+| [RES-068](#res-068) | Proposition 6.12 | One weight | by hand |  | [sections/s6-deciding.tex:675](../sections/s6-deciding.tex#L675) |
+| [RES-069](#res-069) | Lemma 6.13 | A polynomial support | partly Lean | 4 | [sections/s6-deciding.tex:736](../sections/s6-deciding.tex#L736) |
+| [RES-070](#res-070) | Theorem 6.14 | Deciding the rank | by hand |  | [sections/s6-deciding.tex:848](../sections/s6-deciding.tex#L848) |
 | [RES-071](#res-071) | Lemma 7.1 | Clashes and cycles | partly Lean | 1 | [sections/s7-fragments.tex:90](../sections/s7-fragments.tex#L90) |
 | [RES-072](#res-072) | Definition 7.2 | Height bounds |  |  | [sections/s7-fragments.tex:128](../sections/s7-fragments.tex#L128) |
 | [RES-073](#res-073) | Example 7.3 | Growth that stops |  |  | [sections/s7-fragments.tex:140](../sections/s7-fragments.tex#L140) |
@@ -2986,9 +2986,9 @@ symbols lie in $\Sym_P \cup \{\nil\}$.
 <a id="res-048"></a>
 
 - Label `thm:bridge`; [sections/s5-automaton.tex:282–293](../sections/s5-automaton.tex#L282); Section 5.3 (A finite set of ground terms).
-- Proofs: [sections/s5-automaton.tex:306–316](../sections/s5-automaton.tex#L306).
-- Status: partly Lean: for rules whose variables each occur at one depth and whose outputs have no new variable, over any set of symbols, with K the ground terms of bounded height over a finite list of symbols that contains a fallback symbol, the other symbols being folded into it, Contraction.CyclicWord.trace_groundPaths, Contraction.CyclicWord.card_pathWitness_le, Contraction.CyclicWord.card_pathWitness_pos_iff, Contraction.CyclicWord.bounded_multiplicity, Contraction.CyclicWord.tupleMass_trace_bounds, Contraction.CyclicWord.tupleMass_eq_wordSum, at main 603d9447; by hand: an arbitrary finite K that keeps every word
-- Lean: [`Contraction.CyclicWord.trace_groundPaths`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L87), [`Contraction.CyclicWord.card_pathWitness_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean#L54), [`Contraction.CyclicWord.card_pathWitness_pos_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean#L63), [`Contraction.CyclicWord.bounded_multiplicity`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean#L85), [`Contraction.CyclicWord.tupleMass_trace_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L155), [`Contraction.CyclicWord.tupleMass_eq_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L176).
+- Proofs: [sections/s5-automaton.tex:302–312](../sections/s5-automaton.tex#L302).
+- Status: Lean: for any finite K given as the terms e g for g in a finite type X (the paper's K: X the subtype of the elements of K, e the inclusion), over any set of symbols, Contraction.CyclicWord.bridge_word and Contraction.CyclicWord.bridge_trace_bounds; the display with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum and Contraction.CyclicWord.coeff_augmented_wordSum; at c7c798d88
+- Lean: [`Contraction.CyclicWord.bridge_word`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L100), [`Contraction.CyclicWord.bridge_trace_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L121), [`Contraction.CyclicWord.tupleMass_eq_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L84), [`Contraction.CyclicWord.coeff_augmented_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean#L298).
 - Cites: [Lemma 5.4](#res-047), [Proposition 5.2](#res-045).
 - Cited by: [Theorem 5.6](#res-049).
 - Fingerprint `42205beb75dc9974`, proofs `a1c8dfa77217fd62`.
@@ -3010,10 +3010,10 @@ n \, a_n \le \trace(\Omega^n) \le |K| \, n \, a_n.
 
 <a id="res-049"></a>
 
-- Label `thm:spectral`; [sections/s5-automaton.tex:369–378](../sections/s5-automaton.tex#L369); Section 5.4 (When the scalar is finite).
-- Proofs: [sections/s5-automaton.tex:387–400](../sections/s5-automaton.tex#L387).
-- Status: partly Lean: the equivalence, for rules whose variables each occur at one depth and whose outputs have no new variable, with degree 1 and finitely many indices, over any set of symbols, with K as in the bridge, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius, Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace, at main 603d9447; by hand: an arbitrary finite K, the bounds and the test
-- Lean: [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L296), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L256).
+- Label `thm:spectral`; [sections/s5-automaton.tex:365–374](../sections/s5-automaton.tex#L365); Section 5.4 (When the scalar is finite).
+- Proofs: [sections/s5-automaton.tex:380–393](../sections/s5-automaton.tex#L380).
+- Status: partly Lean: the equivalence, with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at e623c4baa; by hand: the bounds and the test
+- Lean: [`Contraction.CyclicWord.bridge_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L140).
 - Cites: [Theorem 5.5](#res-048).
 - Cited by: [Remark 5.10](#res-222), [Theorem 5.11](#res-053), [Proposition A.17](#res-102).
 - Fingerprint `cc71032169147959`, proofs `3192cbcaad247e06`.
@@ -3033,7 +3033,7 @@ rational weights, Gaussian elimination decides it.
 
 <a id="res-050"></a>
 
-- Label `auto:prop:ground`; [sections/s5-automaton.tex:420–426](../sections/s5-automaton.tex#L420); Section 5.4 (When the scalar is finite).
+- Label `auto:prop:ground`; [sections/s5-automaton.tex:413–419](../sections/s5-automaton.tex#L413); Section 5.4 (When the scalar is finite).
 - Status: cited, [II] Theorem "Determinant and execution formula" (the coefficient of the empty configuration); on weighted graphs, Bowen and Lanford, and Seiller 2024, Proposition 1.13; the short proof in the paper is by hand
 - Cited by: [Proposition A.17](#res-102).
 - Fingerprint `beb4e8f94943d594`.
@@ -3050,7 +3050,7 @@ $\mval = -\log\det(1 - \Omega)$ when $\specrad(\Omega) < 1$, and $\mval =
 
 <a id="res-051"></a>
 
-- Label `auto:lem:powers`; [sections/s5-automaton.tex:497–501](../sections/s5-automaton.tex#L497); Section 5.5 (The values).
+- Label `auto:lem:powers`; [sections/s5-automaton.tex:490–494](../sections/s5-automaton.tex#L490); Section 5.5 (The values).
 - Proofs: [sections/app-proofs-automaton.tex:210–249](../sections/app-proofs-automaton.tex#L210).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#res-045).
@@ -3067,7 +3067,7 @@ and every $d \ge 1$, $\omega$ is solvable exactly when $\omega^d$ is.
 
 <a id="res-052"></a>
 
-- Label `thm:rational`; [sections/s5-automaton.tex:520–559](../sections/s5-automaton.tex#L520); Section 5.5 (The values).
+- Label `thm:rational`; [sections/s5-automaton.tex:513–552](../sections/s5-automaton.tex#L513); Section 5.5 (The values).
 - Proofs: [sections/app-proofs-automaton.tex:252–387](../sections/app-proofs-automaton.tex#L252).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.4](#res-047), [Lemma 5.8](#res-051), [Proposition 5.2](#res-045), [Lemma A.14](#res-099), [Proposition 2.8](#res-009), [Theorem 5.3](#res-046).
@@ -3119,7 +3119,7 @@ $1 \le k \le |K|$.
 
 <a id="res-222"></a>
 
-- Label `auto:rem:signed`; [sections/s5-automaton.tex:582–607](../sections/s5-automaton.tex#L582); Section 5.5 (The values).
+- Label `auto:rem:signed`; [sections/s5-automaton.tex:575–600](../sections/s5-automaton.tex#L575); Section 5.5 (The values).
 - Cites: [Definition 5.1](#res-044), [Theorem 5.9](#res-052), [Proposition 5.2](#res-045), [Lemma 5.4](#res-047), [Lemma 5.8](#res-051), [Theorem 5.6](#res-049).
 - Fingerprint `4979400f8865ed7f`.
 
@@ -3154,7 +3154,7 @@ with the real logarithm $\log|\zeta(x)|$ and $i^2 = -1$.
 
 <a id="res-053"></a>
 
-- Label `thm:compare-one`; [sections/s5-automaton.tex:613–630](../sections/s5-automaton.tex#L613); Section 5.5 (The values).
+- Label `thm:compare-one`; [sections/s5-automaton.tex:606–623](../sections/s5-automaton.tex#L606); Section 5.5 (The values).
 - Proofs: [sections/app-proofs-automaton.tex:390–492](../sections/app-proofs-automaton.tex#L390).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.9](#res-052), [Proposition 5.2](#res-045), [Theorem 5.6](#res-049), [Lemma A.14](#res-099), [Theorem 5.3](#res-046).
@@ -3183,7 +3183,7 @@ No bound on the complexity of these procedures is claimed.
 
 <a id="res-054"></a>
 
-- Label `auto:prop:one-stack`; [sections/s5-automaton.tex:672–685](../sections/s5-automaton.tex#L672); Section 5.6 (Beyond balance).
+- Label `auto:prop:one-stack`; [sections/s5-automaton.tex:665–678](../sections/s5-automaton.tex#L665); Section 5.6 (Beyond balance).
 - Proofs: [sections/app-proofs-automaton.tex:495–609](../sections/app-proofs-automaton.tex#L495).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#res-045).
@@ -3208,7 +3208,7 @@ convergence $1$.
 
 <a id="res-055"></a>
 
-- Label `auto:lem:reset`; [sections/s5-automaton.tex:704–714](../sections/s5-automaton.tex#L704); Section 5.6 (Beyond balance).
+- Label `auto:lem:reset`; [sections/s5-automaton.tex:697–707](../sections/s5-automaton.tex#L697); Section 5.6 (Beyond balance).
 - Proofs: [sections/app-proofs-automaton.tex:612–644](../sections/app-proofs-automaton.tex#L612).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 5.14](#res-056), [Example 6.1](#res-057), [Proposition A.17](#res-102), [Lemma A.21](#res-106), [Proposition A.22](#res-107), [Proposition A.23](#res-108).
@@ -3230,7 +3230,7 @@ $\Xi(1) \ge 1$.
 
 <a id="res-056"></a>
 
-- Label `auto:thm:outside`; [sections/s5-automaton.tex:736–771](../sections/s5-automaton.tex#L736); Section 5.6 (Beyond balance).
+- Label `auto:thm:outside`; [sections/s5-automaton.tex:729–764](../sections/s5-automaton.tex#L729); Section 5.6 (Beyond balance).
 - Proofs: [sections/app-proofs-automaton.tex:647–845](../sections/app-proofs-automaton.tex#L647).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.13](#res-055).
@@ -3381,9 +3381,9 @@ Without the bound on the rank, the problems are written with $k =
 <a id="res-059"></a>
 
 - Label `dec:transfer`; [sections/s6-deciding.tex:226–242](../sections/s6-deciding.tex#L226); Section 6.2 (Walks and finite supports).
-- Proofs: [sections/s6-deciding.tex:245–262](../sections/s6-deciding.tex#L245).
-- Status: partly Lean: Contraction.CyclicWord.tupleMass_trace_bounds and Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius, at main 603d9447, for the set K of Lemma lem:truncation; by hand: any finite set K with partial maps, proof in the paper
-- Lean: [`Contraction.CyclicWord.tupleMass_trace_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L155), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L296).
+- Proofs: [sections/s6-deciding.tex:254–271](../sections/s6-deciding.tex#L254).
+- Status: Lean: for any finite set K, given as a finite type X with the partial maps as relations E i, and with solvability read as local solvability, by TranscendentalSyntax.CyclicWord.solvable_iff_local, since the hypothesis on K is taken in that form: the display, Contraction.CyclicWord.trace_bounds_of_witness, with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum and Contraction.CyclicWord.coeff_augmented_wordSum, at c7c798d88; the criterion, with degree 1 and finitely many indices, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness, at e623c4baa
+- Lean: [`CyclicWord.solvable_iff_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L115), [`Contraction.CyclicWord.trace_bounds_of_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L40), [`Contraction.CyclicWord.tupleMass_eq_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L84), [`Contraction.CyclicWord.coeff_augmented_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean#L298), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L200).
 - Cites: [Definition 5.1](#res-044), [Proposition 5.2](#res-045).
 - Cited by: [Theorem 6.6](#res-062), [Lemma 6.8](#res-064), [Lemma A.19](#res-104).
 - Fingerprint `1227d15ce1c80114`, proofs `5fd888a424f95763`.
@@ -3410,8 +3410,8 @@ and $\mval < \infty$ exactly when $\specrad(\Omega_K) < 1$.
 
 <a id="res-060"></a>
 
-- Label `dec:det-test`; [sections/s6-deciding.tex:269–273](../sections/s6-deciding.tex#L269); Section 6.2 (Walks and finite supports).
-- Proofs: [sections/s6-deciding.tex:276–284](../sections/s6-deciding.tex#L276).
+- Label `dec:det-test`; [sections/s6-deciding.tex:278–282](../sections/s6-deciding.tex#L278); Section 6.2 (Walks and finite supports).
+- Proofs: [sections/s6-deciding.tex:285–293](../sections/s6-deciding.tex#L285).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.10](#res-066).
 - Cited by: [Lemma 6.5](#res-061), [Proposition A.17](#res-102).
@@ -3427,7 +3427,7 @@ when the leading principal minors of $1 - \Omega$ are positive.
 
 <a id="res-061"></a>
 
-- Label `dec:succinct`; [sections/s6-deciding.tex:293–300](../sections/s6-deciding.tex#L293); Section 6.2 (Walks and finite supports).
+- Label `dec:succinct`; [sections/s6-deciding.tex:302–309](../sections/s6-deciding.tex#L302); Section 6.2 (Walks and finite supports).
 - Proofs: [sections/app-proofs-deciding.tex:89–142](../sections/app-proofs-deciding.tex#L89).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.4](#res-060).
@@ -3447,7 +3447,7 @@ is decided in space polynomial in $n$.
 
 <a id="res-062"></a>
 
-- Label `thm:table`; [sections/s6-deciding.tex:320–342](../sections/s6-deciding.tex#L320); Section 6.3 (The table).
+- Label `thm:table`; [sections/s6-deciding.tex:329–351](../sections/s6-deciding.tex#L329); Section 6.3 (The table).
 - Proofs: [sections/app-proofs-deciding.tex:1206–1228](../sections/app-proofs-deciding.tex#L1206).
 - Status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded, TranscendentalSyntax.ProtectedFork.prune_step, TranscendentalSyntax.ProtectedFork.prune_no_incomparable and TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, at main 603d9447, for the supports; by hand: the rest, proof in the paper checked by computation: the scripts of checks/deciding listed for this theorem in Appendix app:checks
 - Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`ProtectedFork.prune_step`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedPruning.lean#L221), [`ProtectedFork.prune_no_incomparable`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L69), [`ProtectedFork.nodes_le_polynomial`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L228).
@@ -3483,7 +3483,7 @@ keep the size of a term.
 
 <a id="res-063"></a>
 
-- Label `dec:rem-order`; [sections/s6-deciding.tex:377–429](../sections/s6-deciding.tex#L377); Section 6.3 (The table).
+- Label `dec:rem-order`; [sections/s6-deciding.tex:386–438](../sections/s6-deciding.tex#L386); Section 6.3 (The table).
 - Cites: [Theorem 4.17](#res-035), [Proposition 4.5](#res-023), [Theorem 4.8](#res-026), [Definition 4.7](#res-025), [Proposition 5.2](#res-045), [Fact A.16](#res-101), [Theorem 6.6](#res-062).
 - Fingerprint `8ed82ca4d7f54ac2`.
 
@@ -3545,7 +3545,7 @@ $\cc{PSPACE}$-hard.
 
 <a id="res-064"></a>
 
-- Label `dec:compiler`; [sections/s6-deciding.tex:503–518](../sections/s6-deciding.tex#L503); Section 6.5 (One variable).
+- Label `dec:compiler`; [sections/s6-deciding.tex:512–527](../sections/s6-deciding.tex#L512); Section 6.5 (One variable).
 - Proofs: [sections/app-proofs-deciding.tex:212–321](../sections/app-proofs-deciding.tex#L212).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/check_cr48_compiler.py and ts660_s23.py (Appendix app:checks)
 - Cites: [Lemma 6.3](#res-059), [Proposition 5.2](#res-045), [Lemma 5.4](#res-047).
@@ -3574,7 +3574,7 @@ So Lemma~\ref{dec:transfer} applies to $K_1$.
 
 <a id="res-065"></a>
 
-- Label `thm:posslp`; [sections/s6-deciding.tex:576–582](../sections/s6-deciding.tex#L576); Section 6.5 (One variable).
+- Label `thm:posslp`; [sections/s6-deciding.tex:585–591](../sections/s6-deciding.tex#L585); Section 6.5 (One variable).
 - Proofs: [sections/app-proofs-deciding.tex:462–520](../sections/app-proofs-deciding.tex#L462).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/check_cr48_compiler.py and checks/deciding/check_cr48_bounds.py (Appendix app:checks)
 - Cites: [Proposition A.23](#res-108), [Lemma 6.10](#res-066), [Lemma A.19](#res-104), [Lemma 6.11](#res-067), [Fact A.16](#res-101), [Proposition A.20](#res-105).
@@ -3594,7 +3594,7 @@ lower bound holds already for weights in $\{1/2, 1\}$.
 
 <a id="res-066"></a>
 
-- Label `dec:pivots`; [sections/s6-deciding.tex:592–596](../sections/s6-deciding.tex#L592); Section 6.5 (One variable).
+- Label `dec:pivots`; [sections/s6-deciding.tex:601–605](../sections/s6-deciding.tex#L601); Section 6.5 (One variable).
 - Proofs: [sections/app-proofs-deciding.tex:449–460](../sections/app-proofs-deciding.tex#L449).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.18](#res-103).
@@ -3611,7 +3611,7 @@ rows, meets only positive pivots exactly when $\specrad(\Omega) < 1$.
 
 <a id="res-067"></a>
 
-- Label `dec:sign-filter`; [sections/s6-deciding.tex:617–621](../sections/s6-deciding.tex#L617); Section 6.5 (One variable).
+- Label `dec:sign-filter`; [sections/s6-deciding.tex:626–630](../sections/s6-deciding.tex#L626); Section 6.5 (One variable).
 - Proofs: [sections/app-proofs-deciding.tex:522–567](../sections/app-proofs-deciding.tex#L522).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/check_cr48_bounds.py (Appendix app:checks)
 - Cites sections: `dec:sec-problems`.
@@ -3628,7 +3628,7 @@ integer $\eta$ with $\eta > 0$ exactly when every $\eta_j > 0$.
 
 <a id="res-068"></a>
 
-- Label `dec:one-weight`; [sections/s6-deciding.tex:666–696](../sections/s6-deciding.tex#L666); Section 6.5 (One variable).
+- Label `dec:one-weight`; [sections/s6-deciding.tex:675–705](../sections/s6-deciding.tex#L675); Section 6.5 (One variable).
 - Proofs: [sections/app-proofs-deciding.tex:748–806](../sections/app-proofs-deciding.tex#L748).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#res-045), [Proposition A.17](#res-102), [Proposition A.23](#res-108), [Fact A.16](#res-101).
@@ -3670,7 +3670,7 @@ $w_i \in [0, \infty)$.
 
 <a id="res-069"></a>
 
-- Label `lem:support`; [sections/s6-deciding.tex:727–740](../sections/s6-deciding.tex#L727); Section 6.6 (Two variables).
+- Label `lem:support`; [sections/s6-deciding.tex:736–749](../sections/s6-deciding.tex#L736); Section 6.6 (Two variables).
 - Proofs: [sections/app-proofs-deciding.tex:865–881](../sections/app-proofs-deciding.tex#L865).
 - Status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded (closed walks in K), TranscendentalSyntax.ProtectedFork.prune_step and TranscendentalSyntax.ProtectedFork.prune_no_incomparable (the pruning steps), at main 603d9447; by hand: the bound (1 + m)h(h + 1)/2 + m of Lemma Pruning(3), sharper than the (1 + 2m)(h + 1)^2 + m of TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, and the assembly for ground walks, proof in the paper checked by computation: checks/deciding/check_h4_pruning.py and ts660_s24.py (Appendix app:checks)
 - Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`ProtectedFork.prune_step`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedPruning.lean#L221), [`ProtectedFork.prune_no_incomparable`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L69), [`ProtectedFork.nodes_le_polynomial`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L228).
@@ -3697,7 +3697,7 @@ time.
 
 <a id="res-070"></a>
 
-- Label `thm:rank-complexity`; [sections/s6-deciding.tex:839–861](../sections/s6-deciding.tex#L839); Section 6.8 (Deciding the rank).
+- Label `thm:rank-complexity`; [sections/s6-deciding.tex:848–870](../sections/s6-deciding.tex#L848); Section 6.8 (Deciding the rank).
 - Proofs: [sections/app-proofs-deciding.tex:1268–1422](../sections/app-proofs-deciding.tex#L1268).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/cr5_public_compiler.py (Appendix app:checks)
 - Cites: [Definition 6.2](#res-058), [Lemma A.27](#res-112), [Proposition 2.8](#res-009), [Lemma 2.7](#res-008), [Theorem 3.1](#res-011), [Theorem 3.11](#res-018), [Proposition A.22](#res-107), [Lemma A.21](#res-106), [Proposition A.25](#res-110), [Proposition A.26](#res-111), [Theorem 3.3](#res-013), [Theorem 4.53](#res-041).
