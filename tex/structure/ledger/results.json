@@ -3645,52 +3645,52 @@
     {
      "name": "Contraction.StellarList.Programme.stagingOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
-     "line": 410
+     "line": 411
     },
     {
      "name": "Contraction.StellarList.Programme.stagingOver_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
-     "line": 419
+     "line": 420
     },
     {
      "name": "Contraction.StellarList.Programme.stagingOver_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
-     "line": 430
+     "line": 431
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.thetaOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
-     "line": 231
+     "line": 232
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.thetaOverIso",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
-     "line": 269
+     "line": 270
     },
     {
      "name": "Contraction.StellarList.Programme.equivalent_execution_sum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
-     "line": 435
+     "line": 436
     },
     {
      "name": "Contraction.StellarList.Programme.equivalent_execution_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
-     "line": 324
+     "line": 325
     },
     {
      "name": "Contraction.StellarList.Programme.equivalent_execution_empty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
-     "line": 334
+     "line": 335
     },
     {
      "name": "Contraction.StellarList.Programme.sum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
-     "line": 125
+     "line": 126
     },
     {
      "name": "Contraction.StellarList.Programme.FreeOf",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
-     "line": 139
+     "line": 140
     },
     {
      "name": "Contraction.ContractionSystem.stagingTheta",
