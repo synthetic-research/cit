@@ -8268,32 +8268,32 @@
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "Lean",
-   "status": "Lean, by another route: on the unlabelled algebra, Contraction.hide_seriesOfEdges, for the series of edges Contraction.seriesOfEdges of Definition def:goi-edges, with the edges Contraction.edge, on locations listed without repetition, and the second sentence, Omega = z omega, Contraction.hide_seriesOfEdges_X_smul, at main 512e1b67; on the classes of stellar resolution with infinitely many positions, the same formula for Forget of the execution on A of iota S, which is S_A by Corollary cor:closure-forgets, Contraction.map_forgetLabelsAlg_algebraExecution_seriesOfEdges, at main bfb8969c; proved on the ground algebra of Proposition prop:goi-ground, through Contraction.groundAlgHom, from the first display of Theorem thm:goi-wick, Contraction.expectation_powerSeriesMap_groundAlgHom: e^{Delta_A} e^S = det(1 - P_A Omega)^{-1} e^Q on the polynomials, with e^{Delta_A} the exponential of the Laplacian in that display, P_A the projection on the locations on A and Q the series of edges of Omega (1 - P_A Omega)^{-1}, as both sides solve one causal differential equation, Contraction.coefficientwise_locExp_seriesExp_groundEdges, and not by the paper's proof through Lemma lem:goi-cycles-paths; computed, check C7 of the computed checks (Appendix app:checks)",
+   "status": "Lean, by another route: on the unlabelled algebra, Contraction.hide_seriesOfEdges, for the series of edges Contraction.seriesOfEdges of Definition def:goi-edges, with the edges Contraction.edge, on locations listed without repetition, and the second sentence, Omega = z omega, Contraction.hide_seriesOfEdges_X_smul, at main 512e1b67; on the classes of stellar resolution with infinitely many positions, over a characteristic-zero field, the same formula for Forget of the execution on A of iota S, relative to any R that contains every literal on A, as completeness does, which is S_A by Corollary cor:closure-forgets, Contraction.map_forgetLabelsAlg_algebraExecution_seriesOfEdges, at main bfb8969c; proved on the ground algebra of Proposition prop:goi-ground, through Contraction.groundAlgHom, from the first display of Theorem thm:goi-wick, Contraction.expectation_powerSeriesMap_groundAlgHom: e^{Delta_A} e^S = det(1 - P_A Omega)^{-1} e^Q on the polynomials, with e^{Delta_A} the exponential of the Laplacian in that display, P_A the projection on the locations on A and Q the series of edges of Omega (1 - P_A Omega)^{-1}, as both sides solve one causal differential equation, Contraction.coefficientwise_locExp_seriesExp_groundEdges, and not by the paper's proof through Lemma lem:goi-cycles-paths; computed, check C7 of the computed checks (Appendix app:checks)",
    "lean": [
     {
      "name": "Contraction.hide_seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 825
+     "line": 665
     },
     {
      "name": "Contraction.seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 760
+     "line": 629
     },
     {
      "name": "Contraction.edge",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 741
+     "line": 610
     },
     {
      "name": "Contraction.hide_seriesOfEdges_X_smul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 879
+     "line": 709
     },
     {
      "name": "Contraction.map_forgetLabelsAlg_algebraExecution_seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 909
+     "line": 739
     },
     {
      "name": "Contraction.groundAlgHom",
@@ -8308,7 +8308,7 @@
     {
      "name": "Contraction.coefficientwise_locExp_seriesExp_groundEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 557
+     "line": 465
     }
    ],
    "proofs": [
@@ -8343,8 +8343,8 @@
    "title": null,
    "label": "lem:goi-cycles-paths",
    "file": "sections/s7-classical.tex",
-   "line": 547,
-   "end_line": 567,
+   "line": 549,
+   "end_line": 569,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -8381,8 +8381,8 @@
    "title": "A two-cycle",
    "label": "ex:goi-loop",
    "file": "sections/s7-classical.tex",
-   "line": 584,
-   "end_line": 600,
+   "line": 586,
+   "end_line": 602,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "none",
@@ -8405,8 +8405,8 @@
    "title": "The determinant as numbers",
    "label": "cor:det-numbers",
    "file": "sections/s7-classical.tex",
-   "line": 649,
-   "end_line": 673,
+   "line": 651,
+   "end_line": 675,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -8415,8 +8415,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 676,
-     "end_line": 701
+     "line": 678,
+     "end_line": 703
     }
    ],
    "cites": [
@@ -8439,8 +8439,8 @@
    "title": "Interaction graphs",
    "label": "def:goi-seiller",
    "file": "sections/s7-classical.tex",
-   "line": 776,
-   "end_line": 819,
+   "line": 778,
+   "end_line": 821,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -8465,8 +8465,8 @@
    "title": "Graded graphs",
    "label": "def:goi-graded",
    "file": "sections/s7-classical.tex",
-   "line": 828,
-   "end_line": 839,
+   "line": 830,
+   "end_line": 841,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -8493,8 +8493,8 @@
    "title": "Encoding",
    "label": "def:goi-encoding",
    "file": "sections/s7-classical.tex",
-   "line": 862,
-   "end_line": 893,
+   "line": 864,
+   "end_line": 895,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -8519,8 +8519,8 @@
    "title": null,
    "label": "lem:goi-junctions",
    "file": "sections/s7-classical.tex",
-   "line": 939,
-   "end_line": 956,
+   "line": 941,
+   "end_line": 958,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -8551,8 +8551,8 @@
    "title": "Graph execution and measurement",
    "label": "thm:goi-execution",
    "file": "sections/s7-classical.tex",
-   "line": 964,
-   "end_line": 975,
+   "line": 966,
+   "end_line": 977,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -8589,8 +8589,8 @@
    "title": "Merging",
    "label": "cor:goi-merging",
    "file": "sections/s7-classical.tex",
-   "line": 1016,
-   "end_line": 1022,
+   "line": 1018,
+   "end_line": 1024,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -8599,8 +8599,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1025,
-     "end_line": 1031
+     "line": 1027,
+     "end_line": 1033
     }
    ],
    "cites": [
@@ -8626,8 +8626,8 @@
    "title": "Trefoil and associativity",
    "label": "thm:goi-trefoil",
    "file": "sections/s7-classical.tex",
-   "line": 1039,
-   "end_line": 1062,
+   "line": 1041,
+   "end_line": 1064,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -8636,8 +8636,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1066,
-     "end_line": 1086
+     "line": 1068,
+     "end_line": 1088
     }
    ],
    "cites": [
@@ -8664,8 +8664,8 @@
    "title": "Adjunction",
    "label": "cor:goi-adjunction",
    "file": "sections/s7-classical.tex",
-   "line": 1097,
-   "end_line": 1105,
+   "line": 1099,
+   "end_line": 1107,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -8674,8 +8674,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1108,
-     "end_line": 1115
+     "line": 1110,
+     "end_line": 1117
     }
    ],
    "cites": [
@@ -8696,8 +8696,8 @@
    "title": "The determinant",
    "label": "cor:goi-det",
    "file": "sections/s7-classical.tex",
-   "line": 1126,
-   "end_line": 1138,
+   "line": 1128,
+   "end_line": 1140,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -8732,8 +8732,8 @@
    "title": "The determinant is forced",
    "label": "prop:goi-forced",
    "file": "sections/s7-classical.tex",
-   "line": 1233,
-   "end_line": 1247,
+   "line": 1235,
+   "end_line": 1249,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -8828,8 +8828,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1280,
-     "end_line": 1354
+     "line": 1282,
+     "end_line": 1356
     }
    ],
    "cites": [
@@ -8855,8 +8855,8 @@
    "title": "The general solution",
    "label": "thm:classical-general",
    "file": "sections/s7-classical.tex",
-   "line": 1405,
-   "end_line": 1423,
+   "line": 1407,
+   "end_line": 1425,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -8995,8 +8995,8 @@
    "title": "Derivations",
    "label": "rem:classical-derivation",
    "file": "sections/s7-classical.tex",
-   "line": 1482,
-   "end_line": 1507,
+   "line": 1484,
+   "end_line": 1509,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9126,8 +9126,8 @@
    "title": "Polynomial generators",
    "label": "cor:classical-polynomial",
    "file": "sections/s7-classical.tex",
-   "line": 1545,
-   "end_line": 1552,
+   "line": 1547,
+   "end_line": 1554,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9197,8 +9197,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1576,
-     "end_line": 1595
+     "line": 1578,
+     "end_line": 1597
     }
    ],
    "cites": [
@@ -9221,8 +9221,8 @@
    "title": "A composite of derivations",
    "label": "ex:classical-second-order",
    "file": "sections/s7-classical.tex",
-   "line": 1638,
-   "end_line": 1660,
+   "line": 1640,
+   "end_line": 1662,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -9294,8 +9294,8 @@
    "title": "The logarithmic law",
    "label": "thm:classical-logarithmic",
    "file": "sections/s7-classical.tex",
-   "line": 1680,
-   "end_line": 1688,
+   "line": 1682,
+   "end_line": 1690,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9361,8 +9361,8 @@
    "title": "Regularity",
    "label": "thm:classical-regularity",
    "file": "sections/s7-classical.tex",
-   "line": 1727,
-   "end_line": 1738,
+   "line": 1729,
+   "end_line": 1740,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9392,8 +9392,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1762,
-     "end_line": 1796
+     "line": 1764,
+     "end_line": 1798
     }
    ],
    "cites": [
@@ -9418,8 +9418,8 @@
    "title": "Measurements of any sign",
    "label": "prop:classical-signed",
    "file": "sections/s7-classical.tex",
-   "line": 1801,
-   "end_line": 1815,
+   "line": 1803,
+   "end_line": 1817,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9464,8 +9464,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1835,
-     "end_line": 1838
+     "line": 1837,
+     "end_line": 1840
     },
     {
      "file": "sections/app-proofs-classical.tex",
@@ -9497,8 +9497,8 @@
    "title": "Bounds on sets that are not measurable",
    "label": "ex:classical-sharp",
    "file": "sections/s7-classical.tex",
-   "line": 1868,
-   "end_line": 1885,
+   "line": 1870,
+   "end_line": 1887,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -9585,8 +9585,8 @@
    "title": "Algebraic points",
    "label": "prop:classical-algebraic",
    "file": "sections/s7-classical.tex",
-   "line": 1913,
-   "end_line": 1917,
+   "line": 1915,
+   "end_line": 1919,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9653,8 +9653,8 @@
    "title": "Countable merging forces the determinant",
    "label": "thm:classical-countable",
    "file": "sections/s7-classical.tex",
-   "line": 1968,
-   "end_line": 1975,
+   "line": 1970,
+   "end_line": 1977,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9663,8 +9663,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1978,
-     "end_line": 1994
+     "line": 1980,
+     "end_line": 1996
     }
    ],
    "cites": [
@@ -9689,8 +9689,8 @@
    "title": "Continuum many families",
    "label": "rem:classical-continuum",
    "file": "sections/s7-classical.tex",
-   "line": 2010,
-   "end_line": 2058,
+   "line": 2012,
+   "end_line": 2060,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9716,8 +9716,8 @@
    "title": "Values in a Banach space",
    "label": "rem:classical-banach",
    "file": "sections/s7-classical.tex",
-   "line": 2061,
-   "end_line": 2079,
+   "line": 2063,
+   "end_line": 2081,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -9871,8 +9871,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 2168,
-   "end_line": 2176,
+   "line": 2170,
+   "end_line": 2178,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9905,8 +9905,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 2186,
-   "end_line": 2204,
+   "line": 2188,
+   "end_line": 2206,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9940,8 +9940,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 2287,
-   "end_line": 2304,
+   "line": 2289,
+   "end_line": 2306,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -9967,8 +9967,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 2319,
-   "end_line": 2334,
+   "line": 2321,
+   "end_line": 2336,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10006,8 +10006,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 2383,
-   "end_line": 2394,
+   "line": 2385,
+   "end_line": 2396,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10039,8 +10039,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 2404,
-   "end_line": 2419,
+   "line": 2406,
+   "end_line": 2421,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10080,8 +10080,8 @@
    "title": "Faces",
    "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 2485,
-   "end_line": 2505,
+   "line": 2487,
+   "end_line": 2507,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10090,8 +10090,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2508,
-     "end_line": 2532
+     "line": 2510,
+     "end_line": 2534
     }
    ],
    "cites": [
@@ -10115,8 +10115,8 @@
    "title": "Moments",
    "label": "ex:matrix-moments",
    "file": "sections/s7-classical.tex",
-   "line": 2539,
-   "end_line": 2567,
+   "line": 2541,
+   "end_line": 2569,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -10143,8 +10143,8 @@
    "title": "Tensor models",
    "label": "prop:tensor-faces",
    "file": "sections/s7-classical.tex",
-   "line": 2572,
-   "end_line": 2595,
+   "line": 2574,
+   "end_line": 2597,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10153,8 +10153,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2598,
-     "end_line": 2610
+     "line": 2600,
+     "end_line": 2612
     }
    ],
    "cites": [
@@ -10175,8 +10175,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 2615,
-   "end_line": 2627,
+   "line": 2617,
+   "end_line": 2629,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10185,8 +10185,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2630,
-     "end_line": 2638
+     "line": 2632,
+     "end_line": 2640
     }
    ],
    "cites": [
@@ -11170,8 +11170,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 2431,
-   "end_line": 2459,
+   "line": 2433,
+   "end_line": 2461,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",

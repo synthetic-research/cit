@@ -520,4 +520,34 @@ theorem coefficientwise_seriesExp [Algebra ℚ A] {δ : Module.End k A}
 
 end ChainRule
 
+/-! ## Derivations applied coefficientwise -/
+
+section Derivations
+
+open MultiplicityOperators
+
+variable {k A : Type*} [Field k] [CommRing A] [Algebra k A]
+
+/-- A derivation, as a linear map, satisfies the Leibniz rule of `coefficientwise_seriesExp`. -/
+theorem leibniz_of_derivation (D : Derivation k A A) (x y : A) :
+    (D : Module.End k A) (x * y) = (D : Module.End k A) x * y + x * (D : Module.End k A) y := by
+  simp only [Derivation.coeFn_coe, Derivation.leibniz, smul_eq_mul]
+  ring
+
+/-- The case of `coefficientwise_mul_of_leibniz` for a derivation `D`. -/
+theorem coefficientwise_derivation_mul (D : Derivation k A A) (F G : PowerSeries A) :
+    coefficientwise (D : Module.End k A) (F * G) =
+      coefficientwise (D : Module.End k A) F * G + F * coefficientwise (D : Module.End k A) G :=
+  coefficientwise_mul_of_leibniz (leibniz_of_derivation D) F G
+
+/-- The chain rule for a derivation: it takes `e^Q` to `D(Q) e^Q`, for a series `Q` without
+constant term. -/
+theorem coefficientwise_derivation_seriesExp [Algebra ℚ A] (D : Derivation k A A)
+    {Q : PowerSeries A} (hQ : constantCoeff Q = 0) :
+    coefficientwise (D : Module.End k A) (seriesExp Q) =
+      coefficientwise (D : Module.End k A) Q * seriesExp Q :=
+  coefficientwise_seriesExp (leibniz_of_derivation D) hQ
+
+end Derivations
+
 end Contraction

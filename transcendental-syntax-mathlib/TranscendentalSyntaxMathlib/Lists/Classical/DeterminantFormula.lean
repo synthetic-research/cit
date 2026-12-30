@@ -19,8 +19,8 @@ with the edges `edge`), and
 `Ω^∂ = Ω_∂∂ + Ω_∂A (1 - Ω_AA)⁻¹ Ω_A∂` (`hide_seriesOfEdges`); a finite series has `Ω = zω`
 (`hide_seriesOfEdges_X_smul`). On the classes of stellar resolution with infinitely many
 positions, the same formula gives `Forget` of the execution on `A` of `ιS`, the series labelled
-by itself, which is `S_A` by Corollary 4.3 (ALG-029)
-(`map_forgetLabelsAlg_algebraExecution_seriesOfEdges`).
+by itself, relative to any `R` that contains every literal on `A`, as completeness does, which is
+`S_A` by Corollary 4.3 (ALG-029) (`map_forgetLabelsAlg_algebraExecution_seriesOfEdges`).
 
 * On the ground algebra, with `φ̄_λ = [λ⁻]` and `φ_λ = [λ⁺]`, the series of edges of `K` is
   `∑_{i,j} K_{ij} φ̄_{λ_i} φ_{λ_j}` (`groundEdges`), with its partial derivatives
@@ -33,18 +33,17 @@ by itself, which is `S_A` by Corollary 4.3 (ALG-029)
   `H' = ∑_{i,j} Ω'_{ij} T_i T'_j H` (`edgeField`, `eq_of_derivative_eq_of_causal`), with
   `T_i = φ̄_{λ_i} + [λ_i on A] ∂/∂φ_{λ_i}` and `T'_j = φ_{λ_j} + [λ_j on A] ∂/∂φ̄_{λ_j}`
   (`negOperator`, `posOperator`, `locExp_groundLaplacian_mul_mulLeft_edge`); the right side by
-  `M' = (1 + M P_A) Ω' (1 - P_A Ω)⁻¹` (`map_derivative_mul_geometric`) and Jacobi's formula
-  (`derivative_inv_det_one_sub`).
+  `M' = (1 + M P_A) Ω' (1 - P_A Ω)⁻¹` and Jacobi's formula
+  (`MatrixSeries.map_derivative_mul_geometric`, `MatrixSeries.derivative_inv_det_one_sub`).
 * The blocks: `det(1 - P_A Ω) = det(1 - Ω_AA)` (`det_one_sub_onMatrix_mul`) and `M_∂∂ = Ω^∂`
   (`submatrix_eq_effectiveBoundary`).
 * The evaluation at `φ_λ = φ̄_λ = 0` for `λ` on `A` keeps the edges off `A`
   (`map_groundEval_groundEdges`), and Proposition 7.1 sends `φ̄_λ φ_λ'` to the edge `[λ⁻, λ'⁺]`
   (`groundAlgHom_X_mul_X`, `map_groundAlgHom_groundEdges`).
-* The logarithm: `log (c e^T) = log c + T` (`seriesLog_map_mul_seriesExp`) and
-  `log c⁻¹ = -log c` (`seriesLog_inv`).
-* For a derivation `D`, the cases of the Leibniz rule and the chain rule of
-  `MultiplicityOperators.lean` (`leibniz_of_derivation`, `coefficientwise_derivation_mul`,
-  `coefficientwise_derivation_seriesExp`).
+* The logarithm: `log (c e^T) = log c + T` and `log c⁻¹ = -log c` (`seriesLog_map_mul_seriesExp`,
+  `seriesLog_inv`); for a derivation `D`, the cases of the Leibniz rule and the chain rule
+  (`leibniz_of_derivation`, `coefficientwise_derivation_mul`,
+  `coefficientwise_derivation_seriesExp`); these come from the modules listed below.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `ConfigurationAlgebra` (`Algebra.lean`); `hide_eq_map_forgetLabelsAlg_algebraExecution`
@@ -62,22 +61,24 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 (`Wick.lean`); `LinearContractionSystem.algebraExecution`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`); from
 `TranscendentalSyntaxMathlib/Algebra/`: `locExp` and `locExp_apply_of_apply_eq_zero`
-(`Exponential.lean`); and `seriesExp`, `seriesLog`, `constantCoeff_seriesExp`,
-`constantCoeff_seriesLog`, `derivative_map`, `derivative_seriesExp`,
-`eq_of_derivative_eq_of_causal`, `map_seriesExp`, `seriesExp_add`, `seriesExp_seriesLog`,
-`seriesExp_zero` and `seriesLog_seriesExp` (`PowerSeries.lean`); from
-`TranscendentalSyntaxMathlib/Algebra/Matrix/`, in the namespace `MatrixSeries`: `effectiveBoundary`
-and `constantCoeff_effectiveBoundary` (`Boundary/Elimination.lean`), `derivative_harmonic`
-(`FormalHarmonic.lean`), `constantCoeff_det_one_sub` and `derivative_det_one_sub`
-(`FormalLogDet.lean`), and `geometric`, `geometric_mul_one_sub` and `one_sub_mul_geometric`
-(`SeriesGeometric.lean`); `MatrixVariation.map_derivation_mul` (`TraceDerivative.lean`); and
+(`Exponential.lean`); and `seriesExp`, `seriesLog`, `constantCoeff_seriesExp`, `derivative_map`,
+`derivative_seriesExp`, `eq_of_derivative_eq_of_causal`, `map_seriesExp`,
+`map_toRingHom_map_algebraMap`, `seriesLog_inv` and `seriesLog_map_mul_seriesExp`
+(`PowerSeries.lean`); from `TranscendentalSyntaxMathlib/Algebra/Matrix/`, in the namespace
+`MatrixSeries`: `effectiveBoundary`, `constantCoeff_effectiveBoundary`, `effectiveBoundary_X_smul`
+and `submatrix_eq_effectiveBoundary_of` (`Boundary/Elimination.lean`),
+`map_derivative_mul_geometric` (`FormalHarmonic.lean`), `constantCoeff_det_one_sub` and
+`derivative_inv_det_one_sub` (`FormalLogDet.lean`), and `geometric`, `constantCoeff_mul_eq_zero`
+and `geometric_eq_one_add_mul` (`SeriesGeometric.lean`); `MatrixVariation.map_derivation_mul` and
+`MatrixVariation.mul_mul_eq_sum_smul_vecMulVec` (`TraceDerivative.lean`); and
 `FormalSeries.coeff_mul_congr` (`FormalGeometric.lean`); and from
 `TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`: in the namespace
 `MultiplicityOperators`, `coefficientwise`, `coeff_coefficientwise`, `coefficientwise_add_left`,
 `coefficientwise_map_mul`, `coefficientwise_mul`, `coefficientwise_mulLeft`,
 `coefficientwise_sum`, `coefficientwise_zero_left` and `constantCoeff_coefficientwise`; and
-`coefficientwise_C`, `coefficientwise_derivative`, `coefficientwise_mul_of_leibniz` and
-`coefficientwise_seriesExp`. The core declarations used are `Sign`, `Sign.neg` and `Sign.pos`.
+`coefficientwise_C`, `coefficientwise_derivative`, `coefficientwise_derivation_mul` and
+`coefficientwise_derivation_seriesExp`. The core declarations used are `Sign`, `Sign.neg` and
+`Sign.pos`.
 -/
 
 namespace Contraction
@@ -85,34 +86,6 @@ namespace Contraction
 open Finset PowerSeries MultiplicityOperators MatrixSeries MatrixVariation
 
 universe u
-
-/-! ## Derivations applied coefficientwise -/
-
-section Derivations
-
-variable {k A : Type*} [Field k] [CommRing A] [Algebra k A]
-
-/-- A derivation, as a linear map, satisfies the Leibniz rule of `coefficientwise_seriesExp`. -/
-theorem leibniz_of_derivation (D : Derivation k A A) (x y : A) :
-    (D : Module.End k A) (x * y) = (D : Module.End k A) x * y + x * (D : Module.End k A) y := by
-  simp only [Derivation.coeFn_coe, Derivation.leibniz, smul_eq_mul]
-  ring
-
-/-- A derivation applied coefficientwise is a derivation of the series. -/
-theorem coefficientwise_derivation_mul (D : Derivation k A A) (F G : PowerSeries A) :
-    coefficientwise (D : Module.End k A) (F * G) =
-      coefficientwise (D : Module.End k A) F * G + F * coefficientwise (D : Module.End k A) G :=
-  coefficientwise_mul_of_leibniz (leibniz_of_derivation D) F G
-
-/-- The chain rule for a derivation: it takes `e^Q` to `D(Q) e^Q`, for a series `Q` without
-constant term. -/
-theorem coefficientwise_derivation_seriesExp [Algebra ℚ A] (D : Derivation k A A)
-    {Q : PowerSeries A} (hQ : constantCoeff Q = 0) :
-    coefficientwise (D : Module.End k A) (seriesExp Q) =
-      coefficientwise (D : Module.End k A) Q * seriesExp Q :=
-  coefficientwise_seriesExp (leibniz_of_derivation D) hQ
-
-end Derivations
 
 section Edges
 
@@ -192,15 +165,6 @@ theorem derivative_groundEdges (loc : ι → GroundLocation Symbol)
   simp only [groundEdges_apply, map_sum, Matrix.map_apply]
   refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
   rw [Derivation.leibniz, derivative_C, smul_zero, zero_add, smul_eq_mul, derivative_map, mul_comm]
-
-/-- `R K N = ∑_{i,j} K_{ij} R_{·i} N_{j·}`. -/
-theorem mul_mul_eq_sum_smul_vecMulVec (R K N : Matrix ι ι (PowerSeries k)) :
-    R * K * N = ∑ i, ∑ j, K i j • Matrix.vecMulVec (fun a => R a i) (fun b => N j b) := by
-  refine Matrix.ext fun a b => ?_
-  simp only [Matrix.mul_apply, Matrix.sum_apply, Matrix.smul_apply, Matrix.vecMulVec_apply,
-    smul_eq_mul, sum_mul]
-  rw [sum_comm]
-  exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
 
 /-- `∂/∂φ̄_{λ_j}` of the series of edges of `K` is `∑_b K_{jb} φ_{λ_b}`. -/
 theorem coefficientwise_pderiv_neg_groundEdges {loc : ι → GroundLocation Symbol}
@@ -340,13 +304,6 @@ theorem derivative_coefficientwise_locExp_seriesExp [CharZero k] (A : Set Symbol
     ← coefficientwise_mulLeft (k := k), ← coefficientwise_mul,
     locExp_groundLaplacian_mul_mulLeft_edge, coefficientwise_mul]
 
-/-- A product `Ω N` has no constant term when `Ω` has none. -/
-theorem constantCoeff_mul_eq_zero {Ω N : Matrix ι ι (PowerSeries k)}
-    (hΩ : ∀ i j, constantCoeff (Ω i j) = 0) (i j : ι) :
-    constantCoeff ((Ω * N) i j) = 0 := by
-  rw [Matrix.mul_apply, map_sum]
-  exact sum_eq_zero fun m _ => by rw [map_mul, hΩ, zero_mul]
-
 variable [DecidableEq ι]
 
 variable (k) in
@@ -369,55 +326,6 @@ theorem map_derivative_onMatrix (A : Set Symbol) (loc : ι → GroundLocation Sy
   refine Matrix.ext fun i j => ?_
   rw [Matrix.map_apply, onMatrix, Matrix.diagonal_apply, Matrix.zero_apply]
   split_ifs <;> simp
-
-/-- `(1 - B)⁻¹ = 1 + B (1 - B)⁻¹`, for `(1 - B)⁻¹ = ∑_m Bᵐ`. -/
-theorem geometric_eq_one_add_mul {B : Matrix ι ι (PowerSeries k)}
-    (hB : ∀ i j, constantCoeff (B i j) = 0) : geometric B = 1 + B * geometric B := by
-  have h := one_sub_mul_geometric B hB
-  rw [Matrix.sub_mul, Matrix.one_mul, sub_eq_iff_eq_add] at h
-  exact h
-
-/-- `(Ω N)' = (1 + Ω N P) Ω' N` for `N = (1 - P Ω)⁻¹` and a constant `P`. -/
-theorem map_derivative_mul_geometric {P Ω : Matrix ι ι (PowerSeries k)}
-    (hP : P.map d⁄dX = 0) (hB : ∀ i j, constantCoeff ((P * Ω) i j) = 0) :
-    (Ω * geometric (P * Ω)).map d⁄dX =
-      (1 + Ω * geometric (P * Ω) * P) * Ω.map d⁄dX * geometric (P * Ω) := by
-  have h1 := one_sub_mul_geometric (P * Ω) hB
-  have h2 := geometric_mul_one_sub (P * Ω) hB
-  have hd1 : (1 : Matrix ι ι (PowerSeries k)).map d⁄dX = 0 := by
-    refine Matrix.ext fun i j => ?_
-    rw [Matrix.map_apply, Matrix.one_apply, Matrix.zero_apply]
-    split_ifs <;> simp
-  have hdB : (P * Ω).map d⁄dX = P * Ω.map d⁄dX := by
-    rw [map_derivation_mul, hP, Matrix.zero_mul, add_zero]
-  have hdsub : (1 - P * Ω).map d⁄dX = -((P * Ω).map d⁄dX) := by
-    refine Matrix.ext fun i j => ?_
-    have h := congrFun (congrFun hd1 i) j
-    rw [Matrix.map_apply, Matrix.zero_apply] at h
-    rw [Matrix.map_apply, Matrix.sub_apply, map_sub, h, zero_sub, Matrix.neg_apply,
-      Matrix.map_apply]
-  have hdN : (geometric (P * Ω)).map d⁄dX =
-      geometric (P * Ω) * (P * Ω).map d⁄dX * geometric (P * Ω) := by
-    have h := congrArg (fun Y => Y.map d⁄dX) h2
-    rw [map_derivation_mul, hdsub, hd1, Matrix.mul_neg, neg_add_eq_zero] at h
-    calc (geometric (P * Ω)).map d⁄dX
-        = (geometric (P * Ω)).map d⁄dX * ((1 - P * Ω) * geometric (P * Ω)) := by
-          rw [h1, Matrix.mul_one]
-      _ = geometric (P * Ω) * (P * Ω).map d⁄dX * geometric (P * Ω) := by
-          rw [← Matrix.mul_assoc, ← h]
-  rw [map_derivation_mul, hdN, hdB]
-  simp only [Matrix.add_mul, Matrix.one_mul, Matrix.mul_assoc]
-  exact add_comm _ _
-
-/-- Jacobi's formula for `c = det(1 - B)⁻¹`: `c' = c tr((1 - B)⁻¹ B')`. -/
-theorem derivative_inv_det_one_sub [CharZero k] {B : Matrix ι ι (PowerSeries k)}
-    (hB : ∀ i j, constantCoeff (B i j) = 0) :
-    d⁄dX ((1 - B).det)⁻¹ = ((1 - B).det)⁻¹ * (geometric B * B.map d⁄dX).trace := by
-  have hD : constantCoeff (1 - B).det = 1 := constantCoeff_det_one_sub B hB
-  have hcD : ((1 - B).det)⁻¹ * (1 - B).det = 1 :=
-    PowerSeries.inv_mul_cancel _ (by rw [hD]; exact one_ne_zero)
-  rw [derivative_inv', derivative_det_one_sub B hB, derivative_harmonic B hB]
-  linear_combination ((1 - B).det)⁻¹ * (geometric B * B.map d⁄dX).trace * hcD
 
 /-- `φ_λj + [λ_j on A] ∂/∂φ̄_λj` on `e^Q`, for `Q` the series of edges of `M`. -/
 theorem coefficientwise_posOperator_seriesExp [CharZero k] (A : Set Symbol)
@@ -578,16 +486,6 @@ section Blocks
 
 variable {Symbol : Type u} {k : Type*} [Field k] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The rows `r` of `X` times the columns `c` of `1` are the submatrix of `X` on `r` and
-`c`. -/
-theorem submatrix_mul_one_submatrix {α β : Type*} (X : Matrix ι ι (PowerSeries k)) (r : α → ι)
-    (c : β → ι) :
-    X.submatrix r id * (1 : Matrix ι ι (PowerSeries k)).submatrix id c = X.submatrix r c := by
-  refine Matrix.ext fun x y => ?_
-  rw [Matrix.mul_apply]
-  simp only [Matrix.submatrix_apply, id_eq, Matrix.one_apply, mul_ite, mul_one, mul_zero,
-    sum_ite_eq', mem_univ, ite_true]
-
 open Classical in
 /-- `Ω P_A X = Ω_{·A} X_{A·}`. -/
 theorem mul_onMatrix_mul (A : Set Symbol) (loc : ι → GroundLocation Symbol)
@@ -609,7 +507,8 @@ theorem det_one_sub_onMatrix_mul (A : Set Symbol) (loc : ι → GroundLocation S
       (1 - Ω.submatrix (Subtype.val : {i // (loc i).1 ∈ A} → ι) Subtype.val).det := by
   have h := mul_onMatrix_mul A loc (1 : Matrix ι ι (PowerSeries k)) Ω
   rw [Matrix.one_mul] at h
-  rw [h, Matrix.det_one_sub_mul_comm, submatrix_mul_one_submatrix]
+  rw [h, Matrix.det_one_sub_mul_comm, ← Matrix.submatrix_mul _ _ _ _ _ Function.bijective_id,
+    Matrix.mul_one]
 
 /-- `M = Ω (1 - P_A Ω)⁻¹` solves `M = Ω + Ω P_A M`. -/
 theorem mul_geometric_eq_add (A : Set Symbol) (loc : ι → GroundLocation Symbol)
@@ -618,28 +517,6 @@ theorem mul_geometric_eq_add (A : Set Symbol) (loc : ι → GroundLocation Symbo
       Ω + Ω * onMatrix k A loc * (Ω * geometric (onMatrix k A loc * Ω)) := by
   conv_lhs => rw [geometric_eq_one_add_mul (constantCoeff_onMatrix_mul A loc hΩ)]
   simp only [Matrix.mul_add, Matrix.mul_one, Matrix.mul_assoc]
-
-omit [Fintype ι] [DecidableEq ι] in
-/-- The block on `b` of a solution of `M = Ω + Ω_{·a} M_{a·}` is the effective boundary
-`Ω_bb + Ω_ba (1 - Ω_aa)⁻¹ Ω_ab`. -/
-theorem submatrix_eq_effectiveBoundary_of {H B : Type*} [Fintype H] [DecidableEq H]
-    (a : H → ι) (b : B → ι) {Ω M : Matrix ι ι (PowerSeries k)}
-    (hΩ : ∀ i j, constantCoeff (Ω i j) = 0)
-    (hM : M = Ω + Ω.submatrix id a * M.submatrix a id) :
-    M.submatrix b b =
-      effectiveBoundary (Ω.submatrix b b) (Ω.submatrix b a) (Ω.submatrix a b)
-        (Ω.submatrix a a) := by
-  have hD : ∀ i j, constantCoeff (Ω.submatrix a a i j) = 0 := fun _ _ => hΩ _ _
-  have hon : M.submatrix a b = Ω.submatrix a b + Ω.submatrix a a * M.submatrix a b :=
-    Matrix.ext fun x y => congrFun (congrFun hM (a x)) (b y)
-  have hHB : M.submatrix a b = geometric (Ω.submatrix a a) * Ω.submatrix a b := by
-    have h2 : (1 - Ω.submatrix a a) * M.submatrix a b = Ω.submatrix a b := by
-      rw [Matrix.sub_mul, Matrix.one_mul, sub_eq_iff_eq_add]
-      exact hon
-    rw [← h2, ← Matrix.mul_assoc, geometric_mul_one_sub _ hD, Matrix.one_mul]
-  have hoff : M.submatrix b b = Ω.submatrix b b + Ω.submatrix b a * M.submatrix a b :=
-    Matrix.ext fun x y => congrFun (congrFun hM (b x)) (b y)
-  rw [hoff, hHB, effectiveBoundary, Matrix.mul_assoc]
 
 open Classical in
 /-- The block off `A` of a solution of `M = Ω + Ω P_A M` is
@@ -683,22 +560,14 @@ theorem groundEval_X_mul_X (A : Set Symbol) (l l' : GroundLocation Symbol) :
     · rw [groundEval_X_literal_of_notMem hl', ite_eq_right hl']
 
 /-- A sum whose terms vanish where `p` holds is the sum over the subtype where `p` fails. -/
-theorem sum_ite_eq_sum_subtype {β : Type*} [AddCommMonoid β] (p : ι → Prop) [DecidablePred p]
-    (f : ι → β) : ∑ i, (if p i then 0 else f i) = ∑ i : {i // ¬ p i}, f i := by
+private theorem sum_ite_eq_sum_subtype {β : Type*} [AddCommMonoid β] (p : ι → Prop)
+    [DecidablePred p] (f : ι → β) : ∑ i, (if p i then 0 else f i) = ∑ i : {i // ¬ p i}, f i := by
   rw [← Fintype.sum_subtype_add_sum_subtype p]
   have h1 : ∑ i : {x // p x}, (if p i then 0 else f i) = 0 :=
     sum_eq_zero fun i _ => ite_eq_left i.2
   have h2 : ∑ i : {x // ¬ p x}, (if p i then 0 else f i) = ∑ i : {x // ¬ p x}, f i :=
     sum_congr rfl fun i _ => ite_eq_right i.2
   rw [h1, h2, zero_add]
-
-/-- An algebra map applied coefficientwise fixes the series of scalars. -/
-theorem map_toRingHom_map_algebraMap {B B' : Type*} [CommRing B] [CommRing B'] [Algebra k B]
-    [Algebra k B'] (φ : B →ₐ[k] B') (c : PowerSeries k) :
-    map φ.toRingHom (map (algebraMap k B) c) = map (algebraMap k B') c := by
-  refine PowerSeries.ext fun n => ?_
-  rw [coeff_map, coeff_map, coeff_map]
-  exact φ.commutes _
 
 open Classical in
 /-- The evaluation at the literals on `A` keeps the edges between the other locations. -/
@@ -780,35 +649,6 @@ theorem constantCoeff_seriesOfEdges (loc : ι → GroundLocation Symbol)
   rw [← map_groundAlgHom_groundEdges, ← coeff_zero_eq_constantCoeff_apply, coeff_map,
     coeff_zero_eq_constantCoeff_apply, constantCoeff_groundEdges loc hK, map_zero]
 
-/-- `log (ψ(c) e^T) = ψ(log c) + T`, for a series `c` with constant coefficient `1`, a series
-`T` without constant term and a ring homomorphism `ψ` applied coefficientwise. -/
-theorem seriesLog_map_mul_seriesExp {B B' : Type*} [CommRing B] [Algebra ℚ B] [CommRing B']
-    [Algebra ℚ B'] (ψ : B →+* B') {c : PowerSeries B} (hc : constantCoeff c = 1)
-    {T : PowerSeries B'} (hT : constantCoeff T = 0) :
-    seriesLog (map ψ c * seriesExp T) = map ψ (seriesLog c) + T := by
-  have hl := constantCoeff_seriesLog hc
-  have h2 : constantCoeff (map ψ (seriesLog c)) = 0 := by
-    rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply, hl,
-      map_zero]
-  have h1 : map ψ c = seriesExp (map ψ (seriesLog c)) := by
-    rw [← map_seriesExp ψ hl, seriesExp_seriesLog hc]
-  have h3 : constantCoeff (map ψ (seriesLog c) + T) = 0 := by rw [map_add, h2, hT, add_zero]
-  rw [h1, ← seriesExp_add h2 hT, seriesLog_seriesExp h3]
-
-/-- `log D⁻¹ = -log D`, for a series `D` with constant coefficient `1`. -/
-theorem seriesLog_inv [CharZero k] {D : PowerSeries k} (hD : constantCoeff D = 1) :
-    seriesLog D⁻¹ = -seriesLog D := by
-  have hDi : constantCoeff D⁻¹ = 1 := by rw [PowerSeries.constantCoeff_inv, hD, inv_one]
-  have h1 := constantCoeff_seriesLog hD
-  have h2 := constantCoeff_seriesLog hDi
-  have h : seriesExp (seriesLog D⁻¹ + seriesLog D) = seriesExp 0 := by
-    rw [seriesExp_add h2 h1, seriesExp_seriesLog hDi, seriesExp_seriesLog hD, seriesExp_zero,
-      PowerSeries.inv_mul_cancel D (by rw [hD]; exact one_ne_zero)]
-  have h3 : constantCoeff (seriesLog D⁻¹ + seriesLog D) = 0 := by rw [map_add, h2, h1, add_zero]
-  have h' := congrArg seriesLog h
-  rw [seriesLog_seriesExp h3, seriesLog_seriesExp (map_zero _)] at h'
-  exact eq_neg_of_add_eq_zero_left h'
-
 omit [Fintype ι] in
 /-- A submatrix of `z ω` is `z` times the submatrix of `ω`. -/
 theorem submatrix_X_smul_map {α β : Type*} (ω : Matrix ι ι k) (r : α → ι) (c : β → ι) :
@@ -862,16 +702,6 @@ theorem hide_seriesOfEdges [CharZero k] (A : Set Symbol) {loc : ι → GroundLoc
     det_one_sub_onMatrix_mul, map_mul, map_toRingHom_map_algebraMap,
     map_seriesExp _ (constantCoeff_groundEdges _ hbd), map_groundAlgHom_groundEdges,
     seriesLog_map_mul_seriesExp _ hDi (constantCoeff_seriesOfEdges _ hbd), seriesLog_inv hD]
-
-/-- The execution formula for a finite series: `zα + z²u(1 - zd)⁻¹v`. -/
-theorem effectiveBoundary_X_smul {B H : Type*} [Fintype H] [DecidableEq H] (a : Matrix B B k)
-    (u : Matrix B H k) (v : Matrix H B k) (d : Matrix H H k) :
-    effectiveBoundary ((X : PowerSeries k) • a.map C) ((X : PowerSeries k) • u.map C)
-        ((X : PowerSeries k) • v.map C) ((X : PowerSeries k) • d.map C) =
-      (X : PowerSeries k) • a.map C +
-        (X : PowerSeries k) ^ 2 •
-          (u.map C * geometric ((X : PowerSeries k) • d.map C) * v.map C) := by
-  rw [effectiveBoundary, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, pow_two]
 
 open Classical in
 /-- **Theorem 7.6** for a finite series of edges `∑_{λ, λ'} ω_{λλ'} z [λ⁻, λ'⁺]`:

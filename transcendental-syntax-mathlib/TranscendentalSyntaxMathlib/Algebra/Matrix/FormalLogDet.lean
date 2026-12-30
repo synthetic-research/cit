@@ -182,5 +182,22 @@ theorem harmonic_eq_negLogDet (A : Matrix n n (PowerSeries R))
     rw [hD, neg_neg, ← mul_assoc, hinv, one_mul]
   · rw [constantCoeff_harmonic, constantCoeff_negLogOneSub]
 
+section Field
+
+variable {k : Type*} [Field k] [CharZero k]
+
+/-- Jacobi's formula for `c = det(1 - B)⁻¹`: `c' = c tr((1 - B)⁻¹ B')`, over a field of
+characteristic zero. -/
+theorem derivative_inv_det_one_sub {B : Matrix n n (PowerSeries k)}
+    (hB : ∀ i j, (B i j).constantCoeff = 0) :
+    d⁄dX ((1 - B).det)⁻¹ = ((1 - B).det)⁻¹ * (geometric B * B.map d⁄dX).trace := by
+  have hD : constantCoeff (1 - B).det = 1 := constantCoeff_det_one_sub B hB
+  have hcD : ((1 - B).det)⁻¹ * (1 - B).det = 1 :=
+    MvPowerSeries.inv_mul_cancel _ (by change constantCoeff _ ≠ 0; rw [hD]; exact one_ne_zero)
+  rw [derivative_inv', derivative_det_one_sub B hB, derivative_harmonic B hB]
+  linear_combination ((1 - B).det)⁻¹ * (geometric B * B.map d⁄dX).trace * hcD
+
+end Field
+
 end MatrixSeries
 end Contraction
