@@ -194,7 +194,7 @@ theorem derivative_groundEdges (loc : ι → GroundLocation Symbol)
   rw [Derivation.leibniz, derivative_C, smul_zero, zero_add, smul_eq_mul, derivative_map, mul_comm]
 
 /-- `R K N = ∑_{i,j} K_{ij} R_{·i} N_{j·}`. -/
-theorem mul_mul_eq_sum_smul_vecMulVec [DecidableEq ι] (R K N : Matrix ι ι (PowerSeries k)) :
+theorem mul_mul_eq_sum_smul_vecMulVec (R K N : Matrix ι ι (PowerSeries k)) :
     R * K * N = ∑ i, ∑ j, K i j • Matrix.vecMulVec (fun a => R a i) (fun b => N j b) := by
   refine Matrix.ext fun a b => ?_
   simp only [Matrix.mul_apply, Matrix.sum_apply, Matrix.smul_apply, Matrix.vecMulVec_apply,
