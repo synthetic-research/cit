@@ -8,7 +8,8 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarInteraction
 Paper I (Structure) at main 34894def, Lemma 4.12 (STR-055), *The stellar reading*, for the
 groupoids over `R_c` on finite types of positions of
 `Lists/ConfigurationAlgebra/StellarGroupoids.lean`, read over `R_k` of stellar resolution, with
-the interactions of `Lists/ConfigurationAlgebra/StellarInteractions.lean`.
+the interactions of `Lists/ConfigurationAlgebra/StellarInteractions.lean`. The requirement `R` is
+any set of labels, expressions up to renaming.
 
 * **The product of a family** (`occurrenceList`, `conf_eq`): the configuration `∏_v C_{x_v}` of a
   family is the class of its occurrence list, the values `e_o` of Definition 3.7 with the
@@ -39,8 +40,8 @@ every groupoid over `R_c` on finite types of positions, and the two displays are
 reading, a functor that is full, faithful and a bijection of the objects.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`:
-`IndexedFamily.FamConnected`, `IndexedFamily.MarkedPairs`, `IndexedFamily.MarkedPairs.ext`,
-`IndexedFamily.MarkedPairs.map`, `IndexedFamily.MarkedPairs.marks`, `IndexedFamily.MarkedPairs.mk`,
+`IndexedFamily.MarkedPairs`, `IndexedFamily.MarkedPairs.ext`, `IndexedFamily.MarkedPairs.map`,
+`IndexedFamily.MarkedPairs.marks`, `IndexedFamily.MarkedPairs.mk`,
 `IndexedFamily.MarkedPairs.pairs`, `IndexedFamily.Meets`, `IndexedFamily.PairProperty.holds`,
 `IndexedFamily.PairProperty.pairSets`, `IndexedFamily.PairProperty.pairSets_map_val`,
 `IndexedFamily.PairProperty.val_eq_map_of_hom`, `IndexedFamily.Pos`, `IndexedFamily.posEquiv` and
@@ -48,9 +49,9 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`:
 `GroupoidOver.Bundled.groupoid`, `GroupoidOver.Bundled.over`, `GroupoidOver.degree`,
 `GroupoidOver.proj` and `GroupoidOver.weight` (`GroupoidsOver.lean`); `IndexedFamily`,
 `IndexedFamily.Index`, `IndexedFamily.decEq`, `IndexedFamily.fintype`, `IndexedFamily.groupoid` and
-`IndexedFamily.member` (`IndexedFamilies.lean`); and `Selection`, `Selection.marks` and
-`Selection.required` (`Selections.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
-`mem_pairSupport` and `pairSupport` (`ContractionSystem.lean`); `ContractionSystem.Execution`,
+`IndexedFamily.member` (`IndexedFamilies.lean`); and `Selection.marks` and `Selection.required`
+(`Selections.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`: `mem_pairSupport` and
+`pairSupport` (`ContractionSystem.lean`); `ContractionSystem.Execution`,
 `ContractionSystem.Execution.connected`, `ContractionSystem.Execution.mk`,
 `ContractionSystem.Execution.toMarked`, `ContractionSystem.Family`, `ContractionSystem.Family.Pos`,
 `ContractionSystem.Family.conf`, `ContractionSystem.GroupoidOver.positionsFunctor`,
@@ -62,25 +63,25 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`:
 `ContractionSystem.IsMarked.one_le`, `ContractionSystem.IsMarked.toMarked`,
 `ContractionSystem.Marked.homOfMap`, `ContractionSystem.Marked.isMarked`,
 `ContractionSystem.Marked.map_markedPairs` and `ContractionSystem.Marked.markedPairs`
-(`FamiliesOfExecutions.lean`); `ContractionSystem.Marked`, `ContractionSystem.Marked.Hom.base`,
-`ContractionSystem.Marked.N`, `ContractionSystem.Marked.c`, `ContractionSystem.Marked.contract_eq`,
-`ContractionSystem.Marked.ext`, `ContractionSystem.Marked.isMatching`,
-`ContractionSystem.Marked.res`, `ContractionSystem.Marked.resEquiv`, `ContractionSystem.Marked.y`
-and `ContractionSystem.pairTypes` (`MarkedMatchings.lean`); `ContractionSystem.pairSym`,
-`ContractionSystem.pairSym_mk_of_compl` and `ContractionSystem.symbolSelection`
-(`Multiplicities.lean`); `ContractionSystem.Compl`, `ContractionSystem.Configurations`,
-`ContractionSystem.Configurations.C`, `ContractionSystem.Configurations.S`,
-`ContractionSystem.Configurations.finite`, `ContractionSystem.Configurations.mk`,
-`ContractionSystem.GroupoidOver`, `ContractionSystem.IsMatching`, `ContractionSystem.IsPair`,
-`ContractionSystem.contract`, `ContractionSystem.instGroupoidConfigurations`,
-`ContractionSystem.sym`, `ContractionSystem.typ` and `Unmatched` (`PartialSystems.lean`); and
-`ContractionSystem.ListPos`, `ContractionSystem.ListPos.exists_tag`,
-`ContractionSystem.ListPos.tag`, `ContractionSystem.ListPos.tag_fst_mem`,
-`ContractionSystem.ListPos.tag_injective`, `ContractionSystem.listProd`,
-`ContractionSystem.mem_productOrder`, `ContractionSystem.prod`, `ContractionSystem.productOrder` and
-`ContractionSystem.productOrder_nodup` (`ProductsOfFamilies.lean`). From
-`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`: `Item.mem_vars_rename`
-(`Configuration.lean`); `Label.Complementary.head` (`ForgetLabels.lean`);
+(`FamiliesOfExecutions.lean`); `ContractionSystem.Execution.ext` (`MapsAndEquivalences.lean`);
+`ContractionSystem.Marked.Hom.base`, `ContractionSystem.Marked.N`, `ContractionSystem.Marked.c`,
+`ContractionSystem.Marked.contract_eq`, `ContractionSystem.Marked.ext`,
+`ContractionSystem.Marked.isMatching`, `ContractionSystem.Marked.res`,
+`ContractionSystem.Marked.resEquiv`, `ContractionSystem.Marked.y` and `ContractionSystem.pairTypes`
+(`MarkedMatchings.lean`); `ContractionSystem.pairSym`, `ContractionSystem.pairSym_mk_of_compl` and
+`ContractionSystem.symbolSelection` (`Multiplicities.lean`); `ContractionSystem.Compl`,
+`ContractionSystem.Configurations`, `ContractionSystem.Configurations.C`,
+`ContractionSystem.Configurations.S`, `ContractionSystem.Configurations.finite`,
+`ContractionSystem.Configurations.mk`, `ContractionSystem.GroupoidOver`,
+`ContractionSystem.IsMatching`, `ContractionSystem.IsPair`, `ContractionSystem.contract`,
+`ContractionSystem.instGroupoidConfigurations`, `ContractionSystem.sym`, `ContractionSystem.typ` and
+`Unmatched` (`PartialSystems.lean`); and `ContractionSystem.ListPos`,
+`ContractionSystem.ListPos.exists_tag`, `ContractionSystem.ListPos.tag`,
+`ContractionSystem.ListPos.tag_fst_mem`, `ContractionSystem.ListPos.tag_injective`,
+`ContractionSystem.listProd`, `ContractionSystem.mem_productOrder`, `ContractionSystem.prod`,
+`ContractionSystem.productOrder` and `ContractionSystem.productOrder_nodup`
+(`ProductsOfFamilies.lean`). From `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
+`Item.mem_vars_rename` (`Configuration.lean`); `Label.Complementary.head` (`ForgetLabels.lean`);
 `PlacedLabelledList.label_toConfiguration_of_mem` (`LabelledLists.lean`); `Item.head` and
 `Item.head_rename` (`Matching.lean`); `PlacedConfiguration`, `PlacedConfiguration.instMul`,
 `PlacedConfiguration.mk`, `PlacedConfiguration.mk_mul_mk_of_apart`, `PlacedConfiguration.positions`,
@@ -628,9 +629,8 @@ noncomputable def readingEquiv : (X.executions A R).Obj ≃ X.InteractionGroupoi
   right_inv _ := rfl
 
 /-- The stellar reading is essentially surjective. -/
-instance essSurj_reading : (X.reading A R).EssSurj where
-  mem_essImage a :=
-    ⟨(X.readingEquiv A R).symm a, ⟨eqToIso ((X.readingEquiv A R).apply_symm_apply a)⟩⟩
+instance essSurj_reading : (X.reading A R).EssSurj :=
+  Functor.essSurj_of_surj (X.readingEquiv A R).surjective
 
 /-- **`E` carries the residual of Definition 3.8 to the residual** of an execution (Lemma 4.12,
 STR-055): the residual configuration `C/N` of an execution is that of the residual `res(Γ)` of
