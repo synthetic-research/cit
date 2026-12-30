@@ -35,7 +35,27 @@ theorem derivation_trace (D : Derivation R S S) (A : Matrix n n S) :
     D A.trace = (A.map D).trace := by
   simp [Matrix.trace, map_sum]
 
+/-- `A K N = ∑_{i,j} K_{ij} A_{·i} N_{j·}`, for rectangular matrices over a commutative
+semiring. -/
+theorem mul_mul_eq_sum_smul_vecMulVec {l m p q α : Type*} [Fintype m] [Fintype p]
+    [CommSemiring α] (A : Matrix l m α) (K : Matrix m p α) (N : Matrix p q α) :
+    A * K * N = ∑ i, ∑ j, K i j • Matrix.vecMulVec (fun a => A a i) (fun b => N j b) := by
+  refine Matrix.ext fun a b => ?_
+  simp only [Matrix.mul_apply, Matrix.sum_apply, Matrix.smul_apply, Matrix.vecMulVec_apply,
+    smul_eq_mul, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
 variable [DecidableEq n]
+
+omit [Fintype n] in
+/-- A derivation, applied entrywise, vanishes on the identity matrix. -/
+theorem map_derivation_one (D : Derivation R S S) : (1 : Matrix n n S).map D = 0 := by
+  refine Matrix.ext fun i j => ?_
+  rw [Matrix.map_apply, Matrix.one_apply, Matrix.zero_apply]
+  split_ifs
+  · exact D.map_one_eq_zero
+  · exact map_zero D
 
 /-- Strengthened trace identity with an additional power of the
 undifferentiated matrix. The proof uses cyclic invariance, not
