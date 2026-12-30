@@ -616,7 +616,22 @@ matching. As $\der$ and $\weak$ are monoidal, $\der_I \circ m_I =
   \circ m_I = \pk_R(u)$.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: (1), for every enumeration of the symbols of each
+% interface, an equivalence from an index type onto them, and Sym
+% infinite, with {b} the interface with the sign +, lst() := nil for any
+% symbol nil, Kc read as Contraction.AtOne.InterfaceProg.oneOutputHoms and
+% J as Contraction.KaroubiCartesian.karoubiInclusion. At 83120673: N,
+% Contraction.AtOne.CfgPacking.rightAdjoint, and the adjunction of J and
+% N, Contraction.AtOne.CfgPacking.adjunction, built from the bijection
+% f |-> pk_S(f), Contraction.AtOne.CfgPacking.homEquiv, natural by
+% Contraction.AtOne.CfgPacking.homEquiv_naturality; N(R, phi) = ({b},
+% pk_R(phi o dec(R))), Contraction.AtOne.CfgPacking.rightAdjoint_obj_X and
+% Contraction.AtOne.CfgPacking.rightAdjoint_obj_p; N(g),
+% Contraction.AtOne.CfgPacking.rightAdjoint_map_f; der,
+% Contraction.AtOne.CfgPacking.adjunction_counit_app_f; eta,
+% Contraction.AtOne.CfgPacking.adjunction_unit_app_f; and the adjunction
+% sends f to pk_S(f), Contraction.AtOne.CfgPacking.adjunction_homEquiv_f.
+% By hand: (2).
 
 Part~(1) is Lemma~\ref{lem:packing}(3) after splitting. For a morphism
 $f \colon J(R, \varphi) \to (S, \psi)$, the packing $\pk_S(f)$ is a
