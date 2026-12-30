@@ -128,6 +128,7 @@ noncomputable def groundEdges (loc : ι → GroundLocation Symbol) :
   map_zero' := by simp
   map_add' K K' := by simp only [Matrix.add_apply, map_add, add_mul, sum_add_distrib]
 
+/-- The series of edges of `K` on the ground algebra is `∑_{i,j} K_{ij} φ̄_{λ_i} φ_{λ_j}`. -/
 theorem groundEdges_apply (loc : ι → GroundLocation Symbol) (K : Matrix ι ι (PowerSeries k)) :
     groundEdges loc K = ∑ i, ∑ j, map (algebraMap k Pol) (K i j) *
       C (MvPolynomial.X ((loc i).literal .neg) * MvPolynomial.X ((loc j).literal .pos)) :=
@@ -140,6 +141,7 @@ noncomputable def groundPosForm (loc : ι → GroundLocation Symbol) :
   map_zero' := by simp
   map_add' u v := by simp only [Pi.add_apply, map_add, add_mul, sum_add_distrib]
 
+/-- The linear form `∑_i u_i φ_{λ_i}`. -/
 theorem groundPosForm_apply (loc : ι → GroundLocation Symbol) (u : ι → PowerSeries k) :
     groundPosForm loc u =
       ∑ i, map (algebraMap k Pol) (u i) * C (MvPolynomial.X ((loc i).literal .pos)) :=
@@ -152,22 +154,27 @@ noncomputable def groundNegForm (loc : ι → GroundLocation Symbol) :
   map_zero' := by simp
   map_add' u v := by simp only [Pi.add_apply, map_add, add_mul, sum_add_distrib]
 
+/-- The linear form `∑_i u_i φ̄_{λ_i}`. -/
 theorem groundNegForm_apply (loc : ι → GroundLocation Symbol) (u : ι → PowerSeries k) :
     groundNegForm loc u =
       ∑ i, map (algebraMap k Pol) (u i) * C (MvPolynomial.X ((loc i).literal .neg)) :=
   rfl
 
+/-- The series of edges is linear over the series of scalars. -/
 theorem groundEdges_smul (loc : ι → GroundLocation Symbol) (a : PowerSeries k)
     (K : Matrix ι ι (PowerSeries k)) :
     groundEdges loc (a • K) = map (algebraMap k Pol) a * groundEdges loc K := by
   simp only [groundEdges_apply, Matrix.smul_apply, smul_eq_mul, map_mul, mul_sum, mul_assoc]
 
+/-- The series of edges of `u vᵀ` is the product of the linear forms `∑_i u_i φ̄_{λ_i}` and
+`∑_j v_j φ_{λ_j}`. -/
 theorem groundEdges_vecMulVec (loc : ι → GroundLocation Symbol) (u v : ι → PowerSeries k) :
     groundEdges loc (Matrix.vecMulVec u v) = groundNegForm loc u * groundPosForm loc v := by
   simp only [groundEdges_apply, groundNegForm_apply, groundPosForm_apply, Matrix.vecMulVec_apply,
     sum_mul_sum, map_mul]
   exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
 
+/-- The series of edges of a matrix without constant term has no constant term. -/
 theorem constantCoeff_groundEdges (loc : ι → GroundLocation Symbol)
     {K : Matrix ι ι (PowerSeries k)} (hK : ∀ i j, constantCoeff (K i j) = 0) :
     constantCoeff (groundEdges loc K) = 0 := by
@@ -178,6 +185,7 @@ theorem constantCoeff_groundEdges (loc : ι → GroundLocation Symbol)
   rw [map_mul, ← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply,
     hK, map_zero, zero_mul]
 
+/-- The derivative in `z` of the series of edges of `K` is the series of edges of `K'`. -/
 theorem derivative_groundEdges (loc : ι → GroundLocation Symbol)
     (K : Matrix ι ι (PowerSeries k)) :
     d⁄dX (groundEdges loc K) = groundEdges loc (K.map d⁄dX) := by
@@ -285,6 +293,7 @@ theorem locExp_groundLaplacian_mul_mulLeft_edge [CharZero k] (A : Set Symbol)
     ← mul_assoc]
   rfl
 
+/-- The Laplacian sends `1` to `0`. -/
 theorem groundLaplacian_one (A : Set Symbol) : groundLaplacian (k := k) A 1 = 0 := by
   rw [groundLaplacian_eq_laplacianOn (U := (∅ : Finset (GroundLocation Symbol))) (p := 1)
     (fun _ h => by simp at h) fun _ _ hv => by simp at hv, laplacianOn_apply, sum_empty]
@@ -303,6 +312,8 @@ noncomputable def edgeField (A : Set Symbol) (loc : ι → GroundLocation Symbol
   ∑ i, ∑ j, map (algebraMap k Pol) (d⁄dX (Ω i j)) *
     coefficientwise (negOperator A (loc i) * posOperator A (loc j)) G
 
+/-- The equation `H' = ∑_{i,j} Ω'_{ij} T_i T'_j H` is causal: the coefficient of degree `n`
+of its right side depends only on those of `H` of degree at most `n`. -/
 theorem coeff_edgeField_congr (A : Set Symbol) (loc : ι → GroundLocation Symbol)
     (Ω : Matrix ι ι (PowerSeries k)) {G H : PowerSeries Pol} {n : ℕ}
     (h : ∀ m ≤ n, coeff m G = coeff m H) :
@@ -329,6 +340,7 @@ theorem derivative_coefficientwise_locExp_seriesExp [CharZero k] (A : Set Symbol
     ← coefficientwise_mulLeft (k := k), ← coefficientwise_mul,
     locExp_groundLaplacian_mul_mulLeft_edge, coefficientwise_mul]
 
+/-- A product `Ω N` has no constant term when `Ω` has none. -/
 theorem constantCoeff_mul_eq_zero {Ω N : Matrix ι ι (PowerSeries k)}
     (hΩ : ∀ i j, constantCoeff (Ω i j) = 0) (i j : ι) :
     constantCoeff ((Ω * N) i j) = 0 := by
@@ -344,12 +356,14 @@ noncomputable def onMatrix (A : Set Symbol) (loc : ι → GroundLocation Symbol)
     Matrix ι ι (PowerSeries k) :=
   Matrix.diagonal fun i => if (loc i).1 ∈ A then 1 else 0
 
+/-- `P_A Ω` has no constant term when `Ω` has none. -/
 theorem constantCoeff_onMatrix_mul (A : Set Symbol) (loc : ι → GroundLocation Symbol)
     {Ω : Matrix ι ι (PowerSeries k)} (hΩ : ∀ i j, constantCoeff (Ω i j) = 0) (i j : ι) :
     constantCoeff ((onMatrix k A loc * Ω) i j) = 0 := by
   rw [onMatrix, Matrix.diagonal_mul, map_mul, hΩ, mul_zero]
 
 omit [Fintype ι] in
+/-- The projection `P_A` does not depend on `z`: its derivative is `0`. -/
 theorem map_derivative_onMatrix (A : Set Symbol) (loc : ι → GroundLocation Symbol) :
     (onMatrix k A loc).map d⁄dX = 0 := by
   refine Matrix.ext fun i j => ?_
@@ -564,6 +578,8 @@ section Blocks
 
 variable {Symbol : Type u} {k : Type*} [Field k] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+/-- The rows `r` of `X` times the columns `c` of `1` are the submatrix of `X` on `r` and
+`c`. -/
 theorem submatrix_mul_one_submatrix {α β : Type*} (X : Matrix ι ι (PowerSeries k)) (r : α → ι)
     (c : β → ι) :
     X.submatrix r id * (1 : Matrix ι ι (PowerSeries k)).submatrix id c = X.submatrix r c := by
@@ -646,6 +662,7 @@ variable {Symbol : Type u} {k : Type*} [Field k] {ι : Type*} [Fintype ι]
 
 local notation "Pol" => MvPolynomial (GroundItem Symbol) k
 
+/-- The evaluation on `A` fixes the literals at the locations off `A`. -/
 theorem groundEval_X_literal_of_notMem {A : Set Symbol} {l : GroundLocation Symbol}
     (hl : l.1 ∉ A) (s : TranscendentalSyntax.Sign) :
     groundEval (k := k) A (MvPolynomial.X (l.literal s)) = MvPolynomial.X (l.literal s) := by
@@ -665,6 +682,7 @@ theorem groundEval_X_mul_X (A : Set Symbol) (l l' : GroundLocation Symbol) :
     · rw [groundEval_X_literal hl', mul_zero, ite_eq_left hl']
     · rw [groundEval_X_literal_of_notMem hl', ite_eq_right hl']
 
+/-- A sum whose terms vanish where `p` holds is the sum over the subtype where `p` fails. -/
 theorem sum_ite_eq_sum_subtype {β : Type*} [AddCommMonoid β] (p : ι → Prop) [DecidablePred p]
     (f : ι → β) : ∑ i, (if p i then 0 else f i) = ∑ i : {i // ¬ p i}, f i := by
   rw [← Fintype.sum_subtype_add_sum_subtype p]
@@ -674,6 +692,7 @@ theorem sum_ite_eq_sum_subtype {β : Type*} [AddCommMonoid β] (p : ι → Prop)
     sum_congr rfl fun i _ => ite_eq_right i.2
   rw [h1, h2, zero_add]
 
+/-- An algebra map applied coefficientwise fixes the series of scalars. -/
 theorem map_toRingHom_map_algebraMap {B B' : Type*} [CommRing B] [CommRing B'] [Algebra k B]
     [Algebra k B'] (φ : B →ₐ[k] B') (c : PowerSeries k) :
     map φ.toRingHom (map (algebraMap k B) c) = map (algebraMap k B') c := by
@@ -742,6 +761,8 @@ noncomputable def seriesOfEdges (loc : ι → GroundLocation Symbol)
     (Ω : Matrix ι ι (PowerSeries k)) : PowerSeries Alg :=
   ∑ i, ∑ j, map (algebraMap k Alg) (Ω i j) * C (edge k (loc i) (loc j))
 
+/-- The map of Proposition 7.1 sends the series of edges of `K` on the ground algebra to the
+series of edges `seriesOfEdges` of `K`. -/
 theorem map_groundAlgHom_groundEdges (loc : ι → GroundLocation Symbol)
     (K : Matrix ι ι (PowerSeries k)) :
     map (groundAlgHom k Symbol).toRingHom (groundEdges loc K) = seriesOfEdges loc K := by
@@ -752,12 +773,15 @@ theorem map_groundAlgHom_groundEdges (loc : ι → GroundLocation Symbol)
   rw [map_mul, map_toRingHom_map_algebraMap, map_C, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
     groundAlgHom_X_mul_X]
 
+/-- The series of edges of a matrix without constant term has no constant term. -/
 theorem constantCoeff_seriesOfEdges (loc : ι → GroundLocation Symbol)
     {K : Matrix ι ι (PowerSeries k)} (hK : ∀ i j, constantCoeff (K i j) = 0) :
     constantCoeff (seriesOfEdges loc K) = 0 := by
   rw [← map_groundAlgHom_groundEdges, ← coeff_zero_eq_constantCoeff_apply, coeff_map,
     coeff_zero_eq_constantCoeff_apply, constantCoeff_groundEdges loc hK, map_zero]
 
+/-- `log (ψ(c) e^T) = ψ(log c) + T`, for a series `c` with constant coefficient `1`, a series
+`T` without constant term and a ring homomorphism `ψ` applied coefficientwise. -/
 theorem seriesLog_map_mul_seriesExp {B B' : Type*} [CommRing B] [Algebra ℚ B] [CommRing B']
     [Algebra ℚ B'] (ψ : B →+* B') {c : PowerSeries B} (hc : constantCoeff c = 1)
     {T : PowerSeries B'} (hT : constantCoeff T = 0) :
@@ -771,6 +795,7 @@ theorem seriesLog_map_mul_seriesExp {B B' : Type*} [CommRing B] [Algebra ℚ B] 
   have h3 : constantCoeff (map ψ (seriesLog c) + T) = 0 := by rw [map_add, h2, hT, add_zero]
   rw [h1, ← seriesExp_add h2 hT, seriesLog_seriesExp h3]
 
+/-- `log D⁻¹ = -log D`, for a series `D` with constant coefficient `1`. -/
 theorem seriesLog_inv [CharZero k] {D : PowerSeries k} (hD : constantCoeff D = 1) :
     seriesLog D⁻¹ = -seriesLog D := by
   have hDi : constantCoeff D⁻¹ = 1 := by rw [PowerSeries.constantCoeff_inv, hD, inv_one]
@@ -785,6 +810,7 @@ theorem seriesLog_inv [CharZero k] {D : PowerSeries k} (hD : constantCoeff D = 1
   exact eq_neg_of_add_eq_zero_left h'
 
 omit [Fintype ι] in
+/-- A submatrix of `z ω` is `z` times the submatrix of `ω`. -/
 theorem submatrix_X_smul_map {α β : Type*} (ω : Matrix ι ι k) (r : α → ι) (c : β → ι) :
     ((X : PowerSeries k) • ω.map C).submatrix r c =
       (X : PowerSeries k) • (ω.submatrix r c).map C :=
