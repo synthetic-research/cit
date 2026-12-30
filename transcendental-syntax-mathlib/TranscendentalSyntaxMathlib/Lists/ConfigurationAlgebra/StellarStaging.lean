@@ -64,12 +64,13 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`:
 `ContractionSystem.stagingMap`, `ContractionSystem.stagingMap_isEquivalence`,
 `ContractionSystem.stagingMap_keeps` and `ContractionSystem.typesOn_mono` (`StagingTheorem.lean`).
 From `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
-`PlacedLabelledList.label_toConfiguration_of_mem` (`LabelledLists.lean`); `Item.Complementary`,
-`Label`, `Label.Complementary`, `Label.Complementary.sym_eq`, `Label.Complementary.symm`,
-`Label.complementary_mk`, `Label.ind`, `Label.mk`, `Label.sym`, `PlacedLabelledConfiguration.label`,
-`PlacedLabelledList.label` and `PlacedLabelledList.toConfiguration`
-(`PlacedLabelledConfiguration.lean`); `StellarList.GroupoidOver.interactions`,
-`StellarList.GroupoidOver.isEquivalence_reading`, `StellarList.GroupoidOver.mapInteractions`,
+`PlacedLabelledList.label_toConfiguration_of_mem` (`LabelledLists.lean`); `Item.head`
+(`Matching.lean`); `Item.Complementary`, `Label`, `Label.Complementary`,
+`Label.Complementary.sym_eq`, `Label.Complementary.symm`, `Label.complementary_mk`, `Label.ind`,
+`Label.mk`, `Label.sym`, `PlacedLabelledConfiguration.label`, `PlacedLabelledList.label` and
+`PlacedLabelledList.toConfiguration` (`PlacedLabelledConfiguration.lean`);
+`StellarList.GroupoidOver.interactions`, `StellarList.GroupoidOver.isEquivalence_reading`,
+`StellarList.GroupoidOver.mapInteractions`,
 `StellarList.GroupoidOver.mapInteractions_isEquivalence`,
 `StellarList.GroupoidOver.mapInteractions_keeps`, `StellarList.GroupoidOver.readingOver`,
 `StellarList.GroupoidOver.readingOver_keeps`, `StellarList.Programme.Equivalent` and
