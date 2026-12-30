@@ -25,6 +25,21 @@ read on the positions outside `⋃ N` through `comap` (`contract_eq_some`, `cont
 the identity and along composites, the types under transport and product, and the product
 natural, associative, commutative and unital. The axioms (C1)-(C4) are properties of the system
 (`ContractionSystem.TypesKept` and the others), not part of its data.
+
+The package declarations used are `pairSupport` and `mem_pairSupport`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `ContractionSystem`
+with `ContractionSystem.mk` and the fields `Compl`, `typ`, `transport`, `mul` and `contract`, and
+`Unmatched` (`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`); `Label` with
+`Label.sym`, `Label.Complementary`, `Label.Complementary.symm`, `Label.Complementary.isSome_sym`
+and `Label.Complementary.sym_eq`, and the labelled configurations, `PlacedLabelledConfiguration`
+with the field `label`, and `positions`, `contract` and `positions_of_contract_eq_some`, and their
+product and unit (`instMul`, `instOne`) with `positions_mul`, `label_mul_of_mem_left`,
+`label_mul_of_mem_right`, `mul_assoc`, `mul_comm_of_disjoint` and `one_mul`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedLabelledConfiguration.lean`); and
+`PlacedLabelledConfiguration.map` with `positions_map`, `label_map_apply`, `map_refl`, `map_map`,
+`map_one` and `map_mul`, and `PlacedLabelledConfiguration.comap` with `mem_positions_comap`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PositionMaps.lean`). No core declaration
+is used.
 -/
 
 namespace Contraction
@@ -33,7 +48,8 @@ open TranscendentalSyntax FiniteUnification
 
 universe u v
 
-/-- The positions outside `⋃ N`, read as positions of `S`. -/
+/-- The positions outside `⋃ N`, read as positions of `S`: Mathlib's
+`Function.Embedding.subtype`, under a name that says which positions it embeds. -/
 def Unmatched.embedding {S : Type v} (N : Finset (Sym2 S)) : Unmatched N ↪ S :=
   Function.Embedding.subtype _
 
@@ -53,11 +69,6 @@ up to variants fixing positions, whose positions are all of `S`. -/
 namespace StellarConfiguration
 
 variable {Symbol : Type u} {S S' S'' T T' : Type v}
-
-/-- A configuration is determined by its labelled configuration. -/
-theorem config_injective : Function.Injective
-    (config : StellarConfiguration Symbol S → PlacedLabelledConfiguration Symbol S) :=
-  fun _ _ h => StellarConfiguration.ext h
 
 /-! ## Renumbering -/
 
@@ -106,7 +117,7 @@ theorem disjoint_positions_inl_inr (C : PlacedLabelledConfiguration Symbol S)
   obtain ⟨b, -, hb⟩ := Finset.mem_map.1 hb
   exact Sum.inr_ne_inl hb
 
-/-- The unit (Paper I, Lemma 4.5(3)): the empty labelled list, on no positions. -/
+/-- The unit (Paper I, Definition 4.2(3)): the empty labelled list, on no positions. -/
 def one : StellarConfiguration Symbol PEmpty.{v + 1} where
   config := 1
   mem_positions p := p.elim
@@ -116,7 +127,7 @@ def one : StellarConfiguration Symbol PEmpty.{v + 1} where
 
 section Product
 
-open Classical
+open scoped Classical
 
 /- Inside this section every decidable equality is `Classical.decEq`, also on sums: instance
 search then never takes a sum apart, so the products of nested sums carry the same instances
