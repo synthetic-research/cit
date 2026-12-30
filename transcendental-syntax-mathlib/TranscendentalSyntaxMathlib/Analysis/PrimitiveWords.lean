@@ -34,11 +34,13 @@ measurements merging keeps*:
   `(i + j) L(i, j) ≤ C(i + j, i)`, the binomial bound `C(n, i) ≤ n C(n - 2, i - 1)`, and the
   values on words of one letter, used for the defect in the second proof of Corollary 7.26
   (ALG-122), in Appendix A.5;
-- maps of letters, for the proof of Theorem 7.14 (ALG-106) at main 2edd31c72: they commute with
-  powers (`Words.power_map`, `Words.prod_map_power`), a word whose image is primitive is
+- maps of letters, for the proof of Theorem 7.14 (ALG-106) at main 2edd31c72 and, through
+  `Words.IsPrimitive.of_map` in `MeasurementWords.lean`, for Lemma A.17 (ALG-188): they commute
+  with powers (`Words.power_map`, `Words.prod_map_power`), a word whose image is primitive is
   primitive (`Words.IsPrimitive.of_map`), injective maps keep the words and the cycles primitive,
-  and only them (`Words.isPrimitive_map`, `Words.isPrimitiveCycle_map`), and the weight of the
-  image of a cycle is the weight of the composite (`Words.weight_map`).
+  and only them (`Words.isPrimitive_map`, `Words.isPrimitiveCycle_map`), and keep distinct cycles
+  distinct (`Words.cycleMap_injective`), and the weight of the image of a cycle is the weight of
+  the composite (`Words.weight_map`).
 
 As a check of the definition, Möbius inversion of `k ^ n = ∑_{d ∣ n} d M_k(d)` gives Moreau's
 formula `n M_k(n) = ∑_{d e = n} μ(d) k ^ e` (`Words.mul_cycleCount_eq_sum_moebius`), so
@@ -46,10 +48,12 @@ formula `n M_k(n) = ∑_{d e = n} μ(d) k ^ e` (`Words.mul_cycleCount_eq_sum_moe
 
 A word is a list, and a word up to rotation is an element of Mathlib's `Cycle`, the quotient of
 lists by `List.IsRotated`. Primitivity does not depend on the rotation, so it descends to `Cycle`
-(`Words.IsPrimitiveCycle`), and `M_k(n)` and `L(i, j)` are cardinalities of sets of cycles, not
-formulas. Their counting identities come from two bijections: a primitive word of length `d` has
-exactly `d` rotations (`Words.card_primitive_words`), and the words of length `n` are the powers
-of the primitive words of the lengths dividing `n` (`Words.card_words_eq_sum`).
+(`Words.IsPrimitiveCycle`): a primitive cycle is not empty (`Words.IsPrimitiveCycle.length_pos`),
+and every rotation of its chosen word is primitive (`Words.isPrimitive_out_rotate`). `M_k(n)` and
+`L(i, j)` are cardinalities of sets of cycles, not formulas. Their counting identities come from
+two bijections: a primitive word of length `d` has exactly `d` rotations
+(`Words.card_primitive_words`), and the words of length `n` are the powers of the primitive words
+of the lengths dividing `n` (`Words.card_words_eq_sum`).
 
 Mathlib only: `List.rotate`, `List.IsRotated`, `Cycle`, `Cycle.map`, `Nat.divisors`, `card_vector`,
 `Fintype.card_finset_len`, `List.count_ofFn`, `Nat.exists_mul_mod_eq_gcd` and
@@ -360,6 +364,17 @@ theorem length_out (c : Cycle α) : (Quotient.out c : List α).length = c.length
   conv_rhs => rw [← coe_out c]
   rfl
 
+/-- A primitive cycle is not empty. -/
+theorem IsPrimitiveCycle.length_pos {c : Cycle α} (hc : IsPrimitiveCycle c) :
+    0 < c.length := by
+  rw [← length_out]
+  exact List.length_pos_iff.mpr ((isPrimitiveCycle_iff_out c).mp hc).ne_nil
+
+/-- The chosen word of a primitive cycle, rotated, is primitive. -/
+theorem isPrimitive_out_rotate {c : Cycle α} (hc : IsPrimitiveCycle c) (r : ℕ) :
+    IsPrimitive ((Quotient.out c : List α).rotate r) :=
+  (isPrimitive_rotate_iff r).mpr ((isPrimitiveCycle_iff_out c).mp hc)
+
 /-- Orbit counting: when a property `Q` of words up to rotation fixes their length to
 `d > 0`, the primitive words with `Q` are `d` times as many as the primitive words up to
 rotation with `Q`, since a primitive word of length `d` has `d` distinct rotations. -/
@@ -371,7 +386,7 @@ theorem card_primitive_words (Q : Cycle α → Prop) {d : ℕ} (hd : 0 < d)
       IsPrimitive ((Quotient.out p.1.1 : List α).rotate p.2) ∧
         Q (((Quotient.out p.1.1 : List α).rotate p.2 : List α) : Cycle α) := by
     rintro ⟨⟨c, hc, hQc⟩, r⟩
-    refine ⟨(isPrimitive_rotate_iff _).mpr ((isPrimitiveCycle_iff_out c).mp hc), ?_⟩
+    refine ⟨isPrimitive_out_rotate hc _, ?_⟩
     rw [coe_out_rotate]
     exact hQc
   let f : {c : Cycle α // IsPrimitiveCycle c ∧ Q c} × Fin d →
@@ -739,7 +754,10 @@ theorem weight_binary {R : Type*} [CommMonoid R] (a b : R) (c : Cycle (Fin 2)) :
     · simp [ih]
       rw [_root_.pow_succ', mul_left_comm]
 
-/-! ## Maps of letters -/
+/-! ## Maps of letters
+
+For the proof of Theorem 7.14 (ALG-106) and, through `IsPrimitive.of_map` in
+`MeasurementWords.lean`, for Lemma A.17 (ALG-188). -/
 
 /-- Mapping the letters of a word commutes with taking its powers. -/
 theorem power_map {β : Type*} (f : α → β) (ν : List α) (d : ℕ) :
@@ -771,6 +789,17 @@ theorem isPrimitiveCycle_map {β : Type*} {f : α → β} (hf : Function.Injecti
     IsPrimitiveCycle (c.map f) ↔ IsPrimitiveCycle c := by
   obtain ⟨l, rfl⟩ := exists_coe c
   rw [Cycle.map_coe, isPrimitiveCycle_coe, isPrimitiveCycle_coe, isPrimitive_map hf]
+
+/-- An injective map of letters sends distinct cycles to distinct cycles. -/
+theorem cycleMap_injective {β : Type*} {f : α → β} (hf : Function.Injective f) :
+    Function.Injective (Cycle.map f) := by
+  intro c c' h
+  obtain ⟨l, rfl⟩ := exists_coe c
+  obtain ⟨l', rfl⟩ := exists_coe c'
+  rw [Cycle.map_coe, Cycle.map_coe, Cycle.coe_eq_coe] at h
+  obtain ⟨r, hr⟩ := h
+  rw [← List.map_rotate] at hr
+  exact Cycle.coe_eq_coe.mpr ⟨r, List.map_injective_iff.mpr hf hr⟩
 
 /-- The weight of the image of a cycle under a map of letters is the weight of the composite. -/
 theorem weight_map {β M : Type*} [CommMonoid M] (f : α → β) (w : β → M) (c : Cycle α) :

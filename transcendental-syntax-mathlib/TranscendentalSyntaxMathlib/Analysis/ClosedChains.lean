@@ -19,9 +19,6 @@ is related to the next, and the last to the first.
   rotation (`Words.finsum_closedChain`), and for the products of the weights of the letters,
   `∑_l ω(l) = ∑_c |c| ω(c)^(m / |c|)` (`Words.finsum_closedChain_prod`), the weighted form of
   `Words.card_words_eq_sum`.
-- An injective map of letters keeps distinct cycles distinct (`Words.cycleMap_injective`); it
-  also keeps them primitive and their weights (`Words.isPrimitiveCycle_map` and
-  `Words.weight_map` of `PrimitiveWords.lean`).
 - For letters weighted by formal power series without constant coefficient, the weight of a
   cycle `c` is divisible by `X^|c|` (`Words.X_pow_length_dvd_weight`), so in degree `N` only the
   cycles of length at most `N` count, and the sum over `m < N` of the coefficients of degree `N`
@@ -31,30 +28,18 @@ is related to the next, and the last to the first.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Analysis/PrimitiveWords.lean`:
 `Words.power`, `Words.power_zero`, `Words.power_one`, `Words.power_succ`, `Words.nil_power`,
-`Words.length_power`, `Words.prod_map_power`, `Words.IsPrimitive`, `Words.IsPrimitive.ne_nil`,
-`Words.isPrimitive_rotate_iff`, `Words.IsPrimitive.rotate_inj`, `Words.exists_primitive_root`,
-`Words.eq_of_power_eq_power`, `Words.IsPrimitiveCycle`, `Words.isPrimitiveCycle_coe`,
+`Words.length_power`, `Words.prod_map_power`, `Words.IsPrimitive.ne_nil`,
+`Words.IsPrimitive.rotate_inj`, `Words.exists_primitive_root`, `Words.eq_of_power_eq_power`,
+`Words.IsPrimitiveCycle`, `Words.IsPrimitiveCycle.length_pos`, `Words.isPrimitiveCycle_coe`,
 `Words.coe_out`, `Words.exists_coe`, `Words.coe_out_rotate`, `Words.isPrimitiveCycle_iff_out`,
-`Words.length_out`, `Words.weight` and `Words.weight_coe`. No declaration of the core is used.
+`Words.isPrimitive_out_rotate`, `Words.length_out`, `Words.weight` and `Words.weight_coe`. No
+declaration of the core is used.
 -/
 
 namespace Contraction
 namespace Words
 
 variable {α : Type*}
-
-/-! ## Injective maps of letters -/
-
-/-- An injective map of letters sends distinct cycles to distinct cycles. -/
-theorem cycleMap_injective {β : Type*} {f : α → β} (hf : Function.Injective f) :
-    Function.Injective (Cycle.map f) := by
-  intro c c' h
-  obtain ⟨l, rfl⟩ := exists_coe c
-  obtain ⟨l', rfl⟩ := exists_coe c'
-  rw [Cycle.map_coe, Cycle.map_coe, Cycle.coe_eq_coe] at h
-  obtain ⟨r, hr⟩ := h
-  rw [← List.map_rotate] at hr
-  exact Cycle.coe_eq_coe.mpr ⟨r, List.map_injective_iff.mpr hf hr⟩
 
 /-! ## Chains around powers -/
 
@@ -101,21 +86,10 @@ in the alternating 1-circuits of `InteractionGraphs.lean`. -/
 abbrev ChainCycle (R : α → α → Prop) (m : ℕ) : Type _ :=
   {c : Cycle α // c.Chain R ∧ IsPrimitiveCycle c ∧ c.length ∣ m}
 
-/-- A primitive cycle is not empty. -/
-theorem IsPrimitiveCycle.length_pos {c : Cycle α} (hc : IsPrimitiveCycle c) :
-    0 < c.length := by
-  rw [← length_out]
-  exact List.length_pos_iff.mpr ((isPrimitiveCycle_iff_out c).mp hc).ne_nil
-
 /-- For `m > 0`, the length of a primitive cycle dividing `m` goes into it at least once. -/
 theorem ChainCycle.div_length_pos {R : α → α → Prop} {m : ℕ} (hm : 0 < m) (c : ChainCycle R m) :
     0 < m / c.1.length :=
   Nat.div_pos (Nat.le_of_dvd hm c.2.2.2) c.2.2.1.length_pos
-
-/-- The chosen word of a primitive cycle, rotated, is primitive. -/
-theorem isPrimitive_out_rotate {c : Cycle α} (hc : IsPrimitiveCycle c) (r : ℕ) :
-    IsPrimitive ((Quotient.out c : List α).rotate r) :=
-  (isPrimitive_rotate_iff r).mpr ((isPrimitiveCycle_iff_out c).mp hc)
 
 /-- The closed chain `(ν_c.rotate r) ^ (m / |c|)` of length `m`, for a primitive cycle `c` of `R`
 of length dividing `m > 0`, its chosen word `ν_c` and `r < |c|`. -/
