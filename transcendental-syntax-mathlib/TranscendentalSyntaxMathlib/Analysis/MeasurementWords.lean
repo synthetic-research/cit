@@ -37,14 +37,16 @@ proofs of Theorems 7.20 and 7.24 in Appendix A.5 use Lemma A.19(2) only through 
 
 The weight of a primitive word up to rotation lies in `(0, 1)` (`Words.weight_mem_Ioo`).
 
-Uses `Words.IsPrimitive`, `Words.IsPrimitive.ne_nil`, `Words.power`, `Words.length_power`,
-`Words.exists_primitive_root`, `Words.eq_of_power_eq_power`, `Words.PrimitiveCycle`,
-`Words.isPrimitiveCycle_coe`,
-`Words.isPrimitiveCycle_iff_out`, `Words.exists_coe`, `Words.coe_out_rotate`, `Words.length_out`,
-`Words.weight`, `Words.cycleCount`, `Words.cycleCount_zero`, `Words.card_primitive_length` and
-`Words.pow_le_mul_cycleCount_add` of `PrimitiveWords`, `Words.tsum_const_of_finite` of
-`ForcedLogarithm`, and `Words.measurements_any_sign_real` of `SignedMeasurements`. No
-declaration of the core is used.
+Uses `Words.IsPrimitive`, `Words.IsPrimitive.ne_nil`, `Words.IsPrimitive.rotate_inj`,
+`Words.IsPrimitive.of_map`, `Words.isPrimitive_map`, `Words.power`, `Words.length_power`,
+`Words.prod_map_power`, `Words.exists_primitive_root`, `Words.eq_of_power_eq_power`,
+`Words.IsPrimitiveCycle`, `Words.IsPrimitiveCycle.length_pos`, `Words.PrimitiveCycle`,
+`Words.isPrimitiveCycle_coe`, `Words.isPrimitiveCycle_iff_out`, `Words.isPrimitiveCycle_map`,
+`Words.isPrimitive_out_rotate`, `Words.exists_coe`, `Words.coe_out`, `Words.coe_out_rotate`,
+`Words.length_out`, `Words.weight`, `Words.weight_coe`, `Words.weight_map`, `Words.cycleCount`,
+`Words.cycleCount_zero`, `Words.card_primitive_length` and `Words.pow_le_mul_cycleCount_add` of
+`PrimitiveWords`, `Words.tsum_const_of_finite` of `ForcedLogarithm`, and
+`Words.measurements_any_sign_real` of `SignedMeasurements`. No declaration of the core is used.
 -/
 namespace Contraction
 namespace Words
@@ -228,8 +230,7 @@ rotation, each obtained once. -/
 noncomputable def rotationEquiv (ι : Type*) :
     (Σ c : PrimitiveCycle ι, Fin c.1.length) ≃ {ν : List ι // IsPrimitive ν} :=
   Equiv.ofBijective
-    (fun p => ⟨(Quotient.out p.1.1 : List ι).rotate p.2,
-      (isPrimitive_rotate_iff _).mpr ((isPrimitiveCycle_iff_out p.1.1).mp p.1.2)⟩)
+    (fun p => ⟨(Quotient.out p.1.1 : List ι).rotate p.2, isPrimitive_out_rotate p.1.2 _⟩)
     (by
       constructor
       · rintro ⟨⟨c, hc⟩, r⟩ ⟨⟨c', hc'⟩, r'⟩ h
@@ -269,11 +270,9 @@ theorem wordWeight_rotationEquiv (w : ι → ℝ) (p : Σ c : PrimitiveCycle ι,
   change wordWeight w ((Quotient.out p.1.1 : List ι).rotate p.2) = _
   rw [wordWeight_rotate, ← weight_eq_wordWeight, coe_out]
 
-theorem length_pos_of_primitiveCycle (c : PrimitiveCycle ι) : 0 < c.1.length := by
-  obtain ⟨c, hc⟩ := c
-  obtain ⟨l, rfl⟩ := exists_coe c
-  rw [Cycle.length_coe]
-  exact List.length_pos_iff.mpr ((isPrimitiveCycle_coe l).mp hc).ne_nil
+/-- A primitive word up to rotation is not empty (`IsPrimitiveCycle.length_pos`). -/
+theorem length_pos_of_primitiveCycle (c : PrimitiveCycle ι) : 0 < c.1.length :=
+  c.2.length_pos
 
 /-- Every nonempty word is, in exactly one way, a power `ν ^ (n + 1)` of a primitive word. -/
 noncomputable def powerEquiv (ι : Type*) :

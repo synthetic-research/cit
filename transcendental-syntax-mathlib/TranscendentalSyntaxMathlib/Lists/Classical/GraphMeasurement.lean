@@ -46,8 +46,8 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Class
 `GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym` (`GraphEncodings.lean`); from
 `TranscendentalSyntaxMathlib/Analysis/`: `Words.WeightedGraph.weight`, `Words.Follows`,
 `Words.Circuit` and `Words.circuitWeight` (`InteractionGraphs.lean`), `Words.IsPrimitiveCycle`,
-`Words.weight`, `Words.weight_coe`, `Words.exists_coe`, `Words.isPrimitiveCycle_map` and
-`Words.weight_map` (`PrimitiveWords.lean`), and `Words.cycleMap_injective`,
+`Words.weight`, `Words.weight_coe`, `Words.exists_coe`, `Words.isPrimitiveCycle_map`,
+`Words.cycleMap_injective` and `Words.weight_map` (`PrimitiveWords.lean`), and
 `Words.exists_rel_of_chain` and `Words.sum_range_finsum_closedChain` (`ClosedChains.lean`); and
 from `TranscendentalSyntaxMathlib/Algebra/`: `seriesLog` and `coeff_seriesLog`
 (`PowerSeries.lean`), `MatrixSeries.negLogOneSub`, `MatrixSeries.coeff_negLogOneSub`,
