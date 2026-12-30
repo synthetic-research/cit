@@ -273,6 +273,7 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PlacedConfiguratio
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PlacedContraction
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PlacedLabelledConfiguration
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PolynomialAlgebras
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PositionMaps
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PrincipalUnifiers
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ProgrammeExecutions
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ProgrammeInteractions
@@ -280,6 +281,7 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ProgrammeStaging
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ProgrammeStagingCounts
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Series
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Staging
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSystem
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Unifier
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Wick
 import TranscendentalSyntaxMathlib.Lists.Families.Classes
@@ -407,6 +409,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NetPoints
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.OneSetModel
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PartWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgClosedPredicates
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgFoci
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
@@ -428,6 +431,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.WireSums
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.DisjointInterfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Evaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.FullAbstractionWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InnerColours
