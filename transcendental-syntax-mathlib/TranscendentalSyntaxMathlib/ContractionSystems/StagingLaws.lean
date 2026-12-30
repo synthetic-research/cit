@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.ContractionSystems.ClassSeries
+import TranscendentalSyntaxMathlib.ContractionSystems.OrderTwoOperators
 
 /-!
 # The laws of staging
