@@ -338,7 +338,7 @@
     {
      "name": "Contraction.principal_subst_variant",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PrincipalUnifiers.lean",
-     "line": 39
+     "line": 45
     }
    ],
    "proofs": [
@@ -540,7 +540,7 @@
     {
      "name": "Contraction.PlacedList.locality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean",
-     "line": 153
+     "line": 168
     },
     {
      "name": "Contraction.PlacedList",
@@ -560,7 +560,7 @@
     {
      "name": "Contraction.PlacedList.IsMatching",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean",
-     "line": 46
+     "line": 61
     },
     {
      "name": "Contraction.PlacedList.equations",
@@ -585,7 +585,7 @@
     {
      "name": "Contraction.PlacedList.principal_renames_apart",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean",
-     "line": 114
+     "line": 129
     },
     {
      "name": "Contraction.exists_tidy_principal",
