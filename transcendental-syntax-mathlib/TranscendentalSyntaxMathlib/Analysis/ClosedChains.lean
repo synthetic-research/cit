@@ -92,14 +92,8 @@ theorem exists_rel_right_of_forall₂ {β : Type*} {R : α → β → Prop} {l�
 /-- If `R` relates two lists letter by letter, a letter of the first is related to each letter of
 the second. -/
 theorem exists_rel_left_of_forall₂ {β : Type*} {R : α → β → Prop} {l₁ : List α}
-    {l₂ : List β} (h : List.Forall₂ R l₁ l₂) {b : β} (hb : b ∈ l₂) : ∃ a ∈ l₁, R a b := by
-  induction h with
-  | nil => simp at hb
-  | cons hab _ ih =>
-    rcases List.mem_cons.1 hb with rfl | hb
-    · exact ⟨_, List.mem_cons_self, hab⟩
-    · obtain ⟨a, ha, h⟩ := ih hb
-      exact ⟨a, List.mem_cons_of_mem _ ha, h⟩
+    {l₂ : List β} (h : List.Forall₂ R l₁ l₂) {b : β} (hb : b ∈ l₂) : ∃ a ∈ l₁, R a b :=
+  exists_rel_right_of_forall₂ (R := flip R) (List.Forall₂.flip (R := flip R) h) hb
 
 /-- In a cycle whose consecutive letters are related by `R`, the last and the first included, each
 letter is related to a letter of the cycle, and a letter of the cycle is related to it. -/

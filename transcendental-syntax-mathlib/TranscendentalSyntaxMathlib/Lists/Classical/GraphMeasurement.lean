@@ -1,7 +1,6 @@
 import TranscendentalSyntaxMathlib.Lists.Classical.GraphEncodings
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ClosedWalks
 import TranscendentalSyntaxMathlib.Analysis.ClosedChains
-import TranscendentalSyntaxMathlib.Algebra.PowerSeries
 
 /-!
 # The measurement of two graphs, read off their encodings
@@ -21,15 +20,12 @@ not proved here.
   lies in the cut (`GradedGraph.Encoding.unionHeadSym_mem_cut`).
 - The matrix `Ω` of the edges on a finite set of symbols (`GradedGraph.Encoding.symbolMatrix`),
   whose entries have no constant term (`GradedGraph.Encoding.constantCoeff_symbolMatrix`).
-- The two logarithms of the package agree: for a series `h` with constant coefficient `1`,
-  `-seriesLog h = negLogOneSub (1 - h)` (`neg_seriesLog_eq_negLogOneSub`). This module is the
-  first to import both.
-- The determinant step (`GradedGraph.Encoding.neg_seriesLog_det_symbolMatrix`). By
-  `MatrixSeries.harmonic_eq_negLogDet`, `-log det(1 - Ω_AA)` is the harmonic trace
-  `∑_{k ≥ 1} tr(Ω_AA^k) / k`. In degree `N`, `Ω_AA` agrees with the weight matrix of the finitely
-  many edges of order at most `N` whose symbols lie in the cut
-  (`MatrixSeries.coeff_harmonic_congr`). The harmonic trace of that matrix expands over closed
-  walks (`MatrixSeries.coeff_harmonic_weightMatrix`), which group by primitive cycles
+- The determinant step (`GradedGraph.Encoding.neg_seriesLog_det_symbolMatrix`). As the two formal
+  logarithms agree (`neg_seriesLog_eq_negLogOneSub`), `MatrixSeries.harmonic_eq_negLogDet` gives
+  `-log det(1 - Ω_AA)` as the harmonic trace `∑_{k ≥ 1} tr(Ω_AA^k) / k`. In degree `N`, `Ω_AA`
+  agrees with the weight matrix of the finitely many edges of order at most `N` whose symbols lie
+  in the cut (`MatrixSeries.coeff_harmonic_congr`). The harmonic trace of that matrix expands over
+  closed walks (`MatrixSeries.coeff_harmonic_weightMatrix`), which group by primitive cycles
   (`Words.sum_range_finsum_closedChain`). Along the inclusion of these edges, the primitive cycles
   are, by Lemma 7.13, the alternating 1-circuits of order at most `N`, with the same weights
   (`Words.cycleMap_injective`, `Words.isPrimitiveCycle_map`, `Words.weight_map`): each edge of
@@ -40,22 +36,23 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Class
 `GradedGraph`, `GradedGraph.toWeightedGraph`, `GradedGraph.constantCoeff_sum_elim`,
 `GradedGraph.finite_sum_order_le`, `GradedGraph.mem_lists_of_order_prod_le`,
 `GradedGraph.order_le_of_coeff_negLogOneSub_ne_zero` and `GradedGraph.gradedMeasurement`
-(`GradedGraphs.lean`), and `GradedGraph.NoTripleVertices`, `GradedGraph.Encoding`,
+(`GradedGraphs.lean`), `GradedGraph.NoTripleVertices`, `GradedGraph.Encoding`,
 `GradedGraph.Encoding.tailSym`, `GradedGraph.Encoding.headSym`, `GradedGraph.Encoding.cut`,
 `GradedGraph.Encoding.headSym_eq_tailSym_iff` and
-`GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym` (`GraphEncodings.lean`); from
+`GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym` (`GraphEncodings.lean`), and
+`neg_seriesLog_eq_negLogOneSub` (`DeterminantFormula.lean`); from
 `TranscendentalSyntaxMathlib/Analysis/`: `Words.WeightedGraph.weight`, `Words.Follows`,
 `Words.Circuit` and `Words.circuitWeight` (`InteractionGraphs.lean`), `Words.IsPrimitiveCycle`,
 `Words.weight`, `Words.weight_coe`, `Words.exists_coe`, `Words.isPrimitiveCycle_map`,
 `Words.cycleMap_injective` and `Words.weight_map` (`PrimitiveWords.lean`), and
 `Words.exists_rel_of_chain` and `Words.sum_range_finsum_closedChain` (`ClosedChains.lean`); and
-from `TranscendentalSyntaxMathlib/Algebra/`: `seriesLog` and `coeff_seriesLog`
-(`PowerSeries.lean`), `MatrixSeries.negLogOneSub`, `MatrixSeries.coeff_negLogOneSub`,
-`MatrixSeries.constantCoeff_det_one_sub` and `MatrixSeries.harmonic_eq_negLogDet`
-(`Matrix/FormalLogDet.lean`), and `CyclicWord.Trace.weightMatrix`,
-`CyclicWord.Trace.weightMatrix_apply`, `MatrixSeries.coeff_harmonic_congr`,
-`MatrixSeries.coeff_harmonic_weightMatrix` and `MatrixSeries.coeff_negLogOneSub_eq_sum_range`
-(`Matrix/ClosedWalks.lean`). No core declaration is used.
+from `TranscendentalSyntaxMathlib/Algebra/`: `seriesLog` (`PowerSeries.lean`),
+`MatrixSeries.negLogOneSub`, `MatrixSeries.constantCoeff_det_one_sub` and
+`MatrixSeries.harmonic_eq_negLogDet` (`Matrix/FormalLogDet.lean`), and
+`CyclicWord.Trace.weightMatrix`, `CyclicWord.Trace.weightMatrix_apply`,
+`MatrixSeries.coeff_harmonic_congr`, `MatrixSeries.coeff_harmonic_weightMatrix` and
+`MatrixSeries.coeff_negLogOneSub_eq_sum_range` (`Matrix/ClosedWalks.lean`). No core declaration
+is used.
 -/
 
 open PowerSeries
@@ -63,24 +60,6 @@ open PowerSeries
 universe u
 
 namespace Contraction
-
-/-- The two logarithms of the package agree: for a series `H` with constant coefficient `1`,
-`-seriesLog H` is `negLogOneSub (1 - H)`, the series `-log(1 - a)` at `a = 1 - H`. The lemma lives
-here because this module is the first to import both `Algebra/PowerSeries.lean` and
-`Algebra/Matrix/FormalLogDet.lean`. -/
-theorem neg_seriesLog_eq_negLogOneSub {B : Type*} [CommRing B] [Algebra ℚ B] {H : PowerSeries B}
-    (hH : constantCoeff H = 1) : -seriesLog H = MatrixSeries.negLogOneSub (1 - H) := by
-  ext n
-  rw [map_neg, coeff_seriesLog hH, MatrixSeries.coeff_negLogOneSub, ← Finset.sum_neg_distrib]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  by_cases hj : j = 0
-  · simp [hj]
-  · rw [ite_eq_right hj, ite_eq_right hj, show H - 1 = -(1 - H) by ring, neg_pow (1 - H) j,
-      show ((-1 : PowerSeries B) ^ j) = C (algebraMap ℚ B ((-1) ^ j)) by simp, coeff_C_mul,
-      ← mul_assoc, ← map_mul, ← neg_mul, ← map_neg]
-    congr 2
-    rw [div_mul_eq_mul_div, ← pow_add, show j + 1 + j = 2 * j + 1 by ring, pow_succ, pow_mul,
-      neg_one_sq, one_pow, one_mul, neg_div, neg_neg, one_div]
 
 namespace GradedGraph
 namespace Encoding
