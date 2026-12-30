@@ -18,8 +18,8 @@ diagrammatic order: `f ≫ g` is `g ∘ f`, so `φ ∘ dec(R)` is `decProg nil b
 
 * **Idempotents.** For a morphism `h` of the envelope of a wide subcategory, `h ∘ p = h` and
   `p ∘ h = h` hold for its underlying morphism (`CfgPacking.p_hom_comp_f_hom`,
-  `CfgPacking.f_hom_comp_p_hom`), and an idempotent absorbs a repeated last factor
-  (`CfgPacking.comp_comp_p_comp_p`).
+  `CfgPacking.f_hom_comp_p_hom`), and, for `g ≫ h = h`, the idempotent `p` absorbs a
+  repeated last factor, `g ≫ (h ≫ d ≫ p) ≫ p = h ≫ d ≫ p` (`CfgPacking.comp_comp_p_comp_p`).
 * **The idempotent `φ̂ := pk_R(φ ∘ dec(R))`** of an object `(R, φ)` of `Kar(Prog)`
   (`CfgPacking.hatIdem`) has one output and is idempotent, with `dec(R) ∘ φ̂ = φ ∘ dec(R)`
   (`CfgPacking.oneOutput_hatIdem`, `CfgPacking.hatIdem_idem`, `CfgPacking.hatIdem_comp_decProg`).
