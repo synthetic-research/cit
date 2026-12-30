@@ -63,11 +63,10 @@ universe u
 
 namespace Contraction
 
-open Classical in
-/-- A sum taken in each degree has, in each degree `i ≤ n`, the coefficient of the finite sum of
-the series over any finite set `S` that contains every index whose series has order at most
-`n`. -/
-theorem coeff_mk_finsum_eq_coeff_sum {k I : Type*} [CommRing k] (P : I → Prop) [DecidablePred P]
+/-- A sum taken in each degree of the series `w x` with `P x` has, in each degree `i ≤ n`, the
+coefficient of the finite sum of these series over any finite set `S` that contains every index
+whose series has order at most `n`. -/
+theorem coeff_mk_finsum_eq_coeff_sum {k I : Type*} [Semiring k] (P : I → Prop) [DecidablePred P]
     (w : I → PowerSeries k) {S : Finset I} {n i : ℕ} (hS : ∀ x, (w x).order ≤ n → x ∈ S)
     (hi : i ≤ n) :
     coeff i (PowerSeries.mk fun m => ∑ᶠ x, if P x then coeff m (w x) else 0) =
