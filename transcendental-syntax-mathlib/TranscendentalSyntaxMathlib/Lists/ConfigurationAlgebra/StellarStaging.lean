@@ -23,7 +23,8 @@ the direct execution, through the stellar reading of Lemma 4.12 (STR-055).
   (`MapOver.quasiInverse`), `ContractionSystem.stagingMap` and a third reading, read back through
   `E`, full and faithful.
   Under (a) and (b) it is an equivalence (`thetaOver_isEquivalence`); it keeps weights and degrees
-  (`thetaOver_keeps`); and through the readings it is `Θ` (`thetaOverIso`).
+  (`thetaOver_keeps`); and through the readings its functor is that of `Θ`, as functors
+  (`thetaOverIso`); that this isomorphism is one over `R_k` is not stated.
 * `StellarList.Programme.stagingOver`: for `W` free of `A`, the equivalence over `R_c` from
   `Int_B(X_A + W)` to `Int_{A ∪ B}(X + W)` (`stagingOver_isEquivalence`) that keeps weights and
   degrees (`stagingOver_keeps`): `G_*` of the inclusion with `ι_W` (`sumExecutionsOver`), followed
@@ -36,10 +37,10 @@ Readings, besides those of `StellarExecutionMaps.lean` and `StellarExecutionSums
 folder: the programmes `X` and `W` of a sum lie in universes that `Int` keeps; `Θ` of the general
 form is `ContractionSystem.stagingMap`, `U_σ ∘ Expand` followed by the identification of
 Proposition 4.20(1), as in `StagingTheorem.lean`; and "expansion is an equivalence over `R_c`" is
-read as: the map `stagingOver`, which through Corollary 4.23, Lemma 3.20 and the readings is `Θ`,
-is an equivalence over `R_c`. By hand remain that this map is the expansion of the statement
-itself, that collapse is its quasi-inverse, and that the composites are isomorphic to the
-identities by renamings of instances alone.
+read as: the map `stagingOver`, built from the inclusion with `ι_W` of Corollary 4.23, `G_*` of
+Lemma 3.20 and `Θ` through the readings, is an equivalence over `R_c`. By hand remain that this
+map is the expansion of the statement itself, that collapse is its quasi-inverse, and that the
+composites are isomorphic to the identities by renamings of instances alone.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`:
 `MapOver.ofBaseChange` and `MapOver.ofBaseChange_keeps` (`BaseChangeOfMaps.lean`);
@@ -262,9 +263,9 @@ theorem thetaOver_keeps : (Y.thetaOver A B R₁ R₂ hY ha).Keeps := by
           stellarSystem_natural stellarSystem_local stellarSystem_staged hY ha).comp
           (Y.readingOver_keeps (A ∪ B) R₂))))
 
-/-- **Through the readings, `Θ` read over `R_c` is `Θ`**: the second stage of the reading, the
-reading of `Int_{B,R₂}(Int_{A,R₁}(Y))` and `thetaOver` compose to `Θ` followed by the reading of
-`Int_{A ∪ B,R₂}(Y)`, up to the units of the two inverses. -/
+/-- **Through the readings, the functor of `Θ` read over `R_c` is that of `Θ`**, as functors: the
+second stage of the reading, the reading of `Int_{B,R₂}(Int_{A,R₁}(Y))` and `thetaOver` compose
+to `Θ` followed by the reading of `Int_{A ∪ B,R₂}(Y)`, up to the units of the two maps back. -/
 noncomputable def thetaOverIso :
     (Y.thetaExecutionsMap A B R₁ R₂).functor ⋙ ((Y.interactions A R₁).readingOver B R₂).functor ⋙
         (Y.thetaOver A B R₁ R₂ hY ha).functor ≅
