@@ -152,8 +152,10 @@ def comp (F : MapOver X X') (F' : MapOver X' X'') : MapOver X X'' where
   functor := F.functor ⋙ F'.functor
   iso := F.iso ≪≫ Functor.isoWhiskerLeft F.functor F'.iso ≪≫ (Functor.associator _ _ _).symm
 
+/-- The functor of the identity map over `B` is the identity functor. -/
 theorem id_functor : (MapOver.id X).functor = 𝟭 Y := rfl
 
+/-- The functor of a composite map over `B` is the composite `G'G` of the functors. -/
 theorem comp_functor (F : MapOver X X') (F' : MapOver X' X'') :
     (F.comp F').functor = F.functor ⋙ F'.functor := rfl
 
@@ -182,9 +184,11 @@ theorem comp_id (F : MapOver X X') : F.comp (MapOver.id X') = F :=
 
 end Laws
 
+/-- The identity map over `B` keeps weights and degrees. -/
 theorem Keeps.id : (MapOver.id X).Keeps :=
   ⟨fun _ => rfl, fun _ => rfl⟩
 
+/-- Maps over `B` that keep weights and degrees compose to one that keeps them. -/
 theorem Keeps.comp {F : MapOver X X'} {F' : MapOver X' X''} (h : F.Keeps) (h' : F'.Keeps) :
     (F.comp F').Keeps :=
   ⟨fun y => (h'.weight _).trans (h.weight y), fun y => (h'.degree _).trans (h.degree y)⟩
