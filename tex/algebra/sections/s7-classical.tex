@@ -988,8 +988,22 @@ $G \exe H$ is then $\langle \xi \rangle = [f_\xi^-, g_\xi^+]$, with
 $f_\xi$ the tail symbol of the first edge of $\xi$ and $g_\xi$ the head
 symbol of its last edge.
 \end{theorem}
-% status: by hand, proof in the paper; computed, check C7 of the computed
-% checks (Appendix app:checks)
+% status: Lean, for any fixed ground term in place of nil: for the
+% encodings Contraction.GradedGraph.Encoding of families without triple
+% vertices, Contraction.GradedGraph.NoTripleVertices, two distinct graphs
+% of them and the graph execution encoded by the inherited symbols,
+% Contraction.GradedGraph.Encoding.inherit,
+% Contraction.GradedGraph.Encoding.hide_encode_add_encode; the second
+% sentence, Contraction.GradedGraph.Encoding.edgeConf_inherit; through the
+% steps of the proof: the determinant,
+% Contraction.GradedGraph.Encoding.neg_seriesLog_det_symbolMatrix; the
+% boundary,
+% Contraction.GradedGraph.Encoding.effectiveBoundary_symbolMatrix_apply;
+% and the inherited symbols,
+% Contraction.GradedGraph.Encoding.seriesOfEdges_effectiveBoundary_eq_encode,
+% at 9ce64735; computed, check C7 of the computed checks (Appendix
+% app:checks); departures, one line each:
+% the family is indexed by any type, each graph with its own edges
 
 The proof, in Appendix~\ref{app:proofs-classical}, applies
 Theorem~\ref{thm:goi-det} to $\enc G + \enc H$ on $A_{GH}$. By
