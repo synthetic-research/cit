@@ -72,6 +72,7 @@ import TranscendentalSyntax.Ground.FlatRank
 import TranscendentalSyntax.Ground.ProbeContexts
 import TranscendentalSyntax.Ground.Relabel
 import TranscendentalSyntax.Width.Chains.Composition
+import TranscendentalSyntax.Width.Chains.OverlayAddresses
 import TranscendentalSyntax.Width.Chains.PathClosure
 import TranscendentalSyntax.Width.BinaryClauses.CappedProgrammes
 import TranscendentalSyntax.Width.BinaryClauses.Size
@@ -80,6 +81,7 @@ import TranscendentalSyntax.Width.Patterns.ProbeShape
 import TranscendentalSyntax.Width.Scanner.Bits
 import TranscendentalSyntax.Width.Scanner.Classes
 import TranscendentalSyntax.Width.Scanner.CodeExecution
+import TranscendentalSyntax.Width.Scanner.CodeInjectivity
 import TranscendentalSyntax.Width.Scanner.CodeSizes
 import TranscendentalSyntax.Width.Scanner.Codes
 import TranscendentalSyntax.Width.Scanner.Conservation

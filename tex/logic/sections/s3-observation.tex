@@ -611,17 +611,25 @@ tests.
   inverse $\pol$; it exchanges $\bigvee$ and $\bigwedge$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: for a category with a focus in place of Prog, (1)
+% status: Lean: for the paper's own Prog, the monoidal category
+% Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its
+% scalars, collected in Contraction.AtOne.InterfaceProg.polars at b0d788cc, by
+% the theorems for a category with a focus in place of Prog, (1)
 % Contraction.Logic.Focus.subset_testPolar_iff, (2)
 % Contraction.Logic.Focus.polar_anti, Contraction.Logic.Focus.subset_closure
 % and Contraction.Logic.Focus.polar_closure, (3)
-% Contraction.Logic.Focus.isClosed_iff_exists and
+% Contraction.Logic.Focus.isClosed_iff_exists,
+% Contraction.Logic.Focus.isClosed_closure and
 % Contraction.Logic.Focus.closure_subset_iff, and (4)
 % Contraction.Logic.Focus.closedEquiv, Contraction.Logic.Focus.extent_iInf,
 % Contraction.Logic.Focus.extent_iSup, Contraction.Logic.Focus.iSup_ofObjects,
+% Contraction.Logic.Focus.closure_iUnion_closure,
 % Contraction.Logic.Focus.extent_top, Contraction.Logic.Focus.extent_bot,
-% Contraction.Logic.Focus.polar_iUnion, Contraction.Logic.Focus.polarEquiv and
-% Contraction.Logic.Focus.polar_iInter; at 1, in one set of symbols, (2),
+% Contraction.Logic.Focus.polar_iUnion, Contraction.Logic.Focus.polarEquiv,
+% Contraction.Logic.Focus.polar_closure_iUnion and
+% Contraction.Logic.Focus.polar_iInter, at main 01d262a2, with the paper's
+% own Prog as an instance, Contraction.AtOne.InterfaceProg.monoidalCategory,
+% at main a5799d73; also at 1, in one set of symbols, (2),
 % Contraction.AtOne.polarOn_closureOn, with the closure idempotent,
 % Contraction.AtOne.closureOn_closureOn, and the polars and closures of Prog
 % at 1 as those of this theory, Contraction.AtOne.image_polar,
@@ -657,19 +665,25 @@ $R$ and a predicate $Y$ on the tests of $S$:
 So if $V$ is closed and $f \circ U \le V$, then $f \circ \cl(U) \le V$;
 and if $X$ is closed and $Y \circ f \le X$, then $\cl(Y) \circ f \le X$.
 \end{lemma}
-% status: partly Lean: for a category with a focus in place of Prog,
-% Contraction.Logic.Focus.orthogonal_comp_iff, (T)
+% status: Lean: for the paper's own Prog, the monoidal category
+% Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its
+% scalars, collected in Contraction.AtOne.InterfaceProg.transfer at b0d788cc,
+% by the theorems for a category with a focus in place of Prog, the first
+% sentence, Contraction.Logic.Focus.orthogonal_comp_iff, (T)
 % Contraction.Logic.Focus.mapsTo_testPolar_iff, (T')
 % Contraction.Logic.Focus.mapsTo_testPolar_iff_closure and
 % Contraction.Logic.Focus.mapsTo_testPolar_iff_testClosure, and the last
 % sentence, Contraction.Logic.Focus.mapsTo_closure and
-% Contraction.Logic.Focus.mapsTo_testClosure; at 1, in one set of symbols, for
-% a series that executes part of the interface of its input, the first
-% sentence, Contraction.AtOne.execution_transpose, and that f maps cl(U) into
-% a closed V when it maps U into V, Contraction.AtOne.polarOn_transfer, with
-% Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the
-% sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
-% 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
+% Contraction.Logic.Focus.mapsTo_testClosure, at main 01d262a2, with the
+% paper's own Prog as an instance,
+% Contraction.AtOne.InterfaceProg.monoidalCategory, at main a5799d73; also
+% at 1, in one set of symbols, for a series that executes part of the
+% interface of its input, the first sentence,
+% Contraction.AtOne.execution_transpose, and that f maps cl(U) into a closed
+% V when it maps U into V, Contraction.AtOne.polarOn_transfer, with Prog at 1
+% as an instance, the category Contraction.AtOne.CalculusProg of the sorted
+% series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
+% 01d262a2
 
 By staging, both sides of the identity are the scalar $(u + f + y)_{R
 \cup S}$: transfer is staging seen through a focus, as
@@ -713,29 +727,47 @@ $R$, $S$ and $Q$.
   \tp \pol(V)$.
 \end{enumerate}
 \end{proposition}
-% status: partly Lean: for a braided monoidal category with a focus in place
-% of Prog, (1) Contraction.Logic.Focus.polar_pointSums_closure_left and
-% Contraction.Logic.Focus.polar_pointSums_closure_right; (2) up to the
-% structure isomorphisms, Contraction.Logic.Focus.image_tensor_associator,
+% status: Lean: for the paper's own Prog, the monoidal category
+% Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its
+% scalars, collected in Contraction.AtOne.InterfaceProg.closedTensorPar at
+% bc2a1125, with (4) for all predicates, closed or not, and with (2) as
+% equalities on interfaces with pairwise no common symbol, whose tensor is
+% their union by Definition def:prog, along the identities
+% Contraction.AtOne.InterfaceProg.tensorObj_assoc_of_disjoint,
+% Contraction.AtOne.InterfaceProg.tensorObj_comm_of_disjoint and
+% Contraction.AtOne.InterfaceProg.tensorObj_tensorUnit, through which the
+% associator, the symmetry and the right unitor are identities,
+% Contraction.AtOne.InterfaceProg.associator_hom_eq_eqToHom,
+% Contraction.AtOne.InterfaceProg.braiding_hom_eq_eqToHom and
+% Contraction.AtOne.InterfaceProg.rightUnitor_hom_eq_eqToHom, at 5dc069ee, and
+% along these isomorphisms on all interfaces, where Definition def:prog
+% relabels copies; by the theorems for a braided monoidal category with a
+% focus in place of Prog, (1)
+% Contraction.Logic.Focus.polar_pointSums_closure_left and
+% Contraction.Logic.Focus.polar_pointSums_closure_right, (2)
+% Contraction.Logic.Focus.image_tensor_associator,
 % Contraction.Logic.Focus.closure_pointSums_closure_left,
 % Contraction.Logic.Focus.closure_pointSums_closure_right,
-% Contraction.Logic.Focus.image_tensor_braiding and
-% Contraction.Logic.Focus.image_tensor_rightUnitor; (3) for the tensor,
+% Contraction.Logic.Focus.image_tensor_braiding,
+% Contraction.Logic.Focus.polar_singleton_unit and
+% Contraction.Logic.Focus.image_tensor_rightUnitor, (3)
 % Contraction.Logic.Focus.tensor_closure_iUnion_left,
-% Contraction.Logic.Focus.tensor_closure_iUnion_right and
-% Contraction.Logic.Focus.tensor_mono, and that the par is monotone,
-% Contraction.Logic.Focus.par_mono; and (4)
-% Contraction.Logic.Focus.polar_tensor and Contraction.Logic.Focus.polar_par;
+% Contraction.Logic.Focus.tensor_closure_iUnion_right,
+% Contraction.Logic.Focus.tensor_mono and Contraction.Logic.Focus.par_mono,
+% and (4) Contraction.Logic.Focus.polar_tensor and
+% Contraction.Logic.Focus.polar_par, at main 01d262a2, and that the par
+% preserves meets in (3), Contraction.Logic.Focus.par_iInter_left and
+% Contraction.Logic.Focus.par_iInter_right, at b0d788cc, with the paper's own
+% Prog as an instance, Contraction.AtOne.InterfaceProg.monoidalCategory and
+% Contraction.AtOne.InterfaceProg.symmetricCategory, at main a5799d73; also
 % at 1, in one set of symbols, (1), stability, on disjoint interfaces,
 % Contraction.AtOne.add_mem_closureOn, and the tensor and the par of Prog at 1
 % and their polars as those of this theory, Contraction.AtOne.image_tensor,
 % Contraction.AtOne.image_par, Contraction.AtOne.image_polar_tensor and
 % Contraction.AtOne.image_polar_par, with Prog at 1 as an instance, the
-% braided monoidal category Contraction.AtOne.CalculusProg of the sorted series
-% at 1, Contraction.AtOne.SortedSeries.executionRules and
-% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
-% that the par preserves meets in (3), proof in the paper, and reading this
-% category as Prog at 1, Theorem thm:prog
+% braided monoidal category Contraction.AtOne.CalculusProg of the sorted
+% series at 1, Contraction.AtOne.SortedSeries.executionRules and
+% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2
 
 Stability is transfer (T$'$) along the morphisms $u \otimes
 \mathrm{id}_S \colon S \to R \otimes S$, which send a point $v$ to $u +
@@ -815,18 +847,24 @@ Let $(M, +, 0)$ be a commutative monoid and $\foc$ a predicate on $M$.
   $I$ passes every test of $I$.
 \end{enumerate}
 \end{proposition}
-% status: partly Lean: (1) Contraction.Logic.MonoidFocus.absorbedSubmonoid and
+% status: Lean: (1) Contraction.Logic.MonoidFocus.absorbedSubmonoid and
 % Contraction.Logic.MonoidFocus.add_mem_fatal, (2)
 % Contraction.Logic.MonoidFocus.satisfiesU0_of_mem_fatal, (3)
 % Contraction.Logic.MonoidFocus.zmod_two_counterexample and
-% Contraction.Logic.MonoidFocus.nat_even_counterexample, (4)
-% Contraction.Logic.MonoidFocus.tfae_of_absorbing, and (5) for the scalars of
-% a category with a focus and a scalar that absorbs on both sides, in place of
-% Prog and s_infinity, Contraction.Logic.Focus.tfae_of_absorbing, with Prog at
-% 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted
-% series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
-% 01d262a2; by hand: reading this category as Prog at 1 in (5), Theorem
-% thm:prog and Lemma interfaces:lem-scalars
+% Contraction.Logic.MonoidFocus.nat_even_counterexample, and (4)
+% Contraction.Logic.MonoidFocus.tfae_of_absorbing, at main 01d262a2; and (5)
+% for the paper's own Prog, the monoidal category
+% Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its
+% scalars, Contraction.AtOne.InterfaceProg.fatalScalars at b0d788cc, by the
+% theorem for the scalars of a category with a focus and a scalar that
+% absorbs on both sides, Contraction.Logic.Focus.tfae_of_absorbing, at main
+% 01d262a2, as s_infinity absorbs on both sides by Lemma
+% interfaces:lem-scalars(1) and (2),
+% Contraction.AtOne.InterfaceProg.comp_scalarInfinity, at main 9b38ea4a, and
+% Contraction.AtOne.InterfaceProg.scalarInfinity_comp, at bc2a1125; also with
+% Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the
+% sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
+% 01d262a2
 
 \begin{proof}
 (1) $0$ is absorbed, and if $c$ and $d$ are absorbed and $\foc(s)$, then
@@ -870,7 +908,10 @@ Fix a focus $\foc$.
   other than $\zs$, then no scalar satisfies $\pol(\foc + \foc)$.
 \end{enumerate}
 \end{proposition}
-% status: partly Lean: for a category with a focus in place of Prog, with
+% status: Lean: for the paper's own Prog, the monoidal category
+% Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its
+% scalars, collected in Contraction.AtOne.InterfaceProg.absorbedScalars at
+% bc2a1125, by the theorems for a category with a focus in place of Prog, with
 % commuting scalars where (1) and (2) use them and zero-sum-free scalars in
 % (4), (1) Contraction.Logic.Focus.polar_singleton_id,
 % Contraction.Logic.Focus.polar_accepted,
@@ -878,8 +919,11 @@ Fix a focus $\foc$.
 % Contraction.Logic.Focus.testPolar_accepted_of_comm,
 % Contraction.Logic.Focus.polar_absorbed_of_comm,
 % Contraction.Logic.Focus.closure_singleton_id,
-% Contraction.Logic.Focus.isClosed_accepted and
-% Contraction.Logic.Focus.isClosed_absorbed, (2)
+% Contraction.Logic.Focus.testClosure_singleton_id,
+% Contraction.Logic.Focus.isClosed_accepted,
+% Contraction.Logic.Focus.isTestClosed_accepted,
+% Contraction.Logic.Focus.isClosed_absorbed and
+% Contraction.Logic.Focus.isTestClosed_absorbed, (2)
 % Contraction.Logic.Focus.mapsTo_accepted_accepted_iff,
 % Contraction.Logic.Focus.mapsTo_absorbed_absorbed_iff,
 % Contraction.Logic.Focus.mapsTo_absorbed_accepted_iff and
@@ -887,11 +931,15 @@ Fix a focus $\foc$.
 % Contraction.Logic.Focus.id_mem_polar_sums_iff and
 % Contraction.Logic.Focus.absorbed_eq_accepted_iff, and (4)
 % Contraction.Logic.Focus.absorbed_of_closed_under_sums and
-% Contraction.Logic.Focus.polar_sums_eq_empty, with Prog at 1 as an instance,
-% the category Contraction.AtOne.CalculusProg of the sorted series at 1,
-% Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
-% reading this category as Prog at 1, Theorem thm:prog and Lemma
-% interfaces:lem-scalars
+% Contraction.Logic.Focus.polar_sums_eq_empty, at main 01d262a2, with the
+% paper's own Prog as an instance,
+% Contraction.AtOne.InterfaceProg.monoidalCategory, at main a5799d73, whose
+% scalars commute and are zero-sum-free by Lemma interfaces:lem-scalars(1),
+% Contraction.AtOne.InterfaceProg.comp_comm and
+% Contraction.AtOne.InterfaceProg.comp_eq_id_iff, at main 9b38ea4a; also with
+% Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the
+% sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
+% 01d262a2
 
 Each item unfolds the definitions on $I$, where $x \circ u = u + x$: for
 instance, $\pol(\foc)(c)$ says that $\foc(s + c)$ for every accepted $s$,

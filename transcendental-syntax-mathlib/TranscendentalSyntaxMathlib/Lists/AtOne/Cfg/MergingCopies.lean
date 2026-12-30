@@ -30,10 +30,10 @@ average `P_n` of the symmetries (`KarCfg.symmetryAverage`), a family `J_n : B^{�
   `!f ∘ J^B_n = J^C_n ∘ f^{⊗n}` for every morphism `f : B → C` (`KarCfg.IsMerging.comp_map`); so
   the family is unique (`KarCfg.IsMerging.unique`).
 
-Not proved here: the retract onto `({b}, χ_1)` of the second sentence of Theorem 8.7 (2) on the
-objects over two or more symbols that Lean does not know as retracts of some `(R, χ_1)`, from which
-the first sentence of Theorem 8.7 (3) (`CofreeCommComon.nonempty_of_retract`) and
-`KarCfg.exists_isMerging_of_retract` give the lemma on them; and that the symmetries of
+Not proved here: the lemma on the objects over two or more symbols, which
+`Lists/AtOne/Cfg/CodeRetracts.lean` proves on every object (`KarCfg.exists_isMerging_every`)
+from the retract onto `({b}, χ_1)` of the second sentence of Theorem 8.7 (2) and
+`KarCfg.exists_isMerging_of_retract`; and that the symmetries of
 `Algebra/TensorPowSymmetries.lean` are the paper's, each once, so that `P_n` is the paper's `P_n`.
 
 Package declarations used: `CofreeCommComon`, `CofreeCommComon.X`, `Comonoids.comulPow`,
