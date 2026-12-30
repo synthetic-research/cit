@@ -432,19 +432,22 @@ requirement $\selr$:
   occurrences is a morphism $\res(\Gamma) \to \res(\Gamma')$ of $\Rc$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: for two programmes on the same indices, the
-% instances kept and at each index a renaming of its labelled list that
-% keeps the labels (Contraction.LabelledRenaming): (1)
-% Contraction.complementary_labels_movePositions_iff,
-% Contraction.connected_movePositions_iff,
-% Contraction.solvable_movePositions_iff,
-% Contraction.completeRelative_movePositions_iff; (2) read as residuals
-% that are variants, with a permutation of the unlinked occurrences,
-% Contraction.residualWith_movePositions_perm,
-% Contraction.residual_variant_movePositions, at main 6afc9a01; by hand:
-% other bijections of the instances, morphisms that rename labels or
-% depend on the instance, and the map of occurrences itself as the
-% morphism of (2), proof in the paper
+% status: Lean, for every groupoid over Paper I's R_c on finite types of
+% positions, a programme being one (Contraction.StellarList.Programme): (1)
+% Contraction.StellarList.GroupoidOver.admissible_occurrenceMap_iff,
+% Contraction.StellarList.GroupoidOver.connected_occurrenceMap_iff,
+% Contraction.StellarList.GroupoidOver.solvable_occurrenceMap_iff and
+% Contraction.StellarList.GroupoidOver.completeOn_occurrenceMap_iff; (2)
+% Contraction.StellarList.GroupoidOver.residualHom, with
+% Contraction.StellarList.GroupoidOver.residualHom_toEquiv_apply; at
+% af1adab2. There the morphisms of R_c are Contraction.StellarList.Hom; the
+% instances of an interaction, with their objects, are a family,
+% Contraction.ContractionSystem.Family, and its occurrences the positions
+% of the family; the variables of each instance are renamed apart
+% injectively, through the code of the instance; and the map of
+% occurrences carries the links of one interaction onto those of the
+% other when the image of the first set of links is the second; and R is
+% any set of labels, expressions up to renaming
 
 The renamings of the instances combine into one renaming $\rho$ of the
 variables of $\Gamma$, which carries $E(\Gamma)$ onto $E(\Gamma')$; so the
@@ -474,17 +477,34 @@ Let $X$ be a programme, $A$ a set of symbols and $\selr$ a requirement.
   interactions have residuals and plain residuals that are variants.
 \end{enumerate}
 \end{proposition}
-% status: partly Lean: for plain programmes, the plain residuals of
-% isomorphic interactions are variants (Interaction.Iso.resolvent_variant),
-% at main 8438f77d; by hand: the rest, proof in the paper
+% status: Lean, for every groupoid over Paper I's R_c on finite types of
+% positions, a programme being one, with Int_{A,R}(X)
+% Contraction.StellarList.GroupoidOver.InteractionGroupoid A R and Int_A(X)
+% Contraction.StellarList.Programme.InteractionGroupoid: (1)
+% Contraction.StellarList.GroupoidOver.isIso_interactionGroupoid,
+% Contraction.StellarList.GroupoidOver.finite_hom_interactionGroupoid and
+% Contraction.StellarList.GroupoidOver.acceptedOn_image_iff; (2)
+% Contraction.StellarList.GroupoidOver.residualFunctor, with
+% Contraction.StellarList.GroupoidOver.residualFunctor_map_apply and
+% Contraction.StellarList.GroupoidOver.posMap_eq_occurrenceMap; (3)
+% Contraction.StellarList.GroupoidOver.interactionWeight_eq_of_hom,
+% Contraction.StellarList.GroupoidOver.interactionDegree_eq_of_hom,
+% Contraction.StellarList.GroupoidOver.nonempty_iso_residual and
+% Contraction.StellarList.GroupoidOver.exists_perm_plainResidual; at
+% af1adab2. There Int_{A,R}(X) is the category of elements of the accepted
+% sets of links, Contraction.IndexedFamily.PairProperty.Elements, with the
+% readings of Transport, and the weight and the degree of an interaction
+% are those of its family of instances,
+% Contraction.StellarList.GroupoidOver.interactionWeight and
+% Contraction.StellarList.GroupoidOver.interactionDegree
 
 Isomorphisms compose componentwise, and their occurrence maps compose, as
 $p$ is a functor. The key step is Lemma~\ref{lem:transport} with
 $s_v := p(g_v)$: an isomorphism carries accepted interactions to accepted
 ones, and the restriction of its occurrence map is a morphism of residuals.
-The proof is in Appendix~\ref{proofs-calculus:groupoid}. For plain
-programmes, Lean proves that the plain residuals of isomorphic interactions
-are variants.
+The proof is in Appendix~\ref{proofs-calculus:groupoid}. Lean proves the
+proposition for every groupoid over $\Rc$ on finite types of positions
+(Table~\ref{tab:lean}).
 
 \begin{definition}[Execution]\label{def:execution}
 The \emph{execution} of a programme $X$ on a set of symbols $A$ is the

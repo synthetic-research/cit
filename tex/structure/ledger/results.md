@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 314 numbered environments: 33 Corollary, 59 Definition, 32 Example, 4 Fact, 62 Lemma, 56 Proposition, 4 Question, 18 Remark, 46 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 39 Lean, 127 by hand, 35 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 41 Lean, 127 by hand, 33 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.6](#str-010), [Fact 3.17](#str-034), [Corollary 6.21](#str-121), [Corollary 6.22](#str-122), [Proposition 7.13](#str-146), [Theorem 7.22](#str-312), [Proposition 7.23](#str-313), [Theorem 8.5](#str-162), [Proposition 8.7](#str-164), [Proposition 8.13](#str-170).
 
@@ -43,20 +43,20 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-027](#str-027) | Proposition 3.10 |  | partly Lean | 9 | [sections/s3-remember.tex:349](../sections/s3-remember.tex#L349) |
 | [STR-028](#str-028) | Definition 3.11 | Isomorphisms |  |  | [sections/s3-remember.tex:376](../sections/s3-remember.tex#L376) |
 | [STR-029](#str-029) | Definition 3.12 | The interaction groupoid |  |  | [sections/s3-remember.tex:400](../sections/s3-remember.tex#L400) |
-| [STR-030](#str-030) | Lemma 3.13 | Transport | partly Lean | 7 | [sections/s3-remember.tex:420](../sections/s3-remember.tex#L420) |
-| [STR-031](#str-031) | Proposition 3.14 | The residual functor | partly Lean | 1 | [sections/s3-remember.tex:459](../sections/s3-remember.tex#L459) |
-| [STR-032](#str-032) | Definition 3.15 | Execution |  |  | [sections/s3-remember.tex:489](../sections/s3-remember.tex#L489) |
-| [STR-033](#str-033) | Proposition 3.16 |  | by hand |  | [sections/s3-remember.tex:506](../sections/s3-remember.tex#L506) |
-| [STR-034](#str-034) | Fact 3.17 | Covers | Lean | 4 | [sections/s3-remember.tex:535](../sections/s3-remember.tex#L535) |
-| [STR-035](#str-035) | Corollary 3.18 | Residuals never link | by hand |  | [sections/s3-remember.tex:551](../sections/s3-remember.tex#L551) |
-| [STR-036](#str-036) | Definition 3.19 | `Equivalence over $\Rc$` |  |  | [sections/s3-remember.tex:585](../sections/s3-remember.tex#L585) |
-| [STR-037](#str-037) | Lemma 3.20 | Execution respects equivalence | by hand |  | [sections/s3-remember.tex:600](../sections/s3-remember.tex#L600) |
-| [STR-038](#str-038) | Definition 3.21 | Forgetting |  |  | [sections/s3-remember.tex:623](../sections/s3-remember.tex#L623) |
-| [STR-039](#str-039) | Proposition 3.22 | Equivalent obligations | by hand |  | [sections/s3-remember.tex:649](../sections/s3-remember.tex#L649) |
-| [STR-040](#str-040) | Definition 3.23 | Pruning |  |  | [sections/s3-remember.tex:702](../sections/s3-remember.tex#L702) |
-| [STR-041](#str-041) | Lemma 3.24 | Pruning | by hand |  | [sections/s3-remember.tex:712](../sections/s3-remember.tex#L712) |
-| [STR-042](#str-042) | Proposition 3.25 | Executing private symbols | partly Lean | 1 | [sections/s3-remember.tex:728](../sections/s3-remember.tex#L728) |
-| [STR-043](#str-043) | Example 3.26 | Labels and requirements at work | partly Lean | 3 | [sections/s3-remember.tex:759](../sections/s3-remember.tex#L759) |
+| [STR-030](#str-030) | Lemma 3.13 | Transport | Lean | 9 | [sections/s3-remember.tex:420](../sections/s3-remember.tex#L420) |
+| [STR-031](#str-031) | Proposition 3.14 | The residual functor | Lean | 15 | [sections/s3-remember.tex:462](../sections/s3-remember.tex#L462) |
+| [STR-032](#str-032) | Definition 3.15 | Execution |  |  | [sections/s3-remember.tex:509](../sections/s3-remember.tex#L509) |
+| [STR-033](#str-033) | Proposition 3.16 |  | by hand |  | [sections/s3-remember.tex:526](../sections/s3-remember.tex#L526) |
+| [STR-034](#str-034) | Fact 3.17 | Covers | Lean | 4 | [sections/s3-remember.tex:555](../sections/s3-remember.tex#L555) |
+| [STR-035](#str-035) | Corollary 3.18 | Residuals never link | by hand |  | [sections/s3-remember.tex:571](../sections/s3-remember.tex#L571) |
+| [STR-036](#str-036) | Definition 3.19 | `Equivalence over $\Rc$` |  |  | [sections/s3-remember.tex:605](../sections/s3-remember.tex#L605) |
+| [STR-037](#str-037) | Lemma 3.20 | Execution respects equivalence | by hand |  | [sections/s3-remember.tex:620](../sections/s3-remember.tex#L620) |
+| [STR-038](#str-038) | Definition 3.21 | Forgetting |  |  | [sections/s3-remember.tex:643](../sections/s3-remember.tex#L643) |
+| [STR-039](#str-039) | Proposition 3.22 | Equivalent obligations | by hand |  | [sections/s3-remember.tex:669](../sections/s3-remember.tex#L669) |
+| [STR-040](#str-040) | Definition 3.23 | Pruning |  |  | [sections/s3-remember.tex:722](../sections/s3-remember.tex#L722) |
+| [STR-041](#str-041) | Lemma 3.24 | Pruning | by hand |  | [sections/s3-remember.tex:732](../sections/s3-remember.tex#L732) |
+| [STR-042](#str-042) | Proposition 3.25 | Executing private symbols | partly Lean | 1 | [sections/s3-remember.tex:748](../sections/s3-remember.tex#L748) |
+| [STR-043](#str-043) | Example 3.26 | Labels and requirements at work | partly Lean | 3 | [sections/s3-remember.tex:779](../sections/s3-remember.tex#L779) |
 | [STR-044](#str-044) | Example 4.1 | A context that uses the first stage |  |  | [sections/s4-staging.tex:13](../sections/s4-staging.tex#L13) |
 | [STR-045](#str-045) | Definition 4.2 | Contraction systems |  |  | [sections/s4-staging.tex:60](../sections/s4-staging.tex#L60) |
 | [STR-046](#str-046) | Lemma 4.3 | Contraction of products | Lean | 8 | [sections/s4-staging.tex:141](../sections/s4-staging.tex#L141) |
@@ -1051,8 +1051,8 @@ $\{f\}$ where a set of symbols is expected.
 
 - Label `lem:transport`; [sections/s3-remember.tex:420–434](../sections/s3-remember.tex#L420); Section 3.4 (Execution is a programme).
 - Proofs: [sections/app-proofs-remember.tex:6–53](../sections/app-proofs-remember.tex#L6).
-- Status: partly Lean: for two programmes on the same indices, the instances kept and at each index a renaming of its labelled list that keeps the labels (Contraction.LabelledRenaming): (1) Contraction.complementary_labels_movePositions_iff, Contraction.connected_movePositions_iff, Contraction.solvable_movePositions_iff, Contraction.completeRelative_movePositions_iff; (2) read as residuals that are variants, with a permutation of the unlinked occurrences, Contraction.residualWith_movePositions_perm, Contraction.residual_variant_movePositions, at main 6afc9a01; by hand: other bijections of the instances, morphisms that rename labels or depend on the instance, and the map of occurrences itself as the morphism of (2), proof in the paper
-- Lean: [`Contraction.LabelledRenaming`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L86), [`Contraction.complementary_labels_movePositions_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L357), [`Contraction.connected_movePositions_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L369), [`Contraction.solvable_movePositions_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L397), [`Contraction.completeRelative_movePositions_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L377), [`Contraction.residualWith_movePositions_perm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L262), [`Contraction.residual_variant_movePositions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L311).
+- Status: Lean, for every groupoid over Paper I's R_c on finite types of positions, a programme being one (Contraction.StellarList.Programme): (1) Contraction.StellarList.GroupoidOver.admissible_occurrenceMap_iff, Contraction.StellarList.GroupoidOver.connected_occurrenceMap_iff, Contraction.StellarList.GroupoidOver.solvable_occurrenceMap_iff and Contraction.StellarList.GroupoidOver.completeOn_occurrenceMap_iff; (2) Contraction.StellarList.GroupoidOver.residualHom, with Contraction.StellarList.GroupoidOver.residualHom_toEquiv_apply; at af1adab2. There the morphisms of R_c are Contraction.StellarList.Hom; the instances of an interaction, with their objects, are a family, Contraction.ContractionSystem.Family, and its occurrences the positions of the family; the variables of each instance are renamed apart injectively, through the code of the instance; and the map of occurrences carries the links of one interaction onto those of the other when the image of the first set of links is the second; and R is any set of labels, expressions up to renaming
+- Lean: [`Contraction.StellarList.Programme`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarGroupoids.lean#L108), [`Contraction.StellarList.GroupoidOver.admissible_occurrenceMap_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L401), [`Contraction.StellarList.GroupoidOver.connected_occurrenceMap_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L433), [`Contraction.StellarList.GroupoidOver.solvable_occurrenceMap_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L467), [`Contraction.StellarList.GroupoidOver.completeOn_occurrenceMap_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L478), [`Contraction.StellarList.GroupoidOver.residualHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L520), [`Contraction.StellarList.GroupoidOver.residualHom_toEquiv_apply`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L540), [`Contraction.StellarList.Hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean#L386), [`Contraction.ContractionSystem.Family`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L105).
 - Cites: [Lemma 2.3](#str-007).
 - Cited by: [Proposition 3.14](#str-031), [Lemma 3.20](#str-037), [Lemma 4.5](#str-048), [Proposition 4.32](#str-074), [Theorem 5.11](#str-095), [Theorem 6.8](#str-108), [Theorem 6.9](#str-109), [Proposition 6.39](#str-267), [Theorem 7.8](#str-400), [Lemma A.10](#str-185), [Lemma A.15](#str-255), [Corollary A.19](#str-191), [Lemma A.25](#str-280).
 - Fingerprint `b5f867f29f19128c`, proofs `3d217847ce8ca058`.
@@ -1077,10 +1077,10 @@ requirement $\selr$:
 
 <a id="str-031"></a>
 
-- Label `prop:groupoid`; [sections/s3-remember.tex:459–476](../sections/s3-remember.tex#L459); Section 3.4 (Execution is a programme).
+- Label `prop:groupoid`; [sections/s3-remember.tex:462–479](../sections/s3-remember.tex#L462); Section 3.4 (Execution is a programme).
 - Proofs: [sections/app-proofs-remember.tex:57–80](../sections/app-proofs-remember.tex#L57).
-- Status: partly Lean: for plain programmes, the plain residuals of isomorphic interactions are variants (Interaction.Iso.resolvent_variant), at main 8438f77d; by hand: the rest, proof in the paper
-- Lean: [`Interaction.Iso.resolvent_variant`](../../../transcendental-syntax/TranscendentalSyntax/Interactions/Invariance.lean#L342).
+- Status: Lean, for every groupoid over Paper I's R_c on finite types of positions, a programme being one, with Int_{A,R}(X) Contraction.StellarList.GroupoidOver.InteractionGroupoid A R and Int_A(X) Contraction.StellarList.Programme.InteractionGroupoid: (1) Contraction.StellarList.GroupoidOver.isIso_interactionGroupoid, Contraction.StellarList.GroupoidOver.finite_hom_interactionGroupoid and Contraction.StellarList.GroupoidOver.acceptedOn_image_iff; (2) Contraction.StellarList.GroupoidOver.residualFunctor, with Contraction.StellarList.GroupoidOver.residualFunctor_map_apply and Contraction.StellarList.GroupoidOver.posMap_eq_occurrenceMap; (3) Contraction.StellarList.GroupoidOver.interactionWeight_eq_of_hom, Contraction.StellarList.GroupoidOver.interactionDegree_eq_of_hom, Contraction.StellarList.GroupoidOver.nonempty_iso_residual and Contraction.StellarList.GroupoidOver.exists_perm_plainResidual; at af1adab2. There Int_{A,R}(X) is the category of elements of the accepted sets of links, Contraction.IndexedFamily.PairProperty.Elements, with the readings of Transport, and the weight and the degree of an interaction are those of its family of instances, Contraction.StellarList.GroupoidOver.interactionWeight and Contraction.StellarList.GroupoidOver.interactionDegree
+- Lean: [`Contraction.StellarList.GroupoidOver.InteractionGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L583), [`Contraction.StellarList.Programme.InteractionGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L676), [`Contraction.StellarList.GroupoidOver.isIso_interactionGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L622), [`Contraction.StellarList.GroupoidOver.finite_hom_interactionGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L587), [`Contraction.StellarList.GroupoidOver.acceptedOn_image_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L563), [`Contraction.StellarList.GroupoidOver.residualFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L598), [`Contraction.StellarList.GroupoidOver.residualFunctor_map_apply`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L614), [`Contraction.StellarList.GroupoidOver.posMap_eq_occurrenceMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L554), [`Contraction.StellarList.GroupoidOver.interactionWeight_eq_of_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L657), [`Contraction.StellarList.GroupoidOver.interactionDegree_eq_of_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L663), [`Contraction.StellarList.GroupoidOver.nonempty_iso_residual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L627), [`Contraction.StellarList.GroupoidOver.exists_perm_plainResidual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L634), [`Contraction.IndexedFamily.PairProperty.Elements`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean#L277), [`Contraction.StellarList.GroupoidOver.interactionWeight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L647), [`Contraction.StellarList.GroupoidOver.interactionDegree`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean#L653).
 - Cites: [Lemma 3.13](#str-030).
 - Cited by: [Definition 3.15](#str-032), [Proposition 3.16](#str-033), [Lemma 4.12](#str-055), [Theorem 7.8](#str-400), [Corollary A.19](#str-191).
 - Fingerprint `ad914747e923d8f7`, proofs `b253b1224913853a`.
@@ -1108,7 +1108,7 @@ Let $X$ be a programme, $A$ a set of symbols and $\selr$ a requirement.
 
 <a id="str-032"></a>
 
-- Label `def:execution`; [sections/s3-remember.tex:489–504](../sections/s3-remember.tex#L489); Section 3.4 (Execution is a programme).
+- Label `def:execution`; [sections/s3-remember.tex:509–524](../sections/s3-remember.tex#L509); Section 3.4 (Execution is a programme).
 - Cites: [Proposition 3.14](#str-031).
 - Cited by: [Corollary 5.12](#str-096).
 - Fingerprint `3153249337a4ee8d`.
@@ -1134,8 +1134,8 @@ $X_A + Y$ is $(X_A) + Y$.
 
 <a id="str-033"></a>
 
-- Label `prop:execution-programme`; [sections/s3-remember.tex:506–509](../sections/s3-remember.tex#L506); Section 3.4 (Execution is a programme).
-- Proofs: [sections/s3-remember.tex:512–518](../sections/s3-remember.tex#L512).
+- Label `prop:execution-programme`; [sections/s3-remember.tex:526–529](../sections/s3-remember.tex#L526); Section 3.4 (Execution is a programme).
+- Proofs: [sections/s3-remember.tex:532–538](../sections/s3-remember.tex#L532).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.14](#str-031).
 - Cited by: [Lemma 3.24](#str-041), [Proposition 3.25](#str-042), [Theorem 4.33](#str-075), [Corollary 6.33](#str-128), [Theorem 6.38](#str-133), [Theorem 7.8](#str-400), [Theorem 7.10](#str-143), [Lemma A.2](#str-179), [Corollary A.7](#str-184), [Proposition A.9](#str-276), [Lemma A.21](#str-263), [Proposition A.38](#str-198).
@@ -1150,7 +1150,7 @@ is a label of $X$.
 
 <a id="str-034"></a>
 
-- Label `fact:covers`; [sections/s3-remember.tex:535–541](../sections/s3-remember.tex#L535); Section 3.4 (Execution is a programme).
+- Label `fact:covers`; [sections/s3-remember.tex:555–561](../sections/s3-remember.tex#L555); Section 3.4 (Execution is a programme).
 - Status: Lean Execution.not_finiteClasses_of_not_isBridge, Execution.isTree_of_finiteClasses, Interaction.IsTree.not_loop, Interaction.IsTree.not_parallel, at main 8438f77d
 - Lean: [`Execution.not_finiteClasses_of_not_isBridge`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Covers.lean#L429), [`Execution.isTree_of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Covers.lean#L445), [`Interaction.IsTree.not_loop`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Trees.lean#L156), [`Interaction.IsTree.not_parallel`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Trees.lean#L162).
 - Cited by: [Theorem 6.8](#str-108), [Corollary 6.12](#str-112), [Theorem 7.11](#str-144), [Theorem 7.17](#str-150), [Proposition 8.9](#str-166), [Proposition 8.12](#str-169), [Theorem A.51](#str-204), [Theorem A.52](#str-205).
@@ -1168,8 +1168,8 @@ tree: it has no cycle, no loop and no parallel links.
 
 <a id="str-035"></a>
 
-- Label `cor:exposed`; [sections/s3-remember.tex:551–561](../sections/s3-remember.tex#L551); Section 3.4 (Execution is a programme).
-- Proofs: [sections/s3-remember.tex:564–573](../sections/s3-remember.tex#L564).
+- Label `cor:exposed`; [sections/s3-remember.tex:571–581](../sections/s3-remember.tex#L571); Section 3.4 (Execution is a programme).
+- Proofs: [sections/s3-remember.tex:584–593](../sections/s3-remember.tex#L584).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
 - Cited by: [Theorem 7.8](#str-400), [Theorem A.51](#str-204), [Proposition A.60](#str-321).
@@ -1191,7 +1191,7 @@ of $\Gamma'$ whose values are literals. Then
 
 <a id="str-036"></a>
 
-- Label `def:equivalence`; [sections/s3-remember.tex:585–590](../sections/s3-remember.tex#L585); Section 3.4 (Execution is a programme).
+- Label `def:equivalence`; [sections/s3-remember.tex:605–610](../sections/s3-remember.tex#L605); Section 3.4 (Execution is a programme).
 - Cited by: [Proposition 4.32](#str-074), [Lemma A.18](#str-190), [Proposition A.67](#str-210).
 - Fingerprint `f809da8ef403a1f2`.
 
@@ -1206,7 +1206,7 @@ degrees and $\Req(X) = \Req(Y)$. We write $X \simeq Y$ when there is one.
 
 <a id="str-037"></a>
 
-- Label `lem:A2`; [sections/s3-remember.tex:600–606](../sections/s3-remember.tex#L600); Section 3.4 (Execution is a programme).
+- Label `lem:A2`; [sections/s3-remember.tex:620–626](../sections/s3-remember.tex#L620); Section 3.4 (Execution is a programme).
 - Proofs: [sections/app-proofs-remember.tex:84–125](../sections/app-proofs-remember.tex#L84).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.13](#str-030).
@@ -1225,7 +1225,7 @@ that keeps weights and degrees. In particular $X_A \simeq Y_A$.
 
 <a id="str-038"></a>
 
-- Label `def:forget`; [sections/s3-remember.tex:623–631](../sections/s3-remember.tex#L623); Section 3.4 (Execution is a programme).
+- Label `def:forget`; [sections/s3-remember.tex:643–651](../sections/s3-remember.tex#L643); Section 3.4 (Execution is a programme).
 - Cited by: [Lemma 7.9](#str-142).
 - Fingerprint `8f8ee79bc44bbff9`.
 
@@ -1243,8 +1243,8 @@ For a programme $X$ with a skeletal presentation $(L, \selr, w, G)$,
 
 <a id="str-039"></a>
 
-- Label `prop:obligations-equivalent`; [sections/s3-remember.tex:649–668](../sections/s3-remember.tex#L649); Section 3.5 (The requirement after execution).
-- Proofs: [sections/s3-remember.tex:671–683](../sections/s3-remember.tex#L671).
+- Label `prop:obligations-equivalent`; [sections/s3-remember.tex:669–688](../sections/s3-remember.tex#L669); Section 3.5 (The requirement after execution).
+- Proofs: [sections/s3-remember.tex:691–703](../sections/s3-remember.tex#L691).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
 - Fingerprint `e8a67b9ca1a0a9c9`, proofs `4d4c728741dd685d`.
@@ -1273,7 +1273,7 @@ an instance, can only add required literals.
 
 <a id="str-040"></a>
 
-- Label `def:pruning`; [sections/s3-remember.tex:702–710](../sections/s3-remember.tex#L702); Section 3.5 (The requirement after execution).
+- Label `def:pruning`; [sections/s3-remember.tex:722–730](../sections/s3-remember.tex#L722); Section 3.5 (The requirement after execution).
 - Cited by: [Theorem 6.9](#str-109).
 - Fingerprint `9b6fbd9f52f08efe`.
 
@@ -1291,7 +1291,7 @@ $X$ for $H'$.
 
 <a id="str-041"></a>
 
-- Label `lem:pruning`; [sections/s3-remember.tex:712–720](../sections/s3-remember.tex#L712); Section 3.5 (The requirement after execution).
+- Label `lem:pruning`; [sections/s3-remember.tex:732–740](../sections/s3-remember.tex#L732); Section 3.5 (The requirement after execution).
 - Proofs: [sections/app-proofs-remember.tex:129–154](../sections/app-proofs-remember.tex#L129).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.16](#str-033).
@@ -1313,7 +1313,7 @@ same executions.
 
 <a id="str-042"></a>
 
-- Label `prop:private-execution`; [sections/s3-remember.tex:728–742](../sections/s3-remember.tex#L728); Section 3.5 (The requirement after execution).
+- Label `prop:private-execution`; [sections/s3-remember.tex:748–762](../sections/s3-remember.tex#L748); Section 3.5 (The requirement after execution).
 - Proofs: [sections/app-proofs-remember.tex:156–170](../sections/app-proofs-remember.tex#L156).
 - Status: partly Lean: the labelled lists (Programme.embedding and the declarations of Proposition prop:embedding), at main 8438f77d; by hand: the requirement and its pruning, proof in the paper
 - Lean: [`Programme.embedding`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L150).
@@ -1341,7 +1341,7 @@ replace $\Req(P)$ beside every programme free of $H$.
 
 <a id="str-043"></a>
 
-- Label `ex:labels-at-work`; [sections/s3-remember.tex:759–805](../sections/s3-remember.tex#L759); Section 3.5 (The requirement after execution).
+- Label `ex:labels-at-work`; [sections/s3-remember.tex:779–825](../sections/s3-remember.tex#L779); Section 3.5 (The requirement after execution).
 - Status: partly Lean: item 1 for the pruned form of P_c, with the requirement presented by {e^+(x)}, given as computed here by hand (LabelsAtWork.hidden): [d] is the only class against T (LabelsAtWork.class_eq_dClass), and r((P + T)_S) = [d] (Examples.Eligibility.direct_maximal), at main 8438f77d; by hand: the computation of P_c and its pruning, and item 2, proof in the paper
 - Lean: [`LabelsAtWork.hidden`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Execution/LabelsAtWork.lean#L67), [`LabelsAtWork.class_eq_dClass`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Execution/LabelsAtWork.lean#L208), [`Examples.Eligibility.direct_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Eligibility.lean#L437).
 - Cites: [Example 1.3](#str-003).
