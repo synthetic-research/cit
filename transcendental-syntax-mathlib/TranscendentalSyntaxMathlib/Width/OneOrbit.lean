@@ -1,5 +1,6 @@
 import TranscendentalSyntaxMathlib.Width.OrbitPumping
-import TranscendentalSyntaxMathlib.Width.TwoClauseCounts
+import TranscendentalSyntaxMathlib.Width.RecordLows
+import TranscendentalSyntaxMathlib.Width.WordHeights
 
 /-!
 # One orbit: the shared variables at bounded depths, and `UH`
@@ -70,7 +71,7 @@ Uses, from the core: `GroundBasis.Variant`, `GroundBasis.symbols`; `ProtectedFor
 `Term` with `pair` and `var`, `Term.Absent`; `Clause`; `ResourceAlphabet.enumerate` and
 `ResourceAlphabet.finite_variants`. From this package: `Width/OrbitPumping.lean`
 (`weight_eq_zero_of_return`), `Width/WordTracks.lean` (`TrackChain` with `nil` and `snoc`,
-`TrackStep.of_variant`, `exists_trackStep_of_flowOf_append`), `Width/TwoClauseCounts.lean`
+`TrackStep.of_variant`, `exists_trackStep_of_flowOf_append`), `Width/WordHeights.lean`
 (`OneSymbol.uniformHeight_iff_words`), `Width/RouteFlows.lean` (`OneSymbol`, `HasPosition`,
 `OneSymbol.satisfiesH_iff_words`), `Width/Matchings.lean` (`SatisfiesH`, `UniformHeight`),
 `Width/ProgrammeWords.lean` (`pathOfWord`, `Partners`), `Width/SharedValues.lean` (`FlowOf`,
