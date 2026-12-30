@@ -31,17 +31,17 @@ Two sides are compared class by class: for each residual, a multiset of expressi
 
 1. *staging*: $(X_A + W)_B$ against $(X + W)_{A \cup B}$, for $W$ free of $A$ (Theorem "The staging theorem");
 
-1. *inert survivors*: $(X_A + W)_B$ against $(X_A + W)_{A \cup B}$ (Corollary "Survivors never link"(4));
+1. *inert survivors*: $(X_A + W)_B$ against $(X_A + W)_{A \cup B}$ (Lemma "Inert survivors"(3));
 
 1. *three stages*: $((X_C)_A)_B$ against $X_{C \cup A \cup B}$ (Corollary "The laws", (L1) twice);
 
 1. *weights*: for a programme $Z$, the sums of $1/|\operatorname{Aut}(\Gamma)|$ over the classes of $\mathcal{I}_B(Z)$ against the sums of $\prod_j |G_j|^{-t_j} / |\operatorname{Aut}(\Delta)|$ over the classes of the same interactions with the groups of $Z$ made trivial, for each residual and multiset of leaves, where $t_j$ is the number of instances of the clause $j$ of $Z$ (Lemma `lem:orbit-stabiliser` and Theorem "Weights"(1));
 
-1. *(P1) alone*: $(X_A + Y)_{A \cup B}$ against $(X + Y)_{A \cup B}$, with $X_A$ executed relative to $\operatorname{ob}(X)$, and $Y$ with no label on $A$ but with obligations on $A$ (Proposition "Privacy"(2)).
+1. *(P1) alone*: $(X_A + Y)_{A \cup B}$ against $(X + Y)_{A \cup B}$, with $X_A$ executed relative to $\operatorname{ob}(X)$, and $Y$ with no label on $A$ but with obligations on $A$ (Theorem "The staging theorem": with the second stage on $A \cup B$, (P1) gives its hypotheses).
 
 #### The programmes
 
-Eight cases are chosen by hand. The first two split the programme of Example "Executing twice" into $X := [\mathrm{b}^+, \mathrm{b}^-, \mathrm{e}^+]$ and the context $W := [\mathrm{e}^-, \mathrm{a}] + [\mathrm{e}^-, \mathrm{d}]$, with $A := \{\mathrm{b}\}$ and $B := \{\mathrm{b}, \mathrm{e}\}$ or $B := \{\mathrm{e}\}$. The third adds the clause $[\mathrm{b}^+, \mathrm{b}^-]$ to $X$, so that the cycles on $\mathrm{b}$ mix two clauses, with $A := \{\mathrm{b}\}$ and $B := \{\mathrm{e}\}$. The fourth executes $[\mathrm{b}^+, \mathrm{b}^-, \mathrm{e}^+, \mathrm{c}^+] + [\mathrm{e}^-, \mathrm{c}^-] + [\mathrm{c}^-, \mathrm{a}]$ in three stages, on $\mathrm{b}$, on $\mathrm{e}$ and on $\mathrm{c}$. The fifth and sixth take $X := [\mathrm{c}^+, \mathrm{c}^+, \mathrm{e}^+] + [\mathrm{c}^-] + [\mathrm{e}^-, \mathrm{a}]$, whose first clause has a group of order $4$ that acts through the exchange of its two literals $\mathrm{c}^+$, so with a kernel of order $2$: they execute it on $\mathrm{c}$ and then on $\mathrm{e}$, and compare its weights on $\{\mathrm{c}, \mathrm{e}\}$, with $Z := X$. The last two check (P1) alone, with $X := [\mathrm{c}^+, \mathrm{e}^+] + [\mathrm{e}^+, \mathrm{e}^+]$, the second clause with the exchange of its positions as its group, $Y := [\mathrm{e}^-, \mathrm{a}]$, with the obligation $\mathrm{c}^-$ besides its labels, and $A := \{\mathrm{c}\}$. For $B := \{\mathrm{c}, \mathrm{e}\}$ the two sides agree. For $B := \{\mathrm{e}\}$, where $A \not\subseteq B$, the comparison of $(X_A + Y)_B$ with $(X + Y)_{A \cup B}$ fails, as Proposition "Privacy"(3) says: the staged side has one class with the plain residual $[\mathrm{c}^+, \mathrm{a}]$, whose leaves are $[\mathrm{c}^+, \mathrm{e}^+]$ and $[\mathrm{e}^-, \mathrm{a}]$, with a trivial automorphism group, and the direct side has none.
+Eight cases are chosen by hand. The first two split the programme of Example "Executing twice" into $X := [\mathrm{b}^+, \mathrm{b}^-, \mathrm{e}^+]$ and the context $W := [\mathrm{e}^-, \mathrm{a}] + [\mathrm{e}^-, \mathrm{d}]$, with $A := \{\mathrm{b}\}$ and $B := \{\mathrm{b}, \mathrm{e}\}$ or $B := \{\mathrm{e}\}$. The third adds the clause $[\mathrm{b}^+, \mathrm{b}^-]$ to $X$, so that the cycles on $\mathrm{b}$ mix two clauses, with $A := \{\mathrm{b}\}$ and $B := \{\mathrm{e}\}$. The fourth executes $[\mathrm{b}^+, \mathrm{b}^-, \mathrm{e}^+, \mathrm{c}^+] + [\mathrm{e}^-, \mathrm{c}^-] + [\mathrm{c}^-, \mathrm{a}]$ in three stages, on $\mathrm{b}$, on $\mathrm{e}$ and on $\mathrm{c}$. The fifth and sixth take $X := [\mathrm{c}^+, \mathrm{c}^+, \mathrm{e}^+] + [\mathrm{c}^-] + [\mathrm{e}^-, \mathrm{a}]$, whose first clause has a group of order $4$ that acts through the exchange of its two literals $\mathrm{c}^+$, so with a kernel of order $2$: they execute it on $\mathrm{c}$ and then on $\mathrm{e}$, and compare its weights on $\{\mathrm{c}, \mathrm{e}\}$, with $Z := X$. The last two check (P1) alone, with $X := [\mathrm{c}^+, \mathrm{e}^+] + [\mathrm{e}^+, \mathrm{e}^+]$, the second clause with the exchange of its positions as its group, $Y := [\mathrm{e}^-, \mathrm{a}]$, with the obligation $\mathrm{c}^-$ besides its labels, and $A := \{\mathrm{c}\}$. For $B := \{\mathrm{c}, \mathrm{e}\}$ the two sides agree. For $B := \{\mathrm{e}\}$, where $A \not\subseteq B$, the comparison of $(X_A + Y)_B$ with $(X + Y)_{A \cup B}$ fails, as Proposition "Witnesses for privacy"(1) of the record says: the staged side has one class with the plain residual $[\mathrm{c}^+, \mathrm{a}]$, whose leaves are $[\mathrm{c}^+, \mathrm{e}^+]$ and $[\mathrm{e}^-, \mathrm{a}]$, with a trivial automorphism group, and the direct side has none.
 
 In the random runs, $A$ is one or two of the symbols $\mathrm{b}$, $\mathrm{c}$ and $\mathrm{e}$, and $B$ one to three of them. The programme $X$ has one to three clauses, on all three symbols, and $W$ none to two, on the symbols not in $A$; each clause has one to three expressions, literals and constants. The obligations of $X$ are its labels and none or one random literal. Each clause has the cyclic group generated by a random permutation of its positions that keeps its expressions, with its order multiplied by $1$, $2$ or $3$, with probabilities $3/5$, $1/5$ and $1/5$; the factor is the order of the kernel. Each programme is checked by comparisons 1 and 2; by 3, with $C$ one random symbol, and by 4, with $Z := X_A$ on $B$, both for $X$ with its labels as its only obligations; and by 5 on $A \cup B$, with $Y$ of one or two random clauses on the symbols not in $A$, and each literal on $A$ among its obligations with probability $1/2$.
 
@@ -51,7 +51,7 @@ To see that comparison 1 notices a missing datum or a missing hypothesis, a fift
 
 #### The runs
 
-the table below gives the five runs. Every comparison holds in every run, except where a hypothesis is broken: in the case of Proposition "Privacy"(3) among the cases chosen by hand, and in the mutations, where the unbroken comparison holds for all $400$ programmes and each broken one fails for some. In the targeted run with $N = 7$, $12$ programmes were skipped, for which computing the action of an automorphism group on positions would enumerate more than $400{,}000$ elements.
+the table below gives the five runs. Every comparison holds in every run, except where a hypothesis is broken: in the case of Proposition "Witnesses for privacy"(1) of the record among the cases chosen by hand, and in the mutations, where the unbroken comparison holds for all $400$ programmes and each broken one fails for some. In the targeted run with $N = 7$, $12$ programmes were skipped, for which computing the action of an automorphism group on positions would enumerate more than $400{,}000$ elements.
 
 | Run | Programmes | Classes and programmes counted | s |
 |---|---|---|---|
@@ -71,7 +71,7 @@ logs are `run-random-n5.log`, `run-random-n6.log`, `run-targeted-n6.log`,
 
 #### What is not compared
 
-The programmes are ground, so unification is never exercised: every admissible interaction is solvable, and the residuals are the expressions at unlinked occurrences. The parts of the proofs that solve equations, such as Lemma "Solving in stages"(3), are not tested. The programmes are small: three symbols and two constants, at most three clauses in $X$ and two in the context, of at most four expressions, and at most $N = 7$ leaves in a class. Every weight and degree is $1$, so the weights compared are those that the groups induce. The comparisons concern classes, residuals and the orders of automorphism groups, not the groups themselves, nor the equivalences between the two sides: coherence (Proposition "Coherence") is not tested. The checks are evidence on examples, not proofs.
+The programmes are ground, so unification is never exercised: every admissible interaction is solvable, and the residuals are the expressions at unlinked occurrences. The parts of the proofs that solve equations, such as the solvability of expansions (Theorem "Two stages are one marked stage"(1)) and Fact "Staged unification", are not tested. The programmes are small: three symbols and two constants, at most three clauses in $X$ and two in the context, of at most four expressions, and at most $N = 7$ leaves in a class. Every weight and degree is $1$, so the weights compared are those that the groups induce. The comparisons concern classes, residuals and the orders of automorphism groups, not the groups themselves, nor the equivalences between the two sides: coherence (Proposition "Coherence") is not tested. The checks are evidence on examples, not proofs.
 
 ## The computed check of staging with multiplicities
 
@@ -87,7 +87,7 @@ The comparisons are:
 
 1. *the series of the wire*: for the clause $[\mathrm{c}^+(x), \mathrm{c}^-(x)]$, labelled by itself, with $O := \emptyset$ and $A := \{\mathrm{c}\}$, executed $n = 1, 2, 3$ times, the coefficients of the part at $[\,]$ up to the degree $5$ against those of $-\log(1 - nz)$. As in the proof of Theorem "Idempotence"(4), the classes over $[\,]$ are the cycles of $k$ instances, with $k$ links, all free, and $k$ automorphisms; their equations only identify variables, so they are solvable. So Corollary "Counting stages"(1) gives this series;
 
-1. *fibres*: for each interaction $\Delta$ accepted on $A \cup B$, with named instances, the pairs of a first stage on $A$, a set of links whose components are accepted on $A$, and a second stage on $B$ over their residuals, accepted on $B$, whose links together are those of $\Delta$, number exactly $2^{k(\Delta)}$; and the links of every such pair make an interaction accepted on $A \cup B$ (Corollary "Two stages" and Lemma "Expansion and collapse with multiplicities");
+1. *fibres*: for each interaction $\Delta$ accepted on $A \cup B$, with named instances, the pairs of a first stage on $A$, a set of links whose components are accepted on $A$, and a second stage on $B$ over their residuals, accepted on $B$, whose links together are those of $\Delta$, number exactly $2^{k(\Delta)}$; and the links of every such pair make an interaction accepted on $A \cup B$ (Theorem "Staging adds multiplicities"(4), the pairs $(\Delta, \Lambda)$ with $\Lambda \subseteq \operatorname{fr}(\Delta)$);
 
 1. *series*: the formal sum of the execution on $A$ and then on $B$ against the formal sum of the execution on $A \cup B$ with each interaction counted $N_m(\Delta)$ times, for $m := 1_A + 1_B$; and the same for three stages, on $A$, on $B$ and on a random third set (Corollary "Counting stages"(1));
 
@@ -128,17 +128,18 @@ Proposition "Room for cancellation" (`one-partner:room`) is proved by hand. For 
 
 ## Checks whose scripts are not in the repository
 
-Each row names the result of Paper I that the check supports, what was
-computed, and the outcome. None of them is a proof; the results named are
-proved in Paper I or stated there as open questions.
+Each row names the result of Paper I, or of its companions, that the
+check supports, what was computed, and the outcome. None of them is a
+proof; the results named are proved in Paper I or its companions, or
+stated there as open questions.
 
 | Result | What was computed | Outcome |
 |---|---|---|
-| Proposition "Privacy" (`prop:privacy`), with (P2) needed only on $A \setminus B$ | both sides, on small programmes up to degree 4 | agreement |
+| Theorem "The staging theorem" (`thm:staging`), with (P2) needed only on $A \setminus B$ | both sides, on small programmes up to degree 4 | agreement |
 | Theorem "Counts compose" (`thm:counts-compose`) and Corollary "Characters of executions" (`cor:characters-executions`), against Definition "Framed fibres and characters" (`def:character`) read literally | independent brute force, on kernels, both completions, cycles of length 2 and 3 with holonomy, and lists with the group $D_4$ | 0 mismatches over more than 4,000 pairs $(K, y)$ |
 | Proposition "Cycle types do not suffice" (`prop:cycle-types`) | its example | reproduced |
 | Theorem "Wheels" (`thm:wheels`) | every class of subgroups of $S_2$ to $S_4$ | the numbers of classes equal the numbers of double cosets |
-| Theorem "Wheels" (`thm:wheels`) and Corollary "The Gassmann obstruction" (`thm:gassmann`) | for the subgroups of $S_1$ to $S_6$, the vectors of numbers of double cosets, one for each partition (the numbers of classes beside the wheels); the non-conjugate Gassmann pairs in $S_6$, $S_7$ and $S_8$; the pair in $S_6$ beside 8 wheels and 5 other contexts | the vectors are equal exactly for Gassmann-equivalent subgroups; the pairs agree; the pair in $S_6$ has the same counts and weights |
+| Theorem "Wheels" (`thm:wheels`) and Corollary "Factoring"(3), *The Gassmann obstruction* (`cor:factoring`) | for the subgroups of $S_1$ to $S_6$, the vectors of numbers of double cosets, one for each partition (the numbers of classes beside the wheels); the non-conjugate Gassmann pairs in $S_6$, $S_7$ and $S_8$; the pair in $S_6$ beside 8 wheels and 5 other contexts | the vectors are equal exactly for Gassmann-equivalent subgroups; the pairs agree; the pair in $S_6$ has the same counts and weights |
 | Theorem "Full abstraction for counts" (`thm:full-counts`) | its probes, by brute force | in all 14 cases the count equals the average of the character over the class |
 | The character with labels forgotten: with $H = \{\mathrm{h}\}$, $X := [\mathrm{h}^+(\mathrm{a})] + [\mathrm{h}^-(x), \mathrm{f}^+(x)]$ and $X' := [\mathrm{h}^+(\mathrm{a}), \mathrm{f}^+(\mathrm{a})] + [\mathrm{h}^-(\mathrm{a})]$, under completeness | counts beside six contexts | equal counts |
 | Question 9.1 of the previous version (`q:four-ports`), now answered no | the families of groups $(V_4, V_4, 1)$ and $(C_2, C_2, C_2)$ over $L_4$ | equal summed characters and weights, and the same numbers of classes beside all wheels |

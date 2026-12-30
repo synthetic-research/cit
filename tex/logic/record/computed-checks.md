@@ -21,7 +21,7 @@ implementation computes both sides of their identities on examples and on
 random series, exactly, with rational coefficients, up to a fixed degree
 in $z$. It also computes the maps of the example "Constructors and
 addresses", which the previous version of the paper had in its Appendix A
-and which is now in the companion note *Where the Sources' Statements
+and which is now in the companion note *Where Eng and Seiller's Statements
 Fail*. It uses Python 3 and its standard library only. The command
 
     python3 -I -B checks.py C9 C10

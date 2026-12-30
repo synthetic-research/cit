@@ -9,7 +9,7 @@ out=$(cd -- "$out" && pwd)
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 
-papers=(structure algebra logic resources maximality-supplement summed-counts-supplement sources-note)
+papers=(structure structure-record algebra logic resources maximality-supplement summed-counts-supplement sources-note)
 for command in lualatex bibtex; do
     command -v "$command" >/dev/null || {
         echo "Missing required command: $command" >&2

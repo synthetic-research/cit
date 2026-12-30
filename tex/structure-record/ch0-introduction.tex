@@ -1,0 +1,78 @@
+% Part E1 writes this file.
+% The introduction is Section 0, so that the five chapters carry the
+% numbers 1 to 5.
+\setcounter{section}{-1}
+\section{Introduction}\label{rec:introduction}
+
+What information must execution retain to be compositional? \compI\
+answers with programmes that keep, beside their lists of expressions,
+labels, a requirement and groups, and it proves that these suffice and
+what each observation needs of them. This record holds the finished
+results of \compI\ that none of its headline results needs: refinements and
+variants of its theorems, witnesses that its hypotheses are needed, case
+studies, and side questions with their answers, each with its proof and
+with the prose that explains it. The results that come from \compI\ keep
+the labels that they had there.
+
+\paragraph{Citations.}
+The record cites \compI\ by the names of its results, as in \compI,
+Theorem ``The staging theorem'', never by their numbers, and \compI\ cites
+the record by the names of its chapters and results. Where a chapter needs
+a definition or a result of \compI\ only briefly, it restates it in a
+sentence and names it. Within the record, results are cited by their
+numbers. The maximality supplement \cite{MaximalitySupplement}, on
+composition under structural maximality, is cited by the names of its
+results too. The notation is that of \compI.
+
+\paragraph{The chapters.}
+Apart from the pointers named below, each chapter cites only \compI,
+earlier chapters and the maximality supplement, so that it can be read
+after \compI\ and the chapters named below.
+
+\emph{Chapter~\ref{rec:obligations}, Obligations up to their requirement.}
+When do two sets of obligations act alike in every context, and how can
+one decide it? The chapter gives normal forms for the sets of obligations
+of one requirement, decides the question over a finite set of symbols and
+measures what deciding it costs, and shows that a requirement is presented
+by a set of expressions exactly when it is ground. It assumes \compI,
+Section ``Calculus and programmes'', and recalls what it uses.
+
+\emph{Chapter~\ref{rec:refinements}, Refinements and witnesses.} Which
+hypotheses of the theorems of \compI\ are needed, and what survives
+without them? The chapter gives witnesses for privacy and separation,
+counts the stages of an execution, lists the assumptions that the staging
+results use, refines forgetting the groups, studies masking over a finite
+order, and gives witnesses for full abstraction on counts and on weights.
+It assumes \compI, Sections ``Calculus and programmes'' to ``What contexts
+see'' and the definition of plain staging in Section ``Plain staging under
+the two completions'', and cites one result of the maximality supplement.
+
+\emph{Chapter~\ref{rec:plain-representations}, Plain representations and
+their limits.} What can a plain programme, whose requirement is the one
+its expressions present and whose groups are trivial, represent of an
+execution? Stubs, a gadget, executed links, caps and transparent wires
+represent what they can, and lower bounds show what plain representations
+must lose. It assumes \compI, Section ``Plain staging under the two
+completions'', and cites Chapter~\ref{rec:obligations} and the maximality
+supplement; it also points once to Chapter~\ref{rec:counts-trivial} and,
+in two remarks, to the note on Eng and Seiller's statements
+\cite{SourcesNote}.
+
+\emph{Chapter~\ref{rec:counts-trivial}, Counts beside contexts with
+trivial groups.} What do contexts whose groups are trivial, plain contexts
+among them, see of the counts of a programme with groups? Twists, the
+unfolding of free groups and narrow contexts answer it in several cases.
+It assumes \compI, Section ``What contexts see'', and cites
+Chapters~\ref{rec:refinements} and~\ref{rec:plain-representations} and
+the maximality supplement; it also points to the summed-counts supplement
+\cite{SummedCountsSupplement}.
+
+\emph{Chapter~\ref{rec:one-partner}, One partner and closed classes.} When
+do the weights that contexts see determine a residual programme? On ground
+plain programmes with finitely many clauses in which every private literal
+has exactly one partner, they do. The chapter then describes, for every
+plain programme, the classes of its executions over the empty list, and
+asks when their weights determine them. It assumes \compI, Sections
+``Calculus and programmes'' to ``What contexts see'', recalls the
+definitions it uses, and cites Chapters~\ref{rec:refinements}
+and~\ref{rec:plain-representations} and the maximality supplement.

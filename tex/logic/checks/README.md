@@ -24,7 +24,7 @@ The random generators have fixed seeds, so every run gives the same cases.
   partitions of up to three elements, and, at z = 1, the maps of the
   example on constructors and addresses, which the previous version of
   the paper had in its Appendix A and which is now in the companion note
-  *Where the Sources' Statements Fail*.
+  *Where Eng and Seiller's Statements Fail*.
 
 C9 and C10 compute with the grading. They compare each identity with the
 degree of each clause raised by the number of wires it meets, or take
