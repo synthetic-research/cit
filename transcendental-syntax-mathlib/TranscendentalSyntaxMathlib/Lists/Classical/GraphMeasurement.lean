@@ -65,7 +65,9 @@ universe u
 namespace Contraction
 
 /-- The two logarithms of the package agree: for a series `H` with constant coefficient `1`,
-`-seriesLog H` is `negLogOneSub (1 - H)`, the series `-log(1 - a)` at `a = 1 - H`. -/
+`-seriesLog H` is `negLogOneSub (1 - H)`, the series `-log(1 - a)` at `a = 1 - H`. The lemma lives
+here because this module is the first to import both `Algebra/PowerSeries.lean` and
+`Algebra/Matrix/FormalLogDet.lean`. -/
 theorem neg_seriesLog_eq_negLogOneSub {B : Type*} [CommRing B] [Algebra ℚ B] {H : PowerSeries B}
     (hH : constantCoeff H = 1) : -seriesLog H = MatrixSeries.negLogOneSub (1 - H) := by
   ext n
