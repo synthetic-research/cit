@@ -69,8 +69,8 @@ Package declarations used: `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.
 `Lists/ConfigurationAlgebra/Matching.lean`).
 
 Core declarations used: `FiniteUnification.Principal`, `Item`, `Item.literal`, `Item.vars`, `Sign`,
-`Sign.flip`, `Sign.neg`, `Sign.pos`, `Term`, `Term.list`, `Term.subst`, `Term.subst_var`,
-`Term.var`, `Term.vars`.
+`Sign.flip`, `Sign.neg`, `Sign.pos`, `Term`, `Term.list`, `Term.rename`, `Term.subst`,
+`Term.subst_var`, `Term.var`, `Term.vars`.
 
 The lists give the declarations that the code writes; the module's terms also contain others, which
 are not listed: instances, fields and constructors that Lean fills in, and declarations in the
@@ -160,6 +160,11 @@ theorem subst_sizeCode (θ : ℕ → Term Sym) {n : ι → ℕ} (t : Place n →
   congr 1
   refine List.map_congr_left fun a _ => ?_
   simp only [Function.comp_apply, List.map_ofFn, Function.comp_def]
+
+/-- Renaming the variables of the code of a size list renames its terms. -/
+theorem rename_sizeCode (f : ℕ → ℕ) {n : ι → ℕ} (t : Place n → Term Sym) :
+    (sizeCode nil t).rename f = sizeCode nil fun p => (t p).rename f :=
+  subst_sizeCode nil _ t
 
 /-- Codes of size lists unify only for equal size lists. -/
 theorem eq_of_subst_sizeCode_eq {θ : ℕ → Term Sym} {n m : ι → ℕ} {t : Place n → Term Sym}

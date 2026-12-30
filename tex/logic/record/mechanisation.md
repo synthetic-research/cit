@@ -183,6 +183,18 @@ the series declarations at `bcbdcced`, in place of the declarations for
 R = {a} and for R empty that the paragraphs above describe; the rows keep
 those.
 
+After the commit `c18faaef` the library keeps one copy of the packing: the
+declarations for every interface supersede those for R = {a} and for R
+empty, so `Lists/AtOne/Cfg/PackingMorphisms.lean`,
+`Lists/AtOne/Cfg/PackingEmpty.lean` and
+`Lists/AtOne/Cfg/PackingNaturality.lean` are removed, and so are the packing
+and the decoder for R = {a} in `Lists/AtOne/Cfg/Packing.lean`, which keeps
+the lemmas that `Lists/AtOne/Cfg/PackingSizeLists.lean` uses. The lemmas on
+counts of literals and on relabelling that the removed modules held move to
+`Lists/AtOne/Cfg/PackingInterfaceMorphisms.lean`, and the renaming of codes
+of size lists to `Lists/AtOne/Cfg/CodeEncoders.lean`. The rows keep the
+removed declarations at the commits that added them.
+
 The row of Lemma 7.7 also gives declarations at main `0f2b7847`, which added
 `ExecutionRules/Pairing.lean`,
 `Algebra/KaroubiCartesian.lean` and `Lists/AtOne/Cfg/OneOutputCartesian.lean`,

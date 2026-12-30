@@ -56,9 +56,9 @@ Package declarations used: `capLiteral`, `cappedClause`, `item_rename_subst_of_v
 `mem_heads_of_mem_out`, `mk_map_rename_of_injective`, `not_mem_offList`, `offList` (from
 `Lists/AtOne/Cappings.lean`); `CfgCodes.Place`, `CfgCodes.adecClause`,
 `CfgCodes.eq_of_subst_sizeCode_eq`, `CfgCodes.numbering`, `CfgCodes.numbering_injective`,
-`CfgCodes.principal_sizeCode`, `CfgCodes.sizeCode`, `CfgCodes.subst_sizeCode` (from
-`Lists/AtOne/Cfg/CodeEncoders.lean`); `CfgCodes.argsAt`, `CfgCodes.argsAt_eq_nil`,
-`CfgCodes.argsAt_ofFn`, `CfgCodes.capEquation`, `CfgCodes.capping₁`,
+`CfgCodes.principal_sizeCode`, `CfgCodes.rename_sizeCode`, `CfgCodes.sizeCode`,
+`CfgCodes.subst_sizeCode` (from `Lists/AtOne/Cfg/CodeEncoders.lean`); `CfgCodes.argsAt`,
+`CfgCodes.argsAt_eq_nil`, `CfgCodes.argsAt_ofFn`, `CfgCodes.capEquation`, `CfgCodes.capping₁`,
 `CfgCodes.exists_eq_of_mem_vars_rename`, `CfgCodes.exists_equiv_get_of_perm`,
 `CfgCodes.exists_of_literal_mem_map`, `CfgCodes.exists_principal_of_solvable₁`,
 `CfgCodes.literalsOn_map_rename`, `CfgCodes.mk_resolvent_capping₁`, `CfgCodes.offList_map_rename`,
@@ -88,12 +88,6 @@ namespace Contraction.AtOne
 
 open TranscendentalSyntax FiniteUnification CategoryTheory Contraction.Logic
 open scoped ENNReal
-
-/-- Renaming the variables of the code of a size list renames its terms. -/
-theorem CfgCodes.rename_sizeCode {Sym : Type u} (nil : Sym) {ι : Type*} [Fintype ι] (f : ℕ → ℕ)
-    {n : ι → ℕ} (t : CfgCodes.Place n → Term Sym) :
-    (CfgCodes.sizeCode nil t).rename f = CfgCodes.sizeCode nil fun p => (t p).rename f :=
-  CfgCodes.subst_sizeCode nil _ t
 
 namespace CfgPacking
 
