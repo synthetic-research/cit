@@ -536,7 +536,15 @@ $X_A + Y$ is $(X_A) + Y$.
 $X_A$ is a programme, with $\Req(X_A) = \Req(X)$, and every label of $X_A$
 is a label of $X$.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: Lean, for every programme over Paper I's R_c on finite types of
+% positions, with X_A Contraction.StellarList.Programme.execution, a
+% programme by construction: Req(X_A) = Req(X),
+% Contraction.StellarList.Programme.requirement_execution, and every label
+% of X_A is a label of X,
+% Contraction.StellarList.Programme.labels_execution_subset; at 1327e8a9.
+% There Int_A(X) is the groupoid of interactions over R_c,
+% Contraction.StellarList.GroupoidOver.interactions A Req(X), with the
+% functor res and the weights and degrees of the interactions
 
 \begin{proof}
 Proposition~\ref{prop:groupoid} gives the groupoid with finite hom-sets,
@@ -633,7 +641,22 @@ $G_* \colon \Int_{A,\selr}(X) \to \Int_{A,\selr}(Y)$ over $\Rc$, through
 $\res$,
 that keeps weights and degrees. In particular $X_A \simeq Y_A$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean, for programmes over Paper I's R_c on finite types of
+% positions, and G_* for all groupoids over R_c, in one universe, with
+% (G, a) any map over R_c, Contraction.MapOver, and X ≃ Y
+% Contraction.StellarList.Programme.Equivalent: G_* is
+% Contraction.StellarList.GroupoidOver.mapInteractions, through res by
+% Contraction.StellarList.GroupoidOver.mapInteractionsRes; it is an
+% equivalence when G is one,
+% Contraction.StellarList.GroupoidOver.mapInteractions_isEquivalence, and
+% keeps weights and degrees when (G, a) does,
+% Contraction.StellarList.GroupoidOver.mapInteractions_keeps; and X_A ≃ Y_A,
+% Contraction.StellarList.Programme.Equivalent.execution; at 1327e8a9.
+% There an equivalence of groupoids is a functor that is an equivalence,
+% full, faithful and essentially surjective; and G_* is Int_{(A,R)} of the
+% base change of (G, a) to the R_k of stellar resolution through the
+% readings, Contraction.StellarList.GroupoidOver.reading_comp_mapInteractions
+% and Contraction.StellarList.GroupoidOver.readingOver_comp_mapInteractions
 
 The functor $G_*$ keeps the instances, applies $G$ to the object at each of
 them, and moves the links along the components of $a$, by
