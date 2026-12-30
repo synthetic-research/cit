@@ -612,16 +612,6 @@ noncomputable def readingFullyFaithful : (X.reading A R).FullyFaithful where
   map_preimage _ := rfl
   preimage_map _ := rfl
 
-variable {X} in
-/-- Executions with the same object of `E_σ(Fam(X))` are the same. -/
-theorem execution_ext {σ : Selection ℕ (Label Symbol)}
-    {e e' : ContractionSystem.Execution σ X.overConfigurations} (h : e.toMarked = e'.toMarked) :
-    e = e' := by
-  cases e
-  cases e'
-  cases h
-  rfl
-
 /-- The execution of `(A, R)` of an accepted interaction: its family and its links, with the
 marks `1` on the links. -/
 noncomputable def ofInteraction (a : X.InteractionGroupoid A R) : (X.executions A R).Obj :=
@@ -633,7 +623,7 @@ and the marks `1`. -/
 noncomputable def readingEquiv : (X.executions A R).Obj ≃ X.InteractionGroupoid A R where
   toFun := (X.reading A R).obj
   invFun := X.ofInteraction A R
-  left_inv e := execution_ext (ContractionSystem.Marked.ext rfl HEq.rfl
+  left_inv e := ContractionSystem.Execution.ext (ContractionSystem.Marked.ext rfl HEq.rfl
     (heq_of_eq (X.marks_execution A R e).symm))
   right_inv _ := rfl
 
