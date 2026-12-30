@@ -8524,47 +8524,47 @@
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "Lean",
-   "status": "Lean, for any fixed ground term in place of nil, a pair joining a positive and a negative literal with the same symbol: for the encodings Contraction.GradedGraph.Encoding of families without triple vertices, Contraction.GradedGraph.NoTripleVertices, (1), Contraction.GradedGraph.Encoding.headSym_eq_tailSym_iff and Contraction.GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym; (2), Contraction.GradedGraph.Encoding.tailSym_mem_cut_iff and Contraction.GradedGraph.Encoding.headSym_mem_cut_iff; (3), as the two symbols of an edge being distinct, Contraction.GradedGraph.Encoding.tailSym_ne_headSym; and the closing sentence, Contraction.GradedGraph.Encoding.pair_mem_cut, at d8cf96d9; departures, one line each: the family is indexed by any type, each graph with its own edges; the field is any commutative ring;",
+   "status": "Lean, for any fixed ground term in place of nil, a pair joining a positive and a negative literal with the same symbol: for the encodings Contraction.GradedGraph.Encoding of families without triple vertices, Contraction.GradedGraph.NoTripleVertices, (1), Contraction.GradedGraph.Encoding.headSym_eq_tailSym_iff and Contraction.GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym; (2), Contraction.GradedGraph.Encoding.tailSym_mem_cut_iff and Contraction.GradedGraph.Encoding.headSym_mem_cut_iff; (3), as the two symbols of an edge being distinct, Contraction.GradedGraph.Encoding.tailSym_ne_headSym; and the closing sentence, Contraction.GradedGraph.Encoding.pair_mem_cut, at d8cf96d9; departures, one line each: the family is indexed by any type, each graph with its own edges; the field is any commutative ring",
    "lean": [
     {
      "name": "Contraction.GradedGraph.Encoding",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 90
+     "line": 95
     },
     {
      "name": "Contraction.GradedGraph.NoTripleVertices",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 71
+     "line": 75
     },
     {
      "name": "Contraction.GradedGraph.Encoding.headSym_eq_tailSym_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 291
+     "line": 296
     },
     {
      "name": "Contraction.GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 311
+     "line": 316
     },
     {
      "name": "Contraction.GradedGraph.Encoding.tailSym_mem_cut_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 337
+     "line": 342
     },
     {
      "name": "Contraction.GradedGraph.Encoding.headSym_mem_cut_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 363
+     "line": 368
     },
     {
      "name": "Contraction.GradedGraph.Encoding.tailSym_ne_headSym",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 389
+     "line": 394
     },
     {
      "name": "Contraction.GradedGraph.Encoding.pair_mem_cut",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 402
+     "line": 407
     }
    ],
    "proofs": [

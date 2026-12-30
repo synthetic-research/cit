@@ -5,17 +5,21 @@ import TranscendentalSyntaxMathlib.Lists.Classical.GradedGraphs
 # Encodings of graded graphs
 
 Paper II (Algebra) at main 2edd31c72, Section 7.3: Definition 7.12 (*Encoding*, ALG-104) and
-Lemma 7.13 (ALG-105), for a finite family of graded graphs (`GradedGraph`, Definition 7.11). The
-family is indexed by a type `D`, and the graph `G d` has its own type of edges `E d`, so distinct
-graphs have disjoint sets of edges.
+Lemma 7.13 (ALG-105), for a family of graded graphs (`GradedGraph`, Definition 7.11) indexed by
+any type `D`, where the paper takes a finite set; the graph `G d` has its own type of edges `E d`,
+so distinct graphs have disjoint sets of edges. Lemma 7.13 holds over any commutative ring `k`;
+the configurations of the edges and the encodings need a field, as `edge` does.
 - The family is without triple vertices (`GradedGraph.NoTripleVertices`) when no vertex lies in
   three of its graphs. The sides of a vertex (`GradedGraph.IsSide`) are the graphs `some d` that
   contain it, and the outside `none` when only one graph does; the side `G^v` of `v` other than
   the graph `d` (`GradedGraph.otherSide`) is a side of `v` (`GradedGraph.isSide_otherSide`) and
   never the graph itself (`GradedGraph.otherSide_ne`).
 - An encoding (`GradedGraph.Encoding`) gives each vertex `v` and ordered pair `(a, b)` of distinct
-  sides of `v` a symbol `v_{ab}`, distinct triples receiving distinct symbols. An edge `e` of the
-  graph `d` from `v` to `v'` has the tail symbol `v_{G^v G}` and the head symbol `v'_{G G^{v'}}`
+  sides of `v` a symbol `v_{ab}`, distinct triples receiving distinct symbols. The paper speaks of
+  the ordered pairs of sides of `v`, one symbol for each direction of passage; asking distinct
+  symbols only for pairs of distinct sides is weaker, so every encoding of the paper is one here.
+  An edge `e` of the graph `d` from `v` to `v'` has the tail symbol `v_{G^v G}` and the head
+  symbol `v'_{G G^{v'}}`
   (`GradedGraph.Encoding.tailSym`, `GradedGraph.Encoding.headSym`) and the configuration
   `⟨e⟩ = [v_{G^v G}⁻, v'_{G G^{v'}}⁺]` (`GradedGraph.Encoding.edgeConf`), every argument being a
   fixed ground term `t` in place of `nil`. The encoding of a graph is `enc G = ∑_e ω_G(e) ⟨e⟩`
@@ -79,8 +83,9 @@ def IsSide (v : V) : Option D → Prop
   | none => ∃! d, v ∈ (G d).vertices
 
 open Classical in
-/-- The side `G^v` of a vertex `v` other than the graph `d` (Definition 7.12): the other graph
-that contains `v`, and the outside `none` when there is none. -/
+/-- The side `G^v` of a vertex `v` other than the graph `d` (Definition 7.12): a graph other than
+`d` that contains `v`, the only one when there are no triple vertices, and the outside `none` when
+there is none. -/
 noncomputable def otherSide (v : V) (d : D) : Option D :=
   if h : ∃ d', d' ≠ d ∧ v ∈ (G d').vertices then some h.choose else none
 
