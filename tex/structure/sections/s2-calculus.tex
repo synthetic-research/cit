@@ -126,7 +126,10 @@ particular, for every family of expressions $(e_i)_i$, the family
 $(e_i[\theta'])_i$ is a variant of $(e_i[\theta])_i$, by one renaming for
 the whole family.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean, for finite sets of equations, read as lists, and items
+% for expressions: the first sentence Contraction.principal_factor_renaming,
+% the second Contraction.principal_subst_variant, for families on any
+% index type, at f925aa18
 
 \begin{proof}
 Since $\theta'$ is a unifier and $\theta$ is principal,
@@ -347,7 +350,23 @@ unifier $\theta_N$ of $E(N)$,
 and $\theta_N$ maps the variables of $K'$ injectively to variables that do
 not occur in $K/N$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.PlacedList.locality, at f925aa18, with lists of
+% equations for sets, reading a list as a Contraction.PlacedList: the
+% indices of the list are its field positions, its expression at r is the
+% item at r, and two lists are equal when they have the same positions
+% and the same item at each; K ⊔ K' is
+% Contraction.PlacedList.glue, "no variable in common" is
+% Contraction.PlacedList.Apart, a matching is
+% Contraction.PlacedList.IsMatching, E(N) is
+% Contraction.PlacedList.equations, K/N computed with θ_N is
+% Contraction.PlacedList.contractWith, K'[θ_N] is
+% Contraction.PlacedList.subst, and the variables of a list are
+% Contraction.PlacedList.itemVars; the last sentence by another route,
+% Contraction.PlacedList.principal_renames_apart: from the first sentence
+% of Lemma "Principal unifiers" and a principal unifier that fixes the
+% variables outside E(N) and maps those of E(N) to terms in them,
+% Contraction.exists_tidy_principal, not the proof's
+% Lemma "Variables outside the equations"
 
 So contracting inside one factor of a juxtaposition gives the contraction
 of that factor, juxtaposed with the other factor renamed apart from it.
