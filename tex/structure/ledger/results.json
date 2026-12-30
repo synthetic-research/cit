@@ -3429,7 +3429,7 @@
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "Lean",
-   "status": "Lean: all but the last sentence, for every contraction system with (C2) and C/∅ = C, and X and W in universes that Int_σ keeps, so that Int_σ(X) + W is a sum of groupoids in one universe: Contraction.ContractionSystem.execution_sum_cases, with Contraction.ContractionSystem.InertAgainst, under the conditions on marks alone; Contraction.ContractionSystem.sumLone, Contraction.ContractionSystem.sumLone_isEquivalence and Contraction.ContractionSystem.sumLone_keeps; at main 4b5682b5. There the disjoint union is read as execution_sum_cases, every object the image under Int_σ(inl) of an object of Int_σ(X) or one instance, on an object of W, with no pair, together with the equivalence; the inclusion with ι_W is Int_σ(inl) on Int_σ(X) and ι_W followed by Int_σ(inr) on W; the index set {1} is a one-element type; the positions outside a matching form a subtype; selections give marks to every pair of types, read only on the complementary pairs; and an equivalence of groupoids is a functor that is full, faithful and essentially surjective; and the last sentence, for Paper I's R_c on finite types of positions, with these universes and readings: Contraction.stellarSystem_execution_sum_cases, Contraction.stellarSystem_sumLone_isEquivalence and Contraction.stellarSystem_sumLone_keeps, at e49353fa, through Contraction.ContractionSystem.inert_symbolSelection and Contraction.ContractionSystem.inertAgainst_symbolSelection. There (A, R) is Contraction.ContractionSystem.symbolSelection; that no label of W is a literal on A reads: no type of W is in Contraction.ContractionSystem.typesOn A; and C/∅ = C holds up to the canonical bijection, Contraction.stellarSystem_contract_empty. Also, read over Paper I's R_c, with these universes and readings and Int_{A,R}(X) the groupoid of interactions over R_c: the inclusion with ι_W, Contraction.StellarList.GroupoidOver.sumInteractions, from G_* of the inclusions and ι_W over R_c, Contraction.StellarList.GroupoidOver.loneOver, is an equivalence over R_c that keeps weights and degrees, Contraction.StellarList.GroupoidOver.sumInteractions_isEquivalence and Contraction.StellarList.GroupoidOver.sumInteractions_keeps; at 1327e8a9. There ι_W over R_c is ι_W over R_k followed by the reading, its components the morphisms of R_c that E, full and faithful, carries to those over R_k, Contraction.StellarList.GroupoidOver.loneOver_baseChange; the identity of X + W, from the sum of the base changes to R_k to the base change of the sum, carries the inclusions over R_k to the base changes of those over R_c, Contraction.StellarList.GroupoidOver.inl_comp_sumOverConfigurations and Contraction.StellarList.GroupoidOver.inr_comp_sumOverConfigurations; and through the readings and this identity the inclusion is the one over R_k, Contraction.StellarList.GroupoidOver.sumInteractionsIso",
+   "status": "Lean: all but the last sentence, for every contraction system with (C2) and C/∅ = C, and X and W in universes that Int_σ keeps, so that Int_σ(X) + W is a sum of groupoids in one universe: Contraction.ContractionSystem.execution_sum_cases, with Contraction.ContractionSystem.InertAgainst, under the conditions on marks alone; Contraction.ContractionSystem.sumLone, Contraction.ContractionSystem.sumLone_isEquivalence and Contraction.ContractionSystem.sumLone_keeps; at main 4b5682b5. There the disjoint union is read as execution_sum_cases, every object the image under Int_σ(inl) of an object of Int_σ(X) or one instance, on an object of W, with no pair, together with the equivalence; the inclusion with ι_W is Int_σ(inl) on Int_σ(X) and ι_W followed by Int_σ(inr) on W; the index set {1} is a one-element type; the positions outside a matching form a subtype; selections give marks to every pair of types, read only on the complementary pairs; and an equivalence of groupoids is a functor that is full, faithful and essentially surjective; and the last sentence, for Paper I's R_c on finite types of positions, with these universes and readings: Contraction.stellarSystem_execution_sum_cases, Contraction.stellarSystem_sumLone_isEquivalence and Contraction.stellarSystem_sumLone_keeps, at e49353fa, through Contraction.ContractionSystem.inert_symbolSelection and Contraction.ContractionSystem.inertAgainst_symbolSelection. There (A, R) is Contraction.ContractionSystem.symbolSelection; that no label of W is a literal on A reads: no type of W is in Contraction.ContractionSystem.typesOn A; and C/∅ = C holds up to the canonical bijection, Contraction.stellarSystem_contract_empty. Also, read over Paper I's R_c, with these universes and readings and Int_{A,R}(X) the groupoid of interactions over R_c: the inclusion with ι_W, Contraction.StellarList.GroupoidOver.sumInteractions, from G_* of the inclusions and ι_W over R_c, Contraction.StellarList.GroupoidOver.loneOver, is an equivalence over R_c that keeps weights and degrees, Contraction.StellarList.GroupoidOver.sumInteractions_isEquivalence and Contraction.StellarList.GroupoidOver.sumInteractions_keeps; at 1327e8a9. There ι_W over R_c is ι_W over R_k followed by the reading, its components the morphisms of R_c that E, full and faithful, carries to those over R_k, Contraction.StellarList.GroupoidOver.loneOver_baseChange; the identity of X + W, from the sum of the base changes to R_k to the base change of the sum, carries the inclusions over R_k to the base changes of those over R_c, Contraction.StellarList.GroupoidOver.inl_comp_sumOverConfigurations and Contraction.StellarList.GroupoidOver.inr_comp_sumOverConfigurations; and through the readings and this identity the functor of the inclusion is that of the one over R_k, equal on the two parts, Contraction.StellarList.GroupoidOver.sumInteractionsIso",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.execution_sum_cases",
@@ -3499,49 +3499,49 @@
     {
      "name": "Contraction.StellarList.GroupoidOver.sumInteractions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExecutionSums.lean",
-     "line": 262
+     "line": 263
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.loneOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExecutionSums.lean",
-     "line": 210
+     "line": 211
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.sumInteractions_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExecutionSums.lean",
-     "line": 306
+     "line": 307
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.sumInteractions_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExecutionSums.lean",
-     "line": 269
+     "line": 270
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.loneOver_baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExecutionSums.lean",
-     "line": 217
+     "line": 218
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.inl_comp_sumOverConfigurations",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExecutionSums.lean",
-     "line": 122
+     "line": 123
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.inr_comp_sumOverConfigurations",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExecutionSums.lean",
-     "line": 132
+     "line": 133
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.sumInteractionsIso",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExecutionSums.lean",
-     "line": 293
+     "line": 294
     }
    ],
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1444,
-     "end_line": 1456
+     "line": 1445,
+     "end_line": 1457
     }
    ],
    "cites": [
@@ -3565,8 +3565,8 @@
    "title": "The staging theorem",
    "label": "thm:staging",
    "file": "sections/s4-staging.tex",
-   "line": 1475,
-   "end_line": 1525,
+   "line": 1476,
+   "end_line": 1526,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -3646,8 +3646,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1547,
-     "end_line": 1613
+     "line": 1548,
+     "end_line": 1614
     }
    ],
    "cites": [
@@ -3688,8 +3688,8 @@
    "title": "Privacy",
    "label": "prop:privacy",
    "file": "sections/s4-staging.tex",
-   "line": 1636,
-   "end_line": 1673,
+   "line": 1637,
+   "end_line": 1674,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -3698,8 +3698,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1676,
-     "end_line": 1709
+     "line": 1677,
+     "end_line": 1710
     }
    ],
    "cites": [
@@ -3723,8 +3723,8 @@
    "title": "The laws",
    "label": "cor:laws",
    "file": "sections/s4-staging.tex",
-   "line": 1721,
-   "end_line": 1737,
+   "line": 1722,
+   "end_line": 1738,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -3733,8 +3733,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1740,
-     "end_line": 1753
+     "line": 1741,
+     "end_line": 1754
     }
    ],
    "cites": [
@@ -3767,8 +3767,8 @@
    "title": "Coherence",
    "label": "prop:coherence",
    "file": "sections/s4-staging.tex",
-   "line": 1761,
-   "end_line": 1789,
+   "line": 1762,
+   "end_line": 1790,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -4086,8 +4086,8 @@
    "title": "One execution, with the groups of its classes",
    "label": "cor:one-execution",
    "file": "sections/s4-staging.tex",
-   "line": 1897,
-   "end_line": 1915,
+   "line": 1898,
+   "end_line": 1916,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -4127,8 +4127,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1927,
-     "end_line": 1947
+     "line": 1928,
+     "end_line": 1948
     }
    ],
    "cites": [
@@ -4149,8 +4149,8 @@
    "title": "Executing twice",
    "label": "ex:executing-twice",
    "file": "sections/s4-staging.tex",
-   "line": 1956,
-   "end_line": 2000,
+   "line": 1957,
+   "end_line": 2001,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -4179,8 +4179,8 @@
    "title": "Staging on sets",
    "label": "cor:sets",
    "file": "sections/s4-staging.tex",
-   "line": 2078,
-   "end_line": 2093,
+   "line": 2079,
+   "end_line": 2094,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -4225,8 +4225,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2105,
-     "end_line": 2114
+     "line": 2106,
+     "end_line": 2115
     }
    ],
    "cites": [
@@ -4249,8 +4249,8 @@
    "title": "Contextual equivalence",
    "label": "def:ctx-equiv",
    "file": "sections/s4-staging.tex",
-   "line": 2124,
-   "end_line": 2141,
+   "line": 2125,
+   "end_line": 2142,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -4273,8 +4273,8 @@
    "title": "The same clauses",
    "label": "prop:same-clauses",
    "file": "sections/s4-staging.tex",
-   "line": 2151,
-   "end_line": 2159,
+   "line": 2152,
+   "end_line": 2160,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -4313,8 +4313,8 @@
    "title": "The algebra of execution",
    "label": "thm:algebra",
    "file": "sections/s4-staging.tex",
-   "line": 2196,
-   "end_line": 2220,
+   "line": 2197,
+   "end_line": 2221,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -4374,8 +4374,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2235,
-     "end_line": 2263
+     "line": 2236,
+     "end_line": 2264
     }
    ],
    "cites": [
@@ -4406,8 +4406,8 @@
    "title": "Staging adds multiplicities",
    "label": "thm:multiplicities",
    "file": "sections/s4-staging.tex",
-   "line": 2299,
-   "end_line": 2332,
+   "line": 2300,
+   "end_line": 2333,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "partly Lean",
@@ -4622,8 +4622,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2400,
-     "end_line": 2411
+     "line": 2401,
+     "end_line": 2412
     }
    ],
    "cites": [
@@ -4656,8 +4656,8 @@
    "title": "Forgetting stage marks",
    "label": "cor:forgetting-colours",
    "file": "sections/s4-staging.tex",
-   "line": 2426,
-   "end_line": 2451,
+   "line": 2427,
+   "end_line": 2452,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4666,8 +4666,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2454,
-     "end_line": 2466
+     "line": 2455,
+     "end_line": 2467
     }
    ],
    "cites": [
@@ -4699,8 +4699,8 @@
    "title": "Counting stages",
    "label": "cor:counting-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2484,
-   "end_line": 2512,
+   "line": 2485,
+   "end_line": 2513,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "partly Lean",
@@ -4767,8 +4767,8 @@
    "title": "Two stages",
    "label": "cor:two-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2537,
-   "end_line": 2556,
+   "line": 2538,
+   "end_line": 2557,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4777,8 +4777,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2559,
-     "end_line": 2567
+     "line": 2560,
+     "end_line": 2568
     }
    ],
    "cites": [
@@ -4802,8 +4802,8 @@
    "title": "Exactness",
    "label": "thm:exactness",
    "file": "sections/s4-staging.tex",
-   "line": 2573,
-   "end_line": 2587,
+   "line": 2574,
+   "end_line": 2588,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4812,8 +4812,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2590,
-     "end_line": 2599
+     "line": 2591,
+     "end_line": 2600
     }
    ],
    "cites": [
@@ -4839,8 +4839,8 @@
    "title": "Unique factorisation",
    "label": "cor:factorisation",
    "file": "sections/s4-staging.tex",
-   "line": 2612,
-   "end_line": 2635,
+   "line": 2613,
+   "end_line": 2636,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4874,8 +4874,8 @@
    "title": "Idempotence",
    "label": "thm:idempotence",
    "file": "sections/s4-staging.tex",
-   "line": 2658,
-   "end_line": 2690,
+   "line": 2659,
+   "end_line": 2691,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4911,8 +4911,8 @@
    "title": "Where multiplicities matter",
    "label": "rem:multiplicity-scope",
    "file": "sections/s4-staging.tex",
-   "line": 2714,
-   "end_line": 2752,
+   "line": 2715,
+   "end_line": 2753,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "none",
@@ -4945,8 +4945,8 @@
    "title": "Each property is needed",
    "label": "prop:staging-witnesses",
    "file": "sections/s4-staging.tex",
-   "line": 2830,
-   "end_line": 2931,
+   "line": 2831,
+   "end_line": 2932,
    "section": "4.6",
    "section_title": "What staging uses",
    "status_class": "by hand",
