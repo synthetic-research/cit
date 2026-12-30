@@ -502,9 +502,9 @@ section Morphisms
 variable {Sym : Type u} (nil : Sym) [Infinite Sym] {ι : Type u} [Fintype ι]
 
 /-- **The decoder** `dec(R) : {b} → R` (Paper III at main e351704d, Definition 7.9, LOG-095),
-for every interface `R` and every enumeration `e` of its symbols, a morphism of `Prog`: read
-along any placement, the decoder `decSeries` on the place of `b` and the places of the symbols
-of `R`, in the order of `e` (`toSym_decProg`). -/
+for every interface `R` and every enumeration `e` of its symbols, for `Sym` infinite, a morphism
+of `Prog`: read along any placement, the decoder `decSeries` on the place of `b` and the places
+of the symbols of `R`, in the order of `e` (`toSym_decProg`). -/
 noncomputable def decProg (b : Sym) (R : InterfaceProg Sym) (e : ι ≃ R.symbols) :
     InterfaceProg.of (InterfaceCfg.positive b) ⟶ R :=
   InterfaceProg.ofSym (decPlace b R)
@@ -530,9 +530,9 @@ variable [DecidableEq ι]
 
 variable (ι) in
 /-- **The symmetriser** `symm(R) : {b} → {b}` (Paper III at main e351704d, Definition 7.9,
-LOG-095), for the interfaces `R` whose symbols are enumerated by `ι`, a morphism of `Prog`: read
-along any placement, the symmetriser `symmSeries` on the places of its domain and of its
-codomain (`toSym_symmProg`). It depends on `R` only through `ι`. -/
+LOG-095), for the interfaces `R` whose symbols are enumerated by `ι`, for `Sym` infinite, a
+morphism of `Prog`: read along any placement, the symmetriser `symmSeries` on the places of its
+domain and of its codomain (`toSym_symmProg`). It depends on `R` only through `ι`. -/
 noncomputable def symmProg (b : Sym) :
     InterfaceProg.of (InterfaceCfg.positive b) ⟶ InterfaceProg.of (InterfaceCfg.positive b) :=
   InterfaceProg.ofSym (symmPlace b)
@@ -573,9 +573,9 @@ theorem mem_homHeads_packPlace (b : Sym) {S R : InterfaceProg Sym} (e : ι ≃ R
 
 /-- **The packing** `pk_R(f) : S → {b}` of a morphism `f : S → R` (Paper III at main e351704d,
 Definition 7.9, LOG-095), for all interfaces `S` and `R` and every enumeration `e` of the
-symbols of `R`, a morphism of `Prog`: read along `packPlaceS` and `packPlaceB`, the packing, on
-the places `packPlaceR` of `R` in the order of `e` and into the place of `b`, of the reading of
-`f` along `packPlaceS` and `packPlaceR` (`toSym_packProg`). -/
+symbols of `R`, for `Sym` infinite, a morphism of `Prog`: read along `packPlaceS` and
+`packPlaceB`, the packing, on the places `packPlaceR` of `R` in the order of `e` and into the
+place of `b`, of the reading of `f` along `packPlaceS` and `packPlaceR` (`toSym_packProg`). -/
 noncomputable def packProg (b : Sym) {S R : InterfaceProg Sym} (e : ι ≃ R.symbols)
     (f : S ⟶ R) : S ⟶ InterfaceProg.of (InterfaceCfg.positive b) :=
   InterfaceProg.ofSym
@@ -612,7 +612,7 @@ theorem oneOutput_packProg (b : Sym) {S R : InterfaceProg Sym} (e : ι ≃ R.sym
   · exact (packPlaceB_ne_packPlaceR S R b _ c).symm
 
 /-- **The symmetriser is the packing of the decoder** (Paper III at main e351704d, the remark
-after Definition 7.9): `pk_R(dec(R)) = symm(R)`. -/
+after Definition 7.9), for `Sym` infinite: `pk_R(dec(R)) = symm(R)`. -/
 theorem packProg_decProg (b : Sym) (R : InterfaceProg Sym) (e : ι ≃ R.symbols) :
     packProg nil b e (decProg nil b R e) = symmProg nil ι b := by
   refine InterfaceProg.hom_ext_at (sumElimEmbedding _ _
@@ -630,7 +630,7 @@ theorem oneOutput_symmProg (b : Sym) : InterfaceProg.oneOutputHoms (symmProg nil
   exact packProg_decProg nil b R e ▸ oneOutput_packProg nil b e (decProg nil b R e)
 
 /-- **Lemma 7.10 (1)** (Paper III at main e351704d, LOG-096), for all interfaces `S` and `R` and
-every enumeration `e` of the symbols of `R`: `dec(R) ∘ pk_R(f) = f`, that is
+every enumeration `e` of the symbols of `R`, for `Sym` infinite: `dec(R) ∘ pk_R(f) = f`, that is
 `packProg f ≫ decProg = f` in diagrammatic order. -/
 theorem packProg_comp_decProg (b : Sym) {S R : InterfaceProg Sym} (e : ι ≃ R.symbols)
     (f : S ⟶ R) : packProg nil b e f ≫ decProg nil b R e = f := by
@@ -654,7 +654,7 @@ theorem packProg_comp_decProg (b : Sym) {S R : InterfaceProg Sym} (e : ι ≃ R.
     · exact congrArg R.sign ((packPlaceR S R b).injective hpa)
 
 /-- **Lemma 7.10 (2)** (Paper III at main e351704d, LOG-096), for all interfaces `S` and `R` and
-every enumeration `e` of the symbols of `R`: for `h ∈ Kc(S, {b})`,
+every enumeration `e` of the symbols of `R`, for `Sym` infinite: for `h ∈ Kc(S, {b})`,
 `pk_R(dec(R) ∘ h) = symm(R) ∘ h`, that is `packProg (h ≫ decProg) = h ≫ symmProg` in
 diagrammatic order. The middle `{b}` is read on a symbol of its own. -/
 theorem packProg_comp_eq_comp_symmProg (b : Sym) {S R : InterfaceProg Sym} (e : ι ≃ R.symbols)
@@ -686,8 +686,9 @@ theorem packProg_comp_eq_comp_symmProg (b : Sym) {S R : InterfaceProg Sym} (e : 
     · exact ⟨fun hc => absurd hc (hSβ c _), fun a => hSR c (e a)⟩
     · exact ⟨fun _ => rfl, fun a => hβR c (e a)⟩
 
-/-- **Lemma 7.10 (3)**, decoding the symmetriser (Paper III at main e351704d, LOG-096):
-`dec(R) ∘ symm(R) = dec(R)`, that is `symmProg ≫ decProg = decProg` in diagrammatic order. -/
+/-- **Lemma 7.10 (3)**, decoding the symmetriser (Paper III at main e351704d, LOG-096), for `Sym`
+infinite: `dec(R) ∘ symm(R) = dec(R)`, that is `symmProg ≫ decProg = decProg` in diagrammatic
+order. -/
 theorem symmProg_comp_decProg (b : Sym) (R : InterfaceProg Sym) (e : ι ≃ R.symbols) :
     symmProg nil ι b ≫ decProg nil b R e = decProg nil b R e := by
   rw [← packProg_decProg nil b R e, packProg_comp_decProg]
@@ -699,17 +700,17 @@ theorem packProg_comp_symmProg (b : Sym) {S R : InterfaceProg Sym} (e : ι ≃ R
     packProg_comp_decProg]
 
 variable (ι) in
-/-- **Lemma 7.10 (3)**, the symmetriser is idempotent (Paper III at main e351704d, LOG-096):
-`symm(R) ∘ symm(R) = symm(R)`. -/
+/-- **Lemma 7.10 (3)**, the symmetriser is idempotent (Paper III at main e351704d, LOG-096), for
+`Sym` infinite: `symm(R) ∘ symm(R) = symm(R)`. -/
 theorem symmProg_comp_symmProg (b : Sym) :
     symmProg nil ι b ≫ symmProg nil ι b = symmProg nil ι b := by
   obtain ⟨R, ⟨e⟩⟩ := exists_interface_equiv (Sym := Sym) ι
   rw [← packProg_comp_eq_comp_symmProg nil b e (oneOutput_symmProg nil ι b),
     symmProg_comp_decProg, packProg_decProg]
 
-/-- **Lemma 7.10 (3)**, the bijection (Paper III at main e351704d, LOG-096): `h ↦ dec(R) ∘ h` is
-a bijection from the `h ∈ Kc(S, {b})` with `symm(R) ∘ h = h` onto `Prog(S, R)`, with the inverse
-`pk_R`. -/
+/-- **Lemma 7.10 (3)**, the bijection (Paper III at main e351704d, LOG-096), for `Sym` infinite:
+`h ↦ dec(R) ∘ h` is a bijection from the `h ∈ Kc(S, {b})` with `symm(R) ∘ h = h` onto
+`Prog(S, R)`, with the inverse `pk_R`. -/
 noncomputable def packEquiv (b : Sym) (S R : InterfaceProg Sym) (e : ι ≃ R.symbols) :
     {h : S ⟶ InterfaceProg.of (InterfaceCfg.positive b) //
       InterfaceProg.oneOutputHoms h ∧ h ≫ symmProg nil ι b = h} ≃ (S ⟶ R) where
@@ -731,7 +732,7 @@ theorem packEquiv_symm_apply (b : Sym) (S R : InterfaceProg Sym) (e : ι ≃ R.s
   rfl
 
 /-- **Lemma 7.10 (4)** (Paper III at main e351704d, LOG-096), for all interfaces `Q`, `S` and
-`R` and every enumeration `e` of the symbols of `R`: for `g ∈ Kc(Q, S)`,
+`R` and every enumeration `e` of the symbols of `R`, for `Sym` infinite: for `g ∈ Kc(Q, S)`,
 `pk_R(f ∘ g) = pk_R(f) ∘ g`, that is `packProg (g ≫ f) = g ≫ packProg f` in diagrammatic
 order. -/
 theorem packProg_comp (b : Sym) {Q S R : InterfaceProg Sym} (e : ι ≃ R.symbols) {g : Q ⟶ S}
