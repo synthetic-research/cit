@@ -28,14 +28,14 @@ symbols in `S` (`boundedGround_subtermAt?`, `boundedGround_mono`). Hence `t'[θ]
 most `h`, with its symbols in `S`: the paper bounds the depth of each symbol of `t'[θ]`, and
 here the same bound is proved by induction on `t'` (`boundedGround_subst`).
 
-Relatives: `ResourcePath.depthOK` and `ResourcePath.balancedRule` (`Width/Chains/Height.lean`)
-state equal depths through one assignment of depths to the variables of both arguments, and
+Relatives: `ResourcePath.depthOK` and `ResourcePath.balancedRule` (`Width/Chains/Height.lean`) state
+equal depths through one assignment of depths to the variables of both arguments, and
 `ResourceClosure.measure_depth` and `ResourceClosure.profile_of_balanced`
-(`Width/Chains/Closure.lean`) turn such an assignment, with equal lists of occurrences, into
-equal profiles. `ResourcePath.clip_step` (`Width/Chains/Height.lean`) cuts the two ends of a step
-of a balanced rule at a height and gets a step of the same rule, as the paper's truncation does
-in part (2), and the core proves part (2) with its own truncation, in
-`Truncation.localSolves_iff_bounded` (`Cycles/Truncation.lean`).
+(`Width/Chains/Closure.lean`) turn such an assignment, with the same occurrences up to order, into
+equal profiles. `ResourcePath.clip_step` (`Width/Chains/Height.lean`) cuts the two ends of a step of
+a balanced rule at a height and gets a step of the same rule, as the paper's truncation does in part
+(2), and the core proves part (2) with its own truncation, in `Truncation.localSolves_iff_bounded`
+(`Cycles/Truncation.lean`).
 
 Uses, from the core: `Term` with `var`, `symbol`, `pair`, `subst` and `vars`; `Term.subtermAt?`,
 `Term.subtermAt?_subst`; `ProtectedFork.height`; `GroundBasis.symbols`;

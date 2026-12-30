@@ -274,7 +274,7 @@ What the graph guarantees, checked on the computed graph:
   - So the abstract theory of contraction systems does not depend on unification.
 - **Neither ExecutionRules nor Types imports the other.** Their connection lives in Connections/, which imports both.
 - **No theory imports Examples or Audit.** No folder outside them reaches them.
-- **The theory of cycles depends on width only through balanced flows.** `Cycles/` reaches Execution, Interactions, Terms and, of `Width/`, only `Width/Chains/`; only `Cycles/ReverseProbes/` also reaches `Width/BinaryClauses/`.
+- **The theory of cycles depends on width only through balanced flows, and its reverse probes also through binary clauses.** `Cycles/` reaches Execution, Interactions, Terms and, of `Width/`, only `Width/Chains/`; only `Cycles/ReverseProbes/` also reaches `Width/BinaryClauses/`.
 - **Inside Lists/,** Paper III's model (`Lists/AtOne/`) does not reach Paper IV's observation.
 - **`Width/` extends the core's `Width/Chains/` and `Width/Patterns/`.** It reaches those folders, with what they reach in the core (`Width/BinaryClauses`, `Ground`, `Execution`, `Interactions`, `Terms/Unification` and `Terms`), and the independent `Unification/` folder for principal-unifier height bounds. `Unification/` reaches only core terms and finite unification, not the execution or width model. The edge to `Width/Patterns` serves the finiteness of graded products, through `finite_variants` and `principal_over`. Like `Lists/`, it works on the core's terms, so the first guarantee above is about the folders outside both.
 
