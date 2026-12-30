@@ -1,6 +1,7 @@
 import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.Elimination
 import TranscendentalSyntaxMathlib.Algebra.Matrix.FormalLogDet
 import TranscendentalSyntaxMathlib.ContractionSystems.MultiplicityOperators
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.CompletenessForgetsLabels
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.LaplacianCommutators
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Wick
 
@@ -10,13 +11,16 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Wick
 Paper II (Algebra) at main 34894defa, Section 7.2: Theorem 7.6 (ALG-099), *Determinant and
 execution formula*, for the series of edges of Definition 7.5, by a Lean proof on the ground
 algebra of Proposition 7.1, from the formal Gaussian expectation of Theorem 7.2 (ALG-097), *Wick*,
-other than the paper's proof through Lemma 7.7 (ALG-100), which is not formalised. For locations
-`λ_i` listed
-without repetition and a matrix `Ω` of series without constant term, the series of edges is
-`S = ∑_{i,j} Ω_{ij} [λ_i⁻, λ_j⁺]` (`seriesOfEdges`, with the edges `edge`), and
+other than the paper's proof through Lemma 7.7 (ALG-100), which is not formalised. It is read on
+the unlabelled algebra. For locations `λ_i` listed without repetition and a matrix `Ω` of series
+without constant term, the series of edges is `S = ∑_{i,j} Ω_{ij} [λ_i⁻, λ_j⁺]` (`seriesOfEdges`,
+with the edges `edge`), and
 `S_A = -log det(1 - Ω_AA) [] + ∑_{λ, λ' ∈ U_∂} Ω^∂_{λλ'} [λ⁻, λ'⁺]` with
 `Ω^∂ = Ω_∂∂ + Ω_∂A (1 - Ω_AA)⁻¹ Ω_A∂` (`hide_seriesOfEdges`); a finite series has `Ω = zω`
-(`hide_seriesOfEdges_X_smul`).
+(`hide_seriesOfEdges_X_smul`). On the classes of stellar resolution with infinitely many
+positions, the same formula gives `Forget` of the execution on `A` of `ιS`, the series labelled
+by itself, which is `S_A` by Corollary 4.3 (ALG-029)
+(`map_forgetLabelsAlg_algebraExecution_seriesOfEdges`).
 
 * On the ground algebra, with `φ̄_λ = [λ⁻]` and `φ_λ = [λ⁺]`, the series of edges of `K` is
   `∑_{i,j} K_{ij} φ̄_{λ_i} φ_{λ_j}` (`groundEdges`), with its partial derivatives
@@ -43,14 +47,20 @@ without repetition and a matrix `Ω` of series without constant term, the series
   `coefficientwise_derivation_seriesExp`).
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
-`ConfigurationAlgebra` (`Algebra.lean`); `Configuration.mk` (`Configuration.lean`); `hide`
-(`Expectation.lean`); `GroundItem`, `GroundLocation`, `GroundLocation.literal`,
-`GroundLocation.literal_injective`, `GroundLocation.literal_ne_literal`, `ListGround`,
-`groundAlgHom`, `groundAlgHom_X`, `groundEval`, `groundEval_X_literal`, `groundLaplacian`,
-`groundLaplacian_eq_laplacianOn`, `isLiteralOn_literal`, `laplacianOn_apply`,
-`locallyNilpotent_groundLaplacian` and `mk_eq_prod_of_ground` (`GroundConfigurations.lean`);
-`locExp_groundLaplacian_mul_mulLeft_neg` and `locExp_groundLaplacian_mul_mulLeft_pos`
-(`LaplacianCommutators.lean`); and `expectation_powerSeriesMap_groundAlgHom` (`Wick.lean`); from
+`ConfigurationAlgebra` (`Algebra.lean`); `hide_eq_map_forgetLabelsAlg_algebraExecution`
+(`CompletenessForgetsLabels.lean`); `Configuration.mk` (`Configuration.lean`); `hide`
+(`Expectation.lean`); `labelledAlgEquiv` (`ForgetLabelledPositions.lean`); `GroundItem`,
+`GroundLocation`, `GroundLocation.literal`, `GroundLocation.literal_injective`,
+`GroundLocation.literal_ne_literal`, `ListGround`, `groundAlgHom`, `groundAlgHom_X`, `groundEval`,
+`groundEval_X_literal`, `groundLaplacian`, `groundLaplacian_eq_laplacianOn`,
+`isLiteralOn_literal`, `laplacianOn_apply`, `locallyNilpotent_groundLaplacian` and
+`mk_eq_prod_of_ground` (`GroundConfigurations.lean`); `LabelledConfigurationAlgebra`,
+`forgetLabelsAlg` and `labelSelfAlg` (`LabelledConfiguration.lean`); `labelledSystem`
+(`LabelledContractionSystem.lean`); `locExp_groundLaplacian_mul_mulLeft_neg` and
+`locExp_groundLaplacian_mul_mulLeft_pos` (`LaplacianCommutators.lean`); `Label` and `Label.sym`
+(`PlacedLabelledConfiguration.lean`); and `expectation_powerSeriesMap_groundAlgHom`
+(`Wick.lean`); `LinearContractionSystem.algebraExecution`
+(`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`); from
 `TranscendentalSyntaxMathlib/Algebra/`: `locExp` and `locExp_apply_of_apply_eq_zero`
 (`Exponential.lean`); and `seriesExp`, `seriesLog`, `constantCoeff_seriesExp`,
 `constantCoeff_seriesLog`, `derivative_map`, `derivative_seriesExp`,
@@ -864,6 +874,32 @@ theorem hide_seriesOfEdges_X_smul [CharZero k] (A : Set Symbol) {loc : ι → Gr
   rw [hide_seriesOfEdges A hloc hΩ]
   simp only [submatrix_X_smul_map]
   rw [effectiveBoundary_X_smul]
+
+open Classical in
+/-- **Theorem 7.6 on the classes** of stellar resolution with infinitely many positions, through
+Corollary 4.3 (ALG-029), *Completeness forgets labels*: `S_A` is `Forget` of the execution on `A`
+of `ιS`, the series of edges labelled by itself, read on the algebra of stellar resolution,
+relative to any requirement set `R` that contains every literal on `A`. -/
+theorem map_forgetLabelsAlg_algebraExecution_seriesOfEdges [CharZero k] {Pos : Type*}
+    [DecidableEq Pos] [Infinite Pos] (A : Set Symbol) {R : Set (Label Symbol)}
+    (hR : ∀ a : Label Symbol, (∃ f ∈ A, a.sym = some f) → a ∈ R)
+    {loc : ι → GroundLocation Symbol} (hloc : Function.Injective loc)
+    {Ω : Matrix ι ι (PowerSeries k)} (hΩ : ∀ i j, constantCoeff (Ω i j) = 0) :
+    PowerSeries.map (forgetLabelsAlg k Symbol).toRingHom
+        (PowerSeries.map (labelledAlgEquiv k Symbol Pos :
+          _ →+* LabelledConfigurationAlgebra k Symbol)
+          ((labelledSystem k Symbol Pos).algebraExecution R A
+            (PowerSeries.map (labelledAlgEquiv k Symbol Pos).symm.toAlgHom.toRingHom
+              (PowerSeries.map (labelSelfAlg k Symbol).toRingHom (seriesOfEdges loc Ω))))) =
+      map (algebraMap k Alg)
+          (-seriesLog (1 - Ω.submatrix (Subtype.val : {i // (loc i).1 ∈ A} → ι)
+            Subtype.val).det) +
+        seriesOfEdges (fun i : {i // (loc i).1 ∉ A} => loc i)
+          (effectiveBoundary (Ω.submatrix Subtype.val Subtype.val)
+            (Ω.submatrix Subtype.val (Subtype.val : {i // (loc i).1 ∈ A} → ι))
+            (Ω.submatrix Subtype.val Subtype.val) (Ω.submatrix Subtype.val Subtype.val)) :=
+  (hide_eq_map_forgetLabelsAlg_algebraExecution (Pos := Pos) hR
+    (constantCoeff_seriesOfEdges loc hΩ)).symm.trans (hide_seriesOfEdges A hloc hΩ)
 
 end Execution
 end Contraction
