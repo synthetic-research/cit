@@ -752,87 +752,87 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.comp_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 64
+     "line": 65
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.comp_eq_id_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 69
+     "line": 70
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.scalar_emptyConfiguration_ne_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 82
+     "line": 83
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.comp_scalarInfinity",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 97
+     "line": 98
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.addScalar",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 127
+     "line": 134
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.addScalar_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 152
+     "line": 159
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.addScalar_addScalar",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 160
+     "line": 167
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.toSym_addScalar",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 134
+     "line": 141
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.addScalar_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 168
+     "line": 175
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.comp_addScalar",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 175
+     "line": 182
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_zeroPoint_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 224
+     "line": 231
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_comp_zeroTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 240
+     "line": 247
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_addScalar_zeroPoint_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 257
+     "line": 264
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.dim",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 282
+     "line": 289
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_dim_of_ne_empty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 340
+     "line": 347
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_dim_empty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 346
+     "line": 353
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.scalars",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 367
+     "line": 374
     },
     {
      "name": "Contraction.AtOne.Series.isScalar_zero",
@@ -1292,7 +1292,7 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.polars",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 77
+     "line": 140
     },
     {
      "name": "Contraction.Logic.Focus.subset_testPolar_iff",
@@ -1495,7 +1495,7 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.transfer",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 120
+     "line": 183
     },
     {
      "name": "Contraction.Logic.Focus.orthogonal_comp_iff",
@@ -1605,7 +1605,7 @@
    "section": "3.4",
    "section_title": "Polars and closure",
    "status_class": "Lean",
-   "status": "Lean: for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, collected in Contraction.AtOne.InterfaceProg.closedTensorPar at b0d788cc, with (2) as equalities on interfaces with pairwise no common symbol, whose tensor is their union by Definition def:prog, along the identities Contraction.AtOne.InterfaceProg.tensorObj_assoc_of_disjoint, Contraction.AtOne.InterfaceProg.tensorObj_comm_of_disjoint and Contraction.AtOne.InterfaceProg.tensorObj_tensorUnit, through which the associator, the symmetry and the right unitor are identities, Contraction.AtOne.InterfaceProg.associator_hom_eq_eqToHom, Contraction.AtOne.InterfaceProg.braiding_hom_eq_eqToHom and Contraction.AtOne.InterfaceProg.rightUnitor_hom_eq_eqToHom, at 5dc069ee, and along these isomorphisms on all interfaces, where Definition def:prog relabels copies; by the theorems for a braided monoidal category with a focus in place of Prog, (1) Contraction.Logic.Focus.polar_pointSums_closure_left and Contraction.Logic.Focus.polar_pointSums_closure_right, (2) Contraction.Logic.Focus.image_tensor_associator, Contraction.Logic.Focus.closure_pointSums_closure_left, Contraction.Logic.Focus.closure_pointSums_closure_right, Contraction.Logic.Focus.image_tensor_braiding, Contraction.Logic.Focus.polar_singleton_unit and Contraction.Logic.Focus.image_tensor_rightUnitor, (3) Contraction.Logic.Focus.tensor_closure_iUnion_left, Contraction.Logic.Focus.tensor_closure_iUnion_right, Contraction.Logic.Focus.tensor_mono and Contraction.Logic.Focus.par_mono, and (4) Contraction.Logic.Focus.polar_tensor and Contraction.Logic.Focus.polar_par, at main 01d262a2, and that the par preserves meets in (3), Contraction.Logic.Focus.par_iInter_left and Contraction.Logic.Focus.par_iInter_right, at b0d788cc, with the paper's own Prog as an instance, Contraction.AtOne.InterfaceProg.monoidalCategory and Contraction.AtOne.InterfaceProg.symmetricCategory, at main a5799d73; also at 1, in one set of symbols, (1), stability, on disjoint interfaces, Contraction.AtOne.add_mem_closureOn, and the tensor and the par of Prog at 1 and their polars as those of this theory, Contraction.AtOne.image_tensor, Contraction.AtOne.image_par, Contraction.AtOne.image_polar_tensor and Contraction.AtOne.image_polar_par, with Prog at 1 as an instance, the braided monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2",
+   "status": "Lean: for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, collected in Contraction.AtOne.InterfaceProg.closedTensorPar at bc2a1125, with (4) for all predicates, closed or not, and with (2) as equalities on interfaces with pairwise no common symbol, whose tensor is their union by Definition def:prog, along the identities Contraction.AtOne.InterfaceProg.tensorObj_assoc_of_disjoint, Contraction.AtOne.InterfaceProg.tensorObj_comm_of_disjoint and Contraction.AtOne.InterfaceProg.tensorObj_tensorUnit, through which the associator, the symmetry and the right unitor are identities, Contraction.AtOne.InterfaceProg.associator_hom_eq_eqToHom, Contraction.AtOne.InterfaceProg.braiding_hom_eq_eqToHom and Contraction.AtOne.InterfaceProg.rightUnitor_hom_eq_eqToHom, at 5dc069ee, and along these isomorphisms on all interfaces, where Definition def:prog relabels copies; by the theorems for a braided monoidal category with a focus in place of Prog, (1) Contraction.Logic.Focus.polar_pointSums_closure_left and Contraction.Logic.Focus.polar_pointSums_closure_right, (2) Contraction.Logic.Focus.image_tensor_associator, Contraction.Logic.Focus.closure_pointSums_closure_left, Contraction.Logic.Focus.closure_pointSums_closure_right, Contraction.Logic.Focus.image_tensor_braiding, Contraction.Logic.Focus.polar_singleton_unit and Contraction.Logic.Focus.image_tensor_rightUnitor, (3) Contraction.Logic.Focus.tensor_closure_iUnion_left, Contraction.Logic.Focus.tensor_closure_iUnion_right, Contraction.Logic.Focus.tensor_mono and Contraction.Logic.Focus.par_mono, and (4) Contraction.Logic.Focus.polar_tensor and Contraction.Logic.Focus.polar_par, at main 01d262a2, and that the par preserves meets in (3), Contraction.Logic.Focus.par_iInter_left and Contraction.Logic.Focus.par_iInter_right, at b0d788cc, with the paper's own Prog as an instance, Contraction.AtOne.InterfaceProg.monoidalCategory and Contraction.AtOne.InterfaceProg.symmetricCategory, at main a5799d73; also at 1, in one set of symbols, (1), stability, on disjoint interfaces, Contraction.AtOne.add_mem_closureOn, and the tensor and the par of Prog at 1 and their polars as those of this theory, Contraction.AtOne.image_tensor, Contraction.AtOne.image_par, Contraction.AtOne.image_polar_tensor and Contraction.AtOne.image_polar_par, with Prog at 1 as an instance, the braided monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2",
    "lean": [
     {
      "name": "Contraction.AtOne.InterfaceProg",
@@ -1615,37 +1615,37 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.closedTensorPar",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 148
+     "line": 211
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.tensorObj_assoc_of_disjoint",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/DisjointInterfaces.lean",
-     "line": 152
+     "line": 172
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.tensorObj_comm_of_disjoint",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/DisjointInterfaces.lean",
-     "line": 158
+     "line": 178
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.tensorObj_tensorUnit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/DisjointInterfaces.lean",
-     "line": 163
+     "line": 183
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.associator_hom_eq_eqToHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/DisjointInterfaces.lean",
-     "line": 167
+     "line": 187
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.braiding_hom_eq_eqToHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/DisjointInterfaces.lean",
-     "line": 179
+     "line": 199
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.rightUnitor_hom_eq_eqToHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/DisjointInterfaces.lean",
-     "line": 189
+     "line": 209
     },
     {
      "name": "Contraction.Logic.Focus.polar_pointSums_closure_left",
@@ -1826,8 +1826,8 @@
    "title": "Absorbed scalars",
    "label": "def:absorbed",
    "file": "sections/s3-observation.tex",
-   "line": 793,
-   "end_line": 801,
+   "line": 794,
+   "end_line": 802,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -1857,8 +1857,8 @@
    "title": "Fatal scalars",
    "label": "def:fatal",
    "file": "sections/s3-observation.tex",
-   "line": 810,
-   "end_line": 815,
+   "line": 811,
+   "end_line": 816,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -1881,12 +1881,12 @@
    "title": "Fatal scalars",
    "label": "prop:fatal",
    "file": "sections/s3-observation.tex",
-   "line": 831,
-   "end_line": 848,
+   "line": 832,
+   "end_line": 849,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "Lean",
-   "status": "Lean: (1) Contraction.Logic.MonoidFocus.absorbedSubmonoid and Contraction.Logic.MonoidFocus.add_mem_fatal, (2) Contraction.Logic.MonoidFocus.satisfiesU0_of_mem_fatal, (3) Contraction.Logic.MonoidFocus.zmod_two_counterexample and Contraction.Logic.MonoidFocus.nat_even_counterexample, and (4) Contraction.Logic.MonoidFocus.tfae_of_absorbing, at main 01d262a2; and (5) for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, Contraction.AtOne.InterfaceProg.fatalScalars at b0d788cc, by the theorem for the scalars of a category with a focus and a scalar that absorbs on both sides, Contraction.Logic.Focus.tfae_of_absorbing, at main 01d262a2, as s_infinity absorbs on both sides by Lemma interfaces:lem-scalars(2), Contraction.AtOne.InterfaceProg.comp_scalarInfinity, at main 9b38ea4a, and Contraction.AtOne.InterfaceProg.scalarInfinity_comp, at b0d788cc; also with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2",
+   "status": "Lean: (1) Contraction.Logic.MonoidFocus.absorbedSubmonoid and Contraction.Logic.MonoidFocus.add_mem_fatal, (2) Contraction.Logic.MonoidFocus.satisfiesU0_of_mem_fatal, (3) Contraction.Logic.MonoidFocus.zmod_two_counterexample and Contraction.Logic.MonoidFocus.nat_even_counterexample, and (4) Contraction.Logic.MonoidFocus.tfae_of_absorbing, at main 01d262a2; and (5) for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, Contraction.AtOne.InterfaceProg.fatalScalars at b0d788cc, by the theorem for the scalars of a category with a focus and a scalar that absorbs on both sides, Contraction.Logic.Focus.tfae_of_absorbing, at main 01d262a2, as s_infinity absorbs on both sides by Lemma interfaces:lem-scalars(1) and (2), Contraction.AtOne.InterfaceProg.comp_scalarInfinity, at main 9b38ea4a, and Contraction.AtOne.InterfaceProg.scalarInfinity_comp, at bc2a1125; also with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2",
    "lean": [
     {
      "name": "Contraction.Logic.MonoidFocus.absorbedSubmonoid",
@@ -1926,7 +1926,7 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.fatalScalars",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 220
+     "line": 286
     },
     {
      "name": "Contraction.Logic.Focus.tfae_of_absorbing",
@@ -1936,12 +1936,12 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.comp_scalarInfinity",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 97
+     "line": 98
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.scalarInfinity_comp",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 59
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 105
     },
     {
      "name": "Contraction.AtOne.CalculusProg",
@@ -1957,8 +1957,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 868,
-     "end_line": 881
+     "line": 869,
+     "end_line": 882
     }
    ],
    "cites": [
@@ -1985,12 +1985,12 @@
    "title": "Absorbed scalars on $I$",
    "label": "observation:units",
    "file": "sections/s3-observation.tex",
-   "line": 889,
-   "end_line": 909,
+   "line": 890,
+   "end_line": 910,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "Lean",
-   "status": "Lean: for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, collected in Contraction.AtOne.InterfaceProg.absorbedScalars at b0d788cc, by the theorems for a category with a focus in place of Prog, with commuting scalars where (1) and (2) use them and zero-sum-free scalars in (4), (1) Contraction.Logic.Focus.polar_singleton_id, Contraction.Logic.Focus.polar_accepted, Contraction.Logic.Focus.testPolar_absorbed, Contraction.Logic.Focus.testPolar_accepted_of_comm, Contraction.Logic.Focus.polar_absorbed_of_comm, Contraction.Logic.Focus.closure_singleton_id, Contraction.Logic.Focus.testClosure_singleton_id, Contraction.Logic.Focus.isClosed_accepted, Contraction.Logic.Focus.isTestClosed_accepted, Contraction.Logic.Focus.isClosed_absorbed and Contraction.Logic.Focus.isTestClosed_absorbed, (2) Contraction.Logic.Focus.mapsTo_accepted_accepted_iff, Contraction.Logic.Focus.mapsTo_absorbed_absorbed_iff, Contraction.Logic.Focus.mapsTo_absorbed_accepted_iff and Contraction.Logic.Focus.mapsTo_accepted_absorbed_iff, (3) Contraction.Logic.Focus.id_mem_polar_sums_iff and Contraction.Logic.Focus.absorbed_eq_accepted_iff, and (4) Contraction.Logic.Focus.absorbed_of_closed_under_sums and Contraction.Logic.Focus.polar_sums_eq_empty, at main 01d262a2, with the paper's own Prog as an instance, Contraction.AtOne.InterfaceProg.monoidalCategory, at main a5799d73, whose scalars commute and are zero-sum-free by Lemma interfaces:lem-scalars(1), Contraction.AtOne.InterfaceProg.comp_comm and Contraction.AtOne.InterfaceProg.comp_eq_id_iff, at main 9b38ea4a; also with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2",
+   "status": "Lean: for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, collected in Contraction.AtOne.InterfaceProg.absorbedScalars at bc2a1125, by the theorems for a category with a focus in place of Prog, with commuting scalars where (1) and (2) use them and zero-sum-free scalars in (4), (1) Contraction.Logic.Focus.polar_singleton_id, Contraction.Logic.Focus.polar_accepted, Contraction.Logic.Focus.testPolar_absorbed, Contraction.Logic.Focus.testPolar_accepted_of_comm, Contraction.Logic.Focus.polar_absorbed_of_comm, Contraction.Logic.Focus.closure_singleton_id, Contraction.Logic.Focus.testClosure_singleton_id, Contraction.Logic.Focus.isClosed_accepted, Contraction.Logic.Focus.isTestClosed_accepted, Contraction.Logic.Focus.isClosed_absorbed and Contraction.Logic.Focus.isTestClosed_absorbed, (2) Contraction.Logic.Focus.mapsTo_accepted_accepted_iff, Contraction.Logic.Focus.mapsTo_absorbed_absorbed_iff, Contraction.Logic.Focus.mapsTo_absorbed_accepted_iff and Contraction.Logic.Focus.mapsTo_accepted_absorbed_iff, (3) Contraction.Logic.Focus.id_mem_polar_sums_iff and Contraction.Logic.Focus.absorbed_eq_accepted_iff, and (4) Contraction.Logic.Focus.absorbed_of_closed_under_sums and Contraction.Logic.Focus.polar_sums_eq_empty, at main 01d262a2, with the paper's own Prog as an instance, Contraction.AtOne.InterfaceProg.monoidalCategory, at main a5799d73, whose scalars commute and are zero-sum-free by Lemma interfaces:lem-scalars(1), Contraction.AtOne.InterfaceProg.comp_comm and Contraction.AtOne.InterfaceProg.comp_eq_id_iff, at main 9b38ea4a; also with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2",
    "lean": [
     {
      "name": "Contraction.AtOne.InterfaceProg",
@@ -2000,7 +2000,7 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.absorbedScalars",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 236
+     "line": 302
     },
     {
      "name": "Contraction.Logic.Focus.polar_singleton_id",
@@ -2105,12 +2105,12 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.comp_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 64
+     "line": 65
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.comp_eq_id_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 69
+     "line": 70
     },
     {
      "name": "Contraction.AtOne.CalculusProg",
@@ -2158,8 +2158,8 @@
    "title": "Bounded foci",
    "label": "observation:def-bounded",
    "file": "sections/s3-observation.tex",
-   "line": 964,
-   "end_line": 972,
+   "line": 965,
+   "end_line": 973,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -2182,8 +2182,8 @@
    "title": "Three classes of foci",
    "label": "prop:classes",
    "file": "sections/s3-observation.tex",
-   "line": 989,
-   "end_line": 1001,
+   "line": 990,
+   "end_line": 1002,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -2288,8 +2288,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 1053,
-     "end_line": 1061
+     "line": 1054,
+     "end_line": 1062
     },
     {
      "file": "sections/app-proofs-observation.tex",
@@ -2327,8 +2327,8 @@
    "title": "Observational equivalence of scalars",
    "label": "prop:congruence",
    "file": "sections/s3-observation.tex",
-   "line": 1071,
-   "end_line": 1085,
+   "line": 1072,
+   "end_line": 1086,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -2358,8 +2358,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 1093,
-     "end_line": 1108
+     "line": 1094,
+     "end_line": 1109
     }
    ],
    "cites": [
@@ -2382,8 +2382,8 @@
    "title": "Closed predicates at the five foci",
    "label": "prop:closed-scalars",
    "file": "sections/s3-observation.tex",
-   "line": 1113,
-   "end_line": 1138,
+   "line": 1114,
+   "end_line": 1139,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -2513,7 +2513,7 @@
    "section": "4.1",
    "section_title": "Slack types and their maps",
    "status_class": "Lean",
-   "status": "Lean: for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, collected in Contraction.AtOne.InterfaceProg.adjoints at b0d788cc, with (1) Contraction.AtOne.InterfaceProg.isInterval_allTests_iff and Contraction.AtOne.InterfaceProg.isInterval_allPoints_iff, by the point and the test 0 of every interface, Contraction.AtOne.InterfaceProg.zeroPoint and Contraction.AtOne.InterfaceProg.zeroTest, at main 9b38ea4a, and the rejection of s_infinity as (U0) by Proposition prop:fatal(5), Contraction.AtOne.InterfaceProg.fatalScalars; false closed on the points and on the tests of every interface when the focus rejects s_infinity, Contraction.AtOne.InterfaceProg.isClosed_empty_of_not; in (3) the adjunctions on interval and tight types, Contraction.AtOne.InterfaceProg.intervalAllTestsAdjunction, Contraction.AtOne.InterfaceProg.intervalAllPointsAdjunction, Contraction.AtOne.InterfaceProg.tightAllTestsAdjunction and Contraction.AtOne.InterfaceProg.tightAllPointsAdjunction; and in (4) Contraction.AtOne.InterfaceProg.closedAllTests_eq_allTests_iff and Contraction.AtOne.InterfaceProg.closedAllPoints_eq_allPoints_iff, at b0d788cc; by the theorems for a category with a focus in place of Prog, with the condition that false is closed, on the points or on the tests, in place of the rejection of s_infinity, (1) Contraction.Logic.SlackType.allTests_isInterval_iff, Contraction.Logic.SlackType.allPoints_isInterval_iff, Contraction.Logic.SlackType.isTight_allTests and Contraction.Logic.SlackType.isTight_allPoints, and, for a scalar that absorbs on both sides in place of s_infinity and an interface with a point and a test, Contraction.Logic.SlackType.allTests_isInterval_iff_of_absorbing and Contraction.Logic.SlackType.allPoints_isInterval_iff_of_absorbing, (2) Contraction.Logic.SlackType.isMap_allTests and Contraction.Logic.SlackType.isMap_allPoints, (3) Contraction.Logic.SlackType.allTestsAdjunction, Contraction.Logic.SlackType.allPointsAdjunction, Contraction.Logic.IntervalType.allTestsAdjunction, Contraction.Logic.IntervalType.allPointsAdjunction, Contraction.Logic.TightType.allTestsAdjunction, Contraction.Logic.TightType.allPointsAdjunction, Contraction.Logic.SlackType.forget_preservesLimits, Contraction.Logic.SlackType.forget_preservesColimits, Contraction.Logic.IntervalType.forget_preservesLimits, Contraction.Logic.IntervalType.forget_preservesColimits, Contraction.Logic.TightType.forget_preservesLimits and Contraction.Logic.TightType.forget_preservesColimits, and (4) Contraction.Logic.SlackType.isTight_closedAllTests, Contraction.Logic.SlackType.isTight_closedAllPoints, Contraction.Logic.SlackType.isMap_closedAllTests, Contraction.Logic.SlackType.isMap_closedAllPoints, Contraction.Logic.IntervalType.closedAllTestsAdjunction, Contraction.Logic.IntervalType.closedAllPointsAdjunction, Contraction.Logic.TightType.closedAllTestsAdjunction, Contraction.Logic.TightType.closedAllPointsAdjunction, Contraction.Logic.SlackType.closedAllTests_eq_allTests_iff and Contraction.Logic.SlackType.closedAllPoints_eq_allPoints_iff, at main 01d262a2, with the paper's own Prog as an instance, Contraction.AtOne.InterfaceProg.monoidalCategory, at main a5799d73; also for Prog over any model of the rules, with a scalar that absorbs every scalar in place of s_infinity, (1) Contraction.Logic.Prog.isInterval_allTests_iff and Contraction.Logic.Prog.isInterval_allPoints_iff, and (3) Contraction.Logic.Prog.intervalAllTestsAdjunction, Contraction.Logic.Prog.intervalAllPointsAdjunction, Contraction.Logic.Prog.tightAllTestsAdjunction and Contraction.Logic.Prog.tightAllPointsAdjunction, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2",
+   "status": "Lean: for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, collected in Contraction.AtOne.InterfaceProg.adjoints at b0d788cc, with (1) Contraction.AtOne.InterfaceProg.isInterval_allTests_iff and Contraction.AtOne.InterfaceProg.isInterval_allPoints_iff at b0d788cc, by the point and the test 0 of every interface, Contraction.AtOne.InterfaceProg.zeroPoint and Contraction.AtOne.InterfaceProg.zeroTest, at main 9b38ea4a, and the rejection of s_infinity as (U0) by Proposition prop:fatal(5), Contraction.AtOne.InterfaceProg.fatalScalars; false closed on the points and on the tests of every interface when the focus rejects s_infinity, Contraction.AtOne.InterfaceProg.isClosed_empty_of_not; in (3) the adjunctions on interval and tight types, Contraction.AtOne.InterfaceProg.intervalAllTestsAdjunction, Contraction.AtOne.InterfaceProg.intervalAllPointsAdjunction, Contraction.AtOne.InterfaceProg.tightAllTestsAdjunction and Contraction.AtOne.InterfaceProg.tightAllPointsAdjunction; and in (4) Contraction.AtOne.InterfaceProg.closedAllTests_eq_allTests_iff and Contraction.AtOne.InterfaceProg.closedAllPoints_eq_allPoints_iff, at b0d788cc; by the theorems for a category with a focus in place of Prog, with the condition that false is closed, on the points or on the tests, in place of the rejection of s_infinity, (1) Contraction.Logic.SlackType.allTests_isInterval_iff, Contraction.Logic.SlackType.allPoints_isInterval_iff, Contraction.Logic.SlackType.isTight_allTests and Contraction.Logic.SlackType.isTight_allPoints, and, for a scalar that absorbs on both sides in place of s_infinity and an interface with a point and a test, Contraction.Logic.SlackType.allTests_isInterval_iff_of_absorbing and Contraction.Logic.SlackType.allPoints_isInterval_iff_of_absorbing, (2) Contraction.Logic.SlackType.isMap_allTests and Contraction.Logic.SlackType.isMap_allPoints, (3) Contraction.Logic.SlackType.allTestsAdjunction, Contraction.Logic.SlackType.allPointsAdjunction, Contraction.Logic.IntervalType.allTestsAdjunction, Contraction.Logic.IntervalType.allPointsAdjunction, Contraction.Logic.TightType.allTestsAdjunction, Contraction.Logic.TightType.allPointsAdjunction, Contraction.Logic.SlackType.forget_preservesLimits, Contraction.Logic.SlackType.forget_preservesColimits, Contraction.Logic.IntervalType.forget_preservesLimits, Contraction.Logic.IntervalType.forget_preservesColimits, Contraction.Logic.TightType.forget_preservesLimits and Contraction.Logic.TightType.forget_preservesColimits, and (4) Contraction.Logic.SlackType.isTight_closedAllTests, Contraction.Logic.SlackType.isTight_closedAllPoints, Contraction.Logic.SlackType.isMap_closedAllTests, Contraction.Logic.SlackType.isMap_closedAllPoints, Contraction.Logic.IntervalType.closedAllTestsAdjunction, Contraction.Logic.IntervalType.closedAllPointsAdjunction, Contraction.Logic.TightType.closedAllTestsAdjunction, Contraction.Logic.TightType.closedAllPointsAdjunction, Contraction.Logic.SlackType.closedAllTests_eq_allTests_iff and Contraction.Logic.SlackType.closedAllPoints_eq_allPoints_iff, at main 01d262a2, with the paper's own Prog as an instance, Contraction.AtOne.InterfaceProg.monoidalCategory, at main a5799d73; also for Prog over any model of the rules, with a scalar that absorbs every scalar in place of s_infinity, (1) Contraction.Logic.Prog.isInterval_allTests_iff and Contraction.Logic.Prog.isInterval_allPoints_iff, and (3) Contraction.Logic.Prog.intervalAllTestsAdjunction, Contraction.Logic.Prog.intervalAllPointsAdjunction, Contraction.Logic.Prog.tightAllTestsAdjunction and Contraction.Logic.Prog.tightAllPointsAdjunction, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2",
    "lean": [
     {
      "name": "Contraction.AtOne.InterfaceProg",
@@ -2523,67 +2523,67 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.adjoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 339
+     "line": 419
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.isInterval_allTests_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 269
+     "line": 337
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.isInterval_allPoints_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 276
+     "line": 344
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.zeroPoint",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 205
+     "line": 212
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.zeroTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 209
+     "line": 216
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.fatalScalars",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 220
+     "line": 286
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.isClosed_empty_of_not",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 284
+     "line": 352
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.intervalAllTestsAdjunction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 306
+     "line": 374
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.intervalAllPointsAdjunction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 311
+     "line": 382
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.tightAllTestsAdjunction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 316
+     "line": 390
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.tightAllPointsAdjunction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 321
+     "line": 398
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.closedAllTests_eq_allTests_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 292
+     "line": 360
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.closedAllPoints_eq_allPoints_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgClosedPredicates.lean",
-     "line": 299
+     "line": 367
     },
     {
      "name": "Contraction.Logic.SlackType.allTests_isInterval_iff",
@@ -2784,8 +2784,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 190,
-     "end_line": 236
+     "line": 191,
+     "end_line": 237
     }
    ],
    "cites": [
@@ -2821,8 +2821,8 @@
    "title": "Interval representation",
    "label": "thm:intervals",
    "file": "sections/s4-types.tex",
-   "line": 257,
-   "end_line": 275,
+   "line": 258,
+   "end_line": 276,
    "section": "4.2",
    "section_title": "Interval types",
    "status_class": "Lean",
@@ -2957,8 +2957,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 307,
-     "end_line": 320
+     "line": 308,
+     "end_line": 321
     }
    ],
    "cites": [
@@ -3002,8 +3002,8 @@
    "title": "An interval on one symbol",
    "label": "ex:interval",
    "file": "sections/s4-types.tex",
-   "line": 328,
-   "end_line": 338,
+   "line": 329,
+   "end_line": 339,
    "section": "4.2",
    "section_title": "Interval types",
    "status_class": "none",
@@ -3029,8 +3029,8 @@
    "title": "The arrow picture",
    "label": "prop:arrows",
    "file": "sections/s4-types.tex",
-   "line": 369,
-   "end_line": 376,
+   "line": 370,
+   "end_line": 377,
    "section": "4.2",
    "section_title": "Interval types",
    "status_class": "partly Lean",
@@ -3070,8 +3070,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 386,
-     "end_line": 394
+     "line": 387,
+     "end_line": 395
     }
    ],
    "cites": [
@@ -3094,8 +3094,8 @@
    "title": "Closing one side",
    "label": "prop:closing",
    "file": "sections/s4-types.tex",
-   "line": 418,
-   "end_line": 432,
+   "line": 419,
+   "end_line": 433,
    "section": "4.3",
    "section_title": "Universal approximations",
    "status_class": "partly Lean",
@@ -3175,8 +3175,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 450,
-     "end_line": 461
+     "line": 451,
+     "end_line": 462
     }
    ],
    "cites": [
@@ -3199,8 +3199,8 @@
    "title": "No best closing",
    "label": "thm:no-closing",
    "file": "sections/s4-types.tex",
-   "line": 467,
-   "end_line": 498,
+   "line": 468,
+   "end_line": 499,
    "section": "4.3",
    "section_title": "Universal approximations",
    "status_class": "by hand",
@@ -3280,8 +3280,8 @@
    "title": "The ends are adjoints",
    "label": "thm:ends",
    "file": "sections/s4-types.tex",
-   "line": 557,
-   "end_line": 561,
+   "line": 558,
+   "end_line": 562,
    "section": "4.3",
    "section_title": "Universal approximations",
    "status_class": "partly Lean",
@@ -3331,8 +3331,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 574,
-     "end_line": 592
+     "line": 575,
+     "end_line": 593
     }
    ],
    "cites": [
@@ -3354,8 +3354,8 @@
    "title": "Tensors",
    "label": "def:tensors",
    "file": "sections/s4-types.tex",
-   "line": 616,
-   "end_line": 636,
+   "line": 617,
+   "end_line": 637,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -3399,8 +3399,8 @@
    "title": "The \\slack\\ tensor",
    "label": "prop:slack-maps",
    "file": "sections/s4-types.tex",
-   "line": 647,
-   "end_line": 673,
+   "line": 648,
+   "end_line": 674,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -3580,8 +3580,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 726,
-     "end_line": 742
+     "line": 727,
+     "end_line": 743
     },
     {
      "file": "sections/app-proofs-types.tex",
@@ -3631,8 +3631,8 @@
    "title": "Interval formulas",
    "label": "thm:interval-formulas",
    "file": "sections/s4-types.tex",
-   "line": 754,
-   "end_line": 781,
+   "line": 755,
+   "end_line": 782,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -3929,8 +3929,8 @@
    "title": "The adjoints and the tensor",
    "label": "cor:adjoints-tensor",
    "file": "sections/s4-types.tex",
-   "line": 880,
-   "end_line": 906,
+   "line": 881,
+   "end_line": 907,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -4025,8 +4025,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 938,
-     "end_line": 985
+     "line": 939,
+     "end_line": 986
     }
    ],
    "cites": [
@@ -4056,8 +4056,8 @@
    "title": "The ends of a tensor",
    "label": "prop:ends-tensor",
    "file": "sections/s4-types.tex",
-   "line": 995,
-   "end_line": 1016,
+   "line": 996,
+   "end_line": 1017,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -4148,8 +4148,8 @@
    "title": "The comparisons need not be invertible",
    "label": "ex:comparisons",
    "file": "sections/s4-types.tex",
-   "line": 1047,
-   "end_line": 1074,
+   "line": 1048,
+   "end_line": 1075,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -4172,8 +4172,8 @@
    "title": "The slack tensor does not descend",
    "label": "ex:no-descent",
    "file": "sections/s4-types.tex",
-   "line": 1079,
-   "end_line": 1094,
+   "line": 1080,
+   "end_line": 1095,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -4198,8 +4198,8 @@
    "title": "Units",
    "label": "prop:units",
    "file": "sections/s4-types.tex",
-   "line": 1119,
-   "end_line": 1169,
+   "line": 1120,
+   "end_line": 1170,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "partly Lean",
@@ -4290,8 +4290,8 @@
    "title": "Not compact closed",
    "label": "prop:not-compact",
    "file": "sections/s4-types.tex",
-   "line": 1203,
-   "end_line": 1219,
+   "line": 1204,
+   "end_line": 1220,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
@@ -4329,8 +4329,8 @@
    "title": "Partitions",
    "label": "prop:partitions",
    "file": "sections/s4-types.tex",
-   "line": 1246,
-   "end_line": 1263,
+   "line": 1247,
+   "end_line": 1264,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
