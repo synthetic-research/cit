@@ -577,10 +577,20 @@ Let $u$ and $v$ be finite flat points.
 \end{enumerate}
 Parts~(2) to~(4) use that the set of symbols is infinite.
 \end{theorem}
-% status: partly Lean: indexed_normal_iff (parts (1) and (2), as one
-% equivalence, a flow packed as one term, with an explicit supply of new
-% symbols), at main 603d9447; by hand: parts (3) and (4), and the proof in
-% the paper
+% status: Lean: a finite flat point read as a finite family of flows
+% packed as terms, two of them the same when their coefficients agree on
+% every class up to variants, and the coefficient of the empty
+% configuration not modelled: indexed_normal_iff (part (2)) at main
+% 603d9447; at 9f4256f5b, indexedZeta_normalSupport with
+% aggregate_normalSupport (part (1), first clause),
+% indexedZeta_eq_of_indexedNormal (part (1), second clause),
+% aggregate_normalSupport and indexedNormal_normalSupport (part (3),
+% existence), normal_unique (part (3), uniqueness),
+% aggregate_eq_indexedNormal and normal_minimises (part (4), for the
+% measures of the coefficients that cannot grow when classes are deleted),
+% flowNumber_normal_le (the number of flows) and normalRank_minimal with
+% indexed_normal_iff (the rank, of a presentation); part (2), uniqueness in
+% part (3) and part (4) with an explicit supply of new symbols
 
 \begin{proof}
 Each part applies \compI, Theorem ``Masking'', in the monoid $[0,
@@ -3203,9 +3213,13 @@ and $U := \cl_\foc\eqto{u}$.
 % focusRank_minimal, focusRank_attained, supportRank_minimal and
 % supportRank_attained (for the largest value, over the flows, of a
 % function invariant under variants, at F_fin, F_GoI and F_1, with an
-% explicit supply of new symbols), at main 603d9447; by hand: the
-% transport to F_[ ] and F_set, the measures of sets of flows in (4), and
-% the proof in the paper
+% explicit supply of new symbols), at main 603d9447; at 5dfe22239,
+% focusWeights_equivalent (the points named in (1) to (3), with the
+% weights of u on the maximal flows of u in (2), at the same foci) and
+% focus_minimises (part (4), for every measure of the set of the flows,
+% counted up to variants, that does not increase when flows are deleted,
+% at the same foci, with the same supply); by hand: the transport to F_[ ]
+% and F_set, and the proof in the paper
 
 \begin{proof}
 Let $v$ be a finite flat point with $\cl_\foc\eqto{v} = U$. By
