@@ -270,6 +270,7 @@ theorem wordWeight_rotationEquiv (w : ι → ℝ) (p : Σ c : PrimitiveCycle ι,
   change wordWeight w ((Quotient.out p.1.1 : List ι).rotate p.2) = _
   rw [wordWeight_rotate, ← weight_eq_wordWeight, coe_out]
 
+/-- A primitive word up to rotation is not empty (`IsPrimitiveCycle.length_pos`). -/
 theorem length_pos_of_primitiveCycle (c : PrimitiveCycle ι) : 0 < c.1.length :=
   c.2.length_pos
 
