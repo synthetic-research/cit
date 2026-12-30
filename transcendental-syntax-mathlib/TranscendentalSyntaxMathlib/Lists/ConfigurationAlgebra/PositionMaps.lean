@@ -17,11 +17,35 @@ one type. This file moves them from one type of positions to another along an em
 * `map` keeps the unit and the product (`map_one`, `map_mul`), composes (`map_refl`, `map_map`),
   is the transport along a permutation when `f` is one (`map_perm`), and commutes with
   contraction: `(f C)/(f N) = f (C/N)` for every set of pairs `N` (`map_contract`). `comap`
-  keeps the product (`comap_mul`).
-* `map_comap_comm`: `comap` and `map` commute along a commuting square of embeddings, on
-  configurations whose positions lie in the range of its first side. Hence `comap f` undoes
-  `map f` (`comap_map`), `map f` undoes `comap f` on configurations whose positions lie in the
-  range of `f` (`map_comap`), and contraction commutes with `comap f` there (`comap_contract`).
+  keeps the product (`comap_mul`) and commutes with contraction: `(f⁻¹ C)/N = f⁻¹ (C/(f N))`
+  for every set of pairs `N` (`comap_contract`).
+* `map_comap_comm`: `comap` and `map` commute along a commuting square of embeddings
+  `g ∘ i = j ∘ k`, on configurations whose positions that `g` sends into the range of `j` lie in
+  the range of `i`; on a pullback square, every configuration is one. Hence `comap f` undoes
+  `map f` (`comap_map`), and `map f` undoes `comap f` on configurations whose positions lie in
+  the range of `f` (`map_comap`).
+
+The package declarations used are `pairSupport` and `mem_pairSupport`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); the lists on positions,
+`PlacedList` with `mk` and the fields `positions` and `item`, and `transport`, `glue`, `Apart`,
+`Variant`, `Variant.of_eqOn` and `variantSetoid`, and their configurations, `PlacedConfiguration`
+with `mk`, `mk_eq_mk`, `ind`, `positions`, `smul_mk`, `exists_apart` and `mk_mul_mk_of_apart`, and
+their product, unit and action of permutations (`instMul`, `instOne`, `instMulActionPerm`)
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`); `Item.arg`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`); `principal_congr_solves`,
+`PlacedList.equations`, `PlacedList.solves_equations_iff`, `PlacedList.unifier`,
+`PlacedList.principal_unifier`, `PlacedList.contractWith`, `PlacedList.contractRep` with
+`contractRep_of_principal`, `contractRep_of_not_solvable` and `contractRep_of_not_subset`, and
+`PlacedConfiguration.contract` with `contract_mk`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean`); and `Label` with
+`Label.off` and `Label.IsInstance`, `PlacedConfiguration.LabelledBy`, and the labelled
+configurations, `PlacedLabelledConfiguration` with `mk`, `ext`, the fields `values`, `label`,
+`label_eq_off` and `labelledBy`, and `positions`, `positions_one`, `label_mul_of_mem_left`,
+`label_mul_of_mem_right`, `label_smul`, `residual`, `contract`, `contract_of_values_eq_some` and
+`contract_of_values_eq_none`, and their product, unit and action of permutations
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedLabelledConfiguration.lean`). The
+core declarations used are `FiniteUnification.Solves` and `Principal`; `Item`, `Item.term`,
+`Item.rename`, `Item.subst` and `Item.vars`; and `Term`, `Term.var` and `Term.subst`.
 -/
 
 namespace Contraction
@@ -48,7 +72,9 @@ theorem pairSupport_map [DecidableEq S] [DecidableEq T] (f : S ↪ T) (N : Finse
 namespace PlacedList
 
 /-- The list moved along an embedding `f : S ↪ T`: the item at `p` moves to `f p`. The positions
-outside the range of `f` play no part; they get the item of the unit. -/
+outside the range of `f` play no part; they get the item `.term (.var 0)`. By `rfl`, this is
+`PlacedList.ofEmbedding f L.positions L.item` (CommutativeConfiguration.lean, which this file
+does not import), and `positions_map` and `item_map_apply` restate its two lemmas. -/
 noncomputable def map (f : S ↪ T) (L : PlacedList Symbol S) : PlacedList Symbol T :=
   ⟨L.positions.map f, Function.extend f L.item fun _ => .term (.var 0)⟩
 
@@ -128,6 +154,25 @@ theorem Apart.comap {L L' : PlacedList Symbol T} (h : L.Apart L') (f : S ↪ T) 
     (L.comap f).Apart (L'.comap f) := fun p hp q hq =>
   h (f p) (mem_positions_comap.1 hp) (f q) (mem_positions_comap.1 hq)
 
+/-- A substitution solves the equations of the pairs of `N` in the list moved back along `f`
+exactly when it solves those of the pairs of `N` moved along `f` in the list. -/
+theorem solves_equations_comap (f : S ↪ T) (L : PlacedList Symbol T) (N : Finset (Sym2 S))
+    (ρ : ℕ → Term Symbol) :
+    Solves ((L.comap f).equations N) ρ ↔ Solves (L.equations (N.map f.sym2Map)) ρ := by
+  rw [solves_equations_iff, solves_equations_iff]
+  constructor
+  · intro h P' hP' p hp q hq
+    obtain ⟨P, hP, rfl⟩ := Finset.mem_map.1 hP'
+    rw [Function.Embedding.sym2Map_apply] at hp hq
+    obtain ⟨a, ha, rfl⟩ := Sym2.mem_map.1 hp
+    obtain ⟨b, hb, rfl⟩ := Sym2.mem_map.1 hq
+    have hab := h P hP a ha b hb
+    rwa [item_comap_apply, item_comap_apply] at hab
+  · intro h P hP a ha b hb
+    rw [item_comap_apply, item_comap_apply]
+    exact h _ (Finset.mem_map_of_mem _ hP) (f a) (Sym2.mem_map.2 ⟨a, ha, rfl⟩) (f b)
+      (Sym2.mem_map.2 ⟨b, hb, rfl⟩)
+
 variable [DecidableEq S] [DecidableEq T]
 
 /-- Moving along an embedding commutes with gluing, up to variants. -/
@@ -161,7 +206,7 @@ noncomputable def map (f : S ↪ T) (C : PlacedConfiguration Symbol S) :
   rfl
 
 /-- The positions of a configuration moved along `f` are its positions moved along `f`. -/
-theorem positions_map (f : S ↪ T) (C : PlacedConfiguration Symbol S) :
+@[simp] theorem positions_map (f : S ↪ T) (C : PlacedConfiguration Symbol S) :
     (C.map f).positions = C.positions.map f := by
   induction C using ind with
   | h L => rfl
@@ -233,10 +278,12 @@ theorem map_perm (π : Equiv.Perm S) (C : PlacedConfiguration Symbol S) :
 
 /-- **Moving along a commuting square.** For embeddings with `g ∘ i = j ∘ k`, moving back along
 `i` and then along `k` is moving along `g` and then back along `j`, on every configuration whose
-positions lie in the range of `i`. -/
+positions that `g` sends into the range of `j` lie in the range of `i`. On a pullback square,
+such as that of a bijection and its restriction, every configuration is one. -/
 theorem map_comap_comm {A : Type*} {B : Type*} {i : A ↪ S} {k : A ↪ B} {g : S ↪ T} {j : B ↪ T}
     (hsq : ∀ a, g (i a) = j (k a)) {C : PlacedConfiguration Symbol S}
-    (hC : ∀ s ∈ C.positions, ∃ a, i a = s) : (C.comap i).map k = (C.map g).comap j := by
+    (hC : ∀ s ∈ C.positions, ∀ b, g s = j b → ∃ a, i a = s) :
+    (C.comap i).map k = (C.map g).comap j := by
   induction C using ind with
   | h L =>
     rw [comap_mk, map_mk, map_mk, comap_mk]
@@ -247,7 +294,7 @@ theorem map_comap_comm {A : Type*} {B : Type*} {i : A ↪ S} {k : A ↪ B} {g : 
       · rintro ⟨a, ha, rfl⟩
         exact ⟨i a, ha, hsq a⟩
       · rintro ⟨s, hs, hsb⟩
-        obtain ⟨a, rfl⟩ := hC s hs
+        obtain ⟨a, rfl⟩ := hC s hs b hsb
         exact ⟨a, hs, j.injective ((hsq a).symm.trans hsb)⟩
     · rw [PlacedList.positions_map, Finset.mem_map] at hb
       obtain ⟨a, -, rfl⟩ := hb
@@ -257,7 +304,7 @@ theorem map_comap_comm {A : Type*} {B : Type*} {i : A ↪ S} {k : A ↪ B} {g : 
 /-- Moving back along `f` undoes moving along `f`. -/
 theorem comap_map (f : S ↪ T) (C : PlacedConfiguration Symbol S) : (C.map f).comap f = C := by
   have h := map_comap_comm (i := Function.Embedding.refl S) (k := Function.Embedding.refl S)
-    (g := f) (j := f) (fun _ => rfl) (C := C) fun s _ => ⟨s, rfl⟩
+    (g := f) (j := f) (fun _ => rfl) (C := C) fun s _ _ _ => ⟨s, rfl⟩
   rw [comap_refl, map_refl] at h
   exact h.symm
 
@@ -266,7 +313,7 @@ range of `f`. -/
 theorem map_comap {f : S ↪ T} {C : PlacedConfiguration Symbol T}
     (hC : ∀ q ∈ C.positions, ∃ p, f p = q) : (C.comap f).map f = C := by
   have h := map_comap_comm (i := f) (k := f) (g := Function.Embedding.refl T)
-    (j := Function.Embedding.refl T) (fun _ => rfl) hC
+    (j := Function.Embedding.refl T) (fun _ => rfl) fun q hq _ _ => hC q hq
   rwa [map_refl, comap_refl] at h
 
 /-- Moving along an embedding keeps (W1), with the labels moved along it. -/
@@ -345,17 +392,35 @@ theorem map_contract (f : S ↪ T) (C : PlacedConfiguration Symbol S) (N : Finse
     · rw [PlacedList.contractRep_of_not_subset hN,
         PlacedList.contractRep_of_not_subset (fun h => hN (hsub.1 h)), Option.map_none]
 
-/-- **Contraction commutes with moving back along an embedding**, on a configuration whose
-positions lie in the range of `f`: `(f⁻¹ C)/N = f⁻¹ (C/(f N))`. -/
-theorem comap_contract {f : S ↪ T} {C : PlacedConfiguration Symbol T}
-    (hC : ∀ q ∈ C.positions, ∃ p, f p = q) (N : Finset (Sym2 S)) :
+/-- **Contraction commutes with moving back along an embedding**: `(f⁻¹ C)/N = f⁻¹ (C/(f N))`, for
+every set of pairs `N`. -/
+theorem comap_contract (f : S ↪ T) (C : PlacedConfiguration Symbol T) (N : Finset (Sym2 S)) :
     (C.comap f).contract N = (C.contract (N.map f.sym2Map)).map (·.comap f) := by
-  have h := map_contract f (C.comap f) N
-  rw [map_comap hC] at h
-  rw [h, Option.map_map]
-  cases (C.comap f).contract N with
-  | none => rfl
-  | some D => exact congrArg some (comap_map f D).symm
+  induction C using ind with
+  | h L =>
+    rw [comap_mk, contract_mk, contract_mk]
+    have hsub : pairSupport N ⊆ (L.comap f).positions ↔
+        pairSupport (N.map f.sym2Map) ⊆ L.positions := by
+      rw [pairSupport_map, Finset.map_subset_iff_subset_preimage]
+      rfl
+    have hsolves := PlacedList.solves_equations_comap f L N
+    by_cases hN : pairSupport (N.map f.sym2Map) ⊆ L.positions
+    · by_cases hs : ∃ ρ, Solves (L.equations (N.map f.sym2Map)) ρ
+      · have hθ := PlacedList.principal_unifier hs
+        have hθ' : Principal ((L.comap f).equations N) (L.unifier (N.map f.sym2Map)) :=
+          (principal_congr_solves hsolves _).2 hθ
+        rw [PlacedList.contractRep_of_principal (hsub.2 hN) hθ',
+          PlacedList.contractRep_of_principal hN hθ, Option.map_some, comap_mk]
+        refine congrArg some (mk_eq_mk.2 (PlacedList.Variant.of_eqOn ?_ fun q _ => rfl))
+        ext q
+        simp only [PlacedList.contractWith, PlacedList.mem_positions_comap, Finset.mem_sdiff,
+          pairSupport_map, Finset.mem_map' f]
+      · have hs' : ¬ ∃ ρ, Solves ((L.comap f).equations N) ρ :=
+          fun ⟨ρ, hρ⟩ => hs ⟨ρ, (hsolves ρ).1 hρ⟩
+        rw [PlacedList.contractRep_of_not_solvable hs',
+          PlacedList.contractRep_of_not_solvable hs, Option.map_none]
+    · rw [PlacedList.contractRep_of_not_subset (fun h => hN (hsub.1 h)),
+        PlacedList.contractRep_of_not_subset hN, Option.map_none]
 
 end PlacedConfiguration
 
@@ -395,7 +460,7 @@ noncomputable def map (f : S ↪ T) (C : PlacedLabelledConfiguration Symbol S) :
 
 /-- The positions of a labelled configuration moved along `f` are its positions moved along
 `f`. -/
-theorem positions_map (f : S ↪ T) (C : PlacedLabelledConfiguration Symbol S) :
+@[simp] theorem positions_map (f : S ↪ T) (C : PlacedLabelledConfiguration Symbol S) :
     (C.map f).positions = C.positions.map f :=
   PlacedConfiguration.positions_map f C.values
 
@@ -466,10 +531,12 @@ theorem map_perm (π : Equiv.Perm S) (C : PlacedLabelledConfiguration Symbol S) 
 
 /-- **Moving along a commuting square.** For embeddings with `g ∘ i = j ∘ k`, moving back along
 `i` and then along `k` is moving along `g` and then back along `j`, on every labelled
-configuration whose positions lie in the range of `i`. -/
+configuration whose positions that `g` sends into the range of `j` lie in the range of `i`, as
+on a pullback square. -/
 theorem map_comap_comm {A : Type*} {B : Type*} {i : A ↪ S} {k : A ↪ B} {g : S ↪ T} {j : B ↪ T}
     (hsq : ∀ a, g (i a) = j (k a)) {C : PlacedLabelledConfiguration Symbol S}
-    (hC : ∀ s ∈ C.positions, ∃ a, i a = s) : (C.comap i).map k = (C.map g).comap j := by
+    (hC : ∀ s ∈ C.positions, ∀ b, g s = j b → ∃ a, i a = s) :
+    (C.comap i).map k = (C.map g).comap j := by
   refine ext_of_eqOn (PlacedConfiguration.map_comap_comm hsq hC) fun b hb => ?_
   rw [positions_map, Finset.mem_map] at hb
   obtain ⟨a, -, rfl⟩ := hb
@@ -481,7 +548,7 @@ theorem map_comap_comm {A : Type*} {B : Type*} {i : A ↪ S} {k : A ↪ B} {g : 
 theorem comap_map (f : S ↪ T) (C : PlacedLabelledConfiguration Symbol S) :
     (C.map f).comap f = C := by
   have h := map_comap_comm (i := Function.Embedding.refl S) (k := Function.Embedding.refl S)
-    (g := f) (j := f) (fun _ => rfl) (C := C) fun s _ => ⟨s, rfl⟩
+    (g := f) (j := f) (fun _ => rfl) (C := C) fun s _ _ _ => ⟨s, rfl⟩
   rw [comap_refl, map_refl] at h
   exact h.symm
 
@@ -490,7 +557,7 @@ in the range of `f`. -/
 theorem map_comap {f : S ↪ T} {C : PlacedLabelledConfiguration Symbol T}
     (hC : ∀ q ∈ C.positions, ∃ p, f p = q) : (C.comap f).map f = C := by
   have h := map_comap_comm (i := f) (k := f) (g := Function.Embedding.refl T)
-    (j := Function.Embedding.refl T) (fun _ => rfl) hC
+    (j := Function.Embedding.refl T) (fun _ => rfl) fun q hq _ _ => hC q hq
   rwa [map_refl, comap_refl] at h
 
 variable [DecidableEq S] [DecidableEq T]
@@ -548,17 +615,26 @@ theorem map_contract (f : S ↪ T) (C : PlacedLabelledConfiguration Symbol S)
     rw [label_map_apply]
     exact (ite_eq_left hp').trans ((label_map_apply f C p).trans (ite_eq_left hp).symm)
 
-/-- **Contraction commutes with moving back along an embedding**, on a labelled configuration
-whose positions lie in the range of `f`: `(f⁻¹ C)/N = f⁻¹ (C/(f N))`. -/
-theorem comap_contract {f : S ↪ T} {C : PlacedLabelledConfiguration Symbol T}
-    (hC : ∀ q ∈ C.positions, ∃ p, f p = q) (N : Finset (Sym2 S)) :
+/-- **Contraction commutes with moving back along an embedding**: `(f⁻¹ C)/N = f⁻¹ (C/(f N))`, for
+every set of pairs `N`. -/
+theorem comap_contract (f : S ↪ T) (C : PlacedLabelledConfiguration Symbol T)
+    (N : Finset (Sym2 S)) :
     (C.comap f).contract N = (C.contract (N.map f.sym2Map)).map (·.comap f) := by
-  have h := map_contract f (C.comap f) N
-  rw [map_comap hC] at h
-  rw [h, Option.map_map]
-  cases (C.comap f).contract N with
-  | none => rfl
-  | some D => exact congrArg some (comap_map f D).symm
+  have hv := PlacedConfiguration.comap_contract f C.values N
+  cases hD : C.values.contract (N.map f.sym2Map) with
+  | none =>
+    rw [hD, Option.map_none] at hv
+    rw [contract_of_values_eq_none (C := C.comap f) hv, contract_of_values_eq_none hD,
+      Option.map_none]
+  | some D =>
+    rw [hD, Option.map_some] at hv
+    rw [contract_of_values_eq_some (C := C.comap f) hv, contract_of_values_eq_some hD,
+      Option.map_some]
+    refine congrArg some (ext_of_eqOn rfl fun q hq => ?_)
+    have hq0 : q ∈ (D.comap f).positions := hq
+    have hq' : f q ∈ D.positions := PlacedConfiguration.mem_positions_comap.1 hq0
+    rw [label_comap_apply]
+    exact (ite_eq_left hq0).trans ((label_comap_apply f C q).trans (ite_eq_left hq').symm)
 
 end PlacedLabelledConfiguration
 
