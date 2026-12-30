@@ -39,7 +39,8 @@ braiding for `Focus.image_tensor_braiding`.
   structure isomorphisms of `C`, which `Focus.image_closure_of_iso` carries closures along;
   (3) `Focus.tensor_closure_iUnion_left`, `Focus.tensor_closure_iUnion_right`,
   `Focus.tensor_mono`, for the tensor; (4) `Focus.polar_tensor` and `Focus.polar_par`, for
-  `K = I`. That the par preserves meets is not formalised.
+  `K = I`. For the par, item 3 is `Focus.par_iInter_left`, `Focus.par_iInter_right` and
+  `Focus.par_mono`, in `TranscendentalSyntaxMathlib.Types.Par`.
 * Definition 4.9: `SlackType.tensor A B := (R ⊗ S, U + V, C(A, B*))`, its tests
   `SlackType.tensorTests A B` written with partial evaluations, so that no dual object is
   needed; `SlackType.tensorUnit q := (I, {ζ}, q)`; `SlackType.intervalTensor A B :=

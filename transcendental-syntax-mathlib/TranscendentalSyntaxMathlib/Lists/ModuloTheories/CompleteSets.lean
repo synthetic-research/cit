@@ -27,11 +27,11 @@ ALG-196), its parts (1) and (2), for an equation `s ≐ t` with its variables in
   characteristic `0`, its indicator rule takes each equation to a principal unifier, or `0`
   (`isIndicatorRule_eq_principal`).
 
-The last sentence of (2), for the free theory, is proved in part in `FreeLists.lean`: the set of
-one principal unifier is such a set, so the free theory has property (F) and its indicator rule
-takes each equation to a principal unifier, or `0`, and so does its indicator system on ranked
-lists. The rest of the last sentence, that this is the contraction of Proposition 3.17(2), is not
-proved here.
+The last sentence of (2), for the free theory, is proved in `FreeLists.lean` and
+`FreeListEncoding.lean`: the set of one principal unifier is such a set, so the free theory has
+property (F) and its indicator rule takes each equation to a principal unifier, or `0`, and so
+does its indicator system on ranked lists (`FreeLists.lean`), which is the contraction of
+Proposition 3.17(2) on their encodings as lists (`FreeListEncoding.lean`).
 
 Uses, from the core: from `Sources/RankedTerms.lean`, `RankedTerm` with `Equation`, `Principal`,
 `RespectsArity`, `Solves`, `app`, `exists_principal_respectsArity`, `respectsArity_subst`, `subst`

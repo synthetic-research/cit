@@ -45,10 +45,10 @@ package: `Width/WordStates.lean` (`rightPairs`, `Full`, `rectangle_iff_full`,
 (`shiftGraded_of_flowOf`, `right_height_le_of_flowOf`, `left_height_le_of_flowOf`,
 `pathOfWord_split`, `shiftSum_pathOfWord`), `Width/ShiftGradedFlows.lean` (`ShiftGraded`,
 `ShiftGraded.swap`, `exists_common_of_not_disjoint`, `exists_placeAt`, `placeAt_le`,
-`leftHeight_le_maxHeight`, `rightHeight_le_maxHeight`, `maxHeight_le_of_allRules`,
-`shiftSum_appendPath`), `Width/RoutePowers.lean` (`powerTail`, `powers_height_le`),
-`Width/ClosingRotation.lean` (`flowCloses_iff`), `Width/RouteRelations.lean` (`wordPairs`,
-`wordPairs_append`), `Width/ProgrammeWords.lean` (`Partners`, `pathOfWord`),
+`leftHeight_le_maxHeight`, `rightHeight_le_maxHeight`, `shiftSum_appendPath`),
+`Width/GradedFlows.lean` (`maxHeight_le_of_allRules`), `Width/RoutePowers.lean` (`powerTail`,
+`powers_height_le`), `Width/ClosingRotation.lean` (`flowCloses_iff`), `Width/RouteRelations.lean`
+(`wordPairs`, `wordPairs_append`), `Width/ProgrammeWords.lean` (`Partners`, `pathOfWord`),
 `Width/DisjointFlows.lean` (`Rectangle`, `Rectangle.comp_left`, `Rectangle.comp_right`,
 `realizes_appendPath`), `Width/DisjointProducts.lean` (`instance_pair_swap`) and
 `Width/SharedValues.lean` (`FlowOf`, `realizes_of_flowOf`, `exists_flowOf_of_realizes`).

@@ -120,9 +120,28 @@ Fix a focus $\foc$ and an interface $R$.
   $\mathrm{G}' = \mathrm{G}$ exactly when $\foc$ rejects $s_\infty$.
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: for a category with a focus in place of Prog, with the
-% condition that false is closed, on the points or on the tests, in place of
-% the rejection of s_infinity, (1)
+% status: Lean: for the paper's own Prog, the monoidal category
+% Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its
+% scalars, collected in Contraction.AtOne.InterfaceProg.adjoints at b0d788cc,
+% with (1) Contraction.AtOne.InterfaceProg.isInterval_allTests_iff and
+% Contraction.AtOne.InterfaceProg.isInterval_allPoints_iff at b0d788cc, by
+% the point and the test 0 of every interface,
+% Contraction.AtOne.InterfaceProg.zeroPoint and
+% Contraction.AtOne.InterfaceProg.zeroTest, at main 9b38ea4a, and the
+% rejection of s_infinity as (U0) by Proposition prop:fatal(5),
+% Contraction.AtOne.InterfaceProg.fatalScalars; false closed on the points
+% and on the tests of every interface when the focus rejects s_infinity,
+% Contraction.AtOne.InterfaceProg.isClosed_empty_of_not; in (3) the
+% adjunctions on interval and tight types,
+% Contraction.AtOne.InterfaceProg.intervalAllTestsAdjunction,
+% Contraction.AtOne.InterfaceProg.intervalAllPointsAdjunction,
+% Contraction.AtOne.InterfaceProg.tightAllTestsAdjunction and
+% Contraction.AtOne.InterfaceProg.tightAllPointsAdjunction; and in (4)
+% Contraction.AtOne.InterfaceProg.closedAllTests_eq_allTests_iff and
+% Contraction.AtOne.InterfaceProg.closedAllPoints_eq_allPoints_iff, at
+% b0d788cc; by the theorems for a category with a focus in place of Prog,
+% with the condition that false is closed, on the points or on the tests, in
+% place of the rejection of s_infinity, (1)
 % Contraction.Logic.SlackType.allTests_isInterval_iff,
 % Contraction.Logic.SlackType.allPoints_isInterval_iff,
 % Contraction.Logic.SlackType.isTight_allTests and
@@ -154,18 +173,20 @@ Fix a focus $\foc$ and an interface $R$.
 % Contraction.Logic.TightType.closedAllTestsAdjunction,
 % Contraction.Logic.TightType.closedAllPointsAdjunction,
 % Contraction.Logic.SlackType.closedAllTests_eq_allTests_iff and
-% Contraction.Logic.SlackType.closedAllPoints_eq_allPoints_iff; for Prog
-% over any model of the rules, with a scalar that absorbs every scalar in
-% place of s_infinity, (1) Contraction.Logic.Prog.isInterval_allTests_iff and
+% Contraction.Logic.SlackType.closedAllPoints_eq_allPoints_iff, at main
+% 01d262a2, with the paper's own Prog as an instance,
+% Contraction.AtOne.InterfaceProg.monoidalCategory, at main a5799d73; also
+% for Prog over any model of the rules, with a scalar that absorbs every
+% scalar in place of s_infinity, (1)
+% Contraction.Logic.Prog.isInterval_allTests_iff and
 % Contraction.Logic.Prog.isInterval_allPoints_iff, and (3)
 % Contraction.Logic.Prog.intervalAllTestsAdjunction,
 % Contraction.Logic.Prog.intervalAllPointsAdjunction,
 % Contraction.Logic.Prog.tightAllTestsAdjunction and
 % Contraction.Logic.Prog.tightAllPointsAdjunction, with Prog at 1 as an
-% instance, the category Contraction.AtOne.CalculusProg of the sorted series at
-% 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
-% reading this category as Prog at 1, Theorem thm:prog and Lemma
-% interfaces:lem-scalars
+% instance, the category Contraction.AtOne.CalculusProg of the sorted
+% series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
+% 01d262a2
 
 \begin{proof}
 (1) There is nothing to check for compatibility. The predicate $\true$ is
