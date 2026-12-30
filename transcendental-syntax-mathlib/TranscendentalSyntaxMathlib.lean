@@ -33,6 +33,7 @@ import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
 import TranscendentalSyntaxMathlib.Algebra.KaroubiRigid
 import TranscendentalSyntaxMathlib.Algebra.LafontCategories
 import TranscendentalSyntaxMathlib.Algebra.MapsOfSums
+import TranscendentalSyntaxMathlib.Algebra.Matrix.ClosedWalks
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ControlTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.DegreeCharge
 import TranscendentalSyntaxMathlib.Algebra.Matrix.FirstVariation
@@ -69,6 +70,7 @@ import TranscendentalSyntaxMathlib.Algebra.TwistedInertia
 import TranscendentalSyntaxMathlib.Analysis.AlgebraicPoints
 import TranscendentalSyntaxMathlib.Analysis.BanachGeneralSolution
 import TranscendentalSyntaxMathlib.Analysis.BanachMeasurements
+import TranscendentalSyntaxMathlib.Analysis.ClosedChains
 import TranscendentalSyntaxMathlib.Analysis.DerivationExamples
 import TranscendentalSyntaxMathlib.Analysis.FibreSum
 import TranscendentalSyntaxMathlib.Analysis.ForcedDeterminant
