@@ -11,11 +11,18 @@ interval par, `A ⅋s B := (A* ⊗s B*)*` and `A ⅋ B := (A* ⊗ B*)*`, defined
 that no dual object is needed; Proposition 4.10 (LOG-037), item 4, the par on maps; Theorem 4.11
 (interval formulas, LOG-038), item 1 for the par, and from item 3 the par on maps;
 Corollary 4.12 (LOG-039), item 2 for the par; and Proposition 4.13 (the ends of a tensor,
-LOG-040), item 1 for the par.
+LOG-040), item 1 for the par. Also, at main 34894def, Proposition 3.11(3) (LOG-019; Proposition
+3.6(3) at 964c2c6a) for the par of closed predicates.
 
 * `coevalLeft p x` and `coevalRight p y`: the points `x ∘ p` of `S` and `y ∘ p` of `R` given by
   a point `p` of `R ⊗ S` and tests `x` of `R` and `y` of `S`; staging: `comp_sumOfTests`,
   `comp_sumOfTests'`.
+* Proposition 3.11(3) for the par: it preserves all meets of closed predicates in each argument,
+  the empty meet included (`Focus.par_iInter_left`, `Focus.par_iInter_right`), by
+  `Focus.polar_iInter` and the stability on the tests,
+  `Focus.testPolar_testSums_testClosure_left` and `Focus.testPolar_testSums_testClosure_right`,
+  with the staging `Focus.mem_testPolar_testSums` and `Focus.mem_testPolar_testSums'`; and it is
+  monotone (`Focus.par_mono`).
 * `SlackType.par A B := (R ⊗ S, C(A*, B), X + Y)`: its points `p` send the tests of `A` to
   points of `B` and the tests of `B` to points of `A`, and its tests are the sums `x + y`;
   `SlackType.intervalPar A B := clt(A ⅋s B)`; on maps, `SlackType.IsMap.par` and
@@ -92,6 +99,55 @@ theorem sumOfTests_tensorHom {R' S' : C} (f : R ⟶ R') (g : S ⟶ S') (x : R' �
 theorem Focus.par_mono (q : Focus (𝟙_ C) (𝟙_ C)) {U U' : Set (𝟙_ C ⟶ R)}
     {V V' : Set (𝟙_ C ⟶ S)} (hU : U ⊆ U') (hV : V ⊆ V') : q.par U V ⊆ q.par U' V' :=
   q.testPolar_anti (image2_subset (q.polar_anti hU) (q.polar_anti hV))
+
+/-- Staging for the par: a point `p` of `R ⊗ S` passes every sum of `X + Y` exactly when, for
+every test `y` of `Y`, the point `y ∘ p` of `R` passes every test of `X`. -/
+theorem Focus.mem_testPolar_testSums (q : Focus (𝟙_ C) (𝟙_ C)) {X : Set (R ⟶ 𝟙_ C)}
+    {Y : Set (S ⟶ 𝟙_ C)} {p : 𝟙_ C ⟶ R ⊗ S} :
+    p ∈ q.testPolar (testSums X Y) ↔ ∀ y ∈ Y, coevalRight p y ∈ q.testPolar X := by
+  simp only [Focus.mem_testPolar, testSums, forall_mem_image2, comp_sumOfTests']
+  exact ⟨fun h y hy x hx => h x hx y hy, fun h x hx y hy => h y hy x hx⟩
+
+/-- Staging for the par: a point `p` of `R ⊗ S` passes every sum of `X + Y` exactly when, for
+every test `x` of `X`, the point `x ∘ p` of `S` passes every test of `Y`. -/
+theorem Focus.mem_testPolar_testSums' (q : Focus (𝟙_ C) (𝟙_ C)) {X : Set (R ⟶ 𝟙_ C)}
+    {Y : Set (S ⟶ 𝟙_ C)} {p : 𝟙_ C ⟶ R ⊗ S} :
+    p ∈ q.testPolar (testSums X Y) ↔ ∀ x ∈ X, coevalLeft p x ∈ q.testPolar Y := by
+  simp only [Focus.mem_testPolar, testSums, forall_mem_image2, comp_sumOfTests]
+
+/-- Stability on the tests: `pol(cl(X) + Y) = pol(X + Y)`. -/
+theorem Focus.testPolar_testSums_testClosure_left (q : Focus (𝟙_ C) (𝟙_ C))
+    (X : Set (R ⟶ 𝟙_ C)) (Y : Set (S ⟶ 𝟙_ C)) :
+    q.testPolar (testSums (q.testClosure X) Y) = q.testPolar (testSums X Y) := by
+  ext p
+  rw [Focus.mem_testPolar_testSums, Focus.mem_testPolar_testSums, Focus.testPolar_testClosure]
+
+/-- Stability on the tests: `pol(X + cl(Y)) = pol(X + Y)`. -/
+theorem Focus.testPolar_testSums_testClosure_right (q : Focus (𝟙_ C) (𝟙_ C))
+    (X : Set (R ⟶ 𝟙_ C)) (Y : Set (S ⟶ 𝟙_ C)) :
+    q.testPolar (testSums X (q.testClosure Y)) = q.testPolar (testSums X Y) := by
+  ext p
+  rw [Focus.mem_testPolar_testSums', Focus.mem_testPolar_testSums', Focus.testPolar_testClosure]
+
+/-- **Proposition 3.11(3)** (Paper III at main 34894def, LOG-019): the par preserves all meets
+in its first argument, the empty meet included: `(⋀ᵢ Uᵢ) ⅋ V = ⋀ᵢ (Uᵢ ⅋ V)` for closed `Uᵢ`,
+with the meet the pointwise "and" (`Focus.extent_iInf`). By `pol(⋀ᵢ Uᵢ) = cl(pol(Uᵢ) for some
+i)` (`Focus.polar_iInter`) and stability on the tests. -/
+theorem Focus.par_iInter_left (q : Focus (𝟙_ C) (𝟙_ C)) {ι : Sort*} {U : ι → Set (𝟙_ C ⟶ R)}
+    (hU : ∀ i, q.IsClosed (U i)) (V : Set (𝟙_ C ⟶ S)) :
+    q.par (⋂ i, U i) V = ⋂ i, q.par (U i) V := by
+  rw [Focus.par, q.polar_iInter hU, Focus.testPolar_testSums_testClosure_left, testSums,
+    image2_iUnion_left, Focus.testPolar_iUnion]
+  rfl
+
+/-- **Proposition 3.11(3)**: the par preserves all meets in its second argument, the empty meet
+included: `U ⅋ (⋀ᵢ Vᵢ) = ⋀ᵢ (U ⅋ Vᵢ)` for closed `Vᵢ`. -/
+theorem Focus.par_iInter_right (q : Focus (𝟙_ C) (𝟙_ C)) {ι : Sort*} (U : Set (𝟙_ C ⟶ R))
+    {V : ι → Set (𝟙_ C ⟶ S)} (hV : ∀ i, q.IsClosed (V i)) :
+    q.par U (⋂ i, V i) = ⋂ i, q.par U (V i) := by
+  rw [Focus.par, q.polar_iInter hV, Focus.testPolar_testSums_testClosure_right, testSums,
+    image2_iUnion_right, Focus.testPolar_iUnion]
+  rfl
 
 namespace SlackType
 

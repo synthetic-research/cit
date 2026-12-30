@@ -15,16 +15,17 @@ construction is in `Width/Scanner/Codes.lean`; the weight `1` is in the package
 
 * **The replacement on items** (`codeItem`): the replacement "keeps the symbols of the literals".
   A literal keeps its sign and symbol and has its argument recoded; the clause of a flow becomes
-  the clause of its new flow. That the replacement "is one to one on the flows" is not proved
-  here: the interactions correspond through the index type `Source D` that the new flows share
-  with the scanner (reading (R7)), and the injectivity is by hand.
+  the clause of its new flow. That the replacement "is one to one on the flows" is `codeFlow_inj`
+  in `Width/Scanner/CodeInjectivity.lean`; the proof here does not use it, as the interactions
+  correspond through the index type `Source D` that the new flows share with the scanner (reading
+  (R7)).
 * **Records under substitution** (`recode_subst`, `recode_subst_iff`): "as the replacements are
-  ground". With ground ballasts, recoding commutes with substitution on a record. With an
-  injective `nm` as well, two records of `σ_D`, recoded, have equal instances exactly when the
-  records do: a code tells the phase and the level apart as the phase symbol does, and a record's
-  ballast is fixed by its level.
+  ground". When the ballast of the level of a record is ground, recoding commutes with
+  substitution on the record. With an injective `nm` as well, two records whose levels have
+  ground ballasts, recoded, have equal instances exactly when the records do: a code tells the
+  phase and the level apart as the phase symbol does, and a record's ballast is fixed by its level.
 * **The items of the scanner** (`source_items`): every item of a flow of `σ_D` is a literal whose
-  argument is a record (`source_records`).
+  argument is a record of a level at most `D` (`source_records`).
 * **Instance for instance and link for link** (`codes_item`): "the interactions of the new flows
   correspond to those of the scanner, instance for instance and link for link". The new flows
   have the index type of the scanner, so an interaction of one is an interaction of the other;
@@ -55,12 +56,12 @@ Readings.
   `Source D` of Theorem 3.3(2). "Executed on {e}, under completeness" is, as there, the
   selection `selected` of the hidden symbol `p` and the closed completion `.closed`. The
   correspondence between the interactions of the two programmes comes from this shared index
-  type; that the replacement is one to one on the flows is by hand, and the Lean proof does not
-  use it.
+  type; that the replacement is one to one on the flows is `codeFlow_inj`
+  (`Width/Scanner/CodeInjectivity.lean`), which the proof here does not use.
 * (R8) The hypotheses are those the proof uses: `nm` injective, so that the three new symbols
   are distinct (reading (R1) without the condition on the seven symbols, which part (2) does not
-  use), and every ballast ground (reading (R5)); (a) and (b) are instances (`codes_instances`).
-  `D ≥ 1` is not used.
+  use), and the ballasts `β i` ground for `i ≤ D`, the levels of the records of `σ_D` (reading
+  (R5) on those levels); (a) and (b) are instances (`codes_instances`). `D ≥ 1` is not used.
 * (R9) "That class is a path through 5 · 2^D - 2 instances": every accepted interaction of the
   class has an order `x` of its instances whose links are exactly those from each instance to the
   next, with no link from the last back to the first; it reads the public word of `σ_D` from
@@ -108,37 +109,37 @@ open ResourceInteraction ResourcePath ResourceOverlay ResourceClosure FiniteUnif
 /-- **The replacement on an item** (proof of Theorem 3.5(2): the replacement "keeps the symbols of
 the literals"): a literal keeps its sign and its symbol and has its argument recoded; a term stays
 as it is. The clause of a flow, replaced, is the clause of its new flow. That the replacement is
-one to one on the flows is by hand: the interactions correspond through the shared index type
-`Source D` (reading (R7)). -/
+one to one on the flows is `codeFlow_inj` (`Width/Scanner/CodeInjectivity.lean`); the
+interactions correspond through the shared index type `Source D` (reading (R7)). -/
 def codeItem (nm : Phase → Sym) (β : Nat → T) : Item Sym → Item Sym
   | .term t => .term t
   | .literal a => .literal ⟨a.sign, a.symbol, recode nm β a.arg⟩
 
 /-- **Recoding commutes with substitution on a record** (proof of Theorem 3.5(2): "as the
-replacements are ground"): when the ballasts are ground, recoding a record and then substituting
-gives what substituting and then recoding gives, an instance of a record being a record
-(`subst_record`). -/
-theorem recode_subst (nm : Phase → Sym) {β : Nat → T} (hβ : ∀ i, (β i).vars = []) (D i : Nat)
-    (q : Phase) (F C : T) (ρ : Nat → T) :
+replacements are ground"): when the ballast `β i` of the level of a record is ground, recoding the
+record and then substituting gives what substituting and then recoding gives, an instance of a
+record being a record of the same level (`subst_record`). -/
+theorem recode_subst (nm : Phase → Sym) {β : Nat → T} {i : Nat} (hβ : (β i).vars = [])
+    (D : Nat) (q : Phase) (F C : T) (ρ : Nat → T) :
     (recode nm β (record D i q F C)).subst ρ = recode nm β ((record D i q F C).subst ρ) := by
   rw [subst_record]
   show Term.subst ρ (.pair (phaseCode nm q i) (.pair (β i) (.pair (padN (2*D+i) F)
       (padN (2*D-2*i) C)))) = .pair (phaseCode nm q i) (.pair (β i) (.pair (padN (2*D+i)
       (F.subst ρ)) (padN (2*D-2*i) (C.subst ρ))))
   simp only [phaseCode, Term.subst_pair, Term.subst_symbol, subst_pad,
-    Term.subst_of_vars_eq_nil (hβ i)]
+    Term.subst_of_vars_eq_nil hβ]
 
 /-- **Recoded records unify exactly when the records do** (proof of Theorem 3.5(2): "with the same
-unifiers"): for an injective `nm` and ground ballasts, two records of `σ_D`, recoded, have equal
-instances under `ρ` and `τ` exactly when the records do. The code `(nm q, pad^i(stop))` tells the
-phase and the level apart as the symbol `tag q i` does, and the ballast of a record is fixed by
-its level. -/
+unifiers"): for an injective `nm`, two records whose levels `i` and `i'` have ground ballasts,
+recoded, have equal instances under `ρ` and `τ` exactly when the records do. The code
+`(nm q, pad^i(stop))` tells the phase and the level apart as the symbol `tag q i` does, and the
+ballast of a record is fixed by its level. -/
 theorem recode_subst_iff {nm : Phase → Sym} (hnm : Function.Injective nm) {β : Nat → T}
-    (hβ : ∀ i, (β i).vars = []) (D : Nat) {i i' : Nat} {q q' : Phase} {F C F' C' : T}
-    (ρ τ : Nat → T) :
+    (D : Nat) {i i' : Nat} (hβ : (β i).vars = []) (hβ' : (β i').vars = []) {q q' : Phase}
+    {F C F' C' : T} (ρ τ : Nat → T) :
     (recode nm β (record D i q F C)).subst ρ = (recode nm β (record D i' q' F' C')).subst τ ↔
       (record D i q F C).subst ρ = (record D i' q' F' C').subst τ := by
-  rw [recode_subst nm hβ, recode_subst nm hβ, subst_record, subst_record]
+  rw [recode_subst nm hβ, recode_subst nm hβ', subst_record, subst_record]
   refine ⟨fun h => ?_, fun h => by rw [h]⟩
   obtain ⟨hc, hb⟩ := Term.pair.inj h
   obtain ⟨-, hW⟩ := Term.pair.inj hb
@@ -151,18 +152,19 @@ theorem recode_subst_iff {nm : Phase → Sym} (hnm : Function.Injective nm) {β 
   obtain rfl := hnm (Term.symbol.inj hs)
   exact congrArg (Term.pair _) (congrArg (Term.pair _) hW)
 
-/-- **Every item of a flow of the scanner is a literal whose argument is a record** of `σ_D`
-(`source_records`). -/
+/-- **Every item of a flow of the scanner is a literal whose argument is a record** of `σ_D`, of a
+level at most `D` (`source_records`). -/
 theorem source_items {D : Nat} {δ : Interaction (Source D)} {o : Occurrence} {x : Item Sym}
     (h : δ.item (programme Subtype.val) o = some x) :
-    ∃ a i q F C, x = .literal a ∧ a.arg = record D i q F C := by
+    ∃ a i q F C, x = .literal a ∧ a.arg = record D i q F C ∧ i ≤ D := by
   obtain ⟨f, -, hk⟩ := Interaction.item_eq_some.mp h
-  obtain ⟨-, -, ⟨i, q, F, C, -, hl, -⟩, ⟨i', q', F', C', -, hr, -⟩⟩ := source_records f.property
+  obtain ⟨-, -, ⟨i, q, F, C, hi, hl, -⟩, ⟨i', q', F', C', hi', hr, -⟩⟩ :=
+    source_records f.property
   have hx : x ∈ (f.val).clause := List.mem_of_getElem? hk
   simp only [Flow.clause, List.mem_cons, List.not_mem_nil, or_false] at hx
   rcases hx with rfl | rfl
-  · exact ⟨_, i, q, F, C, rfl, hl⟩
-  · exact ⟨_, i', q', F', C', rfl, hr⟩
+  · exact ⟨_, i, q, F, C, rfl, hl, hi⟩
+  · exact ⟨_, i', q', F', C', rfl, hr, hi'⟩
 
 /-! ## The interactions -/
 
@@ -190,10 +192,11 @@ theorem codes_item (nm : Phase → Sym) (β : Nat → T) {ι : Type} (F : ι →
   | some x => cases x <;> rfl
 
 /-- **The same unifiers** (proof of Theorem 3.5(2): "with the same unifiers"): for an injective
-`nm` and ground ballasts, a substitution solves the equations of an interaction for the new
-flows exactly when it solves those of the same interaction for the scanner. -/
+`nm` and the ballasts of the levels `i ≤ D` ground, a substitution solves the equations of an
+interaction for the new flows exactly when it solves those of the same interaction for the
+scanner. -/
 theorem codes_solves_iff {nm : Phase → Sym} (hnm : Function.Injective nm) {β : Nat → T}
-    (hβ : ∀ i, (β i).vars = []) {D : Nat} (δ : Interaction (Source D)) (ρ : Nat → T) :
+    {D : Nat} (hβ : ∀ i ≤ D, (β i).vars = []) (δ : Interaction (Source D)) (ρ : Nat → T) :
     Solves (δ.equations (programme fun f : Source D => codeFlow nm β f.val)) ρ ↔
       Solves (δ.equations (programme Subtype.val)) ρ := by
   have harg : ∀ o, δ.argument (programme fun f : Source D => codeFlow nm β f.val) o =
@@ -211,8 +214,8 @@ theorem codes_solves_iff {nm : Phase → Sym} (hnm : Function.Injective nm) {β 
   · simp
   rcases h2 : δ.literal (programme Subtype.val) l.2 with _ | b
   · simp
-  obtain ⟨a', i, q, F, C, ea, ha⟩ := source_items (Interaction.literal_eq_some.mp h1)
-  obtain ⟨b', i', q', F', C', eb, hb⟩ := source_items (Interaction.literal_eq_some.mp h2)
+  obtain ⟨a', i, q, F, C, ea, ha, hi⟩ := source_items (Interaction.literal_eq_some.mp h1)
+  obtain ⟨b', i', q', F', C', eb, hb, hi'⟩ := source_items (Interaction.literal_eq_some.mp h2)
   cases ea
   cases eb
   constructor
@@ -223,29 +226,30 @@ theorem codes_solves_iff {nm : Phase → Sym} (hnm : Function.Injective nm) {β 
       ((recode nm β b.arg).rename (slot l.2.inst)) rfl rfl
     rw [Term.subst_rename, Term.subst_rename, ha, hb] at e
     rw [Term.subst_rename, Term.subst_rename, ha, hb]
-    exact (recode_subst_iff hnm hβ D _ _).1 e
+    exact (recode_subst_iff hnm D (hβ i hi) (hβ i' hi') _ _).1 e
   · intro h s t hs ht
     simp only [Option.map_some, Option.some.injEq] at hs ht
     subst hs ht
     have e := h (a.arg.rename (slot l.1.inst)) (b.arg.rename (slot l.2.inst)) rfl rfl
     rw [Term.subst_rename, Term.subst_rename, ha, hb] at e
     rw [Term.subst_rename, Term.subst_rename, ha, hb]
-    exact (recode_subst_iff hnm hβ D _ _).2 e
+    exact (recode_subst_iff hnm D (hβ i hi) (hβ i' hi') _ _).2 e
 
 /-- **Accepted together** (proof of Theorem 3.5(2): "corresponding interactions are accepted on
-{e} under completeness together"): for an injective `nm` and ground ballasts, an interaction is
-accepted for the new flows exactly when it is accepted for the scanner. -/
+{e} under completeness together"): for an injective `nm` and the ballasts of the levels `i ≤ D`
+ground, an interaction is accepted for the new flows exactly when it is accepted for the
+scanner. -/
 theorem codes_accepted_iff {nm : Phase → Sym} (hnm : Function.Injective nm) {β : Nat → T}
-    (hβ : ∀ i, (β i).vars = []) {D : Nat} (δ : Interaction (Source D)) :
+    {D : Nat} (hβ : ∀ i ≤ D, (β i).vars = []) (δ : Interaction (Source D)) :
     δ.Accepted (programme fun f : Source D => codeFlow nm β f.val) selected .closed ↔
       δ.Accepted (programme Subtype.val) selected .closed := by
   have hl := fun o => (codes_item nm β (Subtype.val : Source D → Flow Sym) δ o).2
   have hrec : ∀ o a, δ.literal (programme Subtype.val) o = some a →
-      ∃ i q F C, a.arg = record D i q F C := by
+      ∃ i q F C, a.arg = record D i q F C ∧ i ≤ D := by
     intro o a h
-    obtain ⟨a', i, q, F, C, he, ha⟩ := source_items (Interaction.literal_eq_some.mp h)
+    obtain ⟨a', i, q, F, C, he, ha, hi⟩ := source_items (Interaction.literal_eq_some.mp h)
     cases he
-    exact ⟨i, q, F, C, ha⟩
+    exact ⟨i, q, F, C, ha, hi⟩
   have hc : ∀ l : Link,
       (∃ a b, δ.literal (programme fun f : Source D => codeFlow nm β f.val) l.1 = some a ∧
         δ.literal (programme fun f : Source D => codeFlow nm β f.val) l.2 = some b ∧
@@ -257,19 +261,19 @@ theorem codes_accepted_iff {nm : Phase → Sym} (hnm : Function.Injective nm) {�
     simp only [hl, Option.map_eq_some_iff]
     constructor
     · rintro ⟨_, _, ⟨a, ha, rfl⟩, ⟨b, hb, rfl⟩, hs, hn, hf, ρ, τ, he⟩
-      obtain ⟨i, q, F, C, hra⟩ := hrec _ a ha
-      obtain ⟨i', q', F', C', hrb⟩ := hrec _ b hb
+      obtain ⟨i, q, F, C, hra, hi⟩ := hrec _ a ha
+      obtain ⟨i', q', F', C', hrb, hi'⟩ := hrec _ b hb
       refine ⟨a, b, ha, hb, hs, hn, hf, ρ, τ, ?_⟩
       change (recode nm β a.arg).subst ρ = (recode nm β b.arg).subst τ at he
       rw [hra, hrb] at he ⊢
-      exact (recode_subst_iff hnm hβ D ρ τ).1 he
+      exact (recode_subst_iff hnm D (hβ i hi) (hβ i' hi') ρ τ).1 he
     · rintro ⟨a, b, ha, hb, hs, hn, hf, ρ, τ, he⟩
-      obtain ⟨i, q, F, C, hra⟩ := hrec _ a ha
-      obtain ⟨i', q', F', C', hrb⟩ := hrec _ b hb
+      obtain ⟨i, q, F, C, hra, hi⟩ := hrec _ a ha
+      obtain ⟨i', q', F', C', hrb, hi'⟩ := hrec _ b hb
       refine ⟨_, _, ⟨a, ha, rfl⟩, ⟨b, hb, rfl⟩, hs, hn, hf, ρ, τ, ?_⟩
       change (recode nm β a.arg).subst ρ = (recode nm β b.arg).subst τ
       rw [hra, hrb] at he ⊢
-      exact (recode_subst_iff hnm hβ D ρ τ).2 he
+      exact (recode_subst_iff hnm D (hβ i hi) (hβ i' hi') ρ τ).2 he
   have hk : δ.Complete (programme fun f : Source D => codeFlow nm β f.val) selected .closed ↔
       δ.Complete (programme Subtype.val) selected .closed := by
     simp only [Interaction.Complete, Completion.Requires, hl, Option.map_eq_some_iff]
@@ -293,10 +297,10 @@ theorem codes_accepted_iff {nm : Phase → Sym} (hnm : Function.Injective nm) {�
 
 /-- **The residual with the same replacements** (proof of Theorem 3.5(2): "as the replacements are
 ground, the residual of a new interaction is that of the old one with the same replacements"):
-with ground ballasts, the resolvent of an interaction for the new flows, under any substitution,
-is its resolvent for the scanner, item by item replaced. -/
-theorem codes_resolventWith (nm : Phase → Sym) {β : Nat → T} (hβ : ∀ i, (β i).vars = [])
-    {D : Nat} (δ : Interaction (Source D)) (μ : Nat → T) :
+with the ballasts of the levels `i ≤ D` ground, the resolvent of an interaction for the new
+flows, under any substitution, is its resolvent for the scanner, item by item replaced. -/
+theorem codes_resolventWith (nm : Phase → Sym) {β : Nat → T} {D : Nat}
+    (hβ : ∀ i ≤ D, (β i).vars = []) (δ : Interaction (Source D)) (μ : Nat → T) :
     δ.resolventWith (programme fun f : Source D => codeFlow nm β f.val) μ =
       (δ.resolventWith (programme Subtype.val) μ).map (codeItem nm β) := by
   have hu : δ.unlinked (programme fun f : Source D => codeFlow nm β f.val) =
@@ -308,16 +312,17 @@ theorem codes_resolventWith (nm : Phase → Sym) {β : Nat → T} (hβ : ∀ i, 
   rw [(codes_item nm β (Subtype.val : Source D → Flow Sym) δ o).1]
   rcases h : δ.item (programme Subtype.val) o with _ | x
   · rfl
-  · obtain ⟨a, i, q, F, C, rfl, ha⟩ := source_items h
+  · obtain ⟨a, i, q, F, C, rfl, ha, hi⟩ := source_items h
     simp only [Option.map_some, codeItem, Item.rename, Item.subst, Literal.subst, ha]
-    rw [recode_subst nm hβ, subst_record, recode_subst nm hβ]
+    rw [recode_subst nm (hβ i hi), subst_record, recode_subst nm (hβ i hi)]
 
 /-- **The replacement keeps instances** between clauses of record literals: if every item of `c`
-is a literal whose argument is a record of `σ_D`, and the ballasts are ground, then an instance
-`c'` of `c` gives, with the same substitution, the instance `c'` replaced of `c` replaced. -/
-theorem instanceOf_codeItem (nm : Phase → Sym) {β : Nat → T} (hβ : ∀ i, (β i).vars = [])
-    {D : Nat} {c c' : Clause Sym}
-    (hc : ∀ x ∈ c, ∃ a i q F C, x = .literal a ∧ a.arg = record D i q F C)
+is a literal whose argument is a record of `σ_D`, of a level at most `D`, and the ballasts of
+those levels are ground, then an instance `c'` of `c` gives, with the same substitution, the
+instance `c'` replaced of `c` replaced. -/
+theorem instanceOf_codeItem (nm : Phase → Sym) {β : Nat → T} {D : Nat}
+    (hβ : ∀ i ≤ D, (β i).vars = []) {c c' : Clause Sym}
+    (hc : ∀ x ∈ c, ∃ a i q F C, x = .literal a ∧ a.arg = record D i q F C ∧ i ≤ D)
     (h : Clause.InstanceOf c c') :
     Clause.InstanceOf (c.map (codeItem nm β)) (c'.map (codeItem nm β)) := by
   obtain ⟨ρ, hρ⟩ := h
@@ -325,9 +330,9 @@ theorem instanceOf_codeItem (nm : Phase → Sym) {β : Nat → T} (hβ : ∀ i, 
   have e : Clause.subst ρ (c.map (codeItem nm β)) = (c.subst ρ).map (codeItem nm β) := by
     simp only [Clause.subst, List.map_map]
     refine List.map_congr_left fun x hx => ?_
-    obtain ⟨a, i, q, F, C, rfl, ha⟩ := hc x hx
+    obtain ⟨a, i, q, F, C, rfl, ha, hi⟩ := hc x hx
     simp only [Function.comp_apply, codeItem, Item.subst, Literal.subst, ha]
-    rw [recode_subst nm hβ]
+    rw [recode_subst nm (hβ i hi)]
   rw [e]
   exact hρ.map _
 
@@ -351,13 +356,14 @@ theorem codes_balanced (nm : Phase → Sym) {β : Nat → T} (hβ : (β 0).vars 
 /-! ## Part (2) -/
 
 /-- **Theorem 3.5(2), "Ground codes"** (RES-210, Paper IV, Section 3.3): for an injective `nm` and
-ground ballasts, the new flows, executed on `{e}` under completeness, have exactly one class of
-accepted interactions; each accepted interaction is a path through `5 · 2^D - 2` instances that
-reads the public word, with no automorphism but the identity (reading (R9)); the residual of that
-one class is `E_fine` with the same replacements in its two records (reading (R10)); and that
-flow is balanced, of rank `2^D`. The weight `1` is in the package (`codes_groupoidWeight_one`). -/
+ballasts ground at the levels `i ≤ D` of the records of `σ_D` (reading (R8)), the new flows,
+executed on `{e}` under completeness, have exactly one class of accepted interactions; each
+accepted interaction is a path through `5 · 2^D - 2` instances that reads the public word, with
+no automorphism but the identity (reading (R9)); the residual of that one class is `E_fine` with
+the same replacements in its two records (reading (R10)); and that flow is balanced, of rank
+`2^D`. The weight `1` is in the package (`codes_groupoidWeight_one`). -/
 theorem codes_execution {nm : Phase → Sym} (hnm : Function.Injective nm) {β : Nat → T}
-    (hβ : ∀ i, (β i).vars = []) (D : Nat) :
+    (D : Nat) (hβ : ∀ i ≤ D, (β i).vars = []) :
     Execution.OneClass (programme fun f : Source D => codeFlow nm β f.val) selected .closed ∧
     (∀ δ : Interaction (Source D),
       δ.Accepted (programme fun f : Source D => codeFlow nm β f.val) selected .closed →
@@ -393,22 +399,22 @@ theorem codes_execution {nm : Phase → Sym} (hnm : Function.Injective nm) {β :
       simp only [Interaction.resolvent, hν, Option.getD_some] at h3
       exact (Interaction.resolventWith_variant hμP (Interaction.unifier_principal hν)).trans h3
     have hr : ∀ x ∈ δ.resolventWith (programme Subtype.val) μ,
-        ∃ a i q F C, x = .literal a ∧ a.arg = record D i q F C := by
+        ∃ a i q F C, x = .literal a ∧ a.arg = record D i q F C ∧ i ≤ D := by
       intro x hx
       obtain ⟨o, -, hox⟩ := List.mem_filterMap.mp hx
       obtain ⟨y, hy, rfl⟩ := Option.map_eq_some_iff.mp hox
-      obtain ⟨a, i, q, F, C, rfl, ha⟩ := source_items hy
+      obtain ⟨a, i, q, F, C, rfl, ha, hi⟩ := source_items hy
       refine ⟨_, i, q, (F.subst fun v => .var (slot o.inst v)).subst μ,
-        (C.subst fun v => .var (slot o.inst v)).subst μ, rfl, ?_⟩
+        (C.subst fun v => .var (slot o.inst v)).subst μ, rfl, ?_, hi⟩
       show ((a.subst fun v => .var (slot o.inst v)).subst μ).arg = _
       rw [Literal.subst_arg, Literal.subst_arg, ha, subst_record, subst_record]
     have hf : ∀ x ∈ (fineFlow D).clause,
-        ∃ a i q F C, x = .literal a ∧ a.arg = record D i q F C := by
+        ∃ a i q F C, x = .literal a ∧ a.arg = record D i q F C ∧ i ≤ D := by
       intro x hx
       simp only [Flow.clause, fineFlow, List.mem_cons, List.not_mem_nil, or_false] at hx
       rcases hx with rfl | rfl
-      · exact ⟨_, 0, .enter, fullTree D 0, .symbol .stop, rfl, rfl⟩
-      · exact ⟨_, 0, .done, fullTree D 0, .symbol .stop, rfl, rfl⟩
+      · exact ⟨_, 0, .enter, fullTree D 0, .symbol .stop, rfl, rfl, Nat.zero_le D⟩
+      · exact ⟨_, 0, .done, fullTree D 0, .symbol .stop, rfl, rfl, Nat.zero_le D⟩
     have e1 : δ.resolvent (programme fun f : Source D => codeFlow nm β f.val) =
         (δ.resolventWith (programme Subtype.val) μ).map (codeItem nm β) := by
       simp only [Interaction.resolvent, hμ, Option.getD_some]
@@ -417,7 +423,8 @@ theorem codes_execution {nm : Phase → Sym} (hnm : Function.Injective nm) {β :
     exact ⟨instanceOf_codeItem nm hβ hr hv.1, instanceOf_codeItem nm hβ hf hv.2⟩
   refine ⟨?_, fun δ ha => ⟨accepted_path D δ ((hacc δ).1 ha),
     accepted_rigid D δ ((hacc δ).1 ha)⟩,
-    fun κ => hres _ (Execution.rep_accepted _ selected .closed κ), codes_balanced nm (hβ 0) D⟩
+    fun κ => hres _ (Execution.rep_accepted _ selected .closed κ),
+    codes_balanced nm (hβ 0 (Nat.zero_le D)) D⟩
   obtain ⟨δ, ha, hiso⟩ := scanner_one_class D
   exact ⟨δ, (hacc δ).2 ha, fun δ' h' => hiso δ' ((hacc δ').1 h')⟩
 

@@ -16,8 +16,6 @@ summing over the positions `r'` of `C` such that `{r, r'}` is a pair, with the f
 paragraph after Lemma 3.2 (ALG-014), and `cp_{B,R}` and `D_B` are the requirement projection and
 the contraction operator of Definition 3.7 (ALG-015).
 
-* `coefficientwise_seriesExp`: **the chain rule**. A derivation `δ` of a commutative `ℚ`-algebra,
-  applied coefficientwise, sends `e^S` to `δ(S) e^S`, for a series `S` without constant term.
 * `algebraExpectation R B`: `cp_{B,R} e^{D_B}` on `Λ(𝕂)`, the expectation for the indicator of
   `B` (`classExpectation`, `expectation_indicator`), with `algebraExpectation_toClassAlgebra`.
 * `fusionClass C r`: the fusion bracket `⟨C, ·⟩_r` at a position `r` of `C`, on `Λ(𝕂)`; well
@@ -26,7 +24,9 @@ the contraction operator of Definition 3.7 (ALG-015).
 * `algebraExpectation_single_mul`: part (2) with any `x ∈ Λ(𝕂)` in place of `e^S`, from part (2)
   for one configuration (`project_locExp_contraction_mul_single`) by linearity.
 * `algebraExpectation_mul_seriesExp`: **part (2)** for a series, the case `x = e^S`, since
-  `⟨C, e^S⟩_r = ⟨C, S⟩_r e^S` by the chain rule.
+  `⟨C, e^S⟩_r = ⟨C, S⟩_r e^S` by the chain rule: a derivation `δ` of a commutative `ℚ`-algebra,
+  applied coefficientwise, sends `e^S` to `δ(S) e^S`, for a series `S` without constant term
+  (`coefficientwise_seriesExp`, in `MultiplicityOperators.lean`).
 
 The paper's proof expands `e^S` into products `[K₁] ⋯ [Kₘ] / m!` and counts the pairs through `r`
 that reach each factor: `m` factors, and `m / m! = 1 / (m - 1)!`. Here that count is the chain
@@ -53,77 +53,15 @@ The package declarations used are `LinearContractionSystem` with its fields `con
 `classOf_eq_classOf_iff`, `classOf_mul_classOf`, `exists_perm_eqOn_eqOn`, `smul_eq_smul_of_eqOn`,
 `ClassAlgebra`, `toClassAlgebra` and `toClassAlgebra_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`);
-`MultiplicityOperators.coefficientwise` with `coeff_coefficientwise` and
-`constantCoeff_coefficientwise`
-(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); and `seriesExp`,
-`derivative_seriesExp`, `constantCoeff_seriesExp`, `seriesExp_add` and `seriesExp_zero`
+`MultiplicityOperators.coefficientwise` with `coeff_coefficientwise`, and the chain rule
+`coefficientwise_seriesExp`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); and `seriesExp`
 (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`). No core declaration is used.
 -/
 
 namespace Contraction
 
 open Finset PowerSeries MultiplicityOperators
-
-/-! ## The chain rule -/
-
-section ChainRule
-
-variable {k A : Type*} [Field k] [CommRing A] [Module k A]
-
-/-- A derivation applied coefficientwise is a derivation of the series. -/
-theorem coefficientwise_mul_of_leibniz {δ : Module.End k A}
-    (hδ : ∀ x y, δ (x * y) = δ x * y + x * δ y) (F G : PowerSeries A) :
-    coefficientwise δ (F * G) = coefficientwise δ F * G + F * coefficientwise δ G := by
-  ext n
-  simp only [coeff_coefficientwise, coeff_mul, map_add, map_sum, hδ, sum_add_distrib]
-
-/-- A linear map applied coefficientwise commutes with the derivative in `z`. -/
-theorem coefficientwise_derivative (δ : Module.End k A) (F : PowerSeries A) :
-    coefficientwise δ (d⁄dX F) = d⁄dX (coefficientwise δ F) := by
-  ext n
-  rw [coeff_coefficientwise, coeff_derivative, coeff_derivative, coeff_coefficientwise, mul_comm,
-    ← Nat.cast_succ, ← nsmul_eq_mul, map_nsmul, nsmul_eq_mul, mul_comm]
-
-/-- **The chain rule**: a derivation `δ` of a commutative `ℚ`-algebra, applied coefficientwise,
-sends `e^S` to `δ(S) e^S`, for a series `S` without constant term. -/
-theorem coefficientwise_seriesExp [Algebra ℚ A] {δ : Module.End k A}
-    (hδ : ∀ x y, δ (x * y) = δ x * y + x * δ y) {S : PowerSeries A} (hS : constantCoeff S = 0) :
-    coefficientwise δ (seriesExp S) = coefficientwise δ S * seriesExp S := by
-  have : HasUniqueDiv A := .of_module_rat A
-  have hδ1 : δ 1 = 0 := by
-    have h := hδ 1 1
-    rw [one_mul, mul_one, one_mul] at h
-    linear_combination -h
-  set W := coefficientwise δ (seriesExp S) - coefficientwise δ S * seriesExp S with hW
-  have h1 : d⁄dX (coefficientwise δ (seriesExp S)) =
-      coefficientwise δ (seriesExp S) * d⁄dX S + seriesExp S * coefficientwise δ (d⁄dX S) := by
-    rw [← coefficientwise_derivative, derivative_seriesExp hS, coefficientwise_mul_of_leibniz hδ]
-  have h2 : d⁄dX (coefficientwise δ S * seriesExp S) =
-      coefficientwise δ S * (seriesExp S * d⁄dX S) + seriesExp S * coefficientwise δ (d⁄dX S) := by
-    rw [Derivation.leibniz, derivative_seriesExp hS, ← coefficientwise_derivative, smul_eq_mul,
-      smul_eq_mul]
-  have hW' : d⁄dX W = W * d⁄dX S := by
-    rw [hW, map_sub, h1, h2]
-    ring
-  have hW0 : constantCoeff W = 0 := by
-    rw [hW, map_sub, map_mul, constantCoeff_coefficientwise, constantCoeff_coefficientwise,
-      constantCoeff_seriesExp hS, hS, hδ1, map_zero, zero_mul, sub_zero]
-  have hneg : constantCoeff (-S) = 0 := by rw [map_neg, hS, neg_zero]
-  have hY : W * seriesExp (-S) = 0 := by
-    refine derivative.ext ?_ ?_
-    · rw [Derivation.leibniz, derivative_seriesExp hneg, hW', map_neg, map_zero, smul_eq_mul,
-        smul_eq_mul]
-      ring
-    · rw [map_mul, hW0, zero_mul, map_zero]
-  have hexp : seriesExp (-S) * seriesExp S = 1 := by
-    rw [← seriesExp_add hneg hS, neg_add_cancel, seriesExp_zero]
-  have hW00 : W = 0 := by
-    calc W = W * (seriesExp (-S) * seriesExp S) := by rw [hexp, mul_one]
-      _ = W * seriesExp (-S) * seriesExp S := by rw [mul_assoc]
-      _ = 0 := by rw [hY, zero_mul]
-  exact sub_eq_zero.1 hW00
-
-end ChainRule
 
 namespace LinearContractionSystem
 
