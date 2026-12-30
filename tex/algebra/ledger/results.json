@@ -8757,7 +8757,7 @@
     {
      "name": "Contraction.Words.WeightedGraph",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 67
+     "line": 68
     },
     {
      "name": "Contraction.Words.MergingUnchanged",
@@ -8767,32 +8767,32 @@
     {
      "name": "Contraction.Words.WeightedGraph.merged",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 88
+     "line": 89
     },
     {
      "name": "Contraction.Words.graphMeasurement",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 129
+     "line": 130
     },
     {
      "name": "Contraction.Words.Circuit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 117
+     "line": 118
     },
     {
      "name": "Contraction.Words.circuitEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 377
+     "line": 378
     },
     {
      "name": "Contraction.Words.circuitWeight_circuitEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 395
+     "line": 396
     },
     {
      "name": "Contraction.Words.graphMeasurement_merged_parallel",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 461
+     "line": 462
     },
     {
      "name": "Contraction.Words.PrimitiveCycle",

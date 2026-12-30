@@ -49,10 +49,11 @@ rotations of words `Fin n → ι` to the isomorphisms of their cycles of interac
 positions. This module works on lists instead, with `List.rotate` and Mathlib's `Cycle`, so it
 repeats none of them.
 
-Uses `Words.IsPrimitive`, `Words.IsPrimitive.ne_nil`, `Words.isPrimitive_iff_rotate`,
+The package declarations used are, from `TranscendentalSyntaxMathlib/Analysis/PrimitiveWords.lean`:
+`Words.IsPrimitive`, `Words.IsPrimitive.ne_nil`, `Words.isPrimitive_iff_rotate`,
 `Words.isPrimitive_singleton`, `Words.isPrimitive_replicate_iff`, `Words.IsPrimitiveCycle`,
 `Words.isPrimitiveCycle_coe`, `Words.exists_coe`, `Words.PrimitiveCycle`, `Words.weight` and
-`Words.weight_coe` of `PrimitiveWords`. No declaration of the core is used.
+`Words.weight_coe`. No core declaration is used.
 -/
 
 namespace Contraction
