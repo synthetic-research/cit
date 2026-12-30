@@ -19,10 +19,12 @@ for power series over any commutative `ℚ`-algebra `B`.
   homomorphism applied coefficientwise (`derivative_map`), and a causal differential equation
   `G' = L(G)`, in which the coefficient of degree `n` of `L(G)` depends only on those of `G` of
   degree at most `n`, has at most one solution with a given constant coefficient
-  (`eq_of_derivative_eq_of_causal`). Paper II at main 34894defa solves such an equation in the
-  direct proof of Theorem 7.6.
+  (`eq_of_derivative_eq_of_causal`). These two are tools for a Lean proof of Theorem 7.6 of Paper
+  II at main 34894defa (ALG-099) on the ground algebra, other than the paper's proof through
+  Lemma 7.7.
 
-The series of configurations of `Lists/ConfigurationAlgebra/Series.lean` are series over such an algebra.
+The series of configurations of `Lists/ConfigurationAlgebra/Series.lean` are series over such an
+algebra.
 -/
 
 namespace Contraction
@@ -199,12 +201,12 @@ theorem derivative_map {R S : Type*} [CommSemiring R] [CommSemiring S] (φ : R �
 
 variable {B : Type*} [CommRing B] [Algebra ℚ B]
 
-/-- **Uniqueness for a causal differential equation.** Two series with the same constant
-coefficient whose derivatives are their images under `L` are equal, when the coefficient of degree
-`n` of `L G` depends only on the coefficients of `G` of degree at most `n`. -/
-theorem eq_of_derivative_eq_of_causal {L : PowerSeries B → PowerSeries B}
-    (hL : ∀ G H n, (∀ m ≤ n, coeff m G = coeff m H) → coeff n (L G) = coeff n (L H))
-    {G H : PowerSeries B} (hG : d⁄dX G = L G) (hH : d⁄dX H = L H)
+/-- **Uniqueness for a causal differential equation.** Two series `G` and `H` with the same
+constant coefficient whose derivatives are their images under `L` are equal, when the coefficient
+of degree `n` of `L G` and `L H` agree as soon as those of `G` and `H` of degree at most `n` do. -/
+theorem eq_of_derivative_eq_of_causal {G H : PowerSeries B} {L : PowerSeries B → PowerSeries B}
+    (hL : ∀ n, (∀ m ≤ n, coeff m G = coeff m H) → coeff n (L G) = coeff n (L H))
+    (hG : d⁄dX G = L G) (hH : d⁄dX H = L H)
     (h0 : constantCoeff G = constantCoeff H) : G = H := by
   have key : ∀ n, ∀ m ≤ n, coeff m G = coeff m H := by
     intro n
@@ -219,7 +221,7 @@ theorem eq_of_derivative_eq_of_causal {L : PowerSeries B → PowerSeries B}
       · exact ih m (Nat.lt_succ_iff.1 hm)
       · have h1 : coeff n (d⁄dX G) = coeff n (d⁄dX H) := by
           rw [hG, hH]
-          exact hL G H n ih
+          exact hL n ih
         rw [coeff_derivative, coeff_derivative] at h1
         have hu : IsUnit ((n : B) + 1) := by
           simpa using (Nat.cast_add_one_ne_zero n : ((n : ℚ) + 1) ≠ 0).isUnit.map

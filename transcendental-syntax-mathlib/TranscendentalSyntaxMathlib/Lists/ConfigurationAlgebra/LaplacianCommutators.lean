@@ -3,10 +3,12 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.GroundConfiguratio
 /-!
 # The ground Laplacian against the literals
 
-Paper II (Algebra) at main 34894defa, Section 7.2: the commutation relations of the formal Gaussian
-expectation `e^{Δ_A}` of Theorem 7.2 (ALG-097), *Wick*, with the literals, which the direct proof
-of Theorem 7.6 (ALG-099), *Determinant and execution formula*, uses on the ground algebra. Here
-`Δ_A = ∑_{λ on A} ∂²/∂φ_λ ∂φ̄_λ` (`groundLaplacian`), `φ_λ = [λ⁺]` and `φ̄_λ = [λ⁻]`.
+Paper II (Algebra) at main 34894defa, Section 7.1: the commutation relations with the literals of
+`e^{Δ_A}`, the exponential of the Laplacian in the formal Gaussian expectation of Theorem 7.2
+(ALG-097), *Wick*, the expectation being the evaluation after it. They are tools for a Lean proof
+of Theorem 7.6 (ALG-099), *Determinant and execution formula*, on the ground algebra, other than
+the paper's proof through Lemma 7.7. Here `Δ_A = ∑_{λ on A} ∂²/∂φ_λ ∂φ̄_λ` (`groundLaplacian`),
+`φ_λ = [λ⁺]` and `φ̄_λ = [λ⁻]`.
 
 * `groundLaplacian_X_neg_mul` and `groundLaplacian_X_pos_mul`:
   `Δ_A (φ̄_λ p) = φ̄_λ Δ_A p + [λ on A] ∂p/∂φ_λ` and `Δ_A (φ_λ p) = φ_λ Δ_A p + [λ on A] ∂p/∂φ̄_λ`,
