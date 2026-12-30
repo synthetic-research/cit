@@ -75,15 +75,6 @@ theorem Item.rename_subst_rename_subst (f g : Nat → Nat) (μ ν : Nat → Term
   intro y
   rw [Term.subst_rename]
 
-/-- A substitution of an item is a literal exactly when the item is. -/
-theorem Item.subst_eq_literal {x : Item Symbol} {σ : Nat → Term Symbol} {a : Literal Symbol}
-    (h : x.subst σ = .literal a) : ∃ a', x = .literal a' ∧ a = a'.subst σ := by
-  cases x with
-  | term t => cases h
-  | literal b =>
-      cases h
-      exact ⟨b, rfl, rfl⟩
-
 variable [DecidableEq Symbol]
 
 /-! ### Pieces and their unifiers -/

@@ -5,9 +5,10 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 # Interaction graphs and the circuits of the merging test
 
 Paper II (Algebra) at main c21fa109, Definition 7.10 (*Interaction graphs*, ALG-102), after
-Seiller's *Interaction graphs: multiplicatives*, with real weights:
+Seiller's *Interaction graphs: multiplicatives*, with weights in a type `W`: real numbers here,
+series for the graded graphs of Definition 7.11 (ALG-103):
 - a graph (`Words.WeightedGraph`) has edges, each with a source and a target among its vertices,
-  and a weight; loops and parallel edges are allowed. Its merged graph
+  and a weight; loops and parallel edges are allowed. With real weights, its merged graph
   (`Words.WeightedGraph.merged`) has one edge from `v` to `v'` when it has some, with the sum of
   their weights (item (1)). The sum is a `tsum`: for countably many edges whose weights have a
   divergent sum, it is `0` here, where the paper has `∞`. The test has finitely many edges;
@@ -19,7 +20,7 @@ Seiller's *Interaction graphs: multiplicatives*, with real weights:
   (`Words.IsPrimitiveCycle`; the copies of a list that make a cycle are cycles). The weight
   `ω(ξ)` of a circuit is the product of the weights of its edges (`Words.circuitWeight`)
   (items (2) and (3));
-- the measurement `⟦F, G⟧_m` is the sum of `m(ω(ξ))` over these circuits
+- with real weights, the measurement `⟦F, G⟧_m` is the sum of `m(ω(ξ))` over these circuits
   (`Words.graphMeasurement`), with values in any commutative topological monoid (item (5)).
 
 The graphs of Proposition 7.19 (ALG-111): `F` has one edge, of weight `1`, from `v'` to `v`
@@ -48,10 +49,11 @@ rotations of words `Fin n → ι` to the isomorphisms of their cycles of interac
 positions. This module works on lists instead, with `List.rotate` and Mathlib's `Cycle`, so it
 repeats none of them.
 
-Uses `Words.IsPrimitive`, `Words.IsPrimitive.ne_nil`, `Words.isPrimitive_iff_rotate`,
+The package declarations used are, from `TranscendentalSyntaxMathlib/Analysis/PrimitiveWords.lean`:
+`Words.IsPrimitive`, `Words.IsPrimitive.ne_nil`, `Words.isPrimitive_iff_rotate`,
 `Words.isPrimitive_singleton`, `Words.isPrimitive_replicate_iff`, `Words.IsPrimitiveCycle`,
 `Words.isPrimitiveCycle_coe`, `Words.exists_coe`, `Words.PrimitiveCycle`, `Words.weight` and
-`Words.weight_coe` of `PrimitiveWords`. No declaration of the core is used.
+`Words.weight_coe`. No core declaration is used.
 -/
 
 namespace Contraction
@@ -59,51 +61,52 @@ namespace Words
 
 /-! ## Graphs -/
 
-/-- A graph of Paper II (Algebra) at main c21fa109, Definition 7.10(1) (ALG-102), with real
-weights: edges in `E`, each with a source and a target among the vertices `V`, and a weight. Loops
-and parallel edges are allowed. -/
-structure WeightedGraph (V E : Type*) where
+/-- A graph of Paper II (Algebra) at main c21fa109, Definition 7.10(1) (ALG-102), with weights in
+`W`: edges in `E`, each with a source and a target among the vertices `V`, and a weight. Loops
+and parallel edges are allowed. Seiller's graphs have real weights; the graded graphs of
+Definition 7.11 (ALG-103) have series. -/
+structure WeightedGraph (V E W : Type*) where
   /-- The source of an edge. -/
   src : E → V
   /-- The target of an edge. -/
   tgt : E → V
   /-- The weight of an edge. -/
-  weight : E → ℝ
+  weight : E → W
 
 namespace WeightedGraph
 
-variable {V E ι : Type*}
+variable {V E W ι : Type*}
 
 /-- The edges of the merged graph: the pairs `(v, v')` of vertices such that `G` has an edge from
 `v` to `v'`. -/
-abbrev MergedEdge (G : WeightedGraph V E) : Type _ :=
+abbrev MergedEdge (G : WeightedGraph V E W) : Type _ :=
   {p : V × V // ∃ e, G.src e = p.1 ∧ G.tgt e = p.2}
 
-/-- The merged graph `Ĝ` of Definition 7.10(1): one edge from `v` to `v'` when `G` has an edge
-from `v` to `v'`, with the sum of the weights of the edges of `G` from `v` to `v'`, a `tsum`; for
-finitely many edges, as in the test, it is the finite sum. For countably many edges whose weights
-have a divergent sum, the `tsum` is `0`, where the paper has `∞`. -/
-noncomputable def merged (G : WeightedGraph V E) : WeightedGraph V G.MergedEdge where
+/-- The merged graph `Ĝ` of Definition 7.10(1) for real weights: one edge from `v` to `v'` when
+`G` has an edge from `v` to `v'`, with the sum of the weights of the edges of `G` from `v` to `v'`,
+a `tsum`; for finitely many edges, as in the test, it is the finite sum. For countably many edges
+whose weights have a divergent sum, the `tsum` is `0`, where the paper has `∞`. -/
+noncomputable def merged (G : WeightedGraph V E ℝ) : WeightedGraph V G.MergedEdge ℝ where
   src p := p.1.1
   tgt p := p.1.2
   weight p := ∑' e : {e : E // G.src e = p.1.1 ∧ G.tgt e = p.1.2}, G.weight e
 
 /-- The graph `F` of Proposition 7.19 (ALG-111): one edge, of weight `1`, from `v'` to `v`. -/
-def oneEdge (v' v : V) : WeightedGraph V Unit := ⟨fun _ => v', fun _ => v, fun _ => 1⟩
+def oneEdge (v' v : V) : WeightedGraph V Unit ℝ := ⟨fun _ => v', fun _ => v, fun _ => 1⟩
 
 /-- The graph `G` of Proposition 7.19: the edges `ι`, all from `v` to `v'`, with the weights
 `w`. -/
-def parallel (v v' : V) (w : ι → ℝ) : WeightedGraph V ι := ⟨fun _ => v, fun _ => v', w⟩
+def parallel (v v' : V) (w : ι → ℝ) : WeightedGraph V ι ℝ := ⟨fun _ => v, fun _ => v', w⟩
 
 end WeightedGraph
 
-variable {V E E' ι : Type*}
+variable {V E E' W ι : Type*}
 
 /-! ## Alternating circuits and the measurement -/
 
 /-- Two edges of the union of `F` and `G` follow each other in an alternating path (Definition
 7.10(2) and (3)): they come from different graphs, and the first ends where the second starts. -/
-def Follows (F : WeightedGraph V E) (G : WeightedGraph V E') : E ⊕ E' → E ⊕ E' → Prop
+def Follows (F : WeightedGraph V E W) (G : WeightedGraph V E' W) : E ⊕ E' → E ⊕ E' → Prop
   | .inl e, .inr e' => F.tgt e = G.src e'
   | .inr e', .inl e => G.tgt e' = F.src e
   | .inl _, .inl _ => False
@@ -112,19 +115,20 @@ def Follows (F : WeightedGraph V E) (G : WeightedGraph V E') : E ⊕ E' → E �
 /-- The alternating 1-circuits `Circ(F, G)` of Definition 7.10(3): the cycles of edges of the
 union of `F` and `G` up to rotation whose consecutive edges, the last and the first included,
 follow each other, and which are not the concatenation of `d ≥ 2` copies of a list. -/
-abbrev Circuit (F : WeightedGraph V E) (G : WeightedGraph V E') : Type _ :=
+abbrev Circuit (F : WeightedGraph V E W) (G : WeightedGraph V E' W) : Type _ :=
   {c : Cycle (E ⊕ E') // c.Chain (Follows F G) ∧ IsPrimitiveCycle c}
 
 /-- The weight `ω(ξ)` of a circuit (Definition 7.10(2)): the product of the weights of its
 edges. -/
-def circuitWeight {F : WeightedGraph V E} {G : WeightedGraph V E'} (ξ : Circuit F G) : ℝ :=
+def circuitWeight [CommMonoid W] {F : WeightedGraph V E W} {G : WeightedGraph V E' W}
+    (ξ : Circuit F G) : W :=
   weight (Sum.elim F.weight G.weight) ξ.1
 
-/-- The measurement `⟦F, G⟧_m = ∑_ξ m(ω(ξ))` of Definition 7.10(5), over the alternating
-1-circuits, for `m` with values in a commutative topological monoid: `[0, ∞]`, `ℝ` or a normed
-space. For values of any sign, the test asks for absolute convergence separately. -/
+/-- The measurement `⟦F, G⟧_m = ∑_ξ m(ω(ξ))` of Definition 7.10(5) for real weights, over the
+alternating 1-circuits, for `m` with values in a commutative topological monoid: `[0, ∞]`, `ℝ` or
+a normed space. For values of any sign, the test asks for absolute convergence separately. -/
 noncomputable def graphMeasurement {M : Type*} [AddCommMonoid M] [TopologicalSpace M]
-    (m : ℝ → M) (F : WeightedGraph V E) (G : WeightedGraph V E') : M :=
+    (m : ℝ → M) (F : WeightedGraph V E ℝ) (G : WeightedGraph V E' ℝ) : M :=
   ∑' ξ : Circuit F G, m (circuitWeight ξ)
 
 /-! ## Words as alternating lists -/
@@ -138,7 +142,7 @@ def Alternate : Unit ⊕ ι → Unit ⊕ ι → Prop
 
 /-- If `F` has one edge, from `v'` to `v`, and the edges of `G` all go from `v` to `v'`, two edges
 follow each other exactly when they alternate. -/
-theorem follows_eq_alternate {v v' : V} {F : WeightedGraph V Unit} {G : WeightedGraph V ι}
+theorem follows_eq_alternate {v v' : V} {F : WeightedGraph V Unit W} {G : WeightedGraph V ι W}
     (hF : F.src () = v' ∧ F.tgt () = v) (hG : ∀ i, G.src i = v ∧ G.tgt i = v') :
     Follows F G = Alternate := by
   funext a b
@@ -365,7 +369,7 @@ theorem weight_interleaveCycle (f : ι → ℝ) (c : Cycle ι) :
 
 section Test
 
-variable {v v' : V} {F : WeightedGraph V Unit} {G : WeightedGraph V ι}
+variable {v v' : V} {F : WeightedGraph V Unit ℝ} {G : WeightedGraph V ι ℝ}
 
 /-- **The circuits of the test** (Paper II (Algebra) at main c21fa109, the paragraph before
 Proposition 7.19, ALG-111): if `F` has one edge, from `v'` to `v`, and the edges `ι` of `G` all go

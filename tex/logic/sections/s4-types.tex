@@ -122,9 +122,9 @@ Fix a focus $\foc$ and an interface $R$.
 \end{theorem}
 % status: Lean: for the paper's own Prog, the monoidal category
 % Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its
-% scalars, collected in Contraction.AtOne.InterfaceProg.adjoints at b0d788cc,
+% scalars, collected in Contraction.AtOne.InterfaceProg.adjoints at 8d2494dc,
 % with (1) Contraction.AtOne.InterfaceProg.isInterval_allTests_iff and
-% Contraction.AtOne.InterfaceProg.isInterval_allPoints_iff at b0d788cc, by
+% Contraction.AtOne.InterfaceProg.isInterval_allPoints_iff at 8d2494dc, by
 % the point and the test 0 of every interface,
 % Contraction.AtOne.InterfaceProg.zeroPoint and
 % Contraction.AtOne.InterfaceProg.zeroTest, at main 9b38ea4a, and the
@@ -139,7 +139,7 @@ Fix a focus $\foc$ and an interface $R$.
 % Contraction.AtOne.InterfaceProg.tightAllPointsAdjunction; and in (4)
 % Contraction.AtOne.InterfaceProg.closedAllTests_eq_allTests_iff and
 % Contraction.AtOne.InterfaceProg.closedAllPoints_eq_allPoints_iff, at
-% b0d788cc; by the theorems for a category with a focus in place of Prog,
+% 8d2494dc; by the theorems for a category with a focus in place of Prog,
 % with the condition that false is closed, on the points or on the tests, in
 % place of the rejection of s_infinity, (1)
 % Contraction.Logic.SlackType.allTests_isInterval_iff,
@@ -672,9 +672,13 @@ types.
   hom from $A$ to $\cunitm$ is $A^* \ctm \cunitm = A^*$.
 \end{enumerate}
 \end{proposition}
-% status: partly Lean: for a monoidal closed category with a focus in place of
-% Prog, with the par defined without duals and the par of A* and B read as the
-% internal hom Contraction.Logic.SlackType.linearHom, (1)
+% status: Lean: for the paper's own Prog, the monoidal category
+% Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its
+% scalars, by the theorems below, its parts for the paper's own Prog collected
+% in Contraction.AtOne.InterfaceProg.slackTensor at 0f268272: for a monoidal
+% closed category with a focus in place of Prog, with the par defined without
+% duals and the par of A* and B read as the internal hom
+% Contraction.Logic.SlackType.linearHom, (1)
 % Contraction.Logic.SlackType.tensor and
 % Contraction.Logic.SlackType.mem_linearHom_points, (2) currying the
 % other factor, Contraction.Logic.SlackType.isMap_tensor_iff and
@@ -718,11 +722,41 @@ types.
 % formulation with this involution,
 % Contraction.AtOne.InterfaceProg.slackInvolutiveDuality, by
 % Contraction.Logic.InvolutiveDuality.ofIso, collected in
-% Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; by hand:
-% the par as (A* tensor B*)* and its unit as (1s)*, which Lean defines without
-% duals and reads, for A* and B, as the internal hom, (1) and (2) on the same
-% series, (2) in the paper's factor, (3) as an equality, and the last sentence
-% of (4) as an equality, R* tensor I being R* in Prog, where Lean has the unitor
+% Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; and
+% for the paper's own Prog, the par of A* and B, which Lean defines without
+% duals, is the internal hom, as an equality of slack types on R* tensor S,
+% Contraction.AtOne.InterfaceProg.par_dualType_eq_linearHom, at 2a1b6efc; the
+% par is (A* tensor B*)* and its unit is (1s)*, as equalities of slack types,
+% Contraction.AtOne.InterfaceProg.par_eq_dualType_tensor and
+% Contraction.AtOne.InterfaceProg.slackParUnit_eq_dualType_tensorUnit, (1) on
+% the same series, read along the placement of the symbols of R* tensor S in
+% those of R and S: a point has the series of the morphism that it names,
+% Contraction.AtOne.InterfaceProg.relabel_pointHom, and the test u + y the
+% series u + y, Contraction.AtOne.InterfaceProg.relabel_evalTest, (3) as an
+% equality of slack types, the unitor being the identity of R tensor I = R in
+% Prog, Contraction.AtOne.InterfaceProg.tensor_tensorUnit, and the last
+% sentence of (4) as an equality of slack types,
+% Contraction.AtOne.InterfaceProg.linearHom_slackParUnit, at c3618fe6; and (2)
+% in the paper's factor,
+% Contraction.AtOne.InterfaceProg.isMap_par_curryRight_iff, the morphism
+% Contraction.AtOne.InterfaceProg.curryRight f : R -> S* tensor Q having the
+% series of f : R tensor S -> Q, read along placements of the symbols of R, S
+% and Q in disjoint symbols,
+% Contraction.AtOne.InterfaceProg.relabel_curryRight, so (2) on the same
+% series: f is a map from A tensor B to C exactly when a morphism R -> S*
+% tensor Q with the series of f is a map from A to the par of B* and C,
+% Contraction.AtOne.InterfaceProg.isMap_tensor_iff_isMap_par, and (i) to (iii)
+% as executions, Contraction.AtOne.InterfaceProg.isMap_tensor_iff_execute,
+% at 0f268272; by another route: in (2), the equality of the two predicates
+% through the currying of the other factor,
+% Contraction.Logic.SlackType.isMap_curry_iff, at main 01d262a2, and the
+% symmetry, a map of slack types,
+% Contraction.Logic.SlackType.isMap_braiding_hom and
+% Contraction.Logic.SlackType.isMap_braiding_inv, at main 9b38ea4a, not the
+% proof's unfolding of both readings to (i) to (iii); in (4), the par of maps
+% without duals, Contraction.Logic.SlackType.IsMap.par, at main 01d262a2, not
+% the proof's duals, and its last sentence through the unitor, the identity of
+% R* tensor I = R* in Prog, not the proof's (A tensor 1s)* = A*
 
 \begin{proof}
 (1) By staging (Lemma~\ref{lem:at-one}), $z \circ (u + v) = (z \circ u +
@@ -780,14 +814,19 @@ types.
   structure. The maps $\unitp \to A$ are the points satisfying $U$.
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: for a monoidal closed category with a focus in place of
-% Prog, with the par defined without duals and the par of A* and B read as an
-% internal hom, (1) Contraction.Logic.SlackType.tensorTests_eq,
+% status: Lean: for the paper's own Prog, the monoidal category
+% Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its
+% scalars, by the theorems below, those for the paper's own Prog at c3618fe6
+% collected in Contraction.AtOne.InterfaceProg.intervalFormulas: for a
+% monoidal closed category with a focus in place of Prog, with the par defined
+% without duals and the par of A* and B read as an internal hom, (1)
+% Contraction.Logic.SlackType.tensorTests_eq,
 % Contraction.Logic.SlackType.isTestClosed_tensorTests,
 % Contraction.Logic.SlackType.intervalTensor_eq_ival,
 % Contraction.Logic.SlackType.intervalPar_eq_ival,
 % Contraction.Logic.SlackType.intervalUnit_eq_ival and
-% Contraction.Logic.SlackType.parUnit_eq_ival, (2)
+% Contraction.Logic.SlackType.parUnit_eq_ival, (2) a map at both ends, by
+% Theorem thm:intervals(2), Contraction.Logic.SlackType.isMap_iff_testPolar,
 % Contraction.Logic.SlackType.setOf_isMap_eq,
 % Contraction.Logic.SlackType.linearHom_points_eq and
 % Contraction.Logic.SlackType.isInterval_intervalHom, and in (3) the
@@ -843,9 +882,39 @@ types.
 % formulation with this involution,
 % Contraction.AtOne.InterfaceProg.intervalInvolutiveDuality and
 % Contraction.AtOne.InterfaceProg.tightInvolutiveDuality, collected in
-% Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; by hand:
-% the par as (A* tensor B*)* and its unit as 1*, which Lean defines without
-% duals and reads, for A* and B, as an internal hom
+% Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; and
+% for the paper's own Prog, the interval par of A* and B, which Lean defines
+% without duals, is the internal hom clt(A -o B), as an equality of interval
+% types on R* tensor S,
+% Contraction.AtOne.InterfaceProg.intervalPar_dualType_eq_intervalHom, at
+% 2a1b6efc; the par is (A* tensor B*)* and its unit is 1*, as equalities of
+% interval types,
+% Contraction.AtOne.InterfaceProg.intervalPar_eq_dualType_intervalTensor and
+% Contraction.AtOne.InterfaceProg.parUnit_eq_dualType_intervalUnit, so that
+% (1) holds for the paper's par and its unit; in (2), for closed K and W, the
+% points of pol(K) par W are the morphisms f that send K into W, the maps from
+% the interval type with both ends K to the one with both ends W,
+% Contraction.AtOne.InterfaceProg.mem_par_polar_iff and
+% Contraction.AtOne.InterfaceProg.mem_par_polar_iff_isMap, each point with the
+% series of the morphism that it names, read along the placement of the
+% symbols of R* tensor S in those of R and S,
+% Contraction.AtOne.InterfaceProg.relabel_pointHom, and the maps from A to B
+% are the points of (pol(U) par V) and (pol(U') par V'),
+% Contraction.AtOne.InterfaceProg.setOf_isMap_eq_par; and in (3), the internal
+% hom from A to bot is A*, an equality of interval types,
+% Contraction.AtOne.InterfaceProg.intervalHom_parUnit, at c3618fe6; by another
+% route: in (1), the par and its unit computed without duals, not the proof's
+% duals of the formulas for A* tensor B* and for the unit; in (3), the tensor
+% of maps as the slack one with its points closed,
+% Contraction.Logic.SlackType.IsMap.intervalTensor, not the proof's ends, the
+% par of maps without duals, Contraction.Logic.SlackType.IsMap.intervalPar,
+% at main 01d262a2, not the proof's duals, the structure maps of the interval
+% tensor through the point closures of the slack tensors,
+% Contraction.Logic.SlackType.tensorTests_closePointsObj_left and
+% Contraction.Logic.SlackType.tensorTests_closePointsObj_right,
+% at main 9b38ea4a, not the proof's ends as in Proposition
+% prop:ends-tensor(2), and the internal hom from A to bot through the unitor,
+% the identity of R* tensor I = R* in Prog, not the proof's (A tensor 1)* = A*
 
 The proof (Appendix~\ref{app:interval-formulas}) unfolds the definitions
 by staging. For~(1), a test $z$ of $A \ctp B$, read as a morphism $R \to

@@ -34,9 +34,11 @@ shows that they are those of its compact closed structure, through the cap `R �
 * `InterfaceProg.transpose`: a morphism `f : R → S` of the paper's `Prog` as the morphism
   `f : S* → R*`, the same series read in `Sym` (`InterfaceProg.toSym_transpose`, and
   `InterfaceProg.homEquiv_transpose` for interfaces with no common symbol); `f** = f` on
-  `R** = R` (`InterfaceProg.transpose_transpose`, `InterfaceProg.dual_dual`). It is the dual of
-  the compact closed structure: `InterfaceProg.whiskerLeft_transpose_cap`, and Mathlib's left
-  adjoint mate (`InterfaceProg.transpose_eq_leftAdjointMate`).
+  `R** = R` (`InterfaceProg.transpose_transpose`, `InterfaceProg.dual_dual`), as an identity
+  between two interfaces with the same symbols keeps series
+  (`InterfaceProg.eqToHom_comp_hom_series`, `InterfaceProg.comp_eqToHom_hom_series`). It is
+  the dual of the compact closed structure: `InterfaceProg.whiskerLeft_transpose_cap`, and
+  Mathlib's left adjoint mate (`InterfaceProg.transpose_eq_leftAdjointMate`).
 
 It uses, of this package, `Prog`, `Prog.Pairing`, `Prog.evaluation`, `Prog.wires`,
 `Prog.compSeries`, `ExecutionRules.execute_bend`, of Mathlib, `CategoryTheory.leftAdjointMate`
@@ -521,7 +523,9 @@ theorem homEquiv_transpose {R S : InterfaceProg Sym} (h : Disjoint R.symbols S.s
 theorem dual_dual (R : InterfaceProg Sym) : (R.dual.dual : InterfaceProg Sym) = R :=
   Interface.dual_dual R
 
-private theorem eqToHom_comp_hom_series {T : Finset Sym} {s s' : T → Sign} (hs : s = s')
+/-- The identity between two interfaces with the same symbols keeps the series of a
+morphism out of the second. -/
+theorem eqToHom_comp_hom_series {T : Finset Sym} {s s' : T → Sign} (hs : s = s')
     (h : @Eq (InterfaceProg Sym) (⟨T, s⟩ : Interface Sym) (⟨T, s'⟩ : Interface Sym))
     {S : InterfaceProg Sym}
     (g : @Quiver.Hom (InterfaceProg Sym) _ (⟨T, s'⟩ : Interface Sym) S) :
@@ -529,7 +533,9 @@ private theorem eqToHom_comp_hom_series {T : Finset Sym} {s s' : T → Sign} (hs
   subst hs
   rw [eqToHom_refl, Category.id_comp]
 
-private theorem comp_eqToHom_hom_series {T : Finset Sym} {s s' : T → Sign} (hs : s = s')
+/-- The identity between two interfaces with the same symbols keeps the series of a
+morphism into the first. -/
+theorem comp_eqToHom_hom_series {T : Finset Sym} {s s' : T → Sign} (hs : s = s')
     (h : @Eq (InterfaceProg Sym) (⟨T, s⟩ : Interface Sym) (⟨T, s'⟩ : Interface Sym))
     {R : InterfaceProg Sym}
     (g : @Quiver.Hom (InterfaceProg Sym) _ R (⟨T, s⟩ : Interface Sym)) :

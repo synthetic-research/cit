@@ -123,6 +123,23 @@ theorem literal?_subst (ρ : Nat → Term Symbol) (x : Item Symbol) :
     (x.subst ρ).literal? = x.literal?.map (Literal.subst ρ) := by
   cases x <;> rfl
 
+/-- A substitution of an item is a literal exactly when the item is. -/
+theorem subst_eq_literal {x : Item Symbol} {σ : Nat → Term Symbol} {a : Literal Symbol}
+    (h : x.subst σ = .literal a) : ∃ a', x = .literal a' ∧ a = a'.subst σ := by
+  cases x with
+  | term t => cases h
+  | literal b =>
+      cases h
+      exact ⟨b, rfl, rfl⟩
+
+/-- An item that a substitution sends to a literal is a literal, with the sign and the symbol of
+that literal. -/
+theorem literal_of_subst {x : Item Symbol} {σ : Nat → Term Symbol} {a : Literal Symbol}
+    (h : x.subst σ = .literal a) :
+    ∃ b : Literal Symbol, x = .literal b ∧ b.sign = a.sign ∧ b.symbol = a.symbol := by
+  obtain ⟨b, rfl, rfl⟩ := subst_eq_literal h
+  exact ⟨b, rfl, rfl, rfl⟩
+
 theorem subst_comp (ρ σ : Nat → Term Symbol) (x : Item Symbol) :
     (x.subst ρ).subst σ = x.subst (fun y => (ρ y).subst σ) := by
   cases x <;> simp [subst, Literal.subst, Term.subst_comp]
