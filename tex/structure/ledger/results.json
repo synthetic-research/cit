@@ -1865,7 +1865,7 @@
     {
      "name": "Contraction.stellarSystem_isContractionSystem",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 558
+     "line": 560
     },
     {
      "name": "Contraction.stellarSystem",
@@ -1910,57 +1910,57 @@
     {
      "name": "Contraction.stellarSystem_typesKept",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 274
+     "line": 276
     },
     {
      "name": "Contraction.stellarSystem_natural",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 279
+     "line": 281
     },
     {
      "name": "Contraction.stellarSystem_local",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 284
+     "line": 286
     },
     {
      "name": "Contraction.stellarSystem_staged",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 289
+     "line": 291
     },
     {
      "name": "Contraction.stellarSystem_realisedOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 301
+     "line": 303
     },
     {
      "name": "Contraction.stellarSystem_not_compl_self",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 355
+     "line": 357
     },
     {
      "name": "Contraction.StellarList",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 367
+     "line": 369
     },
     {
      "name": "Contraction.StellarList.Hom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 384
+     "line": 386
     },
     {
      "name": "Contraction.StellarList.toConfigurations",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 504
+     "line": 506
     },
     {
      "name": "Contraction.StellarList.toConfigurationsFullyFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 514
+     "line": 516
     },
     {
      "name": "Contraction.StellarList.toConfigurations_surjective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
-     "line": 525
+     "line": 527
     },
     {
      "name": "Contraction.toConfigurations",
