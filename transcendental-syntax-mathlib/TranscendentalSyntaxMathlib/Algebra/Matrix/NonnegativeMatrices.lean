@@ -28,9 +28,9 @@ read as the spectrum of `Ω` taken complex:
 * `spectralRadius_lt_one_iff_inverse`, the test of Theorem 5.6: with nonnegative entries,
   `ρ(Ω) < 1` exactly when `1 - Ω` is invertible and `(1 - Ω)⁻¹ 𝟏` has positive entries
   (`mulVec_inverse_one`: then `Ωψ = ψ - 𝟏`);
-* `finitenessTest` and `finitenessTest_iff`: with rational entries, a computable test by exact
-  rational arithmetic, `det(1 - Ω) ≠ 0` and `det(1 - Ω)⁻¹ adj(1 - Ω) 𝟏 > 0`, decides
-  `ρ(Ω) < 1`. It computes the determinant and the adjugate, not Gaussian elimination.
+* `finitenessTest` and `finitenessTest_iff`: with nonnegative rational entries, a computable
+  test by exact rational arithmetic, `det(1 - Ω) ≠ 0` and `det(1 - Ω)⁻¹ adj(1 - Ω) 𝟏 > 0`,
+  decides `ρ(Ω) < 1`. It computes the determinant and the adjugate, not Gaussian elimination.
 Uses, from this package: `exists_matrix_powerTrace_spectrum_family`,
 `spectralRadius_lt_one_iff_of_range`, `real_pow_nonneg`,
 `real_harmonic_trace_finite_iff_spectralRadius`.
@@ -123,11 +123,12 @@ theorem summable_pow_of_spectralRadius_lt_one (Ω : Matrix X X ℝ)
   exact hij
 
 /-- **The test, from left to right**: if `Ω` has nonnegative entries and every eigenvalue of
-`Ω`, taken complex, has modulus less than `1`, then `1 - Ω` is invertible, its inverse
-`Σ_k Ωᵏ` has no negative entry, and `ψ := (1 - Ω)⁻¹ 𝟏` has `ψ ≥ 𝟏`, entry by entry. -/
+`Ω`, taken complex, has modulus less than `1`, then `1 - Ω` is invertible, its inverse is the
+sum `Σ_k Ωᵏ` and has no negative entry, and `ψ := (1 - Ω)⁻¹ 𝟏` has `ψ ≥ 𝟏`, entry by entry. -/
 theorem inverse_nonneg_of_spectralRadius_lt_one (Ω : Matrix X X ℝ) (hΩ : ∀ i j, 0 ≤ Ω i j)
     (h : spectralRadius ℂ (Ω.map Complex.ofRealHom) < 1) :
-    IsUnit (1 - Ω) ∧ (∀ i j, 0 ≤ (1 - Ω)⁻¹ i j) ∧ ∀ i, 1 ≤ ((1 - Ω)⁻¹ *ᵥ 1) i := by
+    IsUnit (1 - Ω) ∧ (1 - Ω)⁻¹ = ∑' k : ℕ, Ω ^ k ∧ (∀ i j, 0 ≤ (1 - Ω)⁻¹ i j) ∧
+      ∀ i, 1 ≤ ((1 - Ω)⁻¹ *ᵥ 1) i := by
   have hs := summable_pow_of_spectralRadius_lt_one Ω h
   have h1 : Ω * ∑' k : ℕ, Ω ^ k = ∑' k : ℕ, Ω ^ (k + 1) := by
     rw [← hs.tsum_mul_left Ω]
@@ -144,7 +145,7 @@ theorem inverse_nonneg_of_spectralRadius_lt_one (Ω : Matrix X X ℝ) (hΩ : ∀
   have hnn : ∀ i j, 0 ≤ (∑' k : ℕ, Ω ^ k) i j := fun i j => by
     rw [Matrix.tsum_apply hs]
     exact tsum_nonneg fun k => real_pow_nonneg Ω hΩ k i j
-  refine ⟨hu, fun i j => hinv ▸ hnn i j, fun i => ?_⟩
+  refine ⟨hu, hinv, fun i j => hinv ▸ hnn i j, fun i => ?_⟩
   have hS' : ∑' k : ℕ, Ω ^ k = 1 + Ω * ∑' k : ℕ, Ω ^ k := by rw [h1, ← h2]
   have hw : 0 ≤ (Ω *ᵥ ((∑' k : ℕ, Ω ^ k) *ᵥ 1)) i := by
     simp only [Matrix.mulVec, dotProduct, Pi.one_apply, mul_one]
@@ -224,7 +225,7 @@ theorem nonnegative_matrices (Ω : Matrix X X ℝ) (hΩ : ∀ i j, 0 ≤ Ω i j)
   refine ⟨?_, fun ha => ?_⟩
   · tfae_have 1 ↔ 2 := hab
     tfae_have 2 → 3 := fun hb => by
-      obtain ⟨hu, -, h1⟩ := inverse_nonneg_of_spectralRadius_lt_one Ω hΩ (hρ.mpr hb)
+      obtain ⟨hu, -, -, h1⟩ := inverse_nonneg_of_spectralRadius_lt_one Ω hΩ (hρ.mpr hb)
       refine ⟨(1 - Ω)⁻¹ *ᵥ 1, fun i => zero_lt_one.trans_le (h1 i), fun i => ?_⟩
       rw [mulVec_inverse_one Ω hu, Pi.sub_apply, Pi.one_apply]
       linarith
@@ -244,7 +245,7 @@ theorem spectralRadius_lt_one_iff_inverse (Ω : Matrix X X ℝ) (hΩ : ∀ i j, 
     spectralRadius ℂ (Ω.map Complex.ofRealHom) < 1 ↔
       IsUnit (1 - Ω) ∧ ∀ i, 0 < ((1 - Ω)⁻¹ *ᵥ 1) i := by
   refine ⟨fun h => ?_, fun ⟨hu, hpos⟩ => ?_⟩
-  · obtain ⟨hu, -, h1⟩ := inverse_nonneg_of_spectralRadius_lt_one Ω hΩ h
+  · obtain ⟨hu, -, -, h1⟩ := inverse_nonneg_of_spectralRadius_lt_one Ω hΩ h
     exact ⟨hu, fun i => zero_lt_one.trans_le (h1 i)⟩
   · obtain ⟨d, lam, -, hsp, -⟩ :=
       exists_matrix_powerTrace_spectrum_family (Ω.map Complex.ofRealHom)

@@ -11260,7 +11260,7 @@ Assume \textup{(H)}.
 - Label `lem:nonnegative-matrices`; [sections/app-proofs-decide.tex:139–146](../sections/app-proofs-decide.tex#L139); Section A.5 (Proofs for Section~\ref{sec:decide}).
 - Proofs: [sections/app-proofs-decide.tex:151–175](../sections/app-proofs-decide.tex#L151).
 - Status: Lean: for a matrix indexed by a finite set, the eigenvalues read as the spectrum of Omega taken complex, Contraction.CyclicWord.Spectral.nonnegative_matrices, at a4681c5a0
-- Lean: [`Contraction.CyclicWord.Spectral.nonnegative_matrices`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Matrix/NonnegativeMatrices.lean#L211).
+- Lean: [`Contraction.CyclicWord.Spectral.nonnegative_matrices`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Matrix/NonnegativeMatrices.lean#L212).
 - Cited by: [Lemma 5.25](#log-260), [Corollary 6.11](#log-084), [Lemma A.6](#log-121).
 - Fingerprint `51b51815bd99bf5c`, proofs `21d158b1ea0ec699`.
 
@@ -11719,7 +11719,7 @@ give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
 - [sections/s8-scope.tex:274–327](../sections/s8-scope.tex#L274); Section 9.1 (Scope).
 - Status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d; and Prog at 1 as an instance, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2; and nine results of Section 5, with the Lean names that their own statuses give; and the abstract theorem behind Theorem Every formula (proofs:thm:every-formula), with the Lean names that its status gives; and the results of Sections 7 and 8 that it names and the identities on trees of the paragraph before Lemma 8.35 (cfg:lem-tensor-proofs), with the Lean names that their own statuses give; and Lemma Nonnegative matrices (lem:nonnegative-matrices), with the Lean name that its status gives
 - Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L196), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L277), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L186), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L193), [`Contraction.AtOne.CalculusProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L272), [`Contraction.AtOne.CalculusProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L283).
-- Fingerprint `76641025dfd81c38`.
+- Fingerprint `ed8e48e1b664a99c`.
 
 ```latex
 \paragraph{Proofs by hand and in Lean.}
@@ -11764,15 +11764,15 @@ puts in its place. The instance is not in Lean: that the interpretations
 of the model are the \tgt\ types of~$\Prog$, and the three hypotheses at
 the foci, which Lemmas~\ref{proofs:lem:registers}
 and~\ref{proofs:lem:shape} prove by hand; nor is part~(4). Lean also
-proves results of Sections~\ref{sec:copying} and~\ref{sec:configurations}:
-Lemmas~\ref{lem:cartesian} and~\ref{copying:lem-exp-formula} and
+proves results of Sections~\ref{sec:copying} and~\ref{sec:configurations}
+and of Appendix~\ref{app:proofs-decide}: Lemmas~\ref{lem:cartesian},
+\ref{copying:lem-exp-formula} and~\ref{lem:nonnegative-matrices} and
 Theorems~\ref{copying:thm-cfg} and~\ref{cfg:thm-mll} in full, and in part
 Lemmas~\ref{lem:karoubi}, \ref{lem:packing}, \ref{cfg:lem-closure-kinds}
 and~\ref{cfg:lem-merging}, Theorems~\ref{copying:thm-lafont}
 and~\ref{cfg:thm-sound}, Corollary~\ref{cfg:cor-free-exponential},
 Proposition~\ref{cfg:prop-slack}, and the identities on trees in the
-paragraph before Lemma~\ref{cfg:lem-tensor-proofs}. Lean also proves
-Lemma~\ref{lem:nonnegative-matrices} in full. For each of them, its
+paragraph before Lemma~\ref{cfg:lem-tensor-proofs}. For each of them, its
 status in the list of results in the folder \texttt{tex/logic/ledger} of
 the repository gives the form that Lean proves of it. The computed checks
 of Appendix~\ref{app:checks} test some of the results on examples.

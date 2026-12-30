@@ -3767,7 +3767,7 @@
     {
      "name": "Contraction.CyclicWord.Spectral.finitenessTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Matrix/NonnegativeMatrices.lean",
-     "line": 260
+     "line": 261
     },
     {
      "name": "Contraction.CyclicWord.adjacency_finitenessTest_iff",
