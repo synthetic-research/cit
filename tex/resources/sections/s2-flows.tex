@@ -584,7 +584,31 @@ $(\gamma'_1, s_{\gamma_1}(r_1))$ and $(\gamma'_2, s_{\gamma_2}(r_2))$.
   \proofsitemlabel{flows:replace-2}
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean, a path or a cycle being a numbering of the instances
+% along the links from a positive literal to a negative one, with no other
+% such link but the closing link of a cycle:
+% TranscendentalSyntax.Interaction.replace_accepted (part (1), its first
+% sentence), at main 8db0c6dc;
+% TranscendentalSyntax.ResourceInteraction.flow_replace_perm (the clauses
+% of the instances of Gamma' are flows, a configuration being a list up to
+% the order of its items),
+% TranscendentalSyntax.ResourceInteraction.signedEdge_replace and
+% TranscendentalSyntax.ResourceInteraction.signedOrder_replace (Gamma' is
+% a path or a cycle exactly when Gamma is, with its instances in the same
+% order) and TranscendentalSyntax.Interaction.replace_factors_of_principal
+% (the display of part (2), at every occurrence of Gamma, for every
+% principal unifier theta_Gamma'), at 1acd28b12;
+% TranscendentalSyntax.Interaction.instanceOf_resolvent_replace (the
+% unlinked occurrences of Gamma under theta form an instance of
+% res(Gamma'); for theta = theta_Gamma they form res(Gamma), which gives
+% the last sentence, also stated as
+% TranscendentalSyntax.Interaction.instanceOf_resolvent_replace_of_unifier),
+% at main 8db0c6dc. On flows written with their negative literal first,
+% these paths and cycles are those of
+% TranscendentalSyntax.ResourceInteraction.order_replace, at main
+% 8db0c6dc, by
+% TranscendentalSyntax.ResourceInteraction.signedOrder_iff_order, at
+% 1acd28b12
 
 The proof (Appendix~\ref{app:proofs-flows}) lets a substitution act on
 each new instance $\gamma'$ as $\rho_\gamma$ acts on its clause. It unifies
