@@ -8523,9 +8523,50 @@
    "end_line": 958,
    "section": "7.3",
    "section_title": "Interaction graphs",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean, for any fixed ground term in place of nil, a pair joining a positive and a negative literal with the same symbol: for the encodings Contraction.GradedGraph.Encoding of families without triple vertices, Contraction.GradedGraph.NoTripleVertices, (1), Contraction.GradedGraph.Encoding.headSym_eq_tailSym_iff and Contraction.GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym; (2), Contraction.GradedGraph.Encoding.tailSym_mem_cut_iff and Contraction.GradedGraph.Encoding.headSym_mem_cut_iff; (3), as the two symbols of an edge being distinct, Contraction.GradedGraph.Encoding.tailSym_ne_headSym; and the closing sentence, Contraction.GradedGraph.Encoding.pair_mem_cut, at d8cf96d9; departures, one line each: the family is indexed by any type, each graph with its own edges; the field is any commutative ring",
+   "lean": [
+    {
+     "name": "Contraction.GradedGraph.Encoding",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
+     "line": 95
+    },
+    {
+     "name": "Contraction.GradedGraph.NoTripleVertices",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
+     "line": 75
+    },
+    {
+     "name": "Contraction.GradedGraph.Encoding.headSym_eq_tailSym_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
+     "line": 296
+    },
+    {
+     "name": "Contraction.GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
+     "line": 316
+    },
+    {
+     "name": "Contraction.GradedGraph.Encoding.tailSym_mem_cut_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
+     "line": 342
+    },
+    {
+     "name": "Contraction.GradedGraph.Encoding.headSym_mem_cut_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
+     "line": 368
+    },
+    {
+     "name": "Contraction.GradedGraph.Encoding.tailSym_ne_headSym",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
+     "line": 394
+    },
+    {
+     "name": "Contraction.GradedGraph.Encoding.pair_mem_cut",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
+     "line": 407
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
@@ -8551,8 +8592,8 @@
    "title": "Graph execution and measurement",
    "label": "thm:goi-execution",
    "file": "sections/s7-classical.tex",
-   "line": 966,
-   "end_line": 977,
+   "line": 979,
+   "end_line": 990,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -8589,8 +8630,8 @@
    "title": "Merging",
    "label": "cor:goi-merging",
    "file": "sections/s7-classical.tex",
-   "line": 1018,
-   "end_line": 1024,
+   "line": 1031,
+   "end_line": 1037,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -8599,8 +8640,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1027,
-     "end_line": 1033
+     "line": 1040,
+     "end_line": 1046
     }
    ],
    "cites": [
@@ -8626,8 +8667,8 @@
    "title": "Trefoil and associativity",
    "label": "thm:goi-trefoil",
    "file": "sections/s7-classical.tex",
-   "line": 1041,
-   "end_line": 1064,
+   "line": 1054,
+   "end_line": 1077,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -8636,8 +8677,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1068,
-     "end_line": 1088
+     "line": 1081,
+     "end_line": 1101
     }
    ],
    "cites": [
@@ -8664,8 +8705,8 @@
    "title": "Adjunction",
    "label": "cor:goi-adjunction",
    "file": "sections/s7-classical.tex",
-   "line": 1099,
-   "end_line": 1107,
+   "line": 1112,
+   "end_line": 1120,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -8674,8 +8715,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1110,
-     "end_line": 1117
+     "line": 1123,
+     "end_line": 1130
     }
    ],
    "cites": [
@@ -8696,8 +8737,8 @@
    "title": "The determinant",
    "label": "cor:goi-det",
    "file": "sections/s7-classical.tex",
-   "line": 1128,
-   "end_line": 1140,
+   "line": 1141,
+   "end_line": 1153,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -8732,8 +8773,8 @@
    "title": "The determinant is forced",
    "label": "prop:goi-forced",
    "file": "sections/s7-classical.tex",
-   "line": 1235,
-   "end_line": 1249,
+   "line": 1248,
+   "end_line": 1262,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -8828,8 +8869,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1282,
-     "end_line": 1356
+     "line": 1295,
+     "end_line": 1369
     }
    ],
    "cites": [
@@ -8855,8 +8896,8 @@
    "title": "The general solution",
    "label": "thm:classical-general",
    "file": "sections/s7-classical.tex",
-   "line": 1407,
-   "end_line": 1425,
+   "line": 1420,
+   "end_line": 1438,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -8995,8 +9036,8 @@
    "title": "Derivations",
    "label": "rem:classical-derivation",
    "file": "sections/s7-classical.tex",
-   "line": 1484,
-   "end_line": 1509,
+   "line": 1497,
+   "end_line": 1522,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9126,8 +9167,8 @@
    "title": "Polynomial generators",
    "label": "cor:classical-polynomial",
    "file": "sections/s7-classical.tex",
-   "line": 1547,
-   "end_line": 1554,
+   "line": 1560,
+   "end_line": 1567,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9197,8 +9238,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1578,
-     "end_line": 1597
+     "line": 1591,
+     "end_line": 1610
     }
    ],
    "cites": [
@@ -9221,8 +9262,8 @@
    "title": "A composite of derivations",
    "label": "ex:classical-second-order",
    "file": "sections/s7-classical.tex",
-   "line": 1640,
-   "end_line": 1662,
+   "line": 1653,
+   "end_line": 1675,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -9294,8 +9335,8 @@
    "title": "The logarithmic law",
    "label": "thm:classical-logarithmic",
    "file": "sections/s7-classical.tex",
-   "line": 1682,
-   "end_line": 1690,
+   "line": 1695,
+   "end_line": 1703,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9361,8 +9402,8 @@
    "title": "Regularity",
    "label": "thm:classical-regularity",
    "file": "sections/s7-classical.tex",
-   "line": 1729,
-   "end_line": 1740,
+   "line": 1742,
+   "end_line": 1753,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9392,8 +9433,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1764,
-     "end_line": 1798
+     "line": 1777,
+     "end_line": 1811
     }
    ],
    "cites": [
@@ -9418,8 +9459,8 @@
    "title": "Measurements of any sign",
    "label": "prop:classical-signed",
    "file": "sections/s7-classical.tex",
-   "line": 1803,
-   "end_line": 1817,
+   "line": 1816,
+   "end_line": 1830,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9464,8 +9505,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1837,
-     "end_line": 1840
+     "line": 1850,
+     "end_line": 1853
     },
     {
      "file": "sections/app-proofs-classical.tex",
@@ -9497,8 +9538,8 @@
    "title": "Bounds on sets that are not measurable",
    "label": "ex:classical-sharp",
    "file": "sections/s7-classical.tex",
-   "line": 1870,
-   "end_line": 1887,
+   "line": 1883,
+   "end_line": 1900,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -9585,8 +9626,8 @@
    "title": "Algebraic points",
    "label": "prop:classical-algebraic",
    "file": "sections/s7-classical.tex",
-   "line": 1915,
-   "end_line": 1919,
+   "line": 1928,
+   "end_line": 1932,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9653,8 +9694,8 @@
    "title": "Countable merging forces the determinant",
    "label": "thm:classical-countable",
    "file": "sections/s7-classical.tex",
-   "line": 1970,
-   "end_line": 1977,
+   "line": 1983,
+   "end_line": 1990,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9663,8 +9704,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1980,
-     "end_line": 1996
+     "line": 1993,
+     "end_line": 2009
     }
    ],
    "cites": [
@@ -9689,8 +9730,8 @@
    "title": "Continuum many families",
    "label": "rem:classical-continuum",
    "file": "sections/s7-classical.tex",
-   "line": 2012,
-   "end_line": 2060,
+   "line": 2025,
+   "end_line": 2073,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9716,8 +9757,8 @@
    "title": "Values in a Banach space",
    "label": "rem:classical-banach",
    "file": "sections/s7-classical.tex",
-   "line": 2063,
-   "end_line": 2081,
+   "line": 2076,
+   "end_line": 2094,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -9871,8 +9912,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 2170,
-   "end_line": 2178,
+   "line": 2183,
+   "end_line": 2191,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9905,8 +9946,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 2188,
-   "end_line": 2206,
+   "line": 2201,
+   "end_line": 2219,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9940,8 +9981,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 2289,
-   "end_line": 2306,
+   "line": 2302,
+   "end_line": 2319,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -9967,8 +10008,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 2321,
-   "end_line": 2336,
+   "line": 2334,
+   "end_line": 2349,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10006,8 +10047,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 2385,
-   "end_line": 2396,
+   "line": 2398,
+   "end_line": 2409,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10039,8 +10080,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 2406,
-   "end_line": 2421,
+   "line": 2419,
+   "end_line": 2434,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10080,8 +10121,8 @@
    "title": "Faces",
    "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 2487,
-   "end_line": 2507,
+   "line": 2500,
+   "end_line": 2520,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10090,8 +10131,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2510,
-     "end_line": 2534
+     "line": 2523,
+     "end_line": 2547
     }
    ],
    "cites": [
@@ -10115,8 +10156,8 @@
    "title": "Moments",
    "label": "ex:matrix-moments",
    "file": "sections/s7-classical.tex",
-   "line": 2541,
-   "end_line": 2569,
+   "line": 2554,
+   "end_line": 2582,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -10143,8 +10184,8 @@
    "title": "Tensor models",
    "label": "prop:tensor-faces",
    "file": "sections/s7-classical.tex",
-   "line": 2574,
-   "end_line": 2597,
+   "line": 2587,
+   "end_line": 2610,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10153,8 +10194,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2600,
-     "end_line": 2612
+     "line": 2613,
+     "end_line": 2625
     }
    ],
    "cites": [
@@ -10175,8 +10216,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 2617,
-   "end_line": 2629,
+   "line": 2630,
+   "end_line": 2642,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -10185,8 +10226,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2632,
-     "end_line": 2640
+     "line": 2645,
+     "end_line": 2653
     }
    ],
    "cites": [
@@ -11211,8 +11252,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 2433,
-   "end_line": 2461,
+   "line": 2446,
+   "end_line": 2474,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",

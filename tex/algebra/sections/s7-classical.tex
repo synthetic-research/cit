@@ -956,7 +956,20 @@ So the pairs on $A_{GH}$ join the head of an edge of $G$ to the tail of an
 edge of $H$, or the head of an edge of $H$ to the tail of an edge of $G$,
 at a shared vertex.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean, for any fixed ground term in place of nil, a pair joining
+% a positive and a negative literal with the same symbol: for the
+% encodings Contraction.GradedGraph.Encoding of families without triple
+% vertices, Contraction.GradedGraph.NoTripleVertices, (1),
+% Contraction.GradedGraph.Encoding.headSym_eq_tailSym_iff and
+% Contraction.GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym; (2),
+% Contraction.GradedGraph.Encoding.tailSym_mem_cut_iff and
+% Contraction.GradedGraph.Encoding.headSym_mem_cut_iff; (3), as the two
+% symbols of an edge being distinct,
+% Contraction.GradedGraph.Encoding.tailSym_ne_headSym; and the closing
+% sentence, Contraction.GradedGraph.Encoding.pair_mem_cut, at d8cf96d9;
+% departures, one line each:
+% the family is indexed by any type, each graph with its own edges;
+% the field is any commutative ring
 
 Each claim compares two symbols, which are equal exactly when their
 vertices and their ordered pairs of sides are; the proof is in
