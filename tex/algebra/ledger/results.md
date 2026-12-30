@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 212 numbered environments: 36 Corollary, 31 Definition, 20 Example, 1 Fact, 32 Lemma, 2 Observation, 45 Proposition, 13 Remark, 32 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 45 Lean, 81 by hand, 1 cited, 19 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 46 Lean, 81 by hand, 1 cited, 18 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.4](#alg-005).
 
@@ -79,12 +79,12 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-216](#alg-216) | Proposition 3.51 | A unit, up to mutual instance | by hand |  | [sections/s3-contraction.tex:3025](../sections/s3-contraction.tex#L3025) |
 | [ALG-202](#alg-202) | Remark 3.52 | Variable summands | by hand |  | [sections/s3-contraction.tex:3101](../sections/s3-contraction.tex#L3101) |
 | [ALG-206](#alg-206) | Proposition 3.53 | Single and sum variables | by hand |  | [sections/s3-contraction.tex:3166](../sections/s3-contraction.tex#L3166) |
-| [ALG-196](#alg-196) | Corollary 3.54 | Property (F) and the kinds of unification | partly Lean | 9 | [sections/s3-contraction.tex:3227](../sections/s3-contraction.tex#L3227) |
-| [ALG-207](#alg-207) | Theorem 3.55 | Left distributivity | by hand |  | [sections/s3-contraction.tex:3298](../sections/s3-contraction.tex#L3298) |
-| [ALG-217](#alg-217) | Proposition 3.56 | Runs of the procedure | by hand |  | [sections/s3-contraction.tex:3356](../sections/s3-contraction.tex#L3356) |
-| [ALG-208](#alg-208) | Proposition 3.57 | Denominators | by hand |  | [sections/s3-contraction.tex:3393](../sections/s3-contraction.tex#L3393) |
-| [ALG-209](#alg-209) | Remark 3.58 | Undecidable unification, left commutativity | by hand |  | [sections/s3-contraction.tex:3431](../sections/s3-contraction.tex#L3431) |
-| [ALG-220](#alg-220) | Observation 3.59 | Further separating instances | other |  | [sections/s3-contraction.tex:3475](../sections/s3-contraction.tex#L3475) |
+| [ALG-196](#alg-196) | Corollary 3.54 | Property (F) and the kinds of unification | Lean | 11 | [sections/s3-contraction.tex:3227](../sections/s3-contraction.tex#L3227) |
+| [ALG-207](#alg-207) | Theorem 3.55 | Left distributivity | by hand |  | [sections/s3-contraction.tex:3301](../sections/s3-contraction.tex#L3301) |
+| [ALG-217](#alg-217) | Proposition 3.56 | Runs of the procedure | by hand |  | [sections/s3-contraction.tex:3359](../sections/s3-contraction.tex#L3359) |
+| [ALG-208](#alg-208) | Proposition 3.57 | Denominators | by hand |  | [sections/s3-contraction.tex:3396](../sections/s3-contraction.tex#L3396) |
+| [ALG-209](#alg-209) | Remark 3.58 | Undecidable unification, left commutativity | by hand |  | [sections/s3-contraction.tex:3434](../sections/s3-contraction.tex#L3434) |
+| [ALG-220](#alg-220) | Observation 3.59 | Further separating instances | other |  | [sections/s3-contraction.tex:3478](../sections/s3-contraction.tex#L3478) |
 | [ALG-027](#alg-027) | Definition 4.1 | Expectation and execution |  |  | [sections/s4-execution.tex:99](../sections/s4-execution.tex#L99) |
 | [ALG-028](#alg-028) | Proposition 4.2 | Expectation of a configuration | partly Lean | 5 | [sections/s4-execution.tex:148](../sections/s4-execution.tex#L148) |
 | [ALG-029](#alg-029) | Corollary 4.3 | Completeness forgets labels | Lean | 7 | [sections/s4-execution.tex:202](../sections/s4-execution.tex#L202) |
@@ -2348,8 +2348,8 @@ unitary.
 
 - Label `cor:contraction-property-f`; [sections/s3-contraction.tex:3227–3240](../sections/s3-contraction.tex#L3227); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:3924–3946](../sections/app-proofs-contraction.tex#L3924).
-- Status: partly Lean: (1), under (A1), that the unifiers with a nonzero weight in the indicator rule are a finite complete set of unifiers, Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce, and, under (A1)-(A4), that the indicator rule is the sum over the set, Contraction.EquationalTheory.isIndicatorRule_eq_sum; the last sentence of (2), in part: the free theory, Contraction.EquationalTheory.free, satisfies (A1)-(A4) over a signature with infinitely many constants, Contraction.EquationalTheory.free_conditions, every ground unifier factors in exactly one way through the set of one principal unifier, Contraction.EquationalTheory.free_factorsOnce, so the free theory has property (F), Contraction.EquationalTheory.free_propertyF, and its indicator rule takes each equation to a principal unifier, or 0, Contraction.EquationalTheory.free_isIndicatorRule, and, on ranked lists, its indicator system contracts to [L theta] for a principal unifier theta, or to 0, Contraction.RankedConfiguration.free_indicatorContract_eq_zero_or_single; departures, one line each: weaker hypotheses: (1) assumes only (A1), over any field; weaker hypotheses: in (2), property (F) assumes only (A2), over any field; weaker hypotheses: in (2), only ground unifiers need factor in one way; a reading: unifiers are renaming classes, instances read on representatives; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: the rest of the last sentence of (2), that this rule gives, on ranked lists, the contraction of Proposition prop:contraction-stellar(2), as the library builds that system on the core's Term; proof in the paper
-- Lean: [`Contraction.EquationalTheory.isCompleteSet_support`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean#L169), [`Contraction.EquationalTheory.propertyF_of_factorsOnce`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean#L211), [`Contraction.EquationalTheory.isIndicatorRule_eq_sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean#L230), [`Contraction.EquationalTheory.free`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/FreeTheory.lean#L47), [`Contraction.EquationalTheory.free_conditions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/FreeTheory.lean#L104), [`Contraction.EquationalTheory.free_factorsOnce`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean#L66), [`Contraction.EquationalTheory.free_propertyF`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean#L74), [`Contraction.EquationalTheory.free_isIndicatorRule`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean#L81), [`Contraction.RankedConfiguration.free_indicatorContract_eq_zero_or_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean#L139).
+- Status: Lean: (1), under (A1), that the unifiers with a nonzero weight in the indicator rule are a finite complete set of unifiers, Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce, and, under (A1)-(A4), that the indicator rule is the sum over the set, Contraction.EquationalTheory.isIndicatorRule_eq_sum; the last sentence of (2): the free theory, Contraction.EquationalTheory.free, satisfies (A1)-(A4) over a signature with infinitely many constants, Contraction.EquationalTheory.free_conditions, every ground unifier factors in exactly one way through the set of one principal unifier, Contraction.EquationalTheory.free_factorsOnce, so the free theory has property (F), Contraction.EquationalTheory.free_propertyF, and its indicator rule takes each equation to a principal unifier, or 0, Contraction.EquationalTheory.free_isIndicatorRule, and, on ranked lists, its indicator system contracts to [L theta] for a principal unifier theta, or to 0, Contraction.RankedConfiguration.free_indicatorContract_eq_zero_or_single, which is the contraction of Proposition prop:contraction-stellar(2) on their encodings as lists, Contraction.RankedConfiguration.free_indicatorContract_encode; departures, one line each: weaker hypotheses: (1) assumes only (A1), over any field; weaker hypotheses: in (2), property (F) assumes only (A2), over any field; weaker hypotheses: in (2), only ground unifiers need factor in one way; a reading: unifiers are renaming classes, instances read on representatives; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; a reading: ranked lists are read as lists by the core's RankedTerm.encode, for any symbol nil; it writes f as (f, nil) and f(t) as (f, (t, nil)), where Section 3.6 writes f and (f, t)
+- Lean: [`Contraction.EquationalTheory.isCompleteSet_support`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean#L169), [`Contraction.EquationalTheory.propertyF_of_factorsOnce`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean#L211), [`Contraction.EquationalTheory.isIndicatorRule_eq_sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean#L230), [`Contraction.EquationalTheory.free`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/FreeTheory.lean#L47), [`Contraction.EquationalTheory.free_conditions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/FreeTheory.lean#L104), [`Contraction.EquationalTheory.free_factorsOnce`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean#L66), [`Contraction.EquationalTheory.free_propertyF`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean#L74), [`Contraction.EquationalTheory.free_isIndicatorRule`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean#L81), [`Contraction.RankedConfiguration.free_indicatorContract_eq_zero_or_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeLists.lean#L139), [`Contraction.RankedConfiguration.free_indicatorContract_encode`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/FreeListEncoding.lean#L180), [`RankedTerm.encode`](../../../transcendental-syntax/TranscendentalSyntax/Sources/RankedTerms.lean#L147).
 - Cites: [Proposition 3.17](#alg-023), [Lemma A.10](#alg-197).
 - Fingerprint `68b5ae752e08e1b9`, proofs `d06550ce71285470`.
 
@@ -2371,7 +2371,7 @@ Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
 
 <a id="alg-207"></a>
 
-- Label `thm:contraction-distributive`; [sections/s3-contraction.tex:3298–3313](../sections/s3-contraction.tex#L3298); Section 3.6 (Separating instances).
+- Label `thm:contraction-distributive`; [sections/s3-contraction.tex:3301–3316](../sections/s3-contraction.tex#L3301); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:3948–4063](../sections/app-proofs-contraction.tex#L3948).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.10](#alg-197), [Theorem 3.43](#alg-200).
@@ -2398,7 +2398,7 @@ and no renaming of it is solved.
 
 <a id="alg-217"></a>
 
-- Label `prop:contraction-distributive-runs`; [sections/s3-contraction.tex:3356–3369](../sections/s3-contraction.tex#L3356); Section 3.6 (Separating instances).
+- Label `prop:contraction-distributive-runs`; [sections/s3-contraction.tex:3359–3372](../sections/s3-contraction.tex#L3359); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:4065–4096](../sections/app-proofs-contraction.tex#L4065).
 - Status: by hand, proof in the paper
 - Fingerprint `b97f5e6f3089eb99`, proofs `fea8123a14f0343b`.
@@ -2421,7 +2421,7 @@ Let the procedure run with or without the positional occurs check.
 
 <a id="alg-208"></a>
 
-- Label `prop:contraction-denominators`; [sections/s3-contraction.tex:3393–3417](../sections/s3-contraction.tex#L3393); Section 3.6 (Separating instances).
+- Label `prop:contraction-denominators`; [sections/s3-contraction.tex:3396–3420](../sections/s3-contraction.tex#L3396); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:4098–4189](../sections/app-proofs-contraction.tex#L4098).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.10](#alg-197), [Theorem 3.43](#alg-200), [Lemma A.11](#alg-198).
@@ -2457,7 +2457,7 @@ indicator rule of an equation on $V$.
 
 <a id="alg-209"></a>
 
-- Label `rem:contraction-other-theories`; [sections/s3-contraction.tex:3431–3468](../sections/s3-contraction.tex#L3431); Section 3.6 (Separating instances).
+- Label `rem:contraction-other-theories`; [sections/s3-contraction.tex:3434–3471](../sections/s3-contraction.tex#L3434); Section 3.6 (Separating instances).
 - Status: by hand, proof in the remark
 - Fingerprint `1e29314245f8a831`.
 
@@ -2503,7 +2503,7 @@ the indicator count.
 
 <a id="alg-220"></a>
 
-- Label `obs:contraction-separating`; [sections/s3-contraction.tex:3475–3489](../sections/s3-contraction.tex#L3475); Section 3.6 (Separating instances).
+- Label `obs:contraction-separating`; [sections/s3-contraction.tex:3478–3492](../sections/s3-contraction.tex#L3478); Section 3.6 (Separating instances).
 - Status: computed, brute force against the operator on small configurations; not among the checks of the checks appendix; the failures of (C4) in (1) and of (C3) in (2) by hand, in the text
 - Cites: [Theorem 5.7](#alg-047).
 - Fingerprint `4918a7e9442e5f72`.

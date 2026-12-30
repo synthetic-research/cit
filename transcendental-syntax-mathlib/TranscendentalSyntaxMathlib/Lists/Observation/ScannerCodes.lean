@@ -15,7 +15,7 @@ core (`Width/Scanner/CodeExecution.lean`).
   (`ResourceScanner.codes_accepted_iff`), whose weight is `1` (`scanner_groupoidWeight_one`).
 
 Readings: those of the core module, (R7) and (R8): the new flows are indexed by the flows of the
-scanner, `nm` is injective and the ballasts are ground.
+scanner, `nm` is injective and the ballasts of the levels `i ≤ D` are ground.
 
 Uses, from the core: `Interaction`, `Interaction.Accepted`, `Completion.closed`, `Term.vars`,
 `ResourceInteraction.programme`, `ResourceScanner.Phase`, `ResourceScanner.Sym`,
@@ -29,14 +29,15 @@ namespace QuantitativeZeta
 
 open TranscendentalSyntax ResourceInteraction ResourceScanner
 
-/-- **The weight `1`** (Paper IV, Theorem 3.5(2), RES-210): for an injective `nm` and ground
-ballasts, with each new flow at the weight `1`, every accepted interaction of the new flows,
-executed on the hidden symbol under completeness, has the weight `w(Γ) / |Aut Γ| = 1`, as an
-accepted interaction of the scanner (`ResourceScanner.codes_accepted_iff`,
-`scanner_groupoidWeight_one`). With `ResourceScanner.codes_execution` (exactly one class, whose
-residual is `E_fine` replaced), the new flows execute to that flow with the weight `1`. -/
+/-- **The weight `1`** (Paper IV, Theorem 3.5(2), RES-210): for an injective `nm` and the
+ballasts of the levels `i ≤ D` ground, with each new flow at the weight `1`, every accepted
+interaction of the new flows, executed on the hidden symbol under completeness, has the weight
+`w(Γ) / |Aut Γ| = 1`, as an accepted interaction of the scanner
+(`ResourceScanner.codes_accepted_iff`, `scanner_groupoidWeight_one`). With
+`ResourceScanner.codes_execution` (exactly one class, whose residual is `E_fine` replaced), the
+new flows execute to that flow with the weight `1`. -/
 theorem codes_groupoidWeight_one {nm : Phase → Sym} (hnm : Function.Injective nm) {β : Nat → T}
-    (hβ : ∀ i, (β i).vars = []) (D : Nat) (δ : Interaction (Source D))
+    (D : Nat) (hβ : ∀ i ≤ D, (β i).vars = []) (δ : Interaction (Source D))
     (ha : δ.Accepted (programme fun f : Source D => codeFlow nm β f.val) selected .closed) :
     groupoidWeight (fun _ => 1) δ = 1 :=
   scanner_groupoidWeight_one D δ ((codes_accepted_iff hnm hβ δ).1 ha)
