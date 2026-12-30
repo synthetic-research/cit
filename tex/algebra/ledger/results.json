@@ -8529,8 +8529,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 103,
-     "end_line": 119
+     "line": 105,
+     "end_line": 121
     }
    ],
    "cites": [],
@@ -8561,8 +8561,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 121,
-     "end_line": 160
+     "line": 123,
+     "end_line": 162
     }
    ],
    "cites": [
@@ -8706,8 +8706,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 178,
-     "end_line": 195
+     "line": 180,
+     "end_line": 197
     }
    ],
    "cites": [
@@ -8966,8 +8966,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 346,
-     "end_line": 435
+     "line": 348,
+     "end_line": 437
     }
    ],
    "cites": [
@@ -9335,8 +9335,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 437,
-     "end_line": 499
+     "line": 439,
+     "end_line": 501
     }
    ],
    "cites": [
@@ -9469,8 +9469,8 @@
     },
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 509,
-     "end_line": 602
+     "line": 511,
+     "end_line": 604
     }
    ],
    "cites": [
@@ -9631,8 +9631,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 604,
-     "end_line": 653
+     "line": 606,
+     "end_line": 655
     }
    ],
    "cites": [
@@ -9881,8 +9881,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 655,
-     "end_line": 674
+     "line": 657,
+     "end_line": 676
     }
    ],
    "cites": [],
@@ -9915,8 +9915,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 676,
-     "end_line": 718
+     "line": 678,
+     "end_line": 720
     }
    ],
    "cites": [
@@ -9977,8 +9977,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 720,
-     "end_line": 748
+     "line": 722,
+     "end_line": 750
     }
    ],
    "cites": [
@@ -10016,8 +10016,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 750,
-     "end_line": 771
+     "line": 752,
+     "end_line": 773
     }
    ],
    "cites": [],
@@ -10049,8 +10049,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 773,
-     "end_line": 817
+     "line": 775,
+     "end_line": 819
     }
    ],
    "cites": [
@@ -10785,7 +10785,7 @@
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "partly Lean",
-   "status": "partly Lean: the first sentence, for graded graphs Contraction.GradedGraph: only finitely many alternating paths and 1-circuits have a weight of order at most n, Contraction.GradedGraph.finite_altPath_order_le and Contraction.GradedGraph.finite_circuit_order_le; so graph execution and merging give graded graphs, Contraction.GradedGraph.graphExecution and Contraction.GradedGraph.merged, and in each degree the graded measurement Contraction.GradedGraph.gradedMeasurement is the sum over the finitely many circuits of order at most n, Contraction.GradedGraph.coeff_gradedMeasurement, at main e39c5c35; departures, one line each: the field is any commutative ring, a Q-algebra for the measurement; the edges form any type, those of nonzero weight countably many; by hand: the rest, on nonnegative coefficients and values at 1, proof in the paper",
+   "status": "partly Lean: the first sentence, for graded graphs Contraction.GradedGraph: only finitely many alternating paths and 1-circuits have a weight of order at most n, Contraction.GradedGraph.finite_altPath_order_le and Contraction.GradedGraph.finite_circuit_order_le; so graph execution and merging give graded graphs, Contraction.GradedGraph.graphExecution and Contraction.GradedGraph.merged, and the graded measurement Contraction.GradedGraph.gradedMeasurement converges: in each degree only finitely many of its terms are nonzero, Contraction.GradedGraph.finite_support_coeff_negLogOneSub, and its coefficient is the sum over the finitely many circuits of order at most n, Contraction.GradedGraph.coeff_gradedMeasurement, at main e39c5c35; departures, one line each: the field is any commutative ring, a Q-algebra for the measurement; the edges form any type, those of nonzero weight countably many; by hand: the rest, on nonnegative coefficients and values at 1, proof in the paper",
    "lean": [
     {
      "name": "Contraction.GradedGraph",
@@ -10818,6 +10818,11 @@
      "line": 308
     },
     {
+     "name": "Contraction.GradedGraph.finite_support_coeff_negLogOneSub",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean",
+     "line": 315
+    },
+    {
      "name": "Contraction.GradedGraph.coeff_gradedMeasurement",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean",
      "line": 323
@@ -10826,8 +10831,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 91,
-     "end_line": 101
+     "line": 93,
+     "end_line": 103
     }
    ],
    "cites": [],
@@ -10851,8 +10856,8 @@
    "title": null,
    "label": "lem:goi-inherited",
    "file": "sections/app-proofs-classical.tex",
-   "line": 162,
-   "end_line": 167,
+   "line": 164,
+   "end_line": 169,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -10861,8 +10866,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 170,
-     "end_line": 176
+     "line": 172,
+     "end_line": 178
     }
    ],
    "cites": [],
@@ -10883,8 +10888,8 @@
    "title": "Doubling",
    "label": "lem:classical-doubling",
    "file": "sections/app-proofs-classical.tex",
-   "line": 220,
-   "end_line": 227,
+   "line": 222,
+   "end_line": 229,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -10893,8 +10898,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 230,
-     "end_line": 248
+     "line": 232,
+     "end_line": 250
     }
    ],
    "cites": [],
@@ -10915,8 +10920,8 @@
    "title": "Exponential decay",
    "label": "lem:classical-decay",
    "file": "sections/app-proofs-classical.tex",
-   "line": 250,
-   "end_line": 257,
+   "line": 252,
+   "end_line": 259,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -10925,8 +10930,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 260,
-     "end_line": 285
+     "line": 262,
+     "end_line": 287
     }
    ],
    "cites": [
@@ -10949,8 +10954,8 @@
    "title": "Inversion",
    "label": "lem:classical-inversion",
    "file": "sections/app-proofs-classical.tex",
-   "line": 287,
-   "end_line": 298,
+   "line": 289,
+   "end_line": 300,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "partly Lean",
@@ -10995,8 +11000,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 320,
-     "end_line": 344
+     "line": 322,
+     "end_line": 346
     }
    ],
    "cites": [

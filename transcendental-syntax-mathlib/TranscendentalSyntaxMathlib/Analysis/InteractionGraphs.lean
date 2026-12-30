@@ -20,7 +20,7 @@ series for the graded graphs of Definition 7.11 (ALG-103):
   (`Words.IsPrimitiveCycle`; the copies of a list that make a cycle are cycles). The weight
   `ω(ξ)` of a circuit is the product of the weights of its edges (`Words.circuitWeight`)
   (items (2) and (3));
-- the measurement `⟦F, G⟧_m` is the sum of `m(ω(ξ))` over these circuits
+- with real weights, the measurement `⟦F, G⟧_m` is the sum of `m(ω(ξ))` over these circuits
   (`Words.graphMeasurement`), with values in any commutative topological monoid (item (5)).
 
 The graphs of Proposition 7.19 (ALG-111): `F` has one edge, of weight `1`, from `v'` to `v`

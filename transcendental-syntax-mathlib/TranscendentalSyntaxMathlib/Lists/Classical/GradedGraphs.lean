@@ -184,7 +184,7 @@ theorem finite_sum_order_le (F : GradedGraph k V E) (G : GradedGraph k V E') (n 
   rw [h]
   exact ((F.finite_order_le n).image _).union ((G.finite_order_le n).image _)
 
-/-- The edges of `F` and `G` have no constant term. -/
+/-- The weights of the edges of `F` and `G` have no constant term. -/
 theorem constantCoeff_sum_elim (F : GradedGraph k V E) (G : GradedGraph k V E') (x : E ⊕ E') :
     constantCoeff (Sum.elim F.weight G.weight x) = 0 := by
   rcases x with e | e

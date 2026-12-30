@@ -33,13 +33,13 @@ from a vertex `v'` to a vertex `v`, and `G` has `k` edges from `v` to `v'` (`Wor
 The measurements of the test do not depend on the vertices: `Words.graphMeasurement_eq_tsum` and
 `Words.graphMeasurement_merged_parallel` of `InteractionGraphs` hold for any `v` and `v'`.
 
-Uses `Words.WeightedGraph`, `Words.WeightedGraph.oneEdge`, `Words.WeightedGraph.parallel`,
-`Words.WeightedGraph.merged`, `Words.Circuit`, `Words.circuitWeight`, `Words.graphMeasurement`,
-`Words.graphMeasurement_eq_tsum`, `Words.graphMeasurement_merged_parallel` and
-`Words.summable_circuit_iff` of `InteractionGraphs`, `Words.MergingKeeps` of `MeasurementWords`,
-`Words.MergingKeepsIn` of `BanachMeasurements`, `Words.determinant_forced` of
-`ForcedDeterminant`, and `Words.PrimitiveCycle` and `Words.weight` of `PrimitiveWords`. No
-declaration of the core is used.
+Uses `Words.WeightedGraph`, `Words.WeightedGraph.src`, `Words.WeightedGraph.tgt`,
+`Words.WeightedGraph.oneEdge`, `Words.WeightedGraph.parallel`, `Words.WeightedGraph.merged`,
+`Words.Circuit`, `Words.circuitWeight`, `Words.graphMeasurement`, `Words.graphMeasurement_eq_tsum`,
+`Words.graphMeasurement_merged_parallel` and `Words.summable_circuit_iff` of `InteractionGraphs`,
+`Words.MergingKeeps` of `MeasurementWords`, `Words.MergingKeepsIn` of `BanachMeasurements`,
+`Words.determinant_forced` of `ForcedDeterminant`, and `Words.PrimitiveCycle` and `Words.weight`
+of `PrimitiveWords`. No declaration of the core is used.
 -/
 
 namespace Contraction

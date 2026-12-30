@@ -78,10 +78,12 @@ extension before Prop.~16 when some exceed $1$.
 % Contraction.GradedGraph.finite_altPath_order_le and
 % Contraction.GradedGraph.finite_circuit_order_le; so graph execution and
 % merging give graded graphs, Contraction.GradedGraph.graphExecution and
-% Contraction.GradedGraph.merged, and in each degree the graded measurement
-% Contraction.GradedGraph.gradedMeasurement is the sum over the finitely
-% many circuits of order at most n,
-% Contraction.GradedGraph.coeff_gradedMeasurement, at main e39c5c35;
+% Contraction.GradedGraph.merged, and the graded measurement
+% Contraction.GradedGraph.gradedMeasurement converges: in each degree only
+% finitely many of its terms are nonzero,
+% Contraction.GradedGraph.finite_support_coeff_negLogOneSub, and its
+% coefficient is the sum over the finitely many circuits of order at most
+% n, Contraction.GradedGraph.coeff_gradedMeasurement, at main e39c5c35;
 % departures, one line each:
 % the field is any commutative ring, a Q-algebra for the measurement;
 % the edges form any type, those of nonzero weight countably many;
