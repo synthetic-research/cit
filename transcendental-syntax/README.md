@@ -27,7 +27,7 @@ The core library is `transcendental-syntax/TranscendentalSyntax.lean` and the fo
 ```
 TranscendentalSyntax/
   Terms/                 terms, lists as nested pairs, size, symbols
-    Unification/         substitution, unification and the certified unifier
+    Unification/         substitution, addresses, unification and the certified unifier
       Fuel/              the unifier with fuel, and the fuel it needs
   Interactions/          signs, literals, clauses, interactions, isomorphism, resolvents
   Execution/             completion, execution, observations, rigidity
@@ -65,6 +65,7 @@ The [historical results map](../docs/results-map.md) and [scope audit](../docs/s
 
 Paper IV (*The Resources of Execution*) has no mechanisation record, so this section records what the libraries prove of it.
 
+- **Lemma 2.5 (Overlay, RES-006)**, in `TranscendentalSyntax/Width/Chains/OverlayAddresses.lean` (namespace `ResourceOverlay`), with addresses read from the root, as the paper reads them (`Term.subtermAt?` and `Term.VarAt`, in `TranscendentalSyntax/Terms/Unification/Addresses.lean`). For linear terms with no common variable and a principal unifier of the equation between them, `overlay_addresses` proves all four parts: the addresses of the unified term and its subterms there, the addresses of its variables, that it is linear, and its height. The proof goes through the structural overlay (`Overlay.isSome_iff`, `Overlay.varAt_iff`, `Overlay.height_eq`), whose variables a principal unifier sends to distinct variables (`principal_overlay`).
 - **Theorem 3.1 (Composition bound, RES-011)**, in `TranscendentalSyntax/Width/Chains/Composition.lean` (namespace `ResourceClosure`), with the rank of a flow as its number of distinct variables (`distinctVars`), which on a balanced flow is the number of occurrences of variables in either argument (`distinctVars_balanced`):
   - part (1), `product_bound`: the principal product of two balanced flows with no common variable is balanced, of rank at most `0` if a rank is `0` and `max(k, l, k + l - 2)` otherwise (`resourceBound`);
   - part (2), `product_bound_attained`: over any alphabet with a symbol, the bound is attained for all `k` and `l`, for every principal unifier; with `k = l = 3` the rank is `4` (`rank_three_gives_four`);
