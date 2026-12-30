@@ -37,8 +37,8 @@ theorem constantCoeff_effectiveBoundary
   rw [map_add, hA, zero_add]
   exact constantCoeff_mul_eq_zero (constantCoeff_mul_eq_zero hU) i j
 
-/-- The block on `b` of a solution of `M = Ω + Ω_{·a} M_{a·}` is the effective boundary
-`Ω_bb + Ω_ba (1 - Ω_aa)⁻¹ Ω_ab`. -/
+/-- For `Ω` without constant term, the block on `b` of a solution of `M = Ω + Ω_{·a} M_{a·}` is
+the effective boundary `Ω_bb + Ω_ba (1 - Ω_aa)⁻¹ Ω_ab`. -/
 theorem submatrix_eq_effectiveBoundary_of {ι : Type*} (a : H → ι) (b : B → ι)
     {Ω M : Matrix ι ι (PowerSeries R)} (hΩ : ∀ i j, (Ω i j).constantCoeff = 0)
     (hM : M = Ω + Ω.submatrix id a * M.submatrix a id) :
@@ -58,7 +58,8 @@ theorem submatrix_eq_effectiveBoundary_of {ι : Type*} (a : H → ι) (b : B →
   rw [hoff, hHB, effectiveBoundary, Matrix.mul_assoc]
 
 open PowerSeries in
-/-- The execution formula for a finite series: `zα + z²u(1 - zd)⁻¹v`. -/
+/-- The effective boundary of `za, zu, zv, zd`, for matrices `a, u, v, d` of scalars:
+`za + z²u(1 - zd)⁻¹v`. -/
 theorem effectiveBoundary_X_smul (a : Matrix B B R) (u : Matrix B H R) (v : Matrix H B R)
     (d : Matrix H H R) :
     effectiveBoundary ((X : PowerSeries R) • a.map C) ((X : PowerSeries R) • u.map C)

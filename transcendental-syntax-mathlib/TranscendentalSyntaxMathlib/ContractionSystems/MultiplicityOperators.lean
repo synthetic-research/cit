@@ -48,10 +48,12 @@ selection `σ_R(τ, B)`: it requires `R ∩ 𝕋_B` and marks a forced complemen
   becomes the multiplication by the constant series `p` (`coefficientwise_mulLeft`); and a linear
   map `δ` with the Leibniz rule stays one (`coefficientwise_mul_of_leibniz`), with **the chain
   rule** `δ(e^S) = δ(S) e^S` for a series `S` without constant term (`coefficientwise_seriesExp`),
-  which Proposition 4.20(2) (ALG-152) uses. The lemmas of the chain rule, `coefficientwise_add`
-  and `coefficientwise_C` are in the namespace `Contraction`. These are also tools for a Lean
-  proof of Theorem 7.6 (ALG-099) on the ground algebra, other than the paper's proof through
-  Lemma 7.7.
+  which Proposition 4.20(2) (ALG-152) uses. A derivation satisfies the Leibniz rule
+  (`leibniz_of_derivation`), and for it the two lemmas read `coefficientwise_derivation_mul` and
+  `coefficientwise_derivation_seriesExp`. The lemmas of the chain rule and of derivations,
+  `coefficientwise_add` and `coefficientwise_C` are in the namespace `Contraction`. These are also
+  tools for a Lean proof of Theorem 7.6 (ALG-099) on the ground algebra, other than the paper's
+  proof through Lemma 7.7.
 
 The package declarations used are `LocallyNilpotent`, `locExp`, `locExp_apply_of_apply_eq_zero`,
 `locExp_apply_congr`, `locExp_comm` and `locExp_add_of_commute`

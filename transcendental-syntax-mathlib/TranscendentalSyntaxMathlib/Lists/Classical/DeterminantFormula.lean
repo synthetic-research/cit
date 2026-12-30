@@ -42,8 +42,8 @@ by itself, relative to any `R` that contains every literal on `A`, as completene
   (`groundAlgHom_X_mul_X`, `map_groundAlgHom_groundEdges`).
 * The logarithm: `log (c e^T) = log c + T` and `log c⁻¹ = -log c` (`seriesLog_map_mul_seriesExp`,
   `seriesLog_inv`); for a derivation `D`, the cases of the Leibniz rule and the chain rule
-  (`leibniz_of_derivation`, `coefficientwise_derivation_mul`,
-  `coefficientwise_derivation_seriesExp`); these come from the modules listed below.
+  (`coefficientwise_derivation_mul`, `coefficientwise_derivation_seriesExp`); these come from the
+  modules listed below.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `ConfigurationAlgebra` (`Algebra.lean`); `hide_eq_map_forgetLabelsAlg_algebraExecution`
@@ -651,7 +651,7 @@ theorem constantCoeff_seriesOfEdges (loc : ι → GroundLocation Symbol)
 
 omit [Fintype ι] in
 /-- A submatrix of `z ω` is `z` times the submatrix of `ω`. -/
-theorem submatrix_X_smul_map {α β : Type*} (ω : Matrix ι ι k) (r : α → ι) (c : β → ι) :
+private theorem submatrix_X_smul_map {α β : Type*} (ω : Matrix ι ι k) (r : α → ι) (c : β → ι) :
     ((X : PowerSeries k) • ω.map C).submatrix r c =
       (X : PowerSeries k) • (ω.submatrix r c).map C :=
   rfl

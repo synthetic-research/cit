@@ -15,6 +15,11 @@ for power series over any commutative `ℚ`-algebra `B`.
   and series with constant term `1` (`seriesLog_seriesExp`, `seriesExp_seriesLog`), with
   `e^(F + G) = e^F e^G` (`seriesExp_add`), and they commute with every ring homomorphism applied
   coefficientwise (`map_seriesExp`, `map_seriesLog`).
+* For a series `c` with constant coefficient `1` and a series `T` without constant term,
+  `log (ψ(c) e^T) = ψ(log c) + T` for a ring homomorphism `ψ` applied coefficientwise
+  (`seriesLog_map_mul_seriesExp`) and, over a field of characteristic zero, `log c⁻¹ = -log c`
+  (`seriesLog_inv`); an algebra map applied coefficientwise fixes the series of scalars
+  (`map_toRingHom_map_algebraMap`).
 * `(e^F)' = e^F F'` (`derivative_seriesExp`), the derivative commutes with every ring
   homomorphism applied coefficientwise (`derivative_map`), and a causal differential equation
   `G' = L(G)`, in which the coefficient of degree `n` of `L(G)` depends only on those of `G` of
