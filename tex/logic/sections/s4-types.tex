@@ -718,11 +718,17 @@ types.
 % formulation with this involution,
 % Contraction.AtOne.InterfaceProg.slackInvolutiveDuality, by
 % Contraction.Logic.InvolutiveDuality.ofIso, collected in
-% Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; by hand:
-% the par as (A* tensor B*)* and its unit as (1s)*, which Lean defines without
-% duals and reads, for A* and B, as the internal hom, (1) and (2) on the same
-% series, (2) in the paper's factor, (3) as an equality, and the last sentence
-% of (4) as an equality, R* tensor I being R* in Prog, where Lean has the unitor
+% Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; and
+% for the paper's own Prog, the par of A* and B, which Lean defines without
+% duals, is the internal hom, as an equality of slack types on R* tensor S,
+% Contraction.AtOne.InterfaceProg.par_dualType_eq_linearHom, the par is
+% (A* tensor B*)*, as an isomorphism along the equality (R* tensor S*)* =
+% R tensor S, which needs no disjointness, the identity on series,
+% Contraction.AtOne.InterfaceProg.parDualIso, and its unit is (1s)*, along
+% I* = I, Contraction.AtOne.InterfaceProg.slackParUnitDualIso, at 2a1b6efc;
+% by hand: (1) and (2) on the same series, (2) in the paper's factor, (3) as
+% an equality, and the last sentence of (4) as an equality, R* tensor I being
+% R* in Prog, where Lean has the unitor
 
 \begin{proof}
 (1) By staging (Lemma~\ref{lem:at-one}), $z \circ (u + v) = (z \circ u +
@@ -843,9 +849,17 @@ types.
 % formulation with this involution,
 % Contraction.AtOne.InterfaceProg.intervalInvolutiveDuality and
 % Contraction.AtOne.InterfaceProg.tightInvolutiveDuality, collected in
-% Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; by hand:
-% the par as (A* tensor B*)* and its unit as 1*, which Lean defines without
-% duals and reads, for A* and B, as an internal hom
+% Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; and
+% for the paper's own Prog, the interval par of A* and B, which Lean defines
+% without duals, is the internal hom clt(A -o B), as an equality of interval
+% types on R* tensor S,
+% Contraction.AtOne.InterfaceProg.intervalPar_dualType_eq_intervalHom, the
+% par is (A* tensor B*)*, as an isomorphism along the equality
+% (R* tensor S*)* = R tensor S, which needs no disjointness, the identity on
+% series, Contraction.AtOne.InterfaceProg.intervalParDualIso, and its unit is
+% 1*, along I* = I, Contraction.AtOne.InterfaceProg.parUnitDualIso, at
+% 2a1b6efc; by hand: in (2), the points of pol(K) par W as the morphisms f,
+% the same series, where Lean has the morphisms that the points name
 
 The proof (Appendix~\ref{app:interval-formulas}) unfolds the definitions
 by staging. For~(1), a test $z$ of $A \ctp B$, read as a morphism $R \to
