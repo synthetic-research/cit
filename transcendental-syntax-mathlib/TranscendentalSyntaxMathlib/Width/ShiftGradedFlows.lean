@@ -49,7 +49,7 @@ Uses, from the core: `ResourcePath.Path` with `first`, `last`, `equations`, `fre
 `Term.subst_comp`, `Term.subst_pair`, `Term.subst_congr_of_absent`, `Term.Absent`. From
 `Width/GradedFlows.lean`: `PlaceAt`, `Graded`, `flowHeight`, `maxHeight`, `depthOK_iff`,
 `graded_iff_depthOK`, `not_absent_of_placeAt`, `truncate`, `truncate_subst`, `height_truncate`,
-`fullTree`, `truncate_fullTree`, `height_fullTree`. From
+`fullTree`, `truncate_fullTree`, `height_fullTree`, `maxHeight_le_of_allRules`. From
 `Width/DisjointFlows.lean`: `appendPath` and its lemmas, `pathLength`, `realizes_iff_instance`,
 `disjoint_absorbs_front`, `disjoint_absorbs_back`, `flows_not_disjoint`, `height_of_variant`,
 `solves_front`, `solves_back`.
@@ -272,16 +272,6 @@ theorem rightHeight_le_maxHeight (p : Path Symbol) : rightHeight p ≤ maxHeight
     omega
   | cons a b p =>
     change max (height b) (maxHeight p) ≤ max (max (height a) (height b)) (maxHeight p)
-    omega
-
-theorem maxHeight_le_of_allRules (p : Path Symbol) {h : Nat}
-    (hp : p.allRules fun a b => flowHeight a b ≤ h) : maxHeight p ≤ h := by
-  induction p with
-  | one _ _ => exact hp
-  | cons a b p ih =>
-    change max (flowHeight a b) (maxHeight p) ≤ h
-    have := ih hp.2
-    have := hp.1
     omega
 
 theorem maxHeight_le_leftHeight_appendPath (q r : Path Symbol) :
