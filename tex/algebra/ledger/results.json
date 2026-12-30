@@ -8788,8 +8788,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 180,
-     "end_line": 197
+     "line": 190,
+     "end_line": 207
     }
    ],
    "cites": [
@@ -9048,8 +9048,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 348,
-     "end_line": 437
+     "line": 358,
+     "end_line": 447
     }
    ],
    "cites": [
@@ -9417,8 +9417,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 439,
-     "end_line": 501
+     "line": 449,
+     "end_line": 511
     }
    ],
    "cites": [
@@ -9551,8 +9551,8 @@
     },
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 511,
-     "end_line": 604
+     "line": 521,
+     "end_line": 614
     }
    ],
    "cites": [
@@ -9713,8 +9713,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 606,
-     "end_line": 655
+     "line": 616,
+     "end_line": 665
     }
    ],
    "cites": [
@@ -9963,8 +9963,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 657,
-     "end_line": 676
+     "line": 667,
+     "end_line": 686
     }
    ],
    "cites": [],
@@ -9997,8 +9997,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 678,
-     "end_line": 720
+     "line": 688,
+     "end_line": 730
     }
    ],
    "cites": [
@@ -10059,8 +10059,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 722,
-     "end_line": 750
+     "line": 732,
+     "end_line": 760
     }
    ],
    "cites": [
@@ -10098,8 +10098,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 752,
-     "end_line": 773
+     "line": 762,
+     "end_line": 783
     }
    ],
    "cites": [],
@@ -10131,8 +10131,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 775,
-     "end_line": 819
+     "line": 785,
+     "end_line": 829
     }
    ],
    "cites": [
@@ -10942,14 +10942,40 @@
    "end_line": 169,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean, for any fixed ground term in place of nil: for the encodings Contraction.GradedGraph.Encoding of families without triple vertices, Contraction.GradedGraph.NoTripleVertices, three distinct graphs of them and the inherited encoding Contraction.GradedGraph.Encoding.inherit, the cut, Contraction.GradedGraph.Encoding.cut_inherit, and enc H, Contraction.GradedGraph.Encoding.encode_inherit_some, at 03c48aef; departures, one line each: the family is indexed by any type, each graph with its own edges; the inherited family gives the graph execution a new index; the field is any commutative ring, a field for the encodings",
+   "lean": [
+    {
+     "name": "Contraction.GradedGraph.Encoding",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
+     "line": 95
+    },
+    {
+     "name": "Contraction.GradedGraph.NoTripleVertices",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
+     "line": 75
+    },
+    {
+     "name": "Contraction.GradedGraph.Encoding.inherit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
+     "line": 431
+    },
+    {
+     "name": "Contraction.GradedGraph.Encoding.cut_inherit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphInheritance.lean",
+     "line": 116
+    },
+    {
+     "name": "Contraction.GradedGraph.Encoding.encode_inherit_some",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphInheritance.lean",
+     "line": 189
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 172,
-     "end_line": 178
+     "line": 182,
+     "end_line": 188
     }
    ],
    "cites": [],
@@ -10970,8 +10996,8 @@
    "title": "Doubling",
    "label": "lem:classical-doubling",
    "file": "sections/app-proofs-classical.tex",
-   "line": 222,
-   "end_line": 229,
+   "line": 232,
+   "end_line": 239,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -10980,8 +11006,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 232,
-     "end_line": 250
+     "line": 242,
+     "end_line": 260
     }
    ],
    "cites": [],
@@ -11002,8 +11028,8 @@
    "title": "Exponential decay",
    "label": "lem:classical-decay",
    "file": "sections/app-proofs-classical.tex",
-   "line": 252,
-   "end_line": 259,
+   "line": 262,
+   "end_line": 269,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -11012,8 +11038,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 262,
-     "end_line": 287
+     "line": 272,
+     "end_line": 297
     }
    ],
    "cites": [
@@ -11036,8 +11062,8 @@
    "title": "Inversion",
    "label": "lem:classical-inversion",
    "file": "sections/app-proofs-classical.tex",
-   "line": 289,
-   "end_line": 300,
+   "line": 299,
+   "end_line": 310,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "partly Lean",
@@ -11082,8 +11108,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 322,
-     "end_line": 346
+     "line": 332,
+     "end_line": 356
     }
    ],
    "cites": [

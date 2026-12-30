@@ -167,7 +167,17 @@ $F, G, H \in \mathfrak{D}$, and the inherited encoding of
 $\mathfrak{D}_{FG}$, we have $A_{(F \exe G) H} = A_{FH} \cup A_{GH}$, and
 $\enc H$ is the same in both encodings.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean, for any fixed ground term in place of nil: for the
+% encodings Contraction.GradedGraph.Encoding of families without triple
+% vertices, Contraction.GradedGraph.NoTripleVertices, three distinct
+% graphs of them and the inherited encoding
+% Contraction.GradedGraph.Encoding.inherit, the cut,
+% Contraction.GradedGraph.Encoding.cut_inherit, and enc H,
+% Contraction.GradedGraph.Encoding.encode_inherit_some, at 03c48aef;
+% departures, one line each:
+% the family is indexed by any type, each graph with its own edges;
+% the inherited family gives the graph execution a new index;
+% the field is any commutative ring, a field for the encodings
 
 \begin{proof}
 No vertex lies in $F$, $G$ and $H$, so
