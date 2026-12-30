@@ -4410,7 +4410,7 @@
     {
      "name": "Contraction.coefficientwise_seriesExp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 484
+     "line": 486
     }
    ],
    "proofs": [
@@ -4917,12 +4917,12 @@
     {
      "name": "Contraction.MultiplicityOperators.multiplicityExpectation_add",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 238
+     "line": 240
     },
     {
      "name": "Contraction.MultiplicityOperators.multiplicityExpectation_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 248
+     "line": 250
     },
     {
      "name": "Contraction.LinearContractionSystem.classOperators",
@@ -5011,32 +5011,32 @@
     {
      "name": "Contraction.MultiplicityOperators.execution_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 354
+     "line": 356
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 362
+     "line": 364
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_stages",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 385
+     "line": 387
     },
     {
      "name": "Contraction.MultiplicityOperators.foldl_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 373
+     "line": 375
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 393
+     "line": 395
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_execution_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean",
-     "line": 402
+     "line": 404
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraExecution_algebraExecution_eq_classContraction",
@@ -8268,7 +8268,7 @@
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "Lean",
-   "status": "Lean, by another route: on the unlabelled algebra, Contraction.hide_seriesOfEdges, for the series of edges Contraction.seriesOfEdges of Definition def:goi-edges, with the edges Contraction.edge, on locations listed without repetition, and the second sentence, Omega = z omega, Contraction.hide_seriesOfEdges_X_smul, at main 512e1b67; on the classes of stellar resolution with infinitely many positions, over a characteristic-zero field, the same formula for Forget of the execution on A of iota S, relative to any R that contains every literal on A, as completeness does, which is S_A by Corollary cor:closure-forgets, Contraction.map_forgetLabelsAlg_algebraExecution_seriesOfEdges, at main bfb8969c; proved on the ground algebra of Proposition prop:goi-ground, through Contraction.groundAlgHom, from the first display of Theorem thm:goi-wick, Contraction.expectation_powerSeriesMap_groundAlgHom: e^{Delta_A} e^S = det(1 - P_A Omega)^{-1} e^Q on the polynomials, with e^{Delta_A} the exponential of the Laplacian in that display, P_A the projection on the locations on A and Q the series of edges of Omega (1 - P_A Omega)^{-1}, as both sides solve one causal differential equation, Contraction.coefficientwise_locExp_seriesExp_groundEdges, and not by the paper's proof through Lemma lem:goi-cycles-paths; computed, check C7 of the computed checks (Appendix app:checks)",
+   "status": "Lean, by another route: on the unlabelled algebra, Contraction.hide_seriesOfEdges, for the series of edges Contraction.seriesOfEdges of Definition def:goi-edges, with the edges Contraction.edge, on locations listed without repetition, and the second sentence, Omega = z omega, Contraction.hide_seriesOfEdges_X_smul, at main 512e1b67; on the classes of stellar resolution with infinitely many positions, the same formula for Forget of the execution on A of iota S, relative to any R that contains every literal on A, as completeness does, which is S_A by Corollary cor:closure-forgets, Contraction.map_forgetLabelsAlg_algebraExecution_seriesOfEdges, at main bfb8969c; proved on the ground algebra of Proposition prop:goi-ground, through Contraction.groundAlgHom, from the first display of Theorem thm:goi-wick, Contraction.expectation_powerSeriesMap_groundAlgHom: e^{Delta_A} e^S = det(1 - P_A Omega)^{-1} e^Q on the polynomials, with e^{Delta_A} the exponential of the Laplacian in that display, P_A the projection on the locations on A and Q the series of edges of Omega (1 - P_A Omega)^{-1}, as both sides solve one causal differential equation, Contraction.coefficientwise_locExp_seriesExp_groundEdges, and not by the paper's proof through Lemma lem:goi-cycles-paths; computed, check C7 of the computed checks (Appendix app:checks)",
    "lean": [
     {
      "name": "Contraction.hide_seriesOfEdges",

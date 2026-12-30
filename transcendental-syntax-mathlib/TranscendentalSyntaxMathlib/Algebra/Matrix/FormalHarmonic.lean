@@ -125,7 +125,8 @@ theorem map_derivative_geometric {B : Matrix n n (PowerSeries R)}
     _ = geometric B * B.map d⁄dX * geometric B := by rw [← Matrix.mul_assoc, ← h]
 
 omit [Algebra ℚ R] in
-/-- `(Ω N)' = (1 + Ω N P) Ω' N` for `N = (1 - P Ω)⁻¹` and a constant `P`. -/
+/-- `(Ω N)' = (1 + Ω N P) Ω' N` for `N = (1 - P Ω)⁻¹`, a constant `P` and `P Ω` without constant
+term. -/
 theorem map_derivative_mul_geometric {P Ω : Matrix n n (PowerSeries R)}
     (hP : P.map d⁄dX = 0) (hB : ∀ i j, ((P * Ω) i j).constantCoeff = 0) :
     (Ω * geometric (P * Ω)).map d⁄dX =
