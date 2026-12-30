@@ -382,7 +382,7 @@ symbol in R is a retract of ({b}, χ_1) for every symbol b, b in R included,
 `Contraction.AtOne.KarCfg.retractCode`. The status comment of Theorem 8.7 names
 these declarations at this commit.
 
-The commit `ec3906e1` that adds
+The commit `ec3906e1` that added
 `Lists/AtOne/Cfg/CodeEncoders.lean` to `main` proves, for Sym infinite and
 every interface R without b, the first half of the first sentence of
 Theorem 8.7(2), adec(R) ∘ enc(R) = id_R, by Step 7 (a) of the proof,
@@ -406,7 +406,7 @@ product of sums is the sum of the products,
 Σ_n W^n / |G_n|, the composite. The rows of Definition 7.9 and Theorem 8.7
 name these declarations at this commit.
 
-The commit `2e2d1654` that adds `Algebra/LafontCategories.lean`
+The commit `2e2d1654` that added `Algebra/LafontCategories.lean`
 and `Lists/AtOne/Cfg/CodeRetracts.lean` to `main`, after
 `ec3906e1`, proves, for Sym infinite, the second sentences of Theorem 8.7(2)
 and (3) on every object of Kar(Cfg), the comonad of Corollary 8.8 on all of
@@ -779,11 +779,11 @@ points of R*; and `Lists/AtOne/Logic/ProgDuals.lean` gives the dual of a type
 on R*, identifies it with Lean's dual through the unitor R* ⊗ I ≅ R*, and
 proves Theorem 4.3 for the paper's own Prog.
 
-Six rows also give declarations at the commit `8d2494dc` that adds them
+Six rows also give declarations at the commit `8d2494dc` that added them
 to `main`, and say so: those
 of Lemma 3.9, Lemma 3.10, Proposition 3.11, Proposition 3.14, Proposition
 3.15 and Theorem 4.2. There `Lists/AtOne/Prog/DisjointInterfaces.lean`
-proves, from the union of Definition 2.7, which is on `main`, that the
+proves, from the union of Definition 2.7, that the
 associator, the symmetry and the right unitor of the paper's own Prog are
 identities on interfaces with pairwise no common symbol; `Types/Par.lean`
 proves that the par of closed predicates preserves all meets in each
