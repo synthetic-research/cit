@@ -80,6 +80,7 @@ import TranscendentalSyntax.Width.Patterns.ProbeShape
 import TranscendentalSyntax.Width.Scanner.Bits
 import TranscendentalSyntax.Width.Scanner.Classes
 import TranscendentalSyntax.Width.Scanner.CodeExecution
+import TranscendentalSyntax.Width.Scanner.CodeInjectivity
 import TranscendentalSyntax.Width.Scanner.CodeSizes
 import TranscendentalSyntax.Width.Scanner.Codes
 import TranscendentalSyntax.Width.Scanner.Conservation

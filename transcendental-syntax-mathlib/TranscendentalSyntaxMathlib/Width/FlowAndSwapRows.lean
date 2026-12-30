@@ -44,7 +44,7 @@ Uses, from the core: `Clause`; `Literal` with `Complementary`; `Term` with `vars
 `CoversWords`), `Width/LinearArguments.lean` (`Linear.eq_of_subtermAt_var`),
 `Width/OneSidedSharing.lean` (`OneSidedMarking`, `oneSidedSharing_satisfiesH_iff`),
 `Width/DominantPositions.lean` (`DominantChoice`, `dominantPositions_satisfiesH_iff`),
-`Width/SlotProducts.lean` (`rotationFlow`), `Width/TwoClauseCounts.lean`
+`Width/SlotProducts.lean` (`rotationFlow`), `Width/WordHeights.lean`
 (`OneSymbol.uniformHeight_iff_words`) and `Width/FlowAndSwap.lean` (`flowAndSwap`,
 `rotationFlow_one`, `one_flow_and_swap`). From Mathlib: `Fintype`. From Lean's library, besides
 the rules of equality and of the connectives: `decide` with `of_decide_eq_false` and

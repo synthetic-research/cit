@@ -55,8 +55,10 @@ In diagrammatic order, `f ≫ g` is the paper's `g ∘ f`.
   `KarCfg.cofree`; in particular `(!, d, dig)` is a comonad on their full subcategory
   (`KarCfg.expFunctor`, `KarCfg.expComonad`).
 
-Not here: the second sentences of (2) and (3) for interfaces with two symbols or more, the
-comonoids of (4) and (5), and, in Corollary 8.8, `m` and `u^♯ = e^{enc(R) ∘ u}`.
+Not here: the second sentences of (2) and (3) for interfaces with two symbols or more, which
+`Lists/AtOne/Cfg/CodeRetracts.lean` proves on every object, with the comonad on all of
+`Kar(Cfg)`; the comonoids of (4) and (5); and, in Corollary 8.8, `m` and
+`u^♯ = e^{enc(R) ∘ u}`.
 
 Package declarations used: `CofreeCommComon`, `CofreeCommComon.X`, `CofreeCommComon.der`,
 `CofreeCommComon.nonempty_of_retract` (from `Algebra/CofreeComonoids.lean`); `CofreeCommComon.dig`,

@@ -362,6 +362,18 @@ theorem allRules_flowHeight_le (p : Path Symbol) {H : Nat} (h : maxHeight p ≤ 
     change max (flowHeight a b) (maxHeight p) ≤ H at h
     exact ⟨by omega, ih (by omega)⟩
 
+/-- The largest height of the flows of a path is at most `h` when each of these flows has height
+at most `h`: the converse of `allRules_flowHeight_le`. -/
+theorem maxHeight_le_of_allRules (p : Path Symbol) {h : Nat}
+    (hp : p.allRules fun a b => flowHeight a b ≤ h) : maxHeight p ≤ h := by
+  induction p with
+  | one _ _ => exact hp
+  | cons a b p ih =>
+    change max (flowHeight a b) (maxHeight p) ≤ h
+    have := ih hp.2
+    have := hp.1
+    omega
+
 /-- Proposition "Graded clauses"(2), first half (being placed in Paper IV (Resources) Section 7),
 as the appendix states it for many flows: the principal product of graded flows that share no
 variable is graded, of height at most the largest of their heights. -/
