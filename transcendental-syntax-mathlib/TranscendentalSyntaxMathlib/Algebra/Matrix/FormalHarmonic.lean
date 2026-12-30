@@ -102,5 +102,40 @@ theorem derivative_harmonic (A : Matrix n n (PowerSeries R))
     exact derivative_harmonicTerm_succ A k
   rw [hsum]
 
+omit [Algebra ℚ R] in
+/-- The derivative of the geometric inverse: `((1 - B)⁻¹)' = (1 - B)⁻¹ B' (1 - B)⁻¹`, for `B`
+without constant term. -/
+theorem map_derivative_geometric {B : Matrix n n (PowerSeries R)}
+    (hB : ∀ i j, (B i j).constantCoeff = 0) :
+    (geometric B).map d⁄dX = geometric B * B.map d⁄dX * geometric B := by
+  have h1 := one_sub_mul_geometric B hB
+  have h2 := geometric_mul_one_sub B hB
+  have hdsub : (1 - B).map d⁄dX = -(B.map d⁄dX) := by
+    refine Matrix.ext fun i j => ?_
+    have h := congrFun (congrFun
+      (MatrixVariation.map_derivation_one (n := n) (R := R) (S := PowerSeries R) d⁄dX) i) j
+    rw [Matrix.map_apply, Matrix.zero_apply] at h
+    rw [Matrix.map_apply, Matrix.sub_apply, map_sub, h, zero_sub, Matrix.neg_apply,
+      Matrix.map_apply]
+  have h := congrArg (fun Y => Y.map d⁄dX) h2
+  rw [MatrixVariation.map_derivation_mul, hdsub, MatrixVariation.map_derivation_one,
+    Matrix.mul_neg, neg_add_eq_zero] at h
+  calc (geometric B).map d⁄dX
+      = (geometric B).map d⁄dX * ((1 - B) * geometric B) := by rw [h1, Matrix.mul_one]
+    _ = geometric B * B.map d⁄dX * geometric B := by rw [← Matrix.mul_assoc, ← h]
+
+omit [Algebra ℚ R] in
+/-- `(Ω N)' = (1 + Ω N P) Ω' N` for `N = (1 - P Ω)⁻¹`, a constant `P` and `P Ω` without constant
+term. -/
+theorem map_derivative_mul_geometric {P Ω : Matrix n n (PowerSeries R)}
+    (hP : P.map d⁄dX = 0) (hB : ∀ i j, ((P * Ω) i j).constantCoeff = 0) :
+    (Ω * geometric (P * Ω)).map d⁄dX =
+      (1 + Ω * geometric (P * Ω) * P) * Ω.map d⁄dX * geometric (P * Ω) := by
+  have hdB : (P * Ω).map d⁄dX = P * Ω.map d⁄dX := by
+    rw [MatrixVariation.map_derivation_mul, hP, Matrix.zero_mul, add_zero]
+  rw [MatrixVariation.map_derivation_mul, map_derivative_geometric hB, hdB]
+  simp only [Matrix.add_mul, Matrix.one_mul, Matrix.mul_assoc]
+  exact add_comm _ _
+
 end MatrixSeries
 end Contraction
