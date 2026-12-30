@@ -19,26 +19,25 @@ as for the caps of `Lists/AtOne/Prog/InterfaceDuals.lean`; and from the monoidal
 `Lists/AtOne/Logic/ProgSlackTensor.lean` uses it for the points of the internal hom.
 
 Package declarations used: `Logic.Prog`, `Logic.Prog.Hom.liesOn`, `Logic.Prog.Hom.series`,
-`Logic.Prog.Relabelling.toEquiv`, `Logic.Prog.compSeries`, `Logic.Prog.comp_def`,
-`Logic.Prog.id_eq_wires`, `Logic.Prog.leftIn`, `Logic.Prog.ports`, `Logic.Prog.relabel_inl_comp`,
-`Logic.Prog.rightIn`, `Logic.Prog.sign`, `Logic.Prog.wireSeries`, `Logic.Prog.wires` (from
-`ExecutionRules/Category.lean`); `Logic.Prog.Pairing`, `Logic.Prog.Pairing.ofDual`,
-`Logic.Prog.Pairing.sign_apply`, `Logic.Prog.Pairing.toEquiv`, `Logic.Prog.coevaluation`,
-`Logic.Prog.coevaluation_series`, `Logic.Prog.dual` (from `ExecutionRules/Duality.lean`);
-`Logic.Prog.tensorHom_series`, `Logic.Prog.unit`, `Logic.Prog.whiskerLeft_def` (from
-`ExecutionRules/Monoidal.lean`); `Logic.ExecutionRules`, `Logic.ExecutionRules.HasLiteral`,
-`Logic.ExecutionRules.relabel`, `Logic.ExecutionRules.relabel_congr`,
-`Logic.ExecutionRules.relabel_injective`, `Logic.ExecutionRules.relabel_relabel`,
-`Logic.ExecutionRules.relabel_signedWire`, `Logic.ExecutionRules.wire`, `Logic.signedWire`,
-`Logic.signedWire_flip`, `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`); `wire` (from
-`Lists/AtOne/Identity.lean`); `CalculusProg` (from `Lists/AtOne/Prog/Calculus.lean`);
+`Logic.Prog.compSeries`, `Logic.Prog.comp_def`, `Logic.Prog.id_eq_wires`, `Logic.Prog.leftIn`,
+`Logic.Prog.ports`, `Logic.Prog.relabel_inl_comp`, `Logic.Prog.rightIn`, `Logic.Prog.sign`,
+`Logic.Prog.wireSeries`, `Logic.Prog.wires` (from `ExecutionRules/Category.lean`);
+`Logic.Prog.Pairing`, `Logic.Prog.Pairing.ofDual`, `Logic.Prog.Pairing.sign_apply`,
+`Logic.Prog.Pairing.toEquiv`, `Logic.Prog.coevaluation`, `Logic.Prog.coevaluation_series` (from
+`ExecutionRules/Duality.lean`); `Logic.Prog.tensorHom_series`, `Logic.Prog.unit`,
+`Logic.Prog.whiskerLeft_def` (from `ExecutionRules/Monoidal.lean`); `Logic.ExecutionRules`,
+`Logic.ExecutionRules.HasLiteral`, `Logic.ExecutionRules.relabel`,
+`Logic.ExecutionRules.relabel_congr`, `Logic.ExecutionRules.relabel_injective`,
+`Logic.ExecutionRules.relabel_relabel`, `Logic.ExecutionRules.relabel_signedWire`,
+`Logic.ExecutionRules.wire`, `Logic.signedWire`, `Logic.signedWire_flip`, `Logic.sumElimEmbedding`
+(from `ExecutionRules/Rules.lean`); `CalculusProg` (from `Lists/AtOne/Prog/Calculus.lean`);
 `Logic.Prog.pointIn`, `Logic.Prog.tensorIn` (from `Lists/AtOne/Prog/Evaluations.lean`);
 `InterfaceProg.pointAt`, `InterfaceProg.relabel_comp_μIso`, `InterfaceProg.relabel_series_of_eq`,
 `InterfaceProg.tensorAt` (from `Lists/AtOne/Prog/InterfaceEvaluations.lean`); `Interface`,
 `Interface.symbols`, `Interface.toProg`, `InterfaceProg`, `InterfaceProg.dual`,
 `InterfaceProg.toCalculus`, `InterfaceProg.εIso`, `InterfaceProg.μIso` (from
 `Lists/AtOne/Prog/Interfaces.lean`); `Logic.ExecutionRules.execute_bend` (from
-`Lists/AtOne/Prog/Trace.lean`); `Series` (from `Lists/AtOne/Series.lean`).
+`Lists/AtOne/Prog/Trace.lean`).
 
 Core declarations used: `Sign`, `Sign.flip`, `Sign.flip_flip`.
 
@@ -173,7 +172,9 @@ open ExecutionRules
 variable {Sym : Type u} {Ω : Type u} [Infinite Sym]
 
 /-- **Currying a morphism into a point**: `curry (ρ ≫ f)`, the point of `R ⊸ S = R* ⊗ S` that
-names `f : R ⟶ S`, is the cup of `R` followed by `R* ⊗ f`. -/
+names `f : R ⟶ S`, is the cup of `R` followed by `R* ⊗ f`. It is Mathlib's
+`tensorLeftHomEquiv_symm_coevaluation_comp_whiskerLeft`, read through the currying of the closed
+structure of the left duals. -/
 theorem curry_rightUnitor_hom_comp {R S : InterfaceProg Sym} (f : R ⟶ S) :
     curry ((ρ_ R).hom ≫ f) = η_ R.dual R ≫ R.dual ◁ f := by
   rw [curry_eq]

@@ -22,11 +22,12 @@ scalars, with the dual on `R*` of `Lists/AtOne/Logic/ProgDuals.lean`:
   `R ⊸ S = R* ⊗ S` has the series of the morphism `R ⟶ S` that it names
   (`InterfaceProg.relabel_homPoint`, `InterfaceProg.relabel_pointHom`), and the test `u + y` has
   the series `u + y` (`InterfaceProg.relabel_evalTest`);
-* Theorem 4.11(2): the points of `pol(K) ⅋ W` are the morphisms `f` with `f ∘ K ≤ W`, the maps
-  `⟨K, K⟩ ⟶ ⟨W, W⟩` (`InterfaceProg.mem_par_polar_iff`, `InterfaceProg.mem_par_polar_iff_isMap`),
-  and `C(A, B) = (pol(U) ⅋ V) ∧ (pol(U') ⅋ V')` (`InterfaceProg.setOf_isMap_eq_par`);
-* **Theorem 4.11** with the paper's par, units and duals, in one statement:
-  `InterfaceProg.intervalFormulas`.
+* Theorem 4.11(2): for closed `K` and `W`, the points of `pol(K) ⅋ W` are the morphisms `f` with
+  `f ∘ K ≤ W`, the maps `⟨K, K⟩ ⟶ ⟨W, W⟩` (`InterfaceProg.mem_par_polar_iff`,
+  `InterfaceProg.mem_par_polar_iff_isMap`), and `C(A, B) = (pol(U) ⅋ V) ∧ (pol(U') ⅋ V')`
+  (`InterfaceProg.setOf_isMap_eq_par`);
+* the parts of Theorem 4.11 proved here for the paper's own `Prog`, in one statement
+  (`InterfaceProg.intervalFormulas`).
 
 Package declarations used: `Logic.Prog.Hom.series` (from `ExecutionRules/Category.lean`);
 `Logic.ExecutionRules`, `Logic.ExecutionRules.relabel`, `Logic.ExecutionRules.relabel_congr`,
@@ -258,10 +259,10 @@ theorem mem_par_polar_iff_isMap {R S : InterfaceProg Sym} {K : Set (𝟙_ (Inter
   (mem_par_polar_iff q hK hW g).trans
     ((isMap_ival_iff subset_rfl subset_rfl hW (pointHom g)).trans (and_self_iff)).symm
 
-/-- **The maps `A ⟶ B` are the guaranteed points of `A* ⅋ B`** (Theorem 4.11(2)):
-`C(A, B) = (pol(U) ⅋ V) ∧ (pol(U') ⅋ V')` for interval types `A = ⟨U, U'⟩` and `B = ⟨V, V'⟩`,
-with `pol(U)` and `pol(U')` read on the points of `R*`, as predicates on the points of
-`R ⊸ S = R* ⊗ S`. -/
+/-- **The maps `A ⟶ B` are the points satisfying `(pol(U) ⅋ V) ∧ (pol(U') ⅋ V')`** (Theorem
+4.11(2)): `C(A, B) = (pol(U) ⅋ V) ∧ (pol(U') ⅋ V')` for interval types `A = ⟨U, U'⟩` and
+`B = ⟨V, V'⟩`, with `pol(U)` and `pol(U')` read on the points of `R*`, as predicates on the
+points of `R ⊸ S = R* ⊗ S`. -/
 theorem setOf_isMap_eq_par {A B : SlackType q} (hA : IsInterval q A) (hB : IsInterval q B) :
     {g : 𝟙_ (InterfaceProg Sym) ⟶ (ihom A.interface).obj B.interface |
         IsMap A B (pointHom g)} =
