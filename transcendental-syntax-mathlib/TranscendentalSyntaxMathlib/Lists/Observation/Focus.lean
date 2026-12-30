@@ -697,7 +697,7 @@ theorem unit_focus_all_iff [Fintype I] [Fintype J]
 end Focus
 
 
-/-! ## Least rank of a finite flat point (Theorem 4.23(1)–(2), RES-041; Theorem 4.8(4), RES-026)
+/-! ## Least rank of a finite flat point (Theorem 4.53(1)–(2), RES-041; Theorem 4.8(4), RES-026)
 
 Rank uses the maximum of a variant-invariant resource measure.
 The nonzero canonical representatives are necessary in every
@@ -823,10 +823,81 @@ theorem indexedZeta_normalSupport (P : I → Term Symbol) (w : I → ℝ≥0∞)
     _ = zeta T a x := normal_zeta T a x
     _ = _ := zeta_aggregate P w T (mem_representativeSupport P) x
 
+/-- `normalWeight T b r` depends only on the values of `b` on `T` and at `r`. -/
+theorem normalWeight_congr {T : Finset (Term Symbol)} {b c : Term Symbol → ℝ≥0∞}
+    (hT : ∀ t ∈ T, b t = c t) {r : Term Symbol} (hr : b r = c r) :
+    normalWeight T b r = normalWeight T c r := by
+  classical
+  have he : StrictMasked T b r ↔ StrictMasked T c r := by
+    constructor
+    · rintro ⟨t, ht, hrt, htr, hb⟩
+      exact ⟨t, ht, hrt, htr, (hT t ht).symm.trans hb⟩
+    · rintro ⟨t, ht, hrt, htr, hc⟩
+      exact ⟨t, ht, hrt, htr, (hT t ht).trans hc⟩
+  unfold normalWeight
+  rw [he, hr]
+
+/-- **Theorem 4.8 (RES-026)**, part (3), existence, with no supply of new symbols: the finite flat
+point of `normalSupport`, with a flow of `u` for each class and the normal coefficient as its
+weight, has the coefficients of `N(u)`. -/
+theorem aggregate_normalSupport (P : I → Term Symbol) (a : I → ℝ≥0∞) (s : Term Symbol) :
+    aggregate (fun t : normalSupport P a => P (normalSource P a t))
+      (fun t => indexedNormal P a t.val) (representative s) = indexedNormal P a s := by
+  classical
+  unfold aggregate
+  by_cases hs : representative s ∈ normalSupport P a
+  · rw [Finset.sum_eq_single (⟨representative s, hs⟩ : normalSupport P a)]
+    · exact indexedNormal_variant P a (representative_variant s)
+    · intro t hmem hne
+      exact (hne (Subtype.ext ((normalSource_rep P a t).symm.trans
+        (Finset.mem_filter.mp hmem).2))).elim
+    · intro hn
+      exact (hn (Finset.mem_filter.mpr ⟨Finset.mem_univ _, normalSource_rep P a _⟩)).elim
+  · have h0 : indexedNormal P a s = 0 := by
+      by_contra hne
+      refine hs ((mem_normalSupport P a _).mpr ⟨?_, ?_⟩)
+      · by_contra hm
+        exact hne (indexedNormal_absent P a s hm)
+      · rwa [indexedNormal_variant P a (representative_variant s)]
+    rw [h0]
+    refine Finset.sum_eq_zero fun t hmem => absurd ?_ hs
+    rw [← (Finset.mem_filter.mp hmem).2, normalSource_rep]
+    exact t.2
+
+/-- **Theorem 4.8 (RES-026)**, part (3), existence, with no supply of new symbols: the normal form
+of the finite flat point of `normalSupport` is itself. -/
+theorem indexedNormal_normalSupport (P : I → Term Symbol) (a : I → ℝ≥0∞) (s : Term Symbol) :
+    indexedNormal (fun t : normalSupport P a => P (normalSource P a t))
+        (fun t => indexedNormal P a t.val) s =
+      aggregate (fun t : normalSupport P a => P (normalSource P a t))
+        (fun t => indexedNormal P a t.val) (representative s) := by
+  classical
+  have hsub : representativeSupport (fun t : normalSupport P a => P (normalSource P a t)) ⊆
+      representativeSupport P := by
+    intro r hr
+    obtain ⟨t, -, rfl⟩ := Finset.mem_image.mp hr
+    show representative (P (normalSource P a t)) ∈ representativeSupport P
+    rw [normalSource_rep]
+    exact ((mem_normalSupport P a t.val).mp t.2).1
+  have hT : ∀ r ∈ representativeSupport P,
+      aggregate (fun t : normalSupport P a => P (normalSource P a t))
+        (fun t => indexedNormal P a t.val) r =
+      normalWeight (representativeSupport P) (aggregate P a) r := by
+    intro r hr
+    rw [← representativeSupport_fixed P r hr]
+    exact aggregate_normalSupport P a r
+  rw [indexedNormal_on_extension (fun t : normalSupport P a => P (normalSource P a t))
+      (fun t => indexedNormal P a t.val) (representativeSupport P) hsub,
+    aggregate_normalSupport P a s,
+    normalWeight_congr hT (r := representative s) (aggregate_normalSupport P a s),
+    normalWeight_idem]
+  rfl
+
 /-- Attainment with original-source representatives and the
-optimal maximum variant-invariant resource measure. -/
+optimal maximum variant-invariant resource measure, with no supply
+of new symbols. -/
 theorem normalRank_attained
-    (fresh : FreshSupply Symbol) (measure : Term Symbol → Nat)
+    (measure : Term Symbol → Nat)
     (hinv : ∀ s t, Variant s t → measure s = measure t)
     (P : I → Term Symbol) (w : I → ℝ≥0∞) :
     let Q := fun s : ↥(normalSupport P w) => P (normalSource P w s)
@@ -835,10 +906,10 @@ theorem normalRank_attained
       presentationRank measure Q = normalRank measure P w := by
   classical
   dsimp
-  have h := (indexed_normal_iff fresh P
-    (fun s : ↥(normalSupport P w) => P (normalSource P w s)) w
-    (fun s => indexedNormal P w s.val)).mp
-    (fun x _ => (indexedZeta_normalSupport P w x).symm)
+  have h : ∀ s, indexedNormal P w s = indexedNormal
+      (fun s : ↥(normalSupport P w) => P (normalSource P w s))
+      (fun s => indexedNormal P w s.val) s := fun s =>
+    ((indexedNormal_normalSupport P w s).trans (aggregate_normalSupport P w s)).symm
   refine ⟨h,le_antisymm ?_ (normalRank_minimal measure hinv _ _ _ _ h)⟩
   apply Finset.sup_le
   intro s _
@@ -853,14 +924,13 @@ noncomputable def supportRank (measure : Term Symbol → Nat) (P : I → Term Sy
     (w : I → ℝ≥0∞) : Nat :=
   normalRank measure P (supportInflate ∘ w)
 
-theorem supportRank_minimal
-    (fresh : FreshSupply Symbol) (measure : Term Symbol → Nat)
-    (hinv : ∀ s t, Variant s t → measure s = measure t)
+/-- Two finite flat points whose ground weights vanish at the same ground terms have the same
+normal form once their nonzero weights are raised to `∞`. -/
+theorem indexedNormal_inflate_of_support
+    (fresh : FreshSupply Symbol)
     (P : I → Term Symbol) (Q : J → Term Symbol) (w : I → ℝ≥0∞) (v : J → ℝ≥0∞)
     (h : ∀ s, GroundTerm s → (indexedZeta P w s = 0 ↔ indexedZeta Q v s = 0)) :
-    supportRank measure P w ≤ presentationRank measure Q := by
-  unfold supportRank
-  apply normalRank_minimal measure hinv P Q (supportInflate ∘ w) (supportInflate ∘ v)
+    ∀ s, indexedNormal P (supportInflate ∘ w) s = indexedNormal Q (supportInflate ∘ v) s := by
   apply (indexed_normal_iff fresh _ _ _ _).mp
   intro s hs
   rw [indexedZeta_inflate,indexedZeta_inflate]
@@ -870,10 +940,23 @@ theorem supportRank_minimal
   · have hz' : indexedZeta Q v s ≠ 0 := fun he => hz ((h s hs).mpr he)
     simp [supportInflate,hz,hz']
 
-/-- The saturated rank is attained by a subfamily of original
-patterns, with extended nonnegative coefficients. -/
-theorem supportRank_attained
+/-- No finite flat point whose ground weights vanish exactly where those of `u` do has a
+smaller rank than the saturated rank of `u`. -/
+theorem supportRank_minimal
     (fresh : FreshSupply Symbol) (measure : Term Symbol → Nat)
+    (hinv : ∀ s t, Variant s t → measure s = measure t)
+    (P : I → Term Symbol) (Q : J → Term Symbol) (w : I → ℝ≥0∞) (v : J → ℝ≥0∞)
+    (h : ∀ s, GroundTerm s → (indexedZeta P w s = 0 ↔ indexedZeta Q v s = 0)) :
+    supportRank measure P w ≤ presentationRank measure Q := by
+  unfold supportRank
+  exact normalRank_minimal measure hinv P Q (supportInflate ∘ w) (supportInflate ∘ v)
+    (indexedNormal_inflate_of_support fresh P Q w v h)
+
+/-- The saturated rank is attained by a subfamily of original
+patterns, with extended nonnegative coefficients, with no supply of
+new symbols. -/
+theorem supportRank_attained
+    (measure : Term Symbol → Nat)
     (hinv : ∀ s t, Variant s t → measure s = measure t)
     (P : I → Term Symbol) (w : I → ℝ≥0∞) :
     let a := supportInflate ∘ w
@@ -885,7 +968,7 @@ theorem supportRank_attained
   let a := supportInflate ∘ w
   let Q := fun s : ↥(normalSupport P a) => P (normalSource P a s)
   let v := fun s : ↥(normalSupport P a) => indexedNormal P a s.val
-  obtain ⟨_,hr⟩ := normalRank_attained fresh measure hinv P a
+  obtain ⟨_,hr⟩ := normalRank_attained measure hinv P a
   change (∀ s, GroundTerm s → (indexedZeta P w s = 0 ↔ indexedZeta Q v s = 0)) ∧
     presentationRank measure Q = normalRank measure P a
   refine ⟨?_,hr⟩
@@ -897,7 +980,7 @@ theorem supportRank_attained
 end IntrinsicRank
 
 
-/-! ## Rank at a focus in every regime (Definition 4.22, RES-040; Theorem 4.23, RES-041) -/
+/-! ## Rank at a focus in every regime (Definition 4.52, RES-040; Theorem 4.53, RES-041) -/
 
 inductive ScalarFocus
   | finite
@@ -946,9 +1029,10 @@ theorem presentationRank_equiv (e : I ≃ H) (measure : Term Symbol → Nat)
 
 /-- Realize the attaining support in the source index universe.
 A finite enumeration avoids equating that universe with the symbol
-universe. Every selected pair is literally an original source pair. -/
+universe. Every selected pair is literally an original source pair.
+No supply of new symbols is needed. -/
 theorem normalPair_attains
-    (fresh : FreshSupply Symbol) (measure : Term Symbol → Nat)
+    (measure : Term Symbol → Nat)
     (hinv : ∀ s t, Variant s t → measure s = measure t)
     (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞) :
     ∃ (n : Nat) (Q : ULift.{u} (Fin n) → GroundProbe.Pair Symbol)
@@ -963,7 +1047,7 @@ theorem normalPair_attains
     Equiv.ulift.trans (Fintype.equivFin ↥S).symm
   let Q₀ : ↥S → GroundProbe.Pair Symbol := fun s => P (normalSource F w s)
   let v₀ : ↥S → ℝ≥0∞ := fun s => indexedNormal F w s.val
-  obtain ⟨_,hr⟩ := normalRank_attained fresh measure hinv F w
+  obtain ⟨_,hr⟩ := normalRank_attained measure hinv F w
   refine ⟨_,Q₀ ∘ e,v₀ ∘ e,?_,?_,?_⟩
   · intro s
     exact (indexedZeta_equiv e (fun j => pack (Q₀ j)) v₀ s).trans
@@ -1041,7 +1125,7 @@ theorem focusRank_attained
         indexedNormal (fun j => pack (Q j)) v s) ∧
       presentationRank measure (fun j => pack (Q j)) = normalRank measure (fun i => pack (P i)) w ∧
       (∀ j, ∃ i, Q j = P i) := by
-    obtain ⟨n,Q,v,hz,hr,hs⟩ := normalPair_attains fresh measure hinv P w
+    obtain ⟨n,Q,v,hz,hr,hs⟩ := normalPair_attains measure hinv P w
     exact ⟨n,Q,v,(indexed_normal_iff fresh _ _ w v).mp (fun s _ => (hz s).symm),hr,hs⟩
   let E : ULift.{u} (Fin 0) → GroundProbe.Pair Symbol := fun j => Fin.elim0 j.down
   let z : ULift.{u} (Fin 0) → ℝ≥0∞ := fun j => Fin.elim0 j.down
@@ -1073,7 +1157,7 @@ theorem focusRank_attained
     · obtain ⟨n,Q,v,hn,hr,hs⟩ := normal
       exact ⟨n,Q,v,(unit_focus_below_one_iff fresh hne P Q w v p hp).mpr hn,
         by simpa [focusRank,hp] using hr,hs⟩
-    · obtain ⟨n,Q,v,hz,hr,hs⟩ := normalPair_attains fresh measure hinv P (supportInflate ∘ w)
+    · obtain ⟨n,Q,v,hz,hr,hs⟩ := normalPair_attains measure hinv P (supportInflate ∘ w)
       have hn : ∀ s, GroundTerm s →
           (indexedZeta (fun i => pack (P i)) w s = 0 ↔
            indexedZeta (fun j => pack (Q j)) v s = 0) := by
@@ -1087,7 +1171,8 @@ theorem focusRank_attained
 end FocusRank
 
 
-/-! ## In the regimes with the Booleans, the rank is that of the maximal flows (Theorem 4.23(2), RES-041; Proposition 4.5(3), RES-023) -/
+/-! ## In the regimes with the Booleans, the rank is that of the maximal flows
+(Theorem 4.53(2), RES-041; Proposition 4.5(3), RES-023) -/
 
 section PositiveBasis
 universe u

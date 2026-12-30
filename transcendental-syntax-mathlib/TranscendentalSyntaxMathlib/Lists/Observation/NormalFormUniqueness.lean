@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Lists.Observation.Focus
+import TranscendentalSyntaxMathlib.Lists.Observation.NormalForms
 import Mathlib.Data.Set.Card
 
 /-!
@@ -16,32 +16,32 @@ set of symbols that parts (2) to (4) use.
 
 `Lists/Observation/Focus.lean` presents `N(u)` as a finite flat point: an index for each class
 with a nonzero normal coefficient (`normalSupport`), a flow of `u` in that class as its term
-(`normalSource`), and the normal coefficient as its weight. It has the weights of `u` at every
-term, with no supply of new symbols (`indexedZeta_normalSupport`).
+(`normalSource`), and the normal coefficient as its weight. With no supply of new symbols, it has
+the weights of `u` at every term (`indexedZeta_normalSupport`) and the coefficients of `N(u)`
+(`aggregate_normalSupport`), and its normal form is itself (`indexedNormal_normalSupport`): part
+(3), existence.
 
-* `aggregate_normalSupport` and `indexedNormal_normalSupport`, part (3), existence, with no
-  supply: that finite flat point has the coefficients of `N(u)`, and its normal form is itself.
 * `indexedZeta_eq_of_indexedNormal`, part (1), its second clause, with no supply: finite flat
   points with the same normal form have the same weights, at every term.
 * `normal_unique`, part (3), uniqueness: a finite flat point `w` with the ground weights of `u`
   and `N(w) = w` is `N(u)`.
-* `aggregate_eq_indexedNormal`, part (4): when `w` has the ground weights of `u`, every flow of
-  `N(u)` is a flow of `w`, with the same weight; so `N(u)` minimises every measure that cannot
-  grow when flows are deleted (`normal_minimises`), among them the number of flows
-  (`flowNumber`, `flowNumber_normal_le`).
+* `aggregate_eq_of_indexedNormal`, with no supply: when `w` has the normal form of `u`, every
+  flow of `N(u)` is a flow of `w`, with the same weight.
+* `aggregate_eq_indexedNormal`, part (4): so the same holds when `w` has the ground weights of
+  `u`, and `N(u)` minimises every measure that cannot grow when flows are deleted
+  (`normal_minimises`), among them the number of flows (`flowNumber`, `flowNumber_normal_le`).
 
-The paper proves parts (3) and (4) by part (4) of Theorem "Masking" of Paper I; here they follow
-from part (2), `indexed_normal_iff`, and the definition of the normal form.
+The paper proves parts (3) and (4) by part (4) of Theorem "Masking" of Paper I. Here existence in
+part (3) does not use part (2): it uses `indexedZeta_normalSupport` and `normalWeight_idem`.
+Uniqueness in part (3) and part (4) follow from part (2), `indexed_normal_iff`, and the
+definition of the normal form.
 
 Uses, from the core: `Term`, `GroundSemantics.GroundTerm`, `GroundBasis.FreshSupply`.
 
 Uses, from this package: `Lists/Observation/NormalForms.lean` (`zeta`, `representative`,
-`representative_variant`, `indexedZeta`, `aggregate`, `zeta_aggregate`, `StrictMasked`,
-`normalWeight`, `normal_zeta`, `normalWeight_idem`, `representativeSupport`,
-`mem_representativeSupport`, `representativeSupport_fixed`, `indexedNormal`,
-`indexedNormal_variant`, `indexedNormal_on_extension`, `indexedNormal_absent`,
-`indexed_normal_iff`), `Lists/Observation/Focus.lean` (`normalSupport`, `mem_normalSupport`,
-`normalSource`, `normalSource_rep`).
+`indexedZeta`, `aggregate`, `zeta_aggregate`, `StrictMasked`, `normalWeight`, `normal_zeta`,
+`representativeSupport`, `mem_representativeSupport`, `representativeSupport_fixed`,
+`indexedNormal`, `indexedNormal_on_extension`, `indexed_normal_iff`).
 -/
 
 namespace Contraction
@@ -52,76 +52,6 @@ open scoped BigOperators ENNReal
 
 universe u u' v
 variable {Symbol : Type v} {I : Type u} {J : Type u'} [Fintype I] [Fintype J]
-
-/-- `normalWeight T b r` depends only on the values of `b` on `T` and at `r`. -/
-theorem normalWeight_congr {T : Finset (Term Symbol)} {b c : Term Symbol → ℝ≥0∞}
-    (hT : ∀ t ∈ T, b t = c t) {r : Term Symbol} (hr : b r = c r) :
-    normalWeight T b r = normalWeight T c r := by
-  classical
-  have he : StrictMasked T b r ↔ StrictMasked T c r := by
-    constructor
-    · rintro ⟨t, ht, hrt, htr, hb⟩
-      exact ⟨t, ht, hrt, htr, (hT t ht).symm.trans hb⟩
-    · rintro ⟨t, ht, hrt, htr, hc⟩
-      exact ⟨t, ht, hrt, htr, (hT t ht).trans hc⟩
-  unfold normalWeight
-  rw [he, hr]
-
-/-- **Theorem 4.8 (RES-026)**, part (3), existence, with no supply of new symbols: the finite flat
-point of `normalSupport`, with a flow of `u` for each class and the normal coefficient as its
-weight, has the coefficients of `N(u)`. -/
-theorem aggregate_normalSupport (P : I → Term Symbol) (a : I → ℝ≥0∞) (s : Term Symbol) :
-    aggregate (fun t : normalSupport P a => P (normalSource P a t))
-      (fun t => indexedNormal P a t.val) (representative s) = indexedNormal P a s := by
-  classical
-  unfold aggregate
-  by_cases hs : representative s ∈ normalSupport P a
-  · rw [Finset.sum_eq_single (⟨representative s, hs⟩ : normalSupport P a)]
-    · exact indexedNormal_variant P a (representative_variant s)
-    · intro t hmem hne
-      exact (hne (Subtype.ext ((normalSource_rep P a t).symm.trans
-        (Finset.mem_filter.mp hmem).2))).elim
-    · intro hn
-      exact (hn (Finset.mem_filter.mpr ⟨Finset.mem_univ _, normalSource_rep P a _⟩)).elim
-  · have h0 : indexedNormal P a s = 0 := by
-      by_contra hne
-      refine hs ((mem_normalSupport P a _).mpr ⟨?_, ?_⟩)
-      · by_contra hm
-        exact hne (indexedNormal_absent P a s hm)
-      · rwa [indexedNormal_variant P a (representative_variant s)]
-    rw [h0]
-    refine Finset.sum_eq_zero fun t hmem => absurd ?_ hs
-    rw [← (Finset.mem_filter.mp hmem).2, normalSource_rep]
-    exact t.2
-
-/-- **Theorem 4.8 (RES-026)**, part (3), existence, with no supply of new symbols: the normal form
-of the finite flat point of `normalSupport` is itself. -/
-theorem indexedNormal_normalSupport (P : I → Term Symbol) (a : I → ℝ≥0∞) (s : Term Symbol) :
-    indexedNormal (fun t : normalSupport P a => P (normalSource P a t))
-        (fun t => indexedNormal P a t.val) s =
-      aggregate (fun t : normalSupport P a => P (normalSource P a t))
-        (fun t => indexedNormal P a t.val) (representative s) := by
-  classical
-  have hsub : representativeSupport (fun t : normalSupport P a => P (normalSource P a t)) ⊆
-      representativeSupport P := by
-    intro r hr
-    obtain ⟨t, -, rfl⟩ := Finset.mem_image.mp hr
-    show representative (P (normalSource P a t)) ∈ representativeSupport P
-    rw [normalSource_rep]
-    exact ((mem_normalSupport P a t.val).mp t.2).1
-  have hT : ∀ r ∈ representativeSupport P,
-      aggregate (fun t : normalSupport P a => P (normalSource P a t))
-        (fun t => indexedNormal P a t.val) r =
-      normalWeight (representativeSupport P) (aggregate P a) r := by
-    intro r hr
-    rw [← representativeSupport_fixed P r hr]
-    exact aggregate_normalSupport P a r
-  rw [indexedNormal_on_extension (fun t : normalSupport P a => P (normalSource P a t))
-      (fun t => indexedNormal P a t.val) (representativeSupport P) hsub,
-    aggregate_normalSupport P a s,
-    normalWeight_congr hT (r := representative s) (aggregate_normalSupport P a s),
-    normalWeight_idem]
-  rfl
 
 /-- **Theorem 4.8 (RES-026)**, part (1), its second clause, with no supply of new symbols: finite
 flat points with the same normal form have the same weights, at every term. -/
@@ -157,19 +87,29 @@ theorem normal_unique (fresh : FreshSupply Symbol) (P : I → Term Symbol) (Q : 
     aggregate Q b (representative s) = indexedNormal P a s :=
   (hN s).symm.trans ((indexed_normal_iff fresh Q P b a).mp h s)
 
-/-- **Theorem 4.8 (RES-026)**, part (4), its first sentence: when `w` has the ground weights of
-`u`, every flow of `N(u)` is a flow of `w`, with the same weight. -/
-theorem aggregate_eq_indexedNormal (fresh : FreshSupply Symbol) (P : I → Term Symbol)
-    (Q : J → Term Symbol) (a : I → ℝ≥0∞) (b : J → ℝ≥0∞)
-    (h : ∀ x, GroundTerm x → indexedZeta Q b x = indexedZeta P a x) {s : Term Symbol}
-    (hs : indexedNormal P a s ≠ 0) : aggregate Q b (representative s) = indexedNormal P a s := by
+/-- With no supply of new symbols: when `w` has the normal form of `u`, every flow of `N(u)` is a
+flow of `w`, with the same weight. A class with a nonzero normal coefficient is not masked, so its
+normal coefficient is its coefficient. -/
+theorem aggregate_eq_of_indexedNormal (P : I → Term Symbol) (Q : J → Term Symbol)
+    (a : I → ℝ≥0∞) (b : J → ℝ≥0∞) (h : ∀ x, indexedNormal P a x = indexedNormal Q b x)
+    {s : Term Symbol} (hs : indexedNormal P a s ≠ 0) :
+    aggregate Q b (representative s) = indexedNormal P a s := by
   classical
-  rw [← (indexed_normal_iff fresh Q P b a).mp h s] at hs ⊢
+  rw [h s] at hs ⊢
   unfold indexedNormal normalWeight at hs ⊢
   by_cases hm : StrictMasked (representativeSupport Q) (aggregate Q b) (representative s)
   · rw [ite_eq_left hm] at hs
     exact absurd rfl hs
   · rw [ite_eq_right hm]
+
+/-- **Theorem 4.8 (RES-026)**, part (4), its first sentence: when `w` has the ground weights of
+`u`, every flow of `N(u)` is a flow of `w`, with the same weight. -/
+theorem aggregate_eq_indexedNormal (fresh : FreshSupply Symbol) (P : I → Term Symbol)
+    (Q : J → Term Symbol) (a : I → ℝ≥0∞) (b : J → ℝ≥0∞)
+    (h : ∀ x, GroundTerm x → indexedZeta Q b x = indexedZeta P a x) {s : Term Symbol}
+    (hs : indexedNormal P a s ≠ 0) : aggregate Q b (representative s) = indexedNormal P a s :=
+  aggregate_eq_of_indexedNormal P Q a b
+    (fun x => ((indexed_normal_iff fresh Q P b a).mp h x).symm) hs
 
 /-- **Theorem 4.8 (RES-026)**, part (4), its second sentence: among the finite flat points with the
 ground weights of `u`, `N(u)` takes the least value of every measure `μ` of the coefficients that
