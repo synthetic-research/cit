@@ -749,8 +749,83 @@
    "section": "2.5",
    "section_title": "Interactions and execution",
    "status_class": "partly Lean",
-   "status": "partly Lean: for plain programmes, the plain residuals of isomorphic interactions are variants (Interaction.Iso.resolvent_variant), at main 8438f77d; by hand: the rest, proof in the paper",
+   "status": "partly Lean: (1)-(3), for every groupoid over Paper I's R_c on finite types of positions, a programme being one, with Int_{A,R}(X) Contraction.StellarList.GroupoidOver.InteractionGroupoid A R and Int_A(X) Contraction.StellarList.Programme.InteractionGroupoid: (1) Contraction.StellarList.GroupoidOver.isIso_interactionGroupoid, Contraction.StellarList.GroupoidOver.finite_hom_interactionGroupoid and Contraction.StellarList.GroupoidOver.acceptedOn_image_iff; (2) Contraction.StellarList.GroupoidOver.residualFunctor, with Contraction.StellarList.GroupoidOver.residualFunctor_map_apply and Contraction.StellarList.GroupoidOver.posMap_eq_occurrenceMap; (3) Contraction.StellarList.GroupoidOver.interactionWeight_eq_of_hom, Contraction.StellarList.GroupoidOver.interactionDegree_eq_of_hom, Contraction.StellarList.GroupoidOver.nonempty_iso_residual and Contraction.StellarList.GroupoidOver.exists_perm_plainResidual; at main e351704d. There Int_{A,R}(X) is the category of elements of the accepted sets of links, Contraction.IndexedFamily.PairProperty.Elements, with the readings of Transport, and the weight and the degree of an interaction are those of its family of instances, Contraction.StellarList.GroupoidOver.interactionWeight and Contraction.StellarList.GroupoidOver.interactionDegree. Also, for plain programmes, the plain residuals of isomorphic interactions are variants (Interaction.Iso.resolvent_variant), at main 8438f77d; by hand: (4), proof in the paper",
    "lean": [
+    {
+     "name": "Contraction.StellarList.GroupoidOver.InteractionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 583
+    },
+    {
+     "name": "Contraction.StellarList.Programme.InteractionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 676
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.isIso_interactionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 622
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.finite_hom_interactionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 587
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.acceptedOn_image_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 563
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.residualFunctor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 598
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.residualFunctor_map_apply",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 614
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.posMap_eq_occurrenceMap",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 554
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.interactionWeight_eq_of_hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 657
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.interactionDegree_eq_of_hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 663
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.nonempty_iso_residual",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 627
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.exists_perm_plainResidual",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 634
+    },
+    {
+     "name": "Contraction.IndexedFamily.PairProperty.Elements",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean",
+     "line": 277
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.interactionWeight",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 647
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.interactionDegree",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 653
+    },
     {
      "name": "Interaction.Iso.resolvent_variant",
      "path": "transcendental-syntax/TranscendentalSyntax/Interactions/Invariance.lean",
@@ -760,8 +835,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 358,
-     "end_line": 389
+     "line": 372,
+     "end_line": 403
     }
    ],
    "cites": [
@@ -795,8 +870,8 @@
    "title": "Equivalence over $\\Rc$",
    "label": "def:equivalence",
    "file": "sections/s2-calculus.tex",
-   "line": 801,
-   "end_line": 806,
+   "line": 821,
+   "end_line": 826,
    "section": "2.5",
    "section_title": "Interactions and execution",
    "status_class": "none",
@@ -823,8 +898,8 @@
    "title": "Forgetting",
    "label": "def:forget",
    "file": "sections/s2-calculus.tex",
-   "line": 825,
-   "end_line": 833,
+   "line": 845,
+   "end_line": 853,
    "section": "2.5",
    "section_title": "Interactions and execution",
    "status_class": "none",
@@ -849,8 +924,8 @@
    "title": "Labels and requirements at work",
    "label": "ex:labels-at-work",
    "file": "sections/s2-calculus.tex",
-   "line": 858,
-   "end_line": 900,
+   "line": 878,
+   "end_line": 920,
    "section": "2.5",
    "section_title": "Interactions and execution",
    "status_class": "partly Lean",
@@ -967,9 +1042,109 @@
    "end_line": 220,
    "section": "3.1",
    "section_title": "Contraction systems",
-   "status_class": "partly Lean",
-   "status": "partly Lean: the last sentence, with R_k the configurations of Paper II's linear contraction system of labelled configurations, its Proposition \"Stellar resolution\"(1), on positions in one type: Contraction.toConfigurations, with Contraction.toConfigurationsFullyFaithful and Contraction.toConfigurations_surjective, at main 27cd76cd; by hand: that the data (1)-(4) form a contraction system that satisfies (C1)-(C4) and (R), with no type complementary to itself, proof in the paper",
+   "status_class": "Lean",
+   "status": "Lean, for Paper I's R_c on finite types of positions: Contraction.stellarSystem_isContractionSystem, at main 82ee9093. The data (1)-(4) are Contraction.stellarSystem: the finite sets of positions are finite types, their disjoint union is Sum and the empty set PEmpty, and the positions outside the pairs of N are the subtype Contraction.Unmatched N; s_* is Contraction.StellarConfiguration.transport, the map along s, the product is Contraction.StellarConfiguration.mul, the two factors side by side through the two tags, and C/N is Contraction.StellarConfiguration.contract, Paper II's contraction read back on Unmatched N, with \"undefined\" read as none. (C1)-(C4) hold up to the identifications Contraction.Unmatched.emptyEquiv, Contraction.Unmatched.unionEquiv and Contraction.Unmatched.inlEquiv: Contraction.stellarSystem_typesKept, Contraction.stellarSystem_natural, Contraction.stellarSystem_local and Contraction.stellarSystem_staged; (R) is Contraction.stellarSystem_realisedOn, and no type is complementary to itself, Contraction.stellarSystem_not_compl_self. An object of R_c is a finite type with a labelled list whose positions are all of it, Contraction.StellarList, with the morphisms Contraction.StellarList.Hom, and E is Contraction.StellarList.toConfigurations, with Contraction.StellarList.toConfigurationsFullyFaithful and Contraction.StellarList.toConfigurations_surjective. The last sentence also holds on positions in one type, with R_k the configurations of Paper II's linear contraction system of labelled configurations, its Proposition \"Stellar resolution\"(1): Contraction.toConfigurations, with Contraction.toConfigurationsFullyFaithful and Contraction.toConfigurations_surjective, at main 27cd76cd",
    "lean": [
+    {
+     "name": "Contraction.stellarSystem_isContractionSystem",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 560
+    },
+    {
+     "name": "Contraction.stellarSystem",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystem.lean",
+     "line": 269
+    },
+    {
+     "name": "Contraction.Unmatched",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean",
+     "line": 63
+    },
+    {
+     "name": "Contraction.StellarConfiguration.transport",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystem.lean",
+     "line": 76
+    },
+    {
+     "name": "Contraction.StellarConfiguration.mul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystem.lean",
+     "line": 142
+    },
+    {
+     "name": "Contraction.StellarConfiguration.contract",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystem.lean",
+     "line": 233
+    },
+    {
+     "name": "Contraction.Unmatched.emptyEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean",
+     "line": 89
+    },
+    {
+     "name": "Contraction.Unmatched.unionEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean",
+     "line": 128
+    },
+    {
+     "name": "Contraction.Unmatched.inlEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean",
+     "line": 152
+    },
+    {
+     "name": "Contraction.stellarSystem_typesKept",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 276
+    },
+    {
+     "name": "Contraction.stellarSystem_natural",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 281
+    },
+    {
+     "name": "Contraction.stellarSystem_local",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 286
+    },
+    {
+     "name": "Contraction.stellarSystem_staged",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 291
+    },
+    {
+     "name": "Contraction.stellarSystem_realisedOn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 303
+    },
+    {
+     "name": "Contraction.stellarSystem_not_compl_self",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 357
+    },
+    {
+     "name": "Contraction.StellarList",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 369
+    },
+    {
+     "name": "Contraction.StellarList.Hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 386
+    },
+    {
+     "name": "Contraction.StellarList.toConfigurations",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 506
+    },
+    {
+     "name": "Contraction.StellarList.toConfigurationsFullyFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 516
+    },
+    {
+     "name": "Contraction.StellarList.toConfigurations_surjective",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 527
+    },
     {
      "name": "Contraction.toConfigurations",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean",
@@ -1021,8 +1196,8 @@
    "title": "Selections",
    "label": "def:selection",
    "file": "sections/s3-staging.tex",
-   "line": 319,
-   "end_line": 342,
+   "line": 338,
+   "end_line": 361,
    "section": "3.2",
    "section_title": "Selections",
    "status_class": "none",
@@ -1047,8 +1222,8 @@
    "title": "Multiplicities",
    "label": "def:multiplicities",
    "file": "sections/s3-staging.tex",
-   "line": 359,
-   "end_line": 376,
+   "line": 378,
+   "end_line": 395,
    "section": "3.2",
    "section_title": "Selections",
    "status_class": "none",
@@ -1073,8 +1248,8 @@
    "title": "The two groupoids of a selection",
    "label": "def:two-groupoids",
    "file": "sections/s3-staging.tex",
-   "line": 398,
-   "end_line": 432,
+   "line": 417,
+   "end_line": 451,
    "section": "3.3",
    "section_title": "Two stages are one",
    "status_class": "none",
@@ -1103,8 +1278,8 @@
    "title": "Expansion and collapse",
    "label": "def:expand",
    "file": "sections/s3-staging.tex",
-   "line": 468,
-   "end_line": 503,
+   "line": 487,
+   "end_line": 522,
    "section": "3.3",
    "section_title": "Two stages are one",
    "status_class": "none",
@@ -1127,8 +1302,8 @@
    "title": "Two stages are one marked stage",
    "label": "thm:marked-stage",
    "file": "sections/s3-staging.tex",
-   "line": 511,
-   "end_line": 542,
+   "line": 530,
+   "end_line": 561,
    "section": "3.3",
    "section_title": "Two stages are one",
    "status_class": "Lean",
@@ -1323,8 +1498,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 619,
-     "end_line": 678
+     "line": 636,
+     "end_line": 695
     }
    ],
    "cites": [
@@ -1351,8 +1526,8 @@
    "title": "Modules and contexts",
    "label": "def:contexts",
    "file": "sections/s3-staging.tex",
-   "line": 669,
-   "end_line": 679,
+   "line": 688,
+   "end_line": 698,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1375,8 +1550,8 @@
    "title": "The staging theorem",
    "label": "thm:staging",
    "file": "sections/s3-staging.tex",
-   "line": 749,
-   "end_line": 817,
+   "line": 768,
+   "end_line": 836,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -1521,8 +1696,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1024,
-     "end_line": 1137
+     "line": 1052,
+     "end_line": 1165
     }
    ],
    "cites": [
@@ -1556,8 +1731,8 @@
    "title": "Executing twice",
    "label": "ex:executing-twice",
    "file": "sections/s3-staging.tex",
-   "line": 979,
-   "end_line": 1033,
+   "line": 998,
+   "end_line": 1052,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1585,8 +1760,8 @@
    "title": "Contextual equivalence",
    "label": "def:ctx-equiv",
    "file": "sections/s3-staging.tex",
-   "line": 1108,
-   "end_line": 1124,
+   "line": 1127,
+   "end_line": 1143,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1609,8 +1784,8 @@
    "title": "The laws",
    "label": "cor:laws",
    "file": "sections/s3-staging.tex",
-   "line": 1168,
-   "end_line": 1197,
+   "line": 1187,
+   "end_line": 1216,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -1675,8 +1850,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1191,
-     "end_line": 1234
+     "line": 1219,
+     "end_line": 1262
     }
    ],
    "cites": [
@@ -1705,8 +1880,8 @@
    "title": "Staging adds multiplicities",
    "label": "thm:multiplicities",
    "file": "sections/s3-staging.tex",
-   "line": 1247,
-   "end_line": 1288,
+   "line": 1266,
+   "end_line": 1307,
    "section": "3.5",
    "section_title": "Multiplicities",
    "status_class": "partly Lean",
@@ -1921,8 +2096,8 @@
    "proofs": [
     {
      "file": "sections/s3-staging.tex",
-     "line": 1358,
-     "end_line": 1376
+     "line": 1377,
+     "end_line": 1395
     }
    ],
    "cites": [
@@ -2953,7 +3128,7 @@
    "section": "5.4",
    "section_title": "Full abstraction for weights",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1), the last sentence and (3), for programmes whose groups are trivial, with X^cp Contraction.requireAll X, Z its hiding on H, Pat_u Contraction.Pattern.programme with the weights u and the degrees of the patterns, u_Z Contraction.residualSeries, the values of Z and V literals (Contraction.LiteralValues) and the degrees of X and Y at least 1. The 'if' of (1): Contraction.configurationWeightsEquivCp_of_transform_eq, and in the finer form Contraction.weightsEquivCp_of_transform_eq, at main 3db005e6, through the identity of Lemma context:lem-sparse in coloured form, Contraction.gradedWeightedExecution_union_transform, at main 3db005e6, and the first step of the proof, the weights through patterns, Contraction.gradedWeightedExecution_union_patterns, at main 9fc6d09b, and with the paper's coefficients Contraction.configurationGradedWeightedExecution_union_patterns, at main d7aac83a. The 'only if' of (1), and (1) as an equivalence: Contraction.transform_eq_of_configurationWeightsEquivCp and Contraction.configurationWeightsEquivCp_iff_transform_eq, and in the finer form Contraction.weightsEquivCp_iff_transform_eq, at main e5cbbebc, through the realisation by the probes W_K, Contraction.probe, at main 3a1da0e5, Contraction.gradedWeightedExecution_probe and Contraction.configurationGradedWeightedExecution_probe, at main c21fa109. The last sentence, that plain contexts suffice, in a stronger form, with agreement at the coefficients z^(n+k) M(K) alone, Contraction.AgreeAtProbes: Contraction.configurationWeightsEquivCp_of_probes and Contraction.configurationWeightsEquivCp_iff_agreeAtProbes, at main e5cbbebc. (3), with u_Z = u_V in place of mu(Z^v) = mu(V^v), and no two values of Z complementary read as Contraction.NoComplementaryValues: Contraction.transform_residualSeries_of_noComplementaryValues and Contraction.configurationWeightsEquivCp_iff_residualSeries_eq, at main e5cbbebc. There W free of H is Programme.Avoids, neither wider nor narrower, with any weights, with any degrees in the first step and with degrees at least 1, as in Paper I, in the relation of (1), the indices of X, Y and W in the universe of the symbols; the classes of Rc are Paper II's labelled configurations, Contraction.LabelledConfiguration, and that of a labelled list is Contraction.LabelledClause.configuration; the relation of (1) is Contraction.ConfigurationWeightsEquivCp, which its finer form Contraction.WeightsEquivCp, at labelled lists up to variants that keep the labels, implies (Contraction.WeightsEquivCp.configuration); the derivations are Contraction.Pattern.Derivation, with nonempty sources and coefficients in (0, infinity), and the transform is Contraction.Pattern.transform; by hand: (2) and (4), with the series up to masking in the sentence after them, the reading of mu(Z^v) = mu(V^v) as u_Z = u_V in (3), and programmes with groups, proof in the paper",
+   "status": "partly Lean: (1), the last sentence and (3), for programmes whose groups are trivial, with X^cp Contraction.requireAll X, Z its hiding on H, Pat_u Contraction.Pattern.programme with the weights u and the degrees of the patterns, u_Z Contraction.residualSeries, the values of Z and V literals (Contraction.LiteralValues) and the degrees of X and Y at least 1. The 'if' of (1): Contraction.configurationWeightsEquivCp_of_transform_eq, and in the finer form Contraction.weightsEquivCp_of_transform_eq, at main 3db005e6, through the identity of Lemma context:lem-sparse in coloured form, Contraction.gradedWeightedExecution_union_transform, at main 3db005e6, and the first step of the proof, the weights through patterns, Contraction.gradedWeightedExecution_union_patterns, at main 9fc6d09b, and with the paper's coefficients Contraction.configurationGradedWeightedExecution_union_patterns, at main d7aac83a. The 'only if' of (1), and (1) as an equivalence: Contraction.transform_eq_of_configurationWeightsEquivCp and Contraction.configurationWeightsEquivCp_iff_transform_eq, and in the finer form Contraction.weightsEquivCp_iff_transform_eq, at main e5cbbebc, through the realisation by the probes W_K, Contraction.probe, at main 3a1da0e5, Contraction.gradedWeightedExecution_probe and Contraction.configurationGradedWeightedExecution_probe, at main c21fa109. The last sentence, that plain contexts suffice, in a stronger form, with agreement at the coefficients z^(n+k) M(K) alone, Contraction.AgreeAtProbes: Contraction.configurationWeightsEquivCp_of_probes and Contraction.configurationWeightsEquivCp_iff_agreeAtProbes, at main e5cbbebc. (3), with u_Z = u_V in place of mu(Z^v) = mu(V^v), and no two values of Z complementary read as Contraction.NoComplementaryValues: Contraction.transform_residualSeries_of_noComplementaryValues and Contraction.configurationWeightsEquivCp_iff_residualSeries_eq, at main e5cbbebc. There W free of H is Programme.Avoids, neither wider nor narrower, with any weights, with any degrees in the first step and with degrees at least 1, as in Paper I, in the relation of (1), the indices of X, Y and W in the universe of the symbols; the classes of Rc are Paper II's labelled configurations, Contraction.LabelledConfiguration, and that of a labelled list is Contraction.LabelledClause.configuration; the relation of (1) is Contraction.ConfigurationWeightsEquivCp, which its finer form Contraction.WeightsEquivCp, at labelled lists up to variants that keep the labels, implies (Contraction.WeightsEquivCp.configuration) and, under the hypotheses above, is equivalent to (Contraction.weightsEquivCp_iff_configurationWeightsEquivCp, at main e5cbbebc); the derivations are Contraction.Pattern.Derivation, with nonempty sources and coefficients in (0, infinity), and the transform is Contraction.Pattern.transform; by hand: (2) and (4), with the series up to masking in the sentence after them, the reading of mu(Z^v) = mu(V^v) as u_Z = u_V in (3), and programmes with groups, proof in the paper",
    "lean": [
     {
      "name": "Contraction.requireAll",
@@ -3091,6 +3266,11 @@
      "line": 223
     },
     {
+     "name": "Contraction.weightsEquivCp_iff_configurationWeightsEquivCp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/FullAbstractionWeights.lean",
+     "line": 311
+    },
+    {
      "name": "Contraction.Pattern.Derivation",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Patterns.lean",
      "line": 226
@@ -3133,8 +3313,8 @@
    "title": "Framed fibres and characters",
    "label": "def:character",
    "file": "sections/s5-context.tex",
-   "line": 777,
-   "end_line": 794,
+   "line": 780,
+   "end_line": 797,
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "none",
@@ -3160,8 +3340,8 @@
    "title": "Counts compose",
    "label": "thm:counts-compose",
    "file": "sections/s5-context.tex",
-   "line": 858,
-   "end_line": 872,
+   "line": 861,
+   "end_line": 875,
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "Lean",
@@ -3223,8 +3403,8 @@
    "title": "Factoring",
    "label": "cor:factoring",
    "file": "sections/s5-context.tex",
-   "line": 923,
-   "end_line": 959,
+   "line": 926,
+   "end_line": 962,
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "partly Lean",
@@ -3368,8 +3548,8 @@
    "title": "Full abstraction for counts",
    "label": "thm:full-counts",
    "file": "sections/s5-context.tex",
-   "line": 1107,
-   "end_line": 1129,
+   "line": 1110,
+   "end_line": 1132,
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -3411,8 +3591,8 @@
    "title": "Counts and weights together",
    "label": "cor:counts-weights",
    "file": "sections/s5-context.tex",
-   "line": 1184,
-   "end_line": 1191,
+   "line": 1187,
+   "end_line": 1194,
    "section": "5.6",
    "section_title": "Counts and weights together",
    "status_class": "by hand",
@@ -3421,8 +3601,8 @@
    "proofs": [
     {
      "file": "sections/s5-context.tex",
-     "line": 1194,
-     "end_line": 1202
+     "line": 1197,
+     "end_line": 1205
     }
    ],
    "cites": [
@@ -3821,8 +4001,8 @@
    "end_line": 118,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
-   "status_class": "Lean",
-   "status": "Lean, for finite sets of equations, read as lists, and items for expressions: (1) Contraction.principal_factor_renaming, its second sentence Contraction.principal_subst_variant, for families on any index type; (2) Contraction.principal_renameEquations_iff; at main ec680319",
+   "status_class": "partly Lean",
+   "status": "partly Lean: for finite sets of equations, read as lists, and items for expressions: (1) Contraction.principal_factor_renaming, its second sentence Contraction.principal_subst_variant, for families on any index type; (2) Contraction.principal_renameEquations_iff; at main ec680319; by hand: infinite sets of equations, proof in the paper",
    "lean": [
     {
      "name": "Contraction.principal_factor_renaming",
@@ -3843,8 +4023,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 124,
-     "end_line": 147
+     "line": 125,
+     "end_line": 148
     }
    ],
    "cites": [],
@@ -3865,8 +4045,8 @@
    "title": "Staged unification",
    "label": "fact:staged-unification",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 149,
-   "end_line": 161,
+   "line": 150,
+   "end_line": 162,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -3891,8 +4071,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 166,
-     "end_line": 177
+     "line": 167,
+     "end_line": 178
     }
    ],
    "cites": [],
@@ -3916,8 +4096,8 @@
    "title": "Complementarity descends from instances",
    "label": "fact:descent",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 179,
-   "end_line": 184,
+   "line": 180,
+   "end_line": 185,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -3954,12 +4134,12 @@
    "title": "Variables outside the equations",
    "label": "proofs-calculus:outside",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 195,
-   "end_line": 206,
+   "line": 196,
+   "end_line": 207,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
-   "status_class": "Lean",
-   "status": "Lean (1) FiniteUnification.Principal.var_of_unused, (2) FiniteUnification.Principal.injective_unused, at main 8438f77d; (3) Contraction.GradedFlows.principal_unused_absent, at main 084f6474; with lists of equations for sets",
+   "status_class": "partly Lean",
+   "status": "partly Lean: for finite sets of equations, read as lists: (1) FiniteUnification.Principal.var_of_unused, (2) FiniteUnification.Principal.injective_unused, at main 8438f77d; (3) Contraction.GradedFlows.principal_unused_absent, at main 084f6474; by hand: infinite sets of equations, proof in the paper",
    "lean": [
     {
      "name": "FiniteUnification.Principal.var_of_unused",
@@ -3980,8 +4160,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 212,
-     "end_line": 233
+     "line": 214,
+     "end_line": 235
     }
    ],
    "cites": [],
@@ -4002,8 +4182,8 @@
    "title": "Locality",
    "label": "lem:locality",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 235,
-   "end_line": 246,
+   "line": 237,
+   "end_line": 248,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -4068,8 +4248,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 265,
-     "end_line": 279
+     "line": 267,
+     "end_line": 281
     }
    ],
    "cites": [
@@ -4094,13 +4274,58 @@
    "title": "Transport",
    "label": "lem:transport",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 289,
-   "end_line": 303,
+   "line": 291,
+   "end_line": 305,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
-   "status_class": "partly Lean",
-   "status": "partly Lean: for two programmes on the same indices, the instances kept and at each index a renaming of its labelled list that keeps the labels (Contraction.LabelledRenaming): (1) Contraction.complementary_labels_movePositions_iff, Contraction.connected_movePositions_iff, Contraction.solvable_movePositions_iff, Contraction.completeRelative_movePositions_iff; (2) read as residuals that are variants, with a permutation of the unlinked occurrences, Contraction.residualWith_movePositions_perm, Contraction.residual_variant_movePositions, at main 6afc9a01; by hand: other bijections of the instances, morphisms that rename labels or depend on the instance, and the map of occurrences itself as the morphism of (2), proof in the paper",
+   "status_class": "Lean",
+   "status": "Lean, for every groupoid over Paper I's R_c on finite types of positions, a programme being one (Contraction.StellarList.Programme): (1) Contraction.StellarList.GroupoidOver.admissible_occurrenceMap_iff, Contraction.StellarList.GroupoidOver.connected_occurrenceMap_iff, Contraction.StellarList.GroupoidOver.solvable_occurrenceMap_iff and Contraction.StellarList.GroupoidOver.completeOn_occurrenceMap_iff; (2) Contraction.StellarList.GroupoidOver.residualHom, with Contraction.StellarList.GroupoidOver.residualHom_toEquiv_apply; at main e351704d. There the morphisms of R_c are Contraction.StellarList.Hom; the instances of an interaction, with their objects, are a family, Contraction.ContractionSystem.Family, and its occurrences the positions of the family; the variables of each instance are renamed apart injectively, through the code of the instance; and the map of occurrences carries the links of one interaction onto those of the other when the image of the first set of links is the second; and R is any set of labels, expressions up to renaming. Also, for two programmes on the same indices, the instances kept and at each index a renaming of its labelled list that keeps the labels (Contraction.LabelledRenaming): (1) Contraction.complementary_labels_movePositions_iff, Contraction.connected_movePositions_iff, Contraction.solvable_movePositions_iff, Contraction.completeRelative_movePositions_iff; (2) read as residuals that are variants, with a permutation of the unlinked occurrences, Contraction.residualWith_movePositions_perm, Contraction.residual_variant_movePositions, at main 6afc9a01",
    "lean": [
+    {
+     "name": "Contraction.StellarList.Programme",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarGroupoids.lean",
+     "line": 108
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.admissible_occurrenceMap_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 401
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.connected_occurrenceMap_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 433
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.solvable_occurrenceMap_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 467
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.completeOn_occurrenceMap_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 478
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.residualHom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 520
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.residualHom_toEquiv_apply",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 540
+    },
+    {
+     "name": "Contraction.StellarList.Hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 386
+    },
+    {
+     "name": "Contraction.ContractionSystem.Family",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean",
+     "line": 105
+    },
     {
      "name": "Contraction.LabelledRenaming",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
@@ -4140,8 +4365,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 318,
-     "end_line": 356
+     "line": 332,
+     "end_line": 370
     }
    ],
    "cites": [
@@ -4172,8 +4397,8 @@
    "title": "Covers",
    "label": "fact:covers",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 391,
-   "end_line": 397,
+   "line": 405,
+   "end_line": 411,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -4203,8 +4428,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 403,
-     "end_line": 422
+     "line": 417,
+     "end_line": 436
     }
    ],
    "cites": [],
@@ -4227,8 +4452,8 @@
    "title": "Pruning",
    "label": "def:pruning",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 427,
-   "end_line": 435,
+   "line": 441,
+   "end_line": 449,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "none",
@@ -4253,8 +4478,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 437,
-   "end_line": 445,
+   "line": 451,
+   "end_line": 459,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
@@ -4263,8 +4488,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 448,
-     "end_line": 472
+     "line": 462,
+     "end_line": 486
     }
    ],
    "cites": [
@@ -4290,8 +4515,8 @@
    "title": "Executing private symbols",
    "label": "prop:private-execution",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 474,
-   "end_line": 488,
+   "line": 488,
+   "end_line": 502,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "partly Lean",
@@ -4306,8 +4531,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 493,
-     "end_line": 509
+     "line": 507,
+     "end_line": 523
     }
    ],
    "cites": [
@@ -4333,8 +4558,8 @@
    "title": "The requirement after execution",
    "label": "lem:requirement-after-execution",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 520,
-   "end_line": 527,
+   "line": 534,
+   "end_line": 541,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
@@ -4343,8 +4568,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 530,
-     "end_line": 539
+     "line": 544,
+     "end_line": 553
     }
    ],
    "cites": [
@@ -4504,14 +4729,60 @@
    "end_line": 171,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for Paper II's programmes over R_cat, with weights in a field and positions in one infinite type, read over R_k of stellar resolution (Contraction.LabelledProgramme.toProgramme), with Int_{(A,R)}(X) Contraction.LinearContractionSystem.GroupoidOver.Accepted A R: an interaction is accepted on A relative to R exactly when its links are a connected interaction matching of (A, R) whose contraction is not 0, Contraction.LabelledProgramme.acceptedOn_iff, and E carries its residual to the residual of the contraction, Contraction.LabelledProgramme.famResidual_eq, at main 27cd76cd; with Int_{A,R}(X) Contraction.LabelledProgramme.InteractionGroupoid A R, the reading is a functor, Contraction.LabelledProgramme.toAccepted, full and faithful, Contraction.LabelledProgramme.toAcceptedFullyFaithful, and a bijection of the objects, Contraction.LabelledProgramme.acceptedEquiv, with the weights and degrees equal by definition, and the second display is the reading with R = Req(X), X_A being Contraction.LabelledProgramme.execution, at main 27a6d138; by hand: the lemma for Paper I's R_c on finite types of positions and every groupoid over R_c, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.LabelledProgramme.toProgramme",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean",
+     "line": 281
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.Accepted",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 285
+    },
+    {
+     "name": "Contraction.LabelledProgramme.acceptedOn_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
+     "line": 534
+    },
+    {
+     "name": "Contraction.LabelledProgramme.famResidual_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
+     "line": 514
+    },
+    {
+     "name": "Contraction.LabelledProgramme.InteractionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
+     "line": 134
+    },
+    {
+     "name": "Contraction.LabelledProgramme.toAccepted",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
+     "line": 173
+    },
+    {
+     "name": "Contraction.LabelledProgramme.toAcceptedFullyFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
+     "line": 184
+    },
+    {
+     "name": "Contraction.LabelledProgramme.acceptedEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
+     "line": 195
+    },
+    {
+     "name": "Contraction.LabelledProgramme.execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
+     "line": 316
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 174,
-     "end_line": 191
+     "line": 191,
+     "end_line": 208
     }
    ],
    "cites": [
@@ -4541,8 +4812,8 @@
    "title": "Maps and equivalences",
    "label": "staging:lem:maps",
    "file": "sections/app-proofs-staging.tex",
-   "line": 193,
-   "end_line": 223,
+   "line": 210,
+   "end_line": 240,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
@@ -4687,8 +4958,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 263,
-     "end_line": 331
+     "line": 280,
+     "end_line": 348
     }
    ],
    "cites": [
@@ -4724,8 +4995,8 @@
    "title": "Lone instances",
    "label": "staging:lem:lone",
    "file": "sections/app-proofs-staging.tex",
-   "line": 333,
-   "end_line": 350,
+   "line": 350,
+   "end_line": 367,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "Lean",
@@ -4780,8 +5051,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 367,
-     "end_line": 377
+     "line": 384,
+     "end_line": 394
     }
    ],
    "cites": [],
@@ -4805,8 +5076,8 @@
    "title": "Staging one configuration",
    "label": "thm:one-configuration",
    "file": "sections/app-proofs-staging.tex",
-   "line": 387,
-   "end_line": 420,
+   "line": 404,
+   "end_line": 437,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "Lean",
@@ -4896,8 +5167,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 445,
-     "end_line": 488
+     "line": 462,
+     "end_line": 505
     }
    ],
    "cites": [],
@@ -4919,8 +5190,8 @@
    "title": "Families",
    "label": "thm:families",
    "file": "sections/app-proofs-staging.tex",
-   "line": 490,
-   "end_line": 515,
+   "line": 507,
+   "end_line": 532,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "Lean",
@@ -5045,8 +5316,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 547,
-     "end_line": 617
+     "line": 564,
+     "end_line": 634
     }
    ],
    "cites": [
@@ -5069,8 +5340,8 @@
    "title": "Comparing selections",
    "label": "staging:prop:compare",
    "file": "sections/app-proofs-staging.tex",
-   "line": 691,
-   "end_line": 731,
+   "line": 708,
+   "end_line": 748,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
@@ -5185,8 +5456,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 767,
-     "end_line": 859
+     "line": 784,
+     "end_line": 876
     }
    ],
    "cites": [
@@ -5211,8 +5482,8 @@
    "title": "Inert survivors",
    "label": "lem:inert",
    "file": "sections/app-proofs-staging.tex",
-   "line": 866,
-   "end_line": 894,
+   "line": 883,
+   "end_line": 911,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
@@ -5221,12 +5492,12 @@
     {
      "name": "Contraction.ContractionSystem.Marked.typ_res_not_mem_required",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 58
+     "line": 64
     },
     {
      "name": "Contraction.ContractionSystem.Execution.typ_res_not_mem_required",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 66
+     "line": 72
     },
     {
      "name": "Programme.labelsNotRequired_hide",
@@ -5262,8 +5533,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 915,
-     "end_line": 946
+     "line": 932,
+     "end_line": 963
     }
    ],
    "cites": [
@@ -5291,44 +5562,84 @@
    "title": "Sums",
    "label": "cor:sums",
    "file": "sections/app-proofs-staging.tex",
-   "line": 948,
-   "end_line": 963,
+   "line": 965,
+   "end_line": 980,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
-   "status": "partly Lean: all but the last sentence, for every contraction system with (C2) and C/∅ = C, and X and W in universes that Int_σ keeps, so that Int_σ(X) + W is a sum of groupoids in one universe: Contraction.ContractionSystem.execution_sum_cases, with Contraction.ContractionSystem.InertAgainst, under the conditions on marks alone; Contraction.ContractionSystem.sumLone, Contraction.ContractionSystem.sumLone_isEquivalence and Contraction.ContractionSystem.sumLone_keeps; at main 4b5682b5. There the disjoint union is read as execution_sum_cases, every object the image under Int_σ(inl) of an object of Int_σ(X) or one instance, on an object of W, with no pair, together with the equivalence; the inclusion with ι_W is Int_σ(inl) on Int_σ(X) and ι_W followed by Int_σ(inr) on W; the index set {1} is a one-element type; the positions outside a matching form a subtype; selections give marks to every pair of types, read only on the complementary pairs; and an equivalence of groupoids is a functor that is full, faithful and essentially surjective; by hand: the last sentence, on stellar resolution, which rests on Lemma \"Stellar resolution is a contraction system\", proof in the paper",
+   "status": "partly Lean: all but the last sentence, for every contraction system with (C2) and C/∅ = C, and X and W in universes that Int_σ keeps, so that Int_σ(X) + W is a sum of groupoids in one universe: Contraction.ContractionSystem.execution_sum_cases, with Contraction.ContractionSystem.InertAgainst, under the conditions on marks alone; Contraction.ContractionSystem.sumLone, Contraction.ContractionSystem.sumLone_isEquivalence and Contraction.ContractionSystem.sumLone_keeps; at main 4b5682b5. There the disjoint union is read as execution_sum_cases, every object the image under Int_σ(inl) of an object of Int_σ(X) or one instance, on an object of W, with no pair, together with the equivalence; the inclusion with ι_W is Int_σ(inl) on Int_σ(X) and ι_W followed by Int_σ(inr) on W; the index set {1} is a one-element type; the positions outside a matching form a subtype; selections give marks to every pair of types, read only on the complementary pairs; and an equivalence of groupoids is a functor that is full, faithful and essentially surjective; and the last sentence before its colon, for groupoids X and W over the R_k of stellar resolution, with Paper I's R_c on finite types of positions, these universes and readings: Contraction.stellarSystem_execution_sum_cases, Contraction.stellarSystem_sumLone_isEquivalence and Contraction.stellarSystem_sumLone_keeps, at main a00f3c0f, through Contraction.ContractionSystem.inert_symbolSelection and Contraction.ContractionSystem.inertAgainst_symbolSelection. There (A, R) is Contraction.ContractionSystem.symbolSelection; that no label of W is a literal on A reads: no type of W is in Contraction.ContractionSystem.typesOn A; and C/∅ = C holds up to the canonical bijection, Contraction.stellarSystem_contract_empty; by hand: the equivalence over R_c after the colon, which rests on Lemma \"The stellar reading\", proof in the paper",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.execution_sum_cases",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 178
+     "line": 215
     },
     {
      "name": "Contraction.ContractionSystem.InertAgainst",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 79
+     "line": 85
     },
     {
      "name": "Contraction.ContractionSystem.sumLone",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 198
+     "line": 235
     },
     {
      "name": "Contraction.ContractionSystem.sumLone_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 261
+     "line": 298
     },
     {
      "name": "Contraction.ContractionSystem.sumLone_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
-     "line": 204
+     "line": 241
+    },
+    {
+     "name": "Contraction.stellarSystem_execution_sum_cases",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSums.lean",
+     "line": 73
+    },
+    {
+     "name": "Contraction.stellarSystem_sumLone_isEquivalence",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSums.lean",
+     "line": 91
+    },
+    {
+     "name": "Contraction.stellarSystem_sumLone_keeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSums.lean",
+     "line": 102
+    },
+    {
+     "name": "Contraction.ContractionSystem.inert_symbolSelection",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
+     "line": 106
+    },
+    {
+     "name": "Contraction.ContractionSystem.inertAgainst_symbolSelection",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/InertSurvivors.lean",
+     "line": 115
+    },
+    {
+     "name": "Contraction.ContractionSystem.symbolSelection",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
+     "line": 122
+    },
+    {
+     "name": "Contraction.ContractionSystem.typesOn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
+     "line": 73
+    },
+    {
+     "name": "Contraction.stellarSystem_contract_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSums.lean",
+     "line": 59
     }
    ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 983,
-     "end_line": 995
+     "line": 1011,
+     "end_line": 1023
     }
    ],
    "cites": [
@@ -5352,8 +5663,8 @@
    "title": "The same clauses",
    "label": "prop:same-clauses",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1139,
-   "end_line": 1147,
+   "line": 1167,
+   "end_line": 1175,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -5362,8 +5673,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1150,
-     "end_line": 1189
+     "line": 1178,
+     "end_line": 1217
     }
    ],
    "cites": [
@@ -5390,8 +5701,8 @@
    "title": "Coherence",
    "label": "prop:coherence",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1355,
-   "end_line": 1384,
+   "line": 1383,
+   "end_line": 1412,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
@@ -5681,8 +5992,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1469,
-     "end_line": 1559
+     "line": 1497,
+     "end_line": 1587
     }
    ],
    "cites": [
@@ -5711,8 +6022,8 @@
    "title": "Forgetting stage marks",
    "label": "cor:forgetting-colours",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1571,
-   "end_line": 1596,
+   "line": 1599,
+   "end_line": 1624,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -5721,8 +6032,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1599,
-     "end_line": 1610
+     "line": 1627,
+     "end_line": 1638
     }
    ],
    "cites": [
@@ -6726,7 +7037,7 @@
     {
      "name": "Contraction.MapOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean",
-     "line": 72
+     "line": 114
     }
    ],
    "proofs": [
@@ -7021,27 +7332,27 @@
     {
      "name": "Staging.admissible_expand",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Expansion.lean",
-     "line": 716
+     "line": 707
     },
     {
      "name": "Staging.solvable_expand_iff",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Expansion.lean",
-     "line": 400
+     "line": 391
     },
     {
      "name": "Staging.variant_resolvent_expand",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Expansion.lean",
-     "line": 523
+     "line": 514
     },
     {
      "name": "Staging.expand_spec",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Expansion.lean",
-     "line": 750
+     "line": 741
     },
     {
      "name": "Staging.Isomorphic.expand",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Expansion.lean",
-     "line": 876
+     "line": 867
     },
     {
      "name": "Staging.complete_expand_maximal",
@@ -7402,8 +7713,8 @@
   },
   {
    "file": "sections/s3-staging.tex",
-   "line": 896,
-   "end_line": 928,
+   "line": 915,
+   "end_line": 947,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -7465,8 +7776,8 @@
   },
   {
    "file": "sections/s3-staging.tex",
-   "line": 947,
-   "end_line": 959,
+   "line": 966,
+   "end_line": 978,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -7540,8 +7851,8 @@
   },
   {
    "file": "sections/app-proofs-calculus.tex",
-   "line": 541,
-   "end_line": 563,
+   "line": 555,
+   "end_line": 577,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",

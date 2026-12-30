@@ -116,10 +116,11 @@ Let $E$ be a set of equations.
   $\pi\theta$ is a principal unifier of $E$.
 \end{enumerate}
 \end{lemma}
-% status: Lean, for finite sets of equations, read as lists, and items
-% for expressions: (1) Contraction.principal_factor_renaming, its second
-% sentence Contraction.principal_subst_variant, for families on any index
-% type; (2) Contraction.principal_renameEquations_iff; at main ec680319
+% status: partly Lean: for finite sets of equations, read as lists, and
+% items for expressions: (1) Contraction.principal_factor_renaming, its
+% second sentence Contraction.principal_subst_variant, for families on any
+% index type; (2) Contraction.principal_renameEquations_iff; at main
+% ec680319; by hand: infinite sets of equations, proof in the paper
 
 \begin{proof}
 (1) Since $\theta'$ is a unifier and $\theta$ is principal,
@@ -204,10 +205,11 @@ it, and $\theta$ a principal unifier of $E$.
   does not occur in the term $x[\theta]$.
 \end{enumerate}
 \end{lemma}
-% status: Lean (1) FiniteUnification.Principal.var_of_unused,
-% (2) FiniteUnification.Principal.injective_unused, at main 8438f77d;
-% (3) Contraction.GradedFlows.principal_unused_absent, at main 084f6474;
-% with lists of equations for sets
+% status: partly Lean: for finite sets of equations, read as lists: (1)
+% FiniteUnification.Principal.var_of_unused, (2)
+% FiniteUnification.Principal.injective_unused, at main 8438f77d; (3)
+% Contraction.GradedFlows.principal_unused_absent, at main 084f6474; by
+% hand: infinite sets of equations, proof in the paper
 
 \begin{proof}
 A substitution $\tau$ that agrees with $\theta$ on $V$ unifies $E$, so
@@ -301,19 +303,31 @@ requirement $\selr$:
   occurrences is a morphism $\res(\Gamma) \to \res(\Gamma')$ of $\Rc$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: for two programmes on the same indices, the
-% instances kept and at each index a renaming of its labelled list that
-% keeps the labels (Contraction.LabelledRenaming): (1)
-% Contraction.complementary_labels_movePositions_iff,
+% status: Lean, for every groupoid over Paper I's R_c on finite types of
+% positions, a programme being one (Contraction.StellarList.Programme): (1)
+% Contraction.StellarList.GroupoidOver.admissible_occurrenceMap_iff,
+% Contraction.StellarList.GroupoidOver.connected_occurrenceMap_iff,
+% Contraction.StellarList.GroupoidOver.solvable_occurrenceMap_iff and
+% Contraction.StellarList.GroupoidOver.completeOn_occurrenceMap_iff; (2)
+% Contraction.StellarList.GroupoidOver.residualHom, with
+% Contraction.StellarList.GroupoidOver.residualHom_toEquiv_apply; at main
+% e351704d. There the morphisms of R_c are Contraction.StellarList.Hom; the
+% instances of an interaction, with their objects, are a family,
+% Contraction.ContractionSystem.Family, and its occurrences the positions
+% of the family; the variables of each instance are renamed apart
+% injectively, through the code of the instance; and the map of
+% occurrences carries the links of one interaction onto those of the
+% other when the image of the first set of links is the second; and R is
+% any set of labels, expressions up to renaming. Also, for two programmes
+% on the same indices, the instances kept and at each index a renaming of
+% its labelled list that keeps the labels (Contraction.LabelledRenaming):
+% (1) Contraction.complementary_labels_movePositions_iff,
 % Contraction.connected_movePositions_iff,
 % Contraction.solvable_movePositions_iff,
 % Contraction.completeRelative_movePositions_iff; (2) read as residuals
 % that are variants, with a permutation of the unlinked occurrences,
 % Contraction.residualWith_movePositions_perm,
-% Contraction.residual_variant_movePositions, at main 6afc9a01; by hand:
-% other bijections of the instances, morphisms that rename labels or
-% depend on the instance, and the map of occurrences itself as the
-% morphism of (2), proof in the paper
+% Contraction.residual_variant_movePositions, at main 6afc9a01
 
 \begin{proof}
 For an occurrence $o$ write $o' := \hat s(o)$; the map $\hat s$ is a
