@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 121 numbered environments: 7 Corollary, 43 Definition, 9 Example, 4 Fact, 35 Lemma, 6 Proposition, 17 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 26 Lean, 18 by hand, 25 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 28 Lean, 16 by hand, 25 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact A.3](#str-010).
 
@@ -85,17 +85,17 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-159](#str-159) | Fact 6.5 | Structural maximality is maximality | Lean | 3 | [sections/s6-plain.tex:445](../sections/s6-plain.tex#L445) |
 | [STR-160](#str-160) | Theorem 6.6 | Structural maximality is not a functor | by hand |  | [sections/s6-plain.tex:491](../sections/s6-plain.tex#L491) |
 | [STR-163](#str-163) | Corollary 6.7 | Plain staging under structural maximality | Lean | 8 | [sections/s6-plain.tex:570](../sections/s6-plain.tex#L570) |
-| [STR-007](#str-007) | Lemma A.1 | Principal unifiers | by hand |  | [sections/app-proofs-calculus.tex:105](../sections/app-proofs-calculus.tex#L105) |
-| [STR-008](#str-008) | Fact A.2 | Staged unification | Lean | 3 | [sections/app-proofs-calculus.tex:146](../sections/app-proofs-calculus.tex#L146) |
-| [STR-010](#str-010) | Fact A.3 | Complementarity descends from instances | Lean | 1 | [sections/app-proofs-calculus.tex:176](../sections/app-proofs-calculus.tex#L176) |
-| [STR-178](#str-178) | Lemma A.4 | Variables outside the equations | Lean | 3 | [sections/app-proofs-calculus.tex:192](../sections/app-proofs-calculus.tex#L192) |
-| [STR-012](#str-012) | Lemma A.5 | Locality | by hand |  | [sections/app-proofs-calculus.tex:232](../sections/app-proofs-calculus.tex#L232) |
-| [STR-030](#str-030) | Lemma A.6 | Transport | partly Lean | 7 | [sections/app-proofs-calculus.tex:270](../sections/app-proofs-calculus.tex#L270) |
-| [STR-034](#str-034) | Fact A.7 | Covers | Lean | 4 | [sections/app-proofs-calculus.tex:372](../sections/app-proofs-calculus.tex#L372) |
-| [STR-040](#str-040) | Definition A.8 | Pruning |  |  | [sections/app-proofs-calculus.tex:408](../sections/app-proofs-calculus.tex#L408) |
-| [STR-041](#str-041) | Lemma A.9 | Pruning | by hand |  | [sections/app-proofs-calculus.tex:418](../sections/app-proofs-calculus.tex#L418) |
-| [STR-042](#str-042) | Proposition A.10 | Executing private symbols | partly Lean | 1 | [sections/app-proofs-calculus.tex:455](../sections/app-proofs-calculus.tex#L455) |
-| [STR-179](#str-179) | Lemma A.11 | The requirement after execution | by hand |  | [sections/app-proofs-calculus.tex:501](../sections/app-proofs-calculus.tex#L501) |
+| [STR-007](#str-007) | Lemma A.1 | Principal unifiers | Lean | 3 | [sections/app-proofs-calculus.tex:105](../sections/app-proofs-calculus.tex#L105) |
+| [STR-008](#str-008) | Fact A.2 | Staged unification | Lean | 3 | [sections/app-proofs-calculus.tex:149](../sections/app-proofs-calculus.tex#L149) |
+| [STR-010](#str-010) | Fact A.3 | Complementarity descends from instances | Lean | 1 | [sections/app-proofs-calculus.tex:179](../sections/app-proofs-calculus.tex#L179) |
+| [STR-178](#str-178) | Lemma A.4 | Variables outside the equations | Lean | 3 | [sections/app-proofs-calculus.tex:195](../sections/app-proofs-calculus.tex#L195) |
+| [STR-012](#str-012) | Lemma A.5 | Locality | Lean | 11 | [sections/app-proofs-calculus.tex:235](../sections/app-proofs-calculus.tex#L235) |
+| [STR-030](#str-030) | Lemma A.6 | Transport | partly Lean | 7 | [sections/app-proofs-calculus.tex:289](../sections/app-proofs-calculus.tex#L289) |
+| [STR-034](#str-034) | Fact A.7 | Covers | Lean | 4 | [sections/app-proofs-calculus.tex:391](../sections/app-proofs-calculus.tex#L391) |
+| [STR-040](#str-040) | Definition A.8 | Pruning |  |  | [sections/app-proofs-calculus.tex:427](../sections/app-proofs-calculus.tex#L427) |
+| [STR-041](#str-041) | Lemma A.9 | Pruning | by hand |  | [sections/app-proofs-calculus.tex:437](../sections/app-proofs-calculus.tex#L437) |
+| [STR-042](#str-042) | Proposition A.10 | Executing private symbols | partly Lean | 1 | [sections/app-proofs-calculus.tex:474](../sections/app-proofs-calculus.tex#L474) |
+| [STR-179](#str-179) | Lemma A.11 | The requirement after execution | by hand |  | [sections/app-proofs-calculus.tex:520](../sections/app-proofs-calculus.tex#L520) |
 | [STR-046](#str-046) | Lemma A.12 | Contraction of products | Lean | 8 | [sections/app-proofs-staging.tex:12](../sections/app-proofs-staging.tex#L12) |
 | [STR-052](#str-052) | Lemma A.13 | Selections form a monoid | partly Lean | 5 | [sections/app-proofs-staging.tex:96](../sections/app-proofs-staging.tex#L96) |
 | [STR-055](#str-055) | Lemma A.14 | The stellar reading | by hand |  | [sections/app-proofs-staging.tex:156](../sections/app-proofs-staging.tex#L156) |
@@ -716,7 +716,7 @@ $X_A + Y$ is $(X_A) + Y$.
 <a id="str-033"></a>
 
 - Label `prop:execution-programme`; [sections/s2-calculus.tex:719–733](../sections/s2-calculus.tex#L719); Section 2.5 (Interactions and execution).
-- Proofs: [sections/app-proofs-calculus.tex:339–370](../sections/app-proofs-calculus.tex#L339).
+- Proofs: [sections/app-proofs-calculus.tex:358–389](../sections/app-proofs-calculus.tex#L358).
 - Status: partly Lean: for plain programmes, the plain residuals of isomorphic interactions are variants (Interaction.Iso.resolvent_variant), at main 8438f77d; by hand: the rest, proof in the paper
 - Lean: [`Interaction.Iso.resolvent_variant`](../../../transcendental-syntax/TranscendentalSyntax/Interactions/Invariance.lean#L342).
 - Cites: [Lemma A.6](#str-030).
@@ -2482,8 +2482,9 @@ direct classes over a configuration $C$. No finiteness is assumed. Then:
 <a id="str-007"></a>
 
 - Label `lem:principal-unique`; [sections/app-proofs-calculus.tex:105–118](../sections/app-proofs-calculus.tex#L105); Section A.1 (Proofs for Section~\ref{sec:calculus}).
-- Proofs: [sections/app-proofs-calculus.tex:121–144](../sections/app-proofs-calculus.tex#L121).
-- Status: by hand, proof in the paper
+- Proofs: [sections/app-proofs-calculus.tex:124–147](../sections/app-proofs-calculus.tex#L124).
+- Status: Lean, for finite sets of equations, read as lists, and items for expressions: (1) Contraction.principal_factor_renaming, its second sentence Contraction.principal_subst_variant, for families on any index type; (2) Contraction.principal_renameEquations_iff; at main ec680319
+- Lean: [`Contraction.principal_factor_renaming`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L217), [`Contraction.principal_subst_variant`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PrincipalUnifiers.lean#L45), [`Contraction.principal_renameEquations_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PrincipalUnifiers.lean#L66).
 - Cited by: [Lemma A.6](#str-030).
 - Fingerprint `4be2618ee09c7533`, proofs `07d37727793ae459`.
 
@@ -2506,8 +2507,8 @@ Let $E$ be a set of equations.
 
 <a id="str-008"></a>
 
-- Label `fact:staged-unification`; [sections/app-proofs-calculus.tex:146–158](../sections/app-proofs-calculus.tex#L146); Section A.1 (Proofs for Section~\ref{sec:calculus}).
-- Proofs: [sections/app-proofs-calculus.tex:163–174](../sections/app-proofs-calculus.tex#L163).
+- Label `fact:staged-unification`; [sections/app-proofs-calculus.tex:149–161](../sections/app-proofs-calculus.tex#L149); Section A.1 (Proofs for Section~\ref{sec:calculus}).
+- Proofs: [sections/app-proofs-calculus.tex:166–177](../sections/app-proofs-calculus.tex#L166).
 - Status: Lean FiniteUnification.Principal.factor_append, FiniteUnification.Principal.compose_append, FiniteUnification.Principal.solvable_append_iff, at main 8438f77d
 - Lean: [`FiniteUnification.Principal.factor_append`](../../../transcendental-syntax/TranscendentalSyntax/Terms/Unification/StagedUnification.lean#L86), [`FiniteUnification.Principal.compose_append`](../../../transcendental-syntax/TranscendentalSyntax/Terms/Unification/StagedUnification.lean#L102), [`FiniteUnification.Principal.solvable_append_iff`](../../../transcendental-syntax/TranscendentalSyntax/Terms/Unification/StagedUnification.lean#L118).
 - Cited by: [Lemma 3.4](#str-048), [Lemma A.34](#str-188), [Lemma A.47](#str-404), [Lemma A.48](#str-405).
@@ -2531,7 +2532,7 @@ unifier of $E$.
 
 <a id="str-010"></a>
 
-- Label `fact:descent`; [sections/app-proofs-calculus.tex:176–181](../sections/app-proofs-calculus.tex#L176); Section A.1 (Proofs for Section~\ref{sec:calculus}).
+- Label `fact:descent`; [sections/app-proofs-calculus.tex:179–184](../sections/app-proofs-calculus.tex#L179); Section A.1 (Proofs for Section~\ref{sec:calculus}).
 - Status: Lean Literal.Complementary.of_subst, at main 8438f77d
 - Lean: [`Literal.Complementary.of_subst`](../../../transcendental-syntax/TranscendentalSyntax/Interactions/Literals.lean#L93).
 - Cited by: [Theorem 5.4](#str-108), [Lemma 6.3](#str-142), [Lemma A.20](#str-064), [Lemma A.33](#str-278), [Lemma A.34](#str-188), [Lemma A.47](#str-404), [Lemma A.48](#str-405).
@@ -2548,8 +2549,8 @@ For literals $\ell$, $m$ and substitutions $\theta$, $\theta'$,
 
 <a id="str-178"></a>
 
-- Label `proofs-calculus:outside`; [sections/app-proofs-calculus.tex:192–203](../sections/app-proofs-calculus.tex#L192); Section A.1 (Proofs for Section~\ref{sec:calculus}).
-- Proofs: [sections/app-proofs-calculus.tex:209–230](../sections/app-proofs-calculus.tex#L209).
+- Label `proofs-calculus:outside`; [sections/app-proofs-calculus.tex:195–206](../sections/app-proofs-calculus.tex#L195); Section A.1 (Proofs for Section~\ref{sec:calculus}).
+- Proofs: [sections/app-proofs-calculus.tex:212–233](../sections/app-proofs-calculus.tex#L212).
 - Status: Lean (1) FiniteUnification.Principal.var_of_unused, (2) FiniteUnification.Principal.injective_unused, at main 8438f77d; (3) Contraction.GradedFlows.principal_unused_absent, at main 084f6474; with lists of equations for sets
 - Lean: [`FiniteUnification.Principal.var_of_unused`](../../../transcendental-syntax/TranscendentalSyntax/Terms/Unification/PrincipalRenaming.lean#L108), [`FiniteUnification.Principal.injective_unused`](../../../transcendental-syntax/TranscendentalSyntax/Terms/Unification/PrincipalRenaming.lean#L126), [`Contraction.GradedFlows.principal_unused_absent`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ProductsInStages.lean#L80).
 - Cited by: [Lemma A.5](#str-012).
@@ -2571,9 +2572,10 @@ it, and $\theta$ a principal unifier of $E$.
 
 <a id="str-012"></a>
 
-- Label `lem:locality`; [sections/app-proofs-calculus.tex:232–243](../sections/app-proofs-calculus.tex#L232); Section A.1 (Proofs for Section~\ref{sec:calculus}).
-- Proofs: [sections/app-proofs-calculus.tex:246–260](../sections/app-proofs-calculus.tex#L246).
-- Status: by hand, proof in the paper
+- Label `lem:locality`; [sections/app-proofs-calculus.tex:235–246](../sections/app-proofs-calculus.tex#L235); Section A.1 (Proofs for Section~\ref{sec:calculus}).
+- Proofs: [sections/app-proofs-calculus.tex:265–279](../sections/app-proofs-calculus.tex#L265).
+- Status: Lean Contraction.PlacedList.locality, at main ec680319, with lists of equations for sets, reading a list as a Contraction.PlacedList: the indices of the list are its field positions, its expression at r is the item at r, and two lists are equal when they have the same positions and the same item at each; K ⊔ K' is Contraction.PlacedList.glue, "no variable in common" is Contraction.PlacedList.Apart, a matching is Contraction.PlacedList.IsMatching, E(N) is Contraction.PlacedList.equations, K/N computed with θ_N is Contraction.PlacedList.contractWith, K'[θ_N] is Contraction.PlacedList.subst, and the variables of a list are Contraction.PlacedList.itemVars; the last sentence by another route, Contraction.PlacedList.principal_renames_apart: from the first sentence of Lemma "Principal unifiers"(1) and a principal unifier that fixes the variables outside E(N) and maps those of E(N) to terms in them, Contraction.exists_tidy_principal, not the proof's Lemma "Variables outside the equations"
+- Lean: [`Contraction.PlacedList.locality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L168), [`Contraction.PlacedList`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L109), [`Contraction.PlacedList.glue`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L304), [`Contraction.PlacedList.Apart`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L269), [`Contraction.PlacedList.IsMatching`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L61), [`Contraction.PlacedList.equations`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean#L100), [`Contraction.PlacedList.contractWith`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean#L210), [`Contraction.PlacedList.subst`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L124), [`Contraction.PlacedList.itemVars`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L202), [`Contraction.PlacedList.principal_renames_apart`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L129), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199).
 - Cites: [Definition 2.4](#str-011), [Lemma A.4](#str-178).
 - Cited by: [Lemma 3.4](#str-048), [Lemma A.34](#str-188).
 - Fingerprint `62917c6891473134`, proofs `0bd3100153820b18`.
@@ -2595,8 +2597,8 @@ not occur in $K/N$.
 
 <a id="str-030"></a>
 
-- Label `lem:transport`; [sections/app-proofs-calculus.tex:270–284](../sections/app-proofs-calculus.tex#L270); Section A.1 (Proofs for Section~\ref{sec:calculus}).
-- Proofs: [sections/app-proofs-calculus.tex:299–337](../sections/app-proofs-calculus.tex#L299).
+- Label `lem:transport`; [sections/app-proofs-calculus.tex:289–303](../sections/app-proofs-calculus.tex#L289); Section A.1 (Proofs for Section~\ref{sec:calculus}).
+- Proofs: [sections/app-proofs-calculus.tex:318–356](../sections/app-proofs-calculus.tex#L318).
 - Status: partly Lean: for two programmes on the same indices, the instances kept and at each index a renaming of its labelled list that keeps the labels (Contraction.LabelledRenaming): (1) Contraction.complementary_labels_movePositions_iff, Contraction.connected_movePositions_iff, Contraction.solvable_movePositions_iff, Contraction.completeRelative_movePositions_iff; (2) read as residuals that are variants, with a permutation of the unlinked occurrences, Contraction.residualWith_movePositions_perm, Contraction.residual_variant_movePositions, at main 6afc9a01; by hand: other bijections of the instances, morphisms that rename labels or depend on the instance, and the map of occurrences itself as the morphism of (2), proof in the paper
 - Lean: [`Contraction.LabelledRenaming`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L86), [`Contraction.complementary_labels_movePositions_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L357), [`Contraction.connected_movePositions_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L369), [`Contraction.solvable_movePositions_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L397), [`Contraction.completeRelative_movePositions_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L377), [`Contraction.residualWith_movePositions_perm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L262), [`Contraction.residual_variant_movePositions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean#L311).
 - Cites: [Lemma A.1](#str-007).
@@ -2623,8 +2625,8 @@ requirement $\selr$:
 
 <a id="str-034"></a>
 
-- Label `fact:covers`; [sections/app-proofs-calculus.tex:372–378](../sections/app-proofs-calculus.tex#L372); Section A.1 (Proofs for Section~\ref{sec:calculus}).
-- Proofs: [sections/app-proofs-calculus.tex:384–403](../sections/app-proofs-calculus.tex#L384).
+- Label `fact:covers`; [sections/app-proofs-calculus.tex:391–397](../sections/app-proofs-calculus.tex#L391); Section A.1 (Proofs for Section~\ref{sec:calculus}).
+- Proofs: [sections/app-proofs-calculus.tex:403–422](../sections/app-proofs-calculus.tex#L403).
 - Status: Lean Execution.not_finiteClasses_of_not_isBridge, Execution.isTree_of_finiteClasses, Interaction.IsTree.not_loop, Interaction.IsTree.not_parallel, at main 8438f77d; also by hand, proof in the paper
 - Lean: [`Execution.not_finiteClasses_of_not_isBridge`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Covers.lean#L429), [`Execution.isTree_of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Covers.lean#L445), [`Interaction.IsTree.not_loop`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Trees.lean#L156), [`Interaction.IsTree.not_parallel`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Trees.lean#L162).
 - Cited by: [Theorem 5.4](#str-108), [Theorem 6.4](#str-143), [Proposition A.50](#str-166).
@@ -2642,7 +2644,7 @@ tree: it has no cycle, no loop and no parallel links.
 
 <a id="str-040"></a>
 
-- Label `def:pruning`; [sections/app-proofs-calculus.tex:408–416](../sections/app-proofs-calculus.tex#L408); Section A.1 (Proofs for Section~\ref{sec:calculus}).
+- Label `def:pruning`; [sections/app-proofs-calculus.tex:427–435](../sections/app-proofs-calculus.tex#L427); Section A.1 (Proofs for Section~\ref{sec:calculus}).
 - Cited by: [Theorem 5.5](#str-109).
 - Fingerprint `9b6fbd9f52f08efe`.
 
@@ -2660,8 +2662,8 @@ $X$ for $H'$.
 
 <a id="str-041"></a>
 
-- Label `lem:pruning`; [sections/app-proofs-calculus.tex:418–426](../sections/app-proofs-calculus.tex#L418); Section A.1 (Proofs for Section~\ref{sec:calculus}).
-- Proofs: [sections/app-proofs-calculus.tex:429–453](../sections/app-proofs-calculus.tex#L429).
+- Label `lem:pruning`; [sections/app-proofs-calculus.tex:437–445](../sections/app-proofs-calculus.tex#L437); Section A.1 (Proofs for Section~\ref{sec:calculus}).
+- Proofs: [sections/app-proofs-calculus.tex:448–472](../sections/app-proofs-calculus.tex#L448).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 2.18](#str-033).
 - Cites sections: `sec:programmes`.
@@ -2682,8 +2684,8 @@ same executions.
 
 <a id="str-042"></a>
 
-- Label `prop:private-execution`; [sections/app-proofs-calculus.tex:455–469](../sections/app-proofs-calculus.tex#L455); Section A.1 (Proofs for Section~\ref{sec:calculus}).
-- Proofs: [sections/app-proofs-calculus.tex:474–490](../sections/app-proofs-calculus.tex#L474).
+- Label `prop:private-execution`; [sections/app-proofs-calculus.tex:474–488](../sections/app-proofs-calculus.tex#L474); Section A.1 (Proofs for Section~\ref{sec:calculus}).
+- Proofs: [sections/app-proofs-calculus.tex:493–509](../sections/app-proofs-calculus.tex#L493).
 - Status: partly Lean: the labelled lists (Programme.embedding and the declarations listed after Definition def:interaction), at main 8438f77d; by hand: the requirement and its pruning, proof in the paper
 - Lean: [`Programme.embedding`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L150).
 - Cites: [Lemma A.9](#str-041), [Definition 2.12](#str-024), [Definition 2.13](#str-025), [Proposition 2.18](#str-033).
@@ -2710,8 +2712,8 @@ replace $\Req(P)$ beside every programme free of $H$.
 
 <a id="str-179"></a>
 
-- Label `lem:requirement-after-execution`; [sections/app-proofs-calculus.tex:501–508](../sections/app-proofs-calculus.tex#L501); Section A.1 (Proofs for Section~\ref{sec:calculus}).
-- Proofs: [sections/app-proofs-calculus.tex:511–520](../sections/app-proofs-calculus.tex#L511).
+- Label `lem:requirement-after-execution`; [sections/app-proofs-calculus.tex:520–527](../sections/app-proofs-calculus.tex#L520); Section A.1 (Proofs for Section~\ref{sec:calculus}).
+- Proofs: [sections/app-proofs-calculus.tex:530–539](../sections/app-proofs-calculus.tex#L530).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 2.18](#str-033).
 - Cited by: [Corollary 3.14](#str-068).
@@ -4117,9 +4119,9 @@ hypothesis by hypothesis''); so witness symmetry needs infinitely many classes o
 sides.
 ```
 
-### sections/app-proofs-calculus.tex:522
+### sections/app-proofs-calculus.tex:541
 
-- [sections/app-proofs-calculus.tex:522–544](../sections/app-proofs-calculus.tex#L522); Section A.1 (Proofs for Section~\ref{sec:calculus}).
+- [sections/app-proofs-calculus.tex:541–563](../sections/app-proofs-calculus.tex#L541); Section A.1 (Proofs for Section~\ref{sec:calculus}).
 - Status: by hand, proof in the paper
 - Fingerprint `b0d0168e7cf8b280`.
 

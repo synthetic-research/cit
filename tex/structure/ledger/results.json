@@ -760,8 +760,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 339,
-     "end_line": 370
+     "line": 358,
+     "end_line": 389
     }
    ],
    "cites": [
@@ -3821,14 +3821,30 @@
    "end_line": 118,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean, for finite sets of equations, read as lists, and items for expressions: (1) Contraction.principal_factor_renaming, its second sentence Contraction.principal_subst_variant, for families on any index type; (2) Contraction.principal_renameEquations_iff; at main ec680319",
+   "lean": [
+    {
+     "name": "Contraction.principal_factor_renaming",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean",
+     "line": 217
+    },
+    {
+     "name": "Contraction.principal_subst_variant",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PrincipalUnifiers.lean",
+     "line": 45
+    },
+    {
+     "name": "Contraction.principal_renameEquations_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PrincipalUnifiers.lean",
+     "line": 66
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 121,
-     "end_line": 144
+     "line": 124,
+     "end_line": 147
     }
    ],
    "cites": [],
@@ -3849,8 +3865,8 @@
    "title": "Staged unification",
    "label": "fact:staged-unification",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 146,
-   "end_line": 158,
+   "line": 149,
+   "end_line": 161,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -3875,8 +3891,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 163,
-     "end_line": 174
+     "line": 166,
+     "end_line": 177
     }
    ],
    "cites": [],
@@ -3900,8 +3916,8 @@
    "title": "Complementarity descends from instances",
    "label": "fact:descent",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 176,
-   "end_line": 181,
+   "line": 179,
+   "end_line": 184,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -3938,8 +3954,8 @@
    "title": "Variables outside the equations",
    "label": "proofs-calculus:outside",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 192,
-   "end_line": 203,
+   "line": 195,
+   "end_line": 206,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -3964,8 +3980,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 209,
-     "end_line": 230
+     "line": 212,
+     "end_line": 233
     }
    ],
    "cites": [],
@@ -3986,18 +4002,74 @@
    "title": "Locality",
    "label": "lem:locality",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 232,
-   "end_line": 243,
+   "line": 235,
+   "end_line": 246,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean Contraction.PlacedList.locality, at main ec680319, with lists of equations for sets, reading a list as a Contraction.PlacedList: the indices of the list are its field positions, its expression at r is the item at r, and two lists are equal when they have the same positions and the same item at each; K ⊔ K' is Contraction.PlacedList.glue, \"no variable in common\" is Contraction.PlacedList.Apart, a matching is Contraction.PlacedList.IsMatching, E(N) is Contraction.PlacedList.equations, K/N computed with θ_N is Contraction.PlacedList.contractWith, K'[θ_N] is Contraction.PlacedList.subst, and the variables of a list are Contraction.PlacedList.itemVars; the last sentence by another route, Contraction.PlacedList.principal_renames_apart: from the first sentence of Lemma \"Principal unifiers\"(1) and a principal unifier that fixes the variables outside E(N) and maps those of E(N) to terms in them, Contraction.exists_tidy_principal, not the proof's Lemma \"Variables outside the equations\"",
+   "lean": [
+    {
+     "name": "Contraction.PlacedList.locality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean",
+     "line": 168
+    },
+    {
+     "name": "Contraction.PlacedList",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean",
+     "line": 109
+    },
+    {
+     "name": "Contraction.PlacedList.glue",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean",
+     "line": 304
+    },
+    {
+     "name": "Contraction.PlacedList.Apart",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean",
+     "line": 269
+    },
+    {
+     "name": "Contraction.PlacedList.IsMatching",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean",
+     "line": 61
+    },
+    {
+     "name": "Contraction.PlacedList.equations",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean",
+     "line": 100
+    },
+    {
+     "name": "Contraction.PlacedList.contractWith",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean",
+     "line": 210
+    },
+    {
+     "name": "Contraction.PlacedList.subst",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean",
+     "line": 124
+    },
+    {
+     "name": "Contraction.PlacedList.itemVars",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean",
+     "line": 202
+    },
+    {
+     "name": "Contraction.PlacedList.principal_renames_apart",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean",
+     "line": 129
+    },
+    {
+     "name": "Contraction.exists_tidy_principal",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean",
+     "line": 199
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 246,
-     "end_line": 260
+     "line": 265,
+     "end_line": 279
     }
    ],
    "cites": [
@@ -4022,8 +4094,8 @@
    "title": "Transport",
    "label": "lem:transport",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 270,
-   "end_line": 284,
+   "line": 289,
+   "end_line": 303,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "partly Lean",
@@ -4068,8 +4140,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 299,
-     "end_line": 337
+     "line": 318,
+     "end_line": 356
     }
    ],
    "cites": [
@@ -4100,8 +4172,8 @@
    "title": "Covers",
    "label": "fact:covers",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 372,
-   "end_line": 378,
+   "line": 391,
+   "end_line": 397,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -4131,8 +4203,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 384,
-     "end_line": 403
+     "line": 403,
+     "end_line": 422
     }
    ],
    "cites": [],
@@ -4155,8 +4227,8 @@
    "title": "Pruning",
    "label": "def:pruning",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 408,
-   "end_line": 416,
+   "line": 427,
+   "end_line": 435,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "none",
@@ -4181,8 +4253,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 418,
-   "end_line": 426,
+   "line": 437,
+   "end_line": 445,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
@@ -4191,8 +4263,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 429,
-     "end_line": 453
+     "line": 448,
+     "end_line": 472
     }
    ],
    "cites": [
@@ -4218,8 +4290,8 @@
    "title": "Executing private symbols",
    "label": "prop:private-execution",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 455,
-   "end_line": 469,
+   "line": 474,
+   "end_line": 488,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "partly Lean",
@@ -4234,8 +4306,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 474,
-     "end_line": 490
+     "line": 493,
+     "end_line": 509
     }
    ],
    "cites": [
@@ -4261,8 +4333,8 @@
    "title": "The requirement after execution",
    "label": "lem:requirement-after-execution",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 501,
-   "end_line": 508,
+   "line": 520,
+   "end_line": 527,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
@@ -4271,8 +4343,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 511,
-     "end_line": 520
+     "line": 530,
+     "end_line": 539
     }
    ],
    "cites": [
@@ -7468,8 +7540,8 @@
   },
   {
    "file": "sections/app-proofs-calculus.tex",
-   "line": 522,
-   "end_line": 544,
+   "line": 541,
+   "end_line": 563,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
