@@ -37,6 +37,99 @@ the interactions of `Lists/ConfigurationAlgebra/StellarInteractions.lean`.
 The paper states the lemma for a groupoid over `R_c`, "such as a programme"; here it holds for
 every groupoid over `R_c` on finite types of positions, and the two displays are read as the
 reading, a functor that is full, faithful and a bijection of the objects.
+
+The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`:
+`IndexedFamily.FamConnected`, `IndexedFamily.MarkedPairs`, `IndexedFamily.MarkedPairs.ext`,
+`IndexedFamily.MarkedPairs.map`, `IndexedFamily.MarkedPairs.marks`, `IndexedFamily.MarkedPairs.mk`,
+`IndexedFamily.MarkedPairs.pairs`, `IndexedFamily.Meets`, `IndexedFamily.PairProperty.holds`,
+`IndexedFamily.PairProperty.pairSets`, `IndexedFamily.PairProperty.pairSets_map_val`,
+`IndexedFamily.PairProperty.val_eq_map_of_hom`, `IndexedFamily.Pos`, `IndexedFamily.posEquiv` and
+`IndexedFamily.posMap` (`FamilyComponents.lean`); `GroupoidOver.Bundled.Obj`,
+`GroupoidOver.Bundled.groupoid`, `GroupoidOver.Bundled.over`, `GroupoidOver.degree`,
+`GroupoidOver.proj` and `GroupoidOver.weight` (`GroupoidsOver.lean`); `IndexedFamily`,
+`IndexedFamily.Index`, `IndexedFamily.decEq`, `IndexedFamily.fintype`, `IndexedFamily.groupoid` and
+`IndexedFamily.member` (`IndexedFamilies.lean`); and `Selection`, `Selection.marks` and
+`Selection.required` (`Selections.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
+`mem_pairSupport` and `pairSupport` (`ContractionSystem.lean`); `ContractionSystem.Execution`,
+`ContractionSystem.Execution.connected`, `ContractionSystem.Execution.mk`,
+`ContractionSystem.Execution.toMarked`, `ContractionSystem.Family`, `ContractionSystem.Family.Pos`,
+`ContractionSystem.Family.conf`, `ContractionSystem.GroupoidOver.positionsFunctor`,
+`ContractionSystem.fam`, `ContractionSystem.int` and `ContractionSystem.typ_prod` (`Families.lean`);
+`ContractionSystem.GroupoidOver.decEqPositions`, `ContractionSystem.IsMarked`,
+`ContractionSystem.IsMarked.complete`, `ContractionSystem.IsMarked.eq_zero`,
+`ContractionSystem.IsMarked.isMatching`, `ContractionSystem.IsMarked.isSome`,
+`ContractionSystem.IsMarked.le_marks`, `ContractionSystem.IsMarked.mk`,
+`ContractionSystem.IsMarked.one_le`, `ContractionSystem.IsMarked.toMarked`,
+`ContractionSystem.Marked.homOfMap`, `ContractionSystem.Marked.isMarked`,
+`ContractionSystem.Marked.map_markedPairs` and `ContractionSystem.Marked.markedPairs`
+(`FamiliesOfExecutions.lean`); `ContractionSystem.Marked`, `ContractionSystem.Marked.Hom.base`,
+`ContractionSystem.Marked.N`, `ContractionSystem.Marked.c`, `ContractionSystem.Marked.contract_eq`,
+`ContractionSystem.Marked.ext`, `ContractionSystem.Marked.isMatching`,
+`ContractionSystem.Marked.res`, `ContractionSystem.Marked.resEquiv`, `ContractionSystem.Marked.y`
+and `ContractionSystem.pairTypes` (`MarkedMatchings.lean`); `ContractionSystem.pairSym`,
+`ContractionSystem.pairSym_mk_of_compl` and `ContractionSystem.symbolSelection`
+(`Multiplicities.lean`); `ContractionSystem.Compl`, `ContractionSystem.Configurations`,
+`ContractionSystem.Configurations.C`, `ContractionSystem.Configurations.S`,
+`ContractionSystem.Configurations.finite`, `ContractionSystem.Configurations.mk`,
+`ContractionSystem.GroupoidOver`, `ContractionSystem.IsMatching`, `ContractionSystem.IsPair`,
+`ContractionSystem.contract`, `ContractionSystem.instGroupoidConfigurations`,
+`ContractionSystem.sym`, `ContractionSystem.typ` and `Unmatched` (`PartialSystems.lean`); and
+`ContractionSystem.ListPos`, `ContractionSystem.ListPos.exists_tag`,
+`ContractionSystem.ListPos.tag`, `ContractionSystem.ListPos.tag_fst_mem`,
+`ContractionSystem.ListPos.tag_injective`, `ContractionSystem.listProd`,
+`ContractionSystem.mem_productOrder`, `ContractionSystem.prod`, `ContractionSystem.productOrder` and
+`ContractionSystem.productOrder_nodup` (`ProductsOfFamilies.lean`). From
+`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`: `Item.mem_vars_rename`
+(`Configuration.lean`); `Label.Complementary.head` (`ForgetLabels.lean`);
+`PlacedLabelledList.label_toConfiguration_of_mem` (`LabelledLists.lean`); `Item.head` and
+`Item.head_rename` (`Matching.lean`); `PlacedConfiguration`, `PlacedConfiguration.instMul`,
+`PlacedConfiguration.mk`, `PlacedConfiguration.mk_mul_mk_of_apart`, `PlacedConfiguration.positions`,
+`PlacedList`, `PlacedList.Apart`, `PlacedList.glue`, `PlacedList.item`, `PlacedList.mk` and
+`PlacedList.positions` (`PlacedConfiguration.lean`); `Complementary`, `Complementary.symm`,
+`PlacedConfiguration.contract`, `PlacedList.contractRep_of_not_solvable`,
+`PlacedList.contractRep_of_principal`, `PlacedList.contractWith` and `PlacedList.equations`
+(`PlacedContraction.lean`); `Item.IsInstance`, `Item.IsInstance.head_eq`, `Item.IsInstance.trans`,
+`Item.isInstance_rename`, `Label`, `Label.Complementary`, `Label.Complementary.sym_eq`,
+`Label.Complementary.symm`, `Label.head`, `Label.mk`, `Label.sym`, `PlacedLabelledConfiguration`,
+`PlacedLabelledConfiguration.contract_of_values_eq_none`,
+`PlacedLabelledConfiguration.contract_of_values_eq_some`, `PlacedLabelledConfiguration.instMul`,
+`PlacedLabelledConfiguration.label`, `PlacedLabelledConfiguration.mul_values`,
+`PlacedLabelledConfiguration.positions`, `PlacedLabelledConfiguration.residual`,
+`PlacedLabelledConfiguration.values`, `PlacedLabelledList.isInstance`, `PlacedLabelledList.label`,
+`PlacedLabelledList.mk`, `PlacedLabelledList.toConfiguration` and `PlacedLabelledList.values`
+(`PlacedLabelledConfiguration.lean`); `PlacedConfiguration.comap`, `PlacedConfiguration.comap_mk`,
+`PlacedConfiguration.map`, `PlacedConfiguration.map_comap`, `PlacedConfiguration.map_mk`,
+`PlacedLabelledConfiguration.comap`, `PlacedLabelledConfiguration.comap_values`,
+`PlacedLabelledConfiguration.ext_of_eqOn`, `PlacedLabelledConfiguration.map`,
+`PlacedLabelledConfiguration.map_values`, `PlacedList.comap`, `PlacedList.item_map_apply`,
+`PlacedList.map` and `PlacedList.mem_positions_comap` (`PositionMaps.lean`);
+`IndexedFamily.instanceCode`, `IndexedFamily.instanceCode_injective` and
+`PlacedConfiguration.mk_rename_of_injective` (`ProgrammeInteractions.lean`);
+`StellarList.GroupoidOver`, `StellarList.GroupoidOver.list`,
+`StellarList.GroupoidOver.overConfigurations`, `StellarList.Programme`,
+`StellarList.Programme.requirement` and `StellarList.Programme.toGroupoidOver`
+(`StellarGroupoids.lean`); `StellarList.GroupoidOver.AcceptedOn`,
+`StellarList.GroupoidOver.Admissible`, `StellarList.GroupoidOver.CompleteOn`,
+`StellarList.GroupoidOver.Connected`, `StellarList.GroupoidOver.GivesEquation`,
+`StellarList.GroupoidOver.InteractionGroupoid`, `StellarList.GroupoidOver.IsInteraction`,
+`StellarList.GroupoidOver.Required`, `StellarList.GroupoidOver.Solvable`,
+`StellarList.GroupoidOver.acceptedProperty`, `StellarList.GroupoidOver.equations`,
+`StellarList.GroupoidOver.interactionDegree`, `StellarList.GroupoidOver.interactionWeight`,
+`StellarList.GroupoidOver.label`, `StellarList.GroupoidOver.mem_occurrenceValues_positions`,
+`StellarList.GroupoidOver.occurrenceValues`, `StellarList.GroupoidOver.principal_unifier`,
+`StellarList.GroupoidOver.residual`, `StellarList.GroupoidOver.residualFunctor`,
+`StellarList.GroupoidOver.unifier`, `StellarList.GroupoidOver.value` and
+`StellarList.Programme.InteractionGroupoid` (`StellarInteractions.lean`); `StellarConfiguration`,
+`StellarConfiguration.config`, `StellarConfiguration.contract`,
+`StellarConfiguration.contract_eq_none`, `StellarConfiguration.ext`, `StellarConfiguration.mul`,
+`StellarConfiguration.mul_config`, `Unmatched.embedding`, `stellarSystem` and `stellarSystem_typ`
+(`StellarSystem.lean`); and `StellarConfiguration.exists_contract_eq_some`,
+`StellarConfiguration.label_contract`, `StellarList`, `StellarList.Hom.toEquiv`, `StellarList.S`,
+`StellarList.instGroupoid`, `StellarList.list`, `StellarList.mem_positions`, `StellarList.mk`,
+`StellarList.toConfigurations`, `StellarList.toStellarConfiguration` and `stellarSystem_natural`
+(`StellarSystemAxioms.lean`). The core declarations used are `FiniteUnification.Equation`,
+`FiniteUnification.Principal`, `FiniteUnification.Solves`, `Item`, `Item.rename`, `Item.subst`,
+`Item.term`, `Item.vars`, `Sign`, `Term` and `Term.var`.
 -/
 
 namespace Contraction
@@ -133,8 +226,10 @@ theorem glue_comap_tagEmbedding (F : ContractionSystem.Family X.overConfiguratio
         (Finset.mem_map_of_mem _ (PlacedList.mem_positions_comap.2 (hpos _)))
   · exact PlacedList.mem_positions_comap.2 (hpos _)
   · rcases q with r | p
-    · have hr : Sum.inl r ∈ (((X.occurrenceValues F).comap (Function.Embedding.sigmaMk v)).map
-          Function.Embedding.inl).positions :=
+    · have hr : (Sum.inl r : _ ⊕ ContractionSystem.ListPos
+            (fun v => (X.overConfigurations.over.proj.obj (F.member v)).S) l) ∈
+          (((X.occurrenceValues F).comap (Function.Embedding.sigmaMk v)).map
+            Function.Embedding.inl).positions :=
         Finset.mem_map_of_mem Function.Embedding.inl (PlacedList.mem_positions_comap.2 (hpos _))
       rw [ite_eq_left hr]
       exact PlacedList.item_map_apply Function.Embedding.inl _ r
@@ -167,7 +262,7 @@ theorem apart_comap_tagEmbedding (F : ContractionSystem.Family X.overConfigurati
 occurrences, read along the tags. -/
 theorem values_listProd (F : ContractionSystem.Family X.overConfigurations) :
     ∀ (l : List F.Index) (hl : l.Nodup),
-      ((stellarSystem Symbol).listProd
+      ((stellarSystem.{u, v} Symbol).listProd
           (fun v => (X.overConfigurations.over.proj.obj (F.member v)).S)
           (fun v => (X.overConfigurations.over.proj.obj (F.member v)).C) l).config.values =
         (PlacedConfiguration.mk (X.occurrenceValues F)).comap (X.tagEmbedding F hl)
@@ -178,7 +273,7 @@ theorem values_listProd (F : ContractionSystem.Family X.overConfigurations) :
       (funext fun p => PEmpty.elim p))
   | v :: l, hl => by
     change ((X.overConfigurations.over.proj.obj (F.member v)).C.mul
-      ((stellarSystem Symbol).listProd
+      ((stellarSystem.{u, v} Symbol).listProd
         (fun v => (X.overConfigurations.over.proj.obj (F.member v)).S)
         (fun v => (X.overConfigurations.over.proj.obj (F.member v)).C) l)).config.values = _
     rw [StellarConfiguration.mul_config, PlacedLabelledConfiguration.mul_values,
@@ -198,7 +293,7 @@ theorem conf_eq (F : ContractionSystem.Family X.overConfigurations) :
     F.conf = (X.occurrenceList F).toStellarConfiguration := by
   refine StellarConfiguration.ext (PlacedLabelledConfiguration.ext_of_eqOn ?_ fun o _ => ?_)
   · have e : F.conf.config.values =
-        ((stellarSystem Symbol).listProd
+        ((stellarSystem.{u, v} Symbol).listProd
           (fun v => (X.overConfigurations.over.proj.obj (F.member v)).S)
           (fun v => (X.overConfigurations.over.proj.obj (F.member v)).C)
           (ContractionSystem.productOrder F.Index)).config.values.map
@@ -225,7 +320,7 @@ section Contraction
 variable {F : ContractionSystem.Family X.overConfigurations} {N : Finset (Sym2 F.Pos)}
 
 /-- The types of the product of a family are the labels `ℓ_o` of its occurrences. -/
-theorem typ_conf (o : F.Pos) : (stellarSystem Symbol).typ F.conf o = X.label F o := by
+theorem typ_conf (o : F.Pos) : (stellarSystem.{u, v} Symbol).typ F.conf o = X.label F o := by
   rw [stellarSystem_typ, X.conf_eq F]
   exact PlacedLabelledList.label_toConfiguration_of_mem (X.occurrenceList F).list
     (X.mem_occurrenceValues_positions F o)
@@ -238,8 +333,8 @@ theorem head_value (F : ContractionSystem.Family X.overConfigurations) (o : F.Po
 
 /-- **A pair of the product gives an equation**: the labels of a pair are complementary literals,
 so the values, instances of them, are literals of one symbol with opposite signs. -/
-theorem givesEquation_of_isPair {P : Sym2 F.Pos} (h : (stellarSystem Symbol).IsPair F.conf P) :
-    X.GivesEquation F P := by
+theorem givesEquation_of_isPair {P : Sym2 F.Pos}
+    (h : (stellarSystem.{u, v} Symbol).IsPair F.conf P) : X.GivesEquation F P := by
   obtain ⟨a, b, -, rfl, hc⟩ := h
   rw [X.typ_conf, X.typ_conf] at hc
   have hab : Contraction.Complementary (Item.head (X.value F a)) (Item.head (X.value F b)) := by
@@ -253,7 +348,7 @@ theorem givesEquation_of_isPair {P : Sym2 F.Pos} (h : (stellarSystem Symbol).IsP
   · exact absurd rfl hne
 
 /-- On a matching of the product, the equations `E(Γ)` are those of all the links. -/
-theorem equations_eq_of_isMatching (h : (stellarSystem Symbol).IsMatching F.conf N) :
+theorem equations_eq_of_isMatching (h : (stellarSystem.{u, v} Symbol).IsMatching F.conf N) :
     X.equations F N = (X.occurrenceValues F).equations N := by
   rw [StellarList.GroupoidOver.equations,
     Finset.filter_true_of_mem fun P hP => X.givesEquation_of_isPair (h.1 P hP)]
@@ -261,8 +356,10 @@ theorem equations_eq_of_isMatching (h : (stellarSystem Symbol).IsMatching F.conf
 /-- **The contraction of a solvable interaction** (Lemma 4.12, STR-055): along a matching of the
 product of a family whose equations have a solution, the product contracts to the configuration
 of the residual `res(Γ)` of Definition 3.8. -/
-theorem contract_conf (h : (stellarSystem Symbol).IsMatching F.conf N) (hs : X.Solvable F N) :
-    (stellarSystem Symbol).contract F.conf N = some (X.residual F N).toStellarConfiguration := by
+theorem contract_conf (h : (stellarSystem.{u, v} Symbol).IsMatching F.conf N)
+    (hs : X.Solvable F N) :
+    (stellarSystem.{u, v} Symbol).contract F.conf N =
+      some (X.residual F N).toStellarConfiguration := by
   have hθ : Principal ((X.occurrenceValues F).equations N) (X.unifier F N) := by
     rw [← X.equations_eq_of_isMatching h]
     exact X.principal_unifier hs
@@ -288,8 +385,8 @@ theorem contract_conf (h : (stellarSystem Symbol).IsMatching F.conf N) (hs : X.S
 
 /-- Along a matching of the product whose equations have no solution, the product does not
 contract. -/
-theorem contract_conf_eq_none (h : (stellarSystem Symbol).IsMatching F.conf N)
-    (hs : ¬ X.Solvable F N) : (stellarSystem Symbol).contract F.conf N = none := by
+theorem contract_conf_eq_none (h : (stellarSystem.{u, v} Symbol).IsMatching F.conf N)
+    (hs : ¬ X.Solvable F N) : (stellarSystem.{u, v} Symbol).contract F.conf N = none := by
   refine StellarConfiguration.contract_eq_none
     (PlacedLabelledConfiguration.contract_of_values_eq_none ?_)
   rw [X.conf_eq F]
@@ -299,8 +396,8 @@ theorem contract_conf_eq_none (h : (stellarSystem Symbol).IsMatching F.conf N)
 
 /-- **Solvable means contractible** (Lemma 4.12, STR-055): along a matching of the product, the
 product contracts exactly when the equations of the links have a solution. -/
-theorem isSome_contract_conf_iff (h : (stellarSystem Symbol).IsMatching F.conf N) :
-    ((stellarSystem Symbol).contract F.conf N).isSome ↔ X.Solvable F N := by
+theorem isSome_contract_conf_iff (h : (stellarSystem.{u, v} Symbol).IsMatching F.conf N) :
+    ((stellarSystem.{u, v} Symbol).contract F.conf N).isSome ↔ X.Solvable F N := by
   refine ⟨fun hc => by_contra fun hs => ?_, fun hs => by rw [X.contract_conf h hs]; rfl⟩
   rw [X.contract_conf_eq_none h hs] at hc
   simp at hc
@@ -323,22 +420,23 @@ noncomputable def linkMarks (N : Finset (Sym2 F.Pos)) (t : Sym2 F.Pos) : ℕ :=
 symbol is in `A`, and none otherwise. -/
 theorem symbolSelection_marks_pairTypes {o o' : F.Pos}
     (h : (X.label F o).Complementary (X.label F o')) :
-    ((stellarSystem Symbol).symbolSelection R A).marks
-        ((stellarSystem Symbol).pairTypes F.conf s(o, o')) =
+    ((stellarSystem.{u, v} Symbol).symbolSelection R A).marks
+        ((stellarSystem.{u, v} Symbol).pairTypes F.conf s(o, o')) =
       (X.label F o).sym.elim 0 fun f => if f ∈ A then 1 else 0 := by
-  have hc : (stellarSystem Symbol).Compl ((stellarSystem Symbol).typ F.conf o)
-      ((stellarSystem Symbol).typ F.conf o') := by
+  have hc : (stellarSystem.{u, v} Symbol).Compl ((stellarSystem.{u, v} Symbol).typ F.conf o)
+      ((stellarSystem.{u, v} Symbol).typ F.conf o') := by
     rw [X.typ_conf, X.typ_conf]
     exact h
-  show ((stellarSystem Symbol).pairSym
-    (Sym2.map ((stellarSystem Symbol).typ F.conf) s(o, o'))).elim 0 _ = _
-  rw [Sym2.map_pair_eq, ContractionSystem.pairSym_mk_of_compl _ hc, X.typ_conf]
+  show ((stellarSystem.{u, v} Symbol).pairSym
+    (Sym2.map ((stellarSystem.{u, v} Symbol).typ F.conf) s(o, o'))).elim 0 _ = _
+  rw [Sym2.map_mk, ContractionSystem.pairSym_mk_of_compl _ hc, X.typ_conf]
   rfl
 
 /-- The types of the product required by `(A, R)` are those of the occurrences required on `A`
 relative to `R`. -/
 theorem typ_mem_required_iff (o : F.Pos) :
-    (stellarSystem Symbol).typ F.conf o ∈ ((stellarSystem Symbol).symbolSelection R A).required ↔
+    (stellarSystem.{u, v} Symbol).typ F.conf o ∈
+        ((stellarSystem.{u, v} Symbol).symbolSelection R A).required ↔
       X.Required A R F o := by
   rw [X.typ_conf]
   rfl
@@ -347,7 +445,7 @@ theorem typ_mem_required_iff (o : F.Pos) :
 (Lemma 4.12, STR-055). -/
 theorem acceptedOn_of_isMarked
     {M : IndexedFamily.MarkedPairs X.overConfigurations.positionsFunctor ℕ F}
-    (h : ContractionSystem.IsMarked ((stellarSystem Symbol).symbolSelection R A) F M)
+    (h : ContractionSystem.IsMarked ((stellarSystem.{u, v} Symbol).symbolSelection R A) F M)
     (hc : X.Connected F M.pairs) : X.AcceptedOn A R F M.pairs := by
   refine ⟨⟨hc.1, fun P hP => ?_, h.isMatching.2⟩, fun P hP o ho o' ho' hne => ?_, hc,
     (X.isSome_contract_conf_iff h.isMatching).1 h.isSome,
@@ -371,13 +469,14 @@ theorem acceptedOn_of_isMarked
     rcases Sym2.mem_iff.1 ho with rfl | rfl <;> rcases Sym2.mem_iff.1 ho' with rfl | rfl
     · exact absurd rfl hne
     · exact ⟨hcab, f, hfA, hf⟩
-    · exact ⟨Label.Complementary.symm hcab, f, hfA, (Label.Complementary.sym_eq hcab).symm.trans hf⟩
+    · have h' : Label.Complementary (X.label F o') (X.label F o) := hcab
+      exact ⟨h'.symm, f, hfA, h'.sym_eq.symm.trans hf⟩
     · exact absurd rfl hne
 
 /-- The marks of an object of `E_(A,R)(Fam(X))` are `1` on its links and `0` elsewhere. -/
 theorem marks_eq_of_isMarked
     {M : IndexedFamily.MarkedPairs X.overConfigurations.positionsFunctor ℕ F}
-    (h : ContractionSystem.IsMarked ((stellarSystem Symbol).symbolSelection R A) F M) :
+    (h : ContractionSystem.IsMarked ((stellarSystem.{u, v} Symbol).symbolSelection R A) F M) :
     M.marks = linkMarks M.pairs := by
   funext t
   by_cases ht : t ∈ M.pairs
@@ -398,14 +497,14 @@ theorem marks_eq_of_isMarked
 /-- **An accepted interaction, with the marks `1` on its links, is an object of
 `E_(A,R)(Fam(X))`** (Lemma 4.12, STR-055). -/
 theorem isMarked_of_acceptedOn (h : X.AcceptedOn A R F N) :
-    ContractionSystem.IsMarked ((stellarSystem Symbol).symbolSelection R A) F
+    ContractionSystem.IsMarked ((stellarSystem.{u, v} Symbol).symbolSelection R A) F
       ⟨N, linkMarks N⟩ := by
   obtain ⟨⟨-, hd, hdisj⟩, hadm, -, hs, hcomp⟩ := h
   have hadm' : ∀ a b, s(a, b) ∈ N → a ≠ b ∧ (X.label F a).Complementary (X.label F b) ∧
       ∃ f ∈ A, (X.label F a).sym = some f := fun a b hP =>
     have hab : a ≠ b := fun e => hd _ hP (Sym2.mk_isDiag_iff.2 e)
     ⟨hab, hadm _ hP a (Sym2.mem_mk_left a b) b (Sym2.mem_mk_right a b) hab⟩
-  have hm : (stellarSystem Symbol).IsMatching F.conf N := by
+  have hm : (stellarSystem.{u, v} Symbol).IsMatching F.conf N := by
     refine ⟨fun P hP => ?_, hdisj⟩
     induction P using Sym2.ind with
     | mk a b =>
@@ -439,7 +538,7 @@ variable (A : Set Symbol) (R : Set (Label Symbol))
 /-- **`Int_{(A, R)}(X)`** (Paper I at main 34894def, Definition 4.10(3), STR-053): the executions
 of the selection `(A, R)` over `X` read over `R_k`, a groupoid over `R_k`. -/
 noncomputable abbrev executions :=
-  ContractionSystem.int stellarSystem_natural ((stellarSystem Symbol).symbolSelection R A)
+  ContractionSystem.int stellarSystem_natural ((stellarSystem.{u, v} Symbol).symbolSelection R A)
     X.overConfigurations
 
 /-- An execution of `(A, R)` over `X`, read as an interaction, is accepted on `A` relative to
@@ -464,17 +563,26 @@ theorem map_linkMarks {F F' : ContractionSystem.Family X.overConfigurations} (f 
     (N : Finset (Sym2 F.Pos)) :
     IndexedFamily.MarkedPairs.map f ⟨N, linkMarks N⟩ =
       ⟨N.image (Sym2.map (IndexedFamily.posMap X.overConfigurations.positionsFunctor f)),
-        linkMarks _⟩ := by
-  refine IndexedFamily.MarkedPairs.ext rfl (funext fun P => if_congr ⟨fun h => ?_, fun h => ?_⟩
-    rfl rfl)
-  · refine Finset.mem_image.2 ⟨_, h, ?_⟩
-    show Sym2.map (IndexedFamily.posEquiv X.overConfigurations.positionsFunctor f)
-      (Sym2.map (IndexedFamily.posEquiv X.overConfigurations.positionsFunctor f).symm P) = P
-    rw [Sym2.map_map, Equiv.self_comp_symm, Sym2.map_id, id]
-  · obtain ⟨Q, hQ, rfl⟩ := Finset.mem_image.1 h
-    show Sym2.map (IndexedFamily.posEquiv X.overConfigurations.positionsFunctor f).symm
-      (Sym2.map (IndexedFamily.posEquiv X.overConfigurations.positionsFunctor f) Q) ∈ N
-    rwa [Sym2.map_map, Equiv.symm_comp_self, Sym2.map_id, id]
+        linkMarks
+          (N.image (Sym2.map (IndexedFamily.posMap X.overConfigurations.positionsFunctor f)))⟩ := by
+  refine IndexedFamily.MarkedPairs.ext rfl (funext fun P => ?_)
+  have key :
+      Sym2.map (IndexedFamily.posEquiv X.overConfigurations.positionsFunctor f).symm P ∈ N ↔
+        P ∈ N.image (Sym2.map (IndexedFamily.posMap X.overConfigurations.positionsFunctor f)) := by
+    refine ⟨fun h => ?_, fun h => ?_⟩
+    · refine Finset.mem_image.2 ⟨_, h, ?_⟩
+      show Sym2.map (IndexedFamily.posEquiv X.overConfigurations.positionsFunctor f)
+        (Sym2.map (IndexedFamily.posEquiv X.overConfigurations.positionsFunctor f).symm P) = P
+      rw [Sym2.map_map, Equiv.self_comp_symm, Sym2.map_id, id]
+    · obtain ⟨Q, hQ, rfl⟩ := Finset.mem_image.1 h
+      show Sym2.map (IndexedFamily.posEquiv X.overConfigurations.positionsFunctor f).symm
+        (Sym2.map (IndexedFamily.posEquiv X.overConfigurations.positionsFunctor f) Q) ∈ N
+      rwa [Sym2.map_map, Equiv.symm_comp_self, Sym2.map_id, id]
+  show linkMarks N _ = linkMarks _ P
+  by_cases hP :
+      P ∈ N.image (Sym2.map (IndexedFamily.posMap X.overConfigurations.positionsFunctor f))
+  · rw [linkMarks, linkMarks, ite_eq_left hP, ite_eq_left (key.2 hP)]
+  · rw [linkMarks, linkMarks, ite_eq_right hP, ite_eq_right (mt key.1 hP)]
 
 /-- **The stellar reading** (Paper I at main 34894def, Lemma 4.12, STR-055): an execution
 `((x_v)_{v ∈ V}, N, c)` of `(A, R)` over `X` goes to the interaction over `X` with the instances
@@ -484,8 +592,10 @@ noncomputable def reading : (X.executions A R).Obj ⥤ X.InteractionGroupoid A R
   obj e := Functor.elementsMk _ e.toMarked.y
     ⟨⟨e.toMarked.N, fun _ => ()⟩, X.acceptedOn_of_execution A R e⟩
   map f := Functor.Elements.homMk (ContractionSystem.Marked.Hom.base f)
-    (Subtype.ext (IndexedFamily.MarkedPairs.ext
-      (congrArg IndexedFamily.MarkedPairs.pairs (ContractionSystem.Marked.map_markedPairs f)) rfl))
+    (Subtype.ext ((IndexedFamily.PairProperty.pairSets_map_val _ _ _).trans
+      (IndexedFamily.MarkedPairs.ext
+        (congrArg IndexedFamily.MarkedPairs.pairs (ContractionSystem.Marked.map_markedPairs f) :)
+        rfl)))
   map_id _ := rfl
   map_comp _ _ := rfl
 
@@ -496,7 +606,9 @@ noncomputable def readingFullyFaithful : (X.reading A R).FullyFaithful where
     have h : e'.toMarked.N = e.toMarked.N.image
         (Sym2.map (IndexedFamily.posMap X.overConfigurations.positionsFunctor g.hom)) :=
       congrArg IndexedFamily.MarkedPairs.pairs (IndexedFamily.PairProperty.val_eq_map_of_hom g)
-    rw [X.markedPairs_execution A R e, X.markedPairs_execution A R e', map_linkMarks, h])
+    rw [X.markedPairs_execution A R e, X.markedPairs_execution A R e']
+    exact (map_linkMarks g.hom e.toMarked.N).trans
+      (IndexedFamily.MarkedPairs.ext h.symm (congrArg linkMarks h.symm)))
   map_preimage _ := rfl
   preimage_map _ := rfl
 
@@ -543,7 +655,7 @@ STR-055). -/
 theorem proj_obj_executions (e : (X.executions A R).Obj) :
     (X.executions A R).over.proj.obj e =
       toConfigurations.obj ((X.residualFunctor A R).obj ((X.reading A R).obj e)) := by
-  show (⟨Unmatched e.toMarked.N, e.toMarked.res⟩ : (stellarSystem Symbol).Configurations) = _
+  show (⟨Unmatched e.toMarked.N, e.toMarked.res⟩ : (stellarSystem.{u, v} Symbol).Configurations) = _
   rw [X.res_execution A R e]
   rfl
 
