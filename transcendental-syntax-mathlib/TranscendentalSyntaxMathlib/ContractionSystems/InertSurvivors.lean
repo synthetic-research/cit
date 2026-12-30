@@ -26,11 +26,17 @@ under (C1), the corollary under (C2) and `C/∅ = C`.
   (`sumLone_keeps`); it is full and faithful whenever `W` is inert (`sumLone_full`,
   `sumLone_faithful`), and essentially surjective under the conditions of the corollary
   (`sumLone_essSurj`).
+* **The selections `(A, R)`**: a set of two types of which one is not on `A` has no mark in
+  `(A, R)` (`symbolSelection_marks_eq_zero`), so a groupoid `W` none of whose types is on `A` is
+  inert for `(A, R)` (`inert_symbolSelection`) and inert against every groupoid
+  (`inertAgainst_symbolSelection`): the conditions of the corollary for `(A, R)`.
 
 Lean reads the text as for Lemma 4.19 (Lone instances, in `Multiplicities.lean`): selections give
 marks to every pair of types, read only on the complementary pairs, and the index set `{1}` of a
 lone instance is `PUnit`. `X` and `W` lie in one universe, which `Int_σ` keeps, so that
-`Int_σ(X) + W` is defined. The sentences on stellar resolution are by hand.
+`Int_σ(X) + W` is defined. The corollary's sentence on stellar resolution is proved in
+`Lists/ConfigurationAlgebra/StellarSums.lean`, through the selections `(A, R)` above; the
+lemma's sentence on stellar resolution is not proved here.
 -/
 
 open CategoryTheory
@@ -81,6 +87,37 @@ def InertAgainst (σ : Selection ℕ Ty) (W : GroupoidOver.{u, v, w, w', x, x'} 
   ∀ (w : W.Obj) (x : X.Obj) (r : (W.over.proj.obj w).S) (r' : (X.over.proj.obj x).S),
     K.Compl (K.typ (W.over.proj.obj w).C r) (K.typ (X.over.proj.obj x).C r') →
       σ.marks s(K.typ (W.over.proj.obj w).C r, K.typ (X.over.proj.obj x).C r') = 0
+
+/-- In every contraction system, a set of two types of which one is not on `A` has **no mark** in
+the selection `(A, R)` (Paper I, Definition 4.7, STR-050). -/
+theorem symbolSelection_marks_eq_zero (R : Set Ty) {A : Set Sym} {a : Ty}
+    (ha : a ∉ K.typesOn A) (b : Ty) : (K.symbolSelection R A).marks s(a, b) = 0 := by
+  classical
+  by_cases h : K.Compl a b
+  · rcases hs : K.sym a with _ | f
+    · simp [symbolSelection, K.pairSym_mk_of_compl h, hs]
+    · have hf : f ∉ A := fun hf => ha ⟨f, hf, hs⟩
+      simp [symbolSelection, K.pairSym_mk_of_compl h, hs, hf]
+  · simp [symbolSelection, K.pairSym_mk_of_not_compl h]
+
+/-- A groupoid `W` over `R_k` none of whose types is on `A` is **inert** for the selection
+`(A, R)` (Paper I, Corollary 4.23): `(A, R)` requires only types on `A`, and gives no mark to a
+pair with a type of `W`. -/
+theorem inert_symbolSelection (R : Set Ty) {A : Set Sym} {W : GroupoidOver.{u, v, w, w', x, x'} K}
+    (hW : ∀ (w : W.Obj) (r : (W.over.proj.obj w).S),
+      K.typ (W.over.proj.obj w).C r ∉ K.typesOn A) :
+    Inert (K.symbolSelection R A) W :=
+  ⟨fun w r h => hW w r (Set.mem_of_mem_inter_right h),
+    fun w _ r _ _ => symbolSelection_marks_eq_zero R (hW w r) _⟩
+
+/-- A groupoid `W` over `R_k` none of whose types is on `A` is **inert against** every groupoid
+`X` over `R_k` for the selection `(A, R)` (Paper I, Corollary 4.23). -/
+theorem inertAgainst_symbolSelection (R : Set Ty) {A : Set Sym}
+    {W : GroupoidOver.{u, v, w, w', x, x'} K} (X : GroupoidOver.{u, v, w, w', y, y'} K)
+    (hW : ∀ (w : W.Obj) (r : (W.over.proj.obj w).S),
+      K.typ (W.over.proj.obj w).C r ∉ K.typesOn A) :
+    InertAgainst (K.symbolSelection R A) W X :=
+  fun w _ r _ _ => symbolSelection_marks_eq_zero R (hW w r) _
 
 variable (h2 : K.Natural)
   (h0 : ∀ ⦃S : Type u⦄ [Finite S] (C : Conf S),
