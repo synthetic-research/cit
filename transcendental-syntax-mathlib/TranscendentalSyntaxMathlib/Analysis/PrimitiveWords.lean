@@ -33,7 +33,12 @@ measurements merging keeps*:
   letters `a` and `j` letters `b` up to rotation (`Words.binaryCycleCount`), with
   `(i + j) L(i, j) ≤ C(i + j, i)`, the binomial bound `C(n, i) ≤ n C(n - 2, i - 1)`, and the
   values on words of one letter, used for the defect in the second proof of Corollary 7.26
-  (ALG-122), in Appendix A.5.
+  (ALG-122), in Appendix A.5;
+- maps of letters, for the proof of Theorem 7.14 (ALG-106) at main 2edd31c72: they commute with
+  powers (`Words.power_map`, `Words.prod_map_power`), a word whose image is primitive is
+  primitive (`Words.IsPrimitive.of_map`), injective maps keep the words and the cycles primitive,
+  and only them (`Words.isPrimitive_map`, `Words.isPrimitiveCycle_map`), and the weight of the
+  image of a cycle is the weight of the composite (`Words.weight_map`).
 
 As a check of the definition, Möbius inversion of `k ^ n = ∑_{d ∣ n} d M_k(d)` gives Moreau's
 formula `n M_k(n) = ∑_{d e = n} μ(d) k ^ e` (`Words.mul_cycleCount_eq_sum_moebius`), so
@@ -46,7 +51,7 @@ formulas. Their counting identities come from two bijections: a primitive word o
 exactly `d` rotations (`Words.card_primitive_words`), and the words of length `n` are the powers
 of the primitive words of the lengths dividing `n` (`Words.card_words_eq_sum`).
 
-Mathlib only: `List.rotate`, `List.IsRotated`, `Cycle`, `Nat.divisors`, `card_vector`,
+Mathlib only: `List.rotate`, `List.IsRotated`, `Cycle`, `Cycle.map`, `Nat.divisors`, `card_vector`,
 `Fintype.card_finset_len`, `List.count_ofFn`, `Nat.exists_mul_mod_eq_gcd` and
 `ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`. No declaration of
 the core is used.
@@ -733,6 +738,45 @@ theorem weight_binary {R : Type*} [CommMonoid R] (a b : R) (c : Cycle (Fin 2)) :
       rw [_root_.pow_succ', mul_assoc]
     · simp [ih]
       rw [_root_.pow_succ', mul_left_comm]
+
+/-! ## Maps of letters -/
+
+/-- Mapping the letters of a word commutes with taking its powers. -/
+theorem power_map {β : Type*} (f : α → β) (ν : List α) (d : ℕ) :
+    power (ν.map f) d = (power ν d).map f := by
+  simp [power, List.map_flatten, List.map_replicate]
+
+/-- The product of the weights of the letters of `ν ^ d` is the power `d` of that of `ν`. -/
+theorem prod_map_power {M : Type*} [Monoid M] (w : α → M) (ν : List α) (d : ℕ) :
+    ((power ν d).map w).prod = (ν.map w).prod ^ d := by
+  induction d with
+  | zero => simp
+  | succ d ih => rw [power_succ, List.map_append, List.prod_append, ih, _root_.pow_succ']
+
+/-- A word whose image under a map of its letters is primitive is primitive. -/
+theorem IsPrimitive.of_map {β : Type*} (f : α → β) {l : List α} (h : IsPrimitive (l.map f)) :
+    IsPrimitive l := fun ν d hd hν => h (ν.map f) d hd (by rw [power_map, hν])
+
+/-- An injective map of letters keeps the words primitive, and only them. -/
+theorem isPrimitive_map {β : Type*} {f : α → β} (hf : Function.Injective f) {l : List α} :
+    IsPrimitive (l.map f) ↔ IsPrimitive l := by
+  refine ⟨IsPrimitive.of_map f, fun h μ d hd hμd => ?_⟩
+  have h1 : (power μ d).take (1 * μ.length) = power μ 1 := take_power μ 1 d (by omega)
+  rw [hμd, one_mul, power_one, ← List.map_take] at h1
+  refine h (l.take μ.length) d hd (List.map_injective_iff.mpr hf ?_)
+  rw [← power_map, h1, hμd]
+
+/-- An injective map of letters keeps the cycles primitive, and only them. -/
+theorem isPrimitiveCycle_map {β : Type*} {f : α → β} (hf : Function.Injective f) (c : Cycle α) :
+    IsPrimitiveCycle (c.map f) ↔ IsPrimitiveCycle c := by
+  obtain ⟨l, rfl⟩ := exists_coe c
+  rw [Cycle.map_coe, isPrimitiveCycle_coe, isPrimitiveCycle_coe, isPrimitive_map hf]
+
+/-- The weight of the image of a cycle under a map of letters is the weight of the composite. -/
+theorem weight_map {β M : Type*} [CommMonoid M] (f : α → β) (w : β → M) (c : Cycle α) :
+    weight w (c.map f) = weight (w ∘ f) c := by
+  obtain ⟨l, rfl⟩ := exists_coe c
+  rw [Cycle.map_coe, weight_coe, weight_coe, List.map_map]
 
 
 /-! ## Primitive words up to rotation, by length and by letter counts -/

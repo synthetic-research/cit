@@ -20,7 +20,8 @@ sum of the weights of the edges from `s` to `t` (`CyclicWord.Trace.weightMatrix_
   the products of the weights of their edges (`CyclicWord.Trace.trace_weightMatrix_pow_succ` and
   `CyclicWord.Trace.trace_weightMatrix_pow_succ_eq_finsum`). This specialises
   `CyclicWord.Trace.trace_indexed_card` to edges with one tail and one head, for which a closed
-  walk has exactly one closed assignment of states (`CyclicWord.Trace.natCard_witness`).
+  walk has exactly one closed assignment of states
+  (`CyclicWord.Trace.natCard_witness_tail_head`).
 - In degree `N`, the harmonic trace `∑_{m ≥ 1} tr(Aᵐ)/m`, which is `-log det(1 - A)` for entries
   without constant term (`MatrixSeries.harmonic_eq_negLogDet`), is the finite sum
   `∑_{1 ≤ m ≤ N} coeff_N tr(Aᵐ)/m` (`MatrixSeries.coeff_harmonic`). So it depends only on the
@@ -71,7 +72,8 @@ theorem weightMatrix_apply [Fintype I] [CommSemiring k] [DecidableEq X] (tail he
 /-- For edges with one tail and one head, a word of edges has a closed assignment of states, and
 then exactly one, when each edge ends where the next one begins, the last and the first
 included. -/
-theorem natCard_witness [DecidableEq X] (tail head : I → X) {n : ℕ} (w : Fin (n + 1) → I) :
+theorem natCard_witness_tail_head [DecidableEq X] (tail head : I → X) {n : ℕ}
+    (w : Fin (n + 1) → I) :
     Nat.card (Witness (fun e s t => tail e = s ∧ head e = t) w) =
       if ∀ j, head (w j) = tail (w (next j)) then 1 else 0 := by
   split_ifs with h
@@ -93,7 +95,7 @@ theorem trace_weightMatrix_pow_succ [Fintype X] [DecidableEq X] [Fintype I] [Com
         if ∀ j, head (w j) = tail (w (next j)) then ∏ j, weight (w j) else 0 := by
   rw [weightMatrix, trace_indexed_card]
   refine Finset.sum_congr rfl fun w _ => ?_
-  rw [natCard_witness]
+  rw [natCard_witness_tail_head]
   split_ifs <;> simp
 
 /-- A word of `n + 1` letters, read as a function on positions, relates each letter to the next by
@@ -129,9 +131,9 @@ theorem forall_next_iff_chain {n : ℕ} (R : I → I → Prop) (w : Fin (n + 1) 
 
 /-- The words of `n + 1` letters of `I` that are closed chains of `R` are finitely many. -/
 theorem finite_closedWords [Finite I] (R : I → I → Prop) (n : ℕ) :
-    Finite {l : List I // l.length = n + 1 ∧ Cycle.Chain R (l : Cycle I)} := by
-  have hs : ({l : List I | l.length = n + 1 ∧ Cycle.Chain R (l : Cycle I)} : Set (List I)).Finite :=
-    (List.finite_length_eq I (n + 1)).subset fun _ hl => hl.1
+    Finite {l : List I // Cycle.Chain R (l : Cycle I) ∧ l.length = n + 1} := by
+  have hs : ({l : List I | Cycle.Chain R (l : Cycle I) ∧ l.length = n + 1} : Set (List I)).Finite :=
+    (List.finite_length_eq I (n + 1)).subset fun _ hl => hl.2
   exact hs.to_subtype
 
 /-- **Closed walks**: the trace of the power `n + 1` of the weight matrix of the edges is the sum,
@@ -141,13 +143,13 @@ edges. -/
 theorem trace_weightMatrix_pow_succ_eq_finsum [Fintype X] [DecidableEq X] [Fintype I]
     [CommSemiring k] (tail head : I → X) (weight : I → k) (n : ℕ) :
     (weightMatrix tail head weight ^ (n + 1)).trace =
-      ∑ᶠ l : {l : List I // l.length = n + 1 ∧
-          Cycle.Chain (fun e e' => head e = tail e') (l : Cycle I)}, (l.1.map weight).prod := by
+      ∑ᶠ l : {l : List I // Cycle.Chain (fun e e' => head e = tail e') (l : Cycle I) ∧
+          l.length = n + 1}, (l.1.map weight).prod := by
   classical
   set R : I → I → Prop := fun e e' => head e = tail e' with hR
   let g : {w : Fin (n + 1) → I // Cycle.Chain R (List.ofFn w : Cycle I)} →
-      {l : List I // l.length = n + 1 ∧ Cycle.Chain R (l : Cycle I)} :=
-    fun w => ⟨List.ofFn w.1, List.length_ofFn, w.2⟩
+      {l : List I // Cycle.Chain R (l : Cycle I) ∧ l.length = n + 1} :=
+    fun w => ⟨List.ofFn w.1, w.2, List.length_ofFn⟩
   have hofFn : ∀ l : List I, ∀ hl : l.length = n + 1,
       List.ofFn (fun j : Fin (n + 1) => l[j.1]'(by omega)) = l := fun l hl =>
     List.ext_getElem (by rw [List.length_ofFn, hl]) fun i _ _ => by rw [List.getElem_ofFn]
@@ -155,12 +157,12 @@ theorem trace_weightMatrix_pow_succ_eq_finsum [Fintype X] [DecidableEq X] [Finty
     constructor
     · intro w w' h
       exact Subtype.ext (List.ofFn_injective (congrArg Subtype.val h))
-    · rintro ⟨l, hl, hch⟩
+    · rintro ⟨l, hch, hl⟩
       refine ⟨⟨fun j => l[j.1]'(by omega), by rw [hofFn l hl]; exact hch⟩, Subtype.ext ?_⟩
       exact hofFn l hl
   have h1 : ∑ᶠ w : {w : Fin (n + 1) → I // Cycle.Chain R (List.ofFn w : Cycle I)},
       ((List.ofFn w.1).map weight).prod =
-        ∑ᶠ l : {l : List I // l.length = n + 1 ∧ Cycle.Chain R (l : Cycle I)},
+        ∑ᶠ l : {l : List I // Cycle.Chain R (l : Cycle I) ∧ l.length = n + 1},
           (l.1.map weight).prod :=
     finsum_eq_of_bijective g hg fun _ => rfl
   rw [← h1, finsum_eq_sum_of_fintype,
@@ -247,8 +249,8 @@ theorem coeff_harmonic_weightMatrix {X I : Type*} [Fintype X] [DecidableEq X] [F
     (tail head : I → X) (weight : I → PowerSeries R) (N : ℕ) :
     coeff N (harmonic (CyclicWord.Trace.weightMatrix tail head weight)) =
       ∑ m ∈ Finset.range N, algebraMap ℚ R ((m : ℚ) + 1)⁻¹ *
-        ∑ᶠ l : {l : List I // l.length = m + 1 ∧
-            Cycle.Chain (fun e e' => head e = tail e') (l : Cycle I)},
+        ∑ᶠ l : {l : List I // Cycle.Chain (fun e e' => head e = tail e') (l : Cycle I) ∧
+            l.length = m + 1},
           coeff N (l.1.map weight).prod := by
   rw [coeff_harmonic]
   refine Finset.sum_congr rfl fun m _ => ?_

@@ -41,9 +41,9 @@ and `Words.AdditiveBelowOne.additiveExtension_eq_self` of `MeasurementClassifica
 `Words.lt_one_of_sum_lt_one`, `Words.primitiveCycleEquiv`, `Words.weight_map_equiv`,
 `Words.summable_primitiveWords_of_summable`, `Words.hasSum_cycles_of_hasSum_words`,
 `Words.natCard_fibre_primitive_length`, `Words.le_cycleCount_two`, `Words.Block`, `Words.glue`,
-`Words.exists_glue`, `Words.wordWeight_glue`, `Words.sum_vector_wordWeight`,
-`Words.wordWeight_power` and `Words.IsPrimitive.of_map` of `MeasurementWords`;
-`Words.PrimitiveCycle`, `Words.IsPrimitive`, `Words.weight`, `Words.power`, `Words.length_power`,
+`Words.exists_glue`, `Words.wordWeight_glue`, `Words.sum_vector_wordWeight` and
+`Words.wordWeight_power` of `MeasurementWords`; `Words.PrimitiveCycle`, `Words.IsPrimitive`,
+`Words.IsPrimitive.of_map`, `Words.weight`, `Words.power`, `Words.length_power`,
 `Words.cycleCount` and `Words.cycleCount_zero` of `PrimitiveWords`; and
 `Words.tsum_const_of_finite` of `ForcedLogarithm`. No declaration of the core is used.
 -/

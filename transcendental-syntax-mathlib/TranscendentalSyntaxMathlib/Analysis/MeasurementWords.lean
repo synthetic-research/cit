@@ -55,23 +55,13 @@ variable {ι : Type*}
 
 /-! ## Relabelling letters -/
 
-theorem power_map {β : Type*} (f : ι → β) (ν : List ι) (d : ℕ) :
-    power (ν.map f) d = (power ν d).map f := by
-  simp [power, List.map_flatten, List.map_replicate]
-
-/-- A word whose image under a relabelling of its letters is primitive is primitive. -/
-theorem IsPrimitive.of_map {β : Type*} (f : ι → β) {l : List ι} (h : IsPrimitive (l.map f)) :
-    IsPrimitive l := fun ν d hd hν => h (ν.map f) d hd (by rw [power_map, hν])
-
 theorem isPrimitive_map_equiv {β : Type*} (e : ι ≃ β) {l : List ι} :
-    IsPrimitive (l.map e) ↔ IsPrimitive l := by
-  refine ⟨IsPrimitive.of_map e, fun h => IsPrimitive.of_map e.symm ?_⟩
-  rwa [List.map_map, Equiv.symm_comp_self, List.map_id]
+    IsPrimitive (l.map e) ↔ IsPrimitive l :=
+  isPrimitive_map e.injective
 
 theorem isPrimitiveCycle_map_equiv {β : Type*} (e : ι ≃ β) (c : Cycle ι) :
-    IsPrimitiveCycle (c.map e) ↔ IsPrimitiveCycle c := by
-  obtain ⟨l, rfl⟩ := exists_coe c
-  rw [Cycle.map_coe, isPrimitiveCycle_coe, isPrimitiveCycle_coe, isPrimitive_map_equiv]
+    IsPrimitiveCycle (c.map e) ↔ IsPrimitiveCycle c :=
+  isPrimitiveCycle_map e.injective c
 
 theorem cycle_map_map_equiv {β : Type*} (e : ι ≃ β) (c : Cycle ι) :
     (c.map e).map e.symm = c := by
@@ -88,9 +78,7 @@ def primitiveCycleEquiv {β : Type*} (e : ι ≃ β) : PrimitiveCycle ι ≃ Pri
 
 theorem weight_map_equiv {β : Type*} (e : ι ≃ β) (w : ι → ℝ) (c : Cycle ι) :
     weight (w ∘ e.symm) (c.map e) = weight w c := by
-  obtain ⟨l, rfl⟩ := exists_coe c
-  rw [Cycle.map_coe, weight_coe, weight_coe, List.map_map, Function.comp_assoc,
-    Equiv.symm_comp_self, Function.comp_id]
+  rw [weight_map, Function.comp_assoc, Equiv.symm_comp_self, Function.comp_id]
 
 /-! ## The merging test -/
 
@@ -186,10 +174,8 @@ theorem wordWeight_append (w : ι → ℝ) (u v : List ι) :
   simp [wordWeight]
 
 theorem wordWeight_power (w : ι → ℝ) (ν : List ι) (d : ℕ) :
-    wordWeight w (power ν d) = wordWeight w ν ^ d := by
-  induction d with
-  | zero => simp
-  | succ d ih => rw [power_succ, wordWeight_append, ih, pow_succ']
+    wordWeight w (power ν d) = wordWeight w ν ^ d :=
+  prod_map_power w ν d
 
 theorem wordWeight_rotate (w : ι → ℝ) (u : List ι) (r : ℕ) :
     wordWeight w (u.rotate r) = wordWeight w u := by
