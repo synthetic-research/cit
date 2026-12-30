@@ -42,6 +42,7 @@ import TranscendentalSyntaxMathlib.Algebra.Matrix.HarmonicTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.IndexedTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.LogLeadingCoefficient
 import TranscendentalSyntaxMathlib.Algebra.Matrix.PolynomialResponse
+import TranscendentalSyntaxMathlib.Algebra.Matrix.ProductTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.RationalPrefix
 import TranscendentalSyntaxMathlib.Algebra.Matrix.SeriesEquiv
 import TranscendentalSyntaxMathlib.Algebra.Matrix.SeriesGeometric
@@ -446,6 +447,7 @@ import TranscendentalSyntaxMathlib.Lists.Observation.ScannerObservation
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerSize
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerTransport
 import TranscendentalSyntaxMathlib.Lists.Observation.Zeta
+import TranscendentalSyntaxMathlib.Lists.Cycles.Bridge
 import TranscendentalSyntaxMathlib.Lists.Cycles.Execution
 import TranscendentalSyntaxMathlib.Lists.Cycles.Grading
 import TranscendentalSyntaxMathlib.Lists.Cycles.Multiplicity
