@@ -14276,7 +14276,7 @@
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1) for every interface R, by another route: convolution in the bimonoid (R, id_R), not the proof's Steps 4 to 6; the first sentence of (2) for the empty interface and the interfaces with one symbol other than b; the first sentence of (3); and, on the objects over interfaces with at most one symbol, the second sentence of (2) and the cofree commutative comonoids of the second sentence of (3). At main f5f6ab99, for every interface R and Sym infinite: (R, id_R), with the comonoid (R, [ ], e^{Delta_R}) and chi_1 : (R, id_R) -> (R, chi_1), is a cofree commutative comonoid on (R, chi_1) in Kar(Cfg), Contraction.AtOne.KarCfg.cofreeOneLiteral; the cofree extension of f is the sum over n of mu_R^{(n)} f^{tensor n} delta^{(n)} / n!, with f followed by the inclusion of (R, chi_1) and mu_R^{(n)} the iterated multiplication of (R, id_R), Contraction.AtOne.KarCfg.cofreeOneLiteral_lift_eq_sum; for Phi = (Q, id_Q) it is e^f, Contraction.AtOne.KarCfg.cofreeOneLiteral_lift_f; and the morphisms of comonoids from (Q, id_Q) to (R, id_R) are the e^h for the morphisms h : Q -> R with chi_1 h = h, Contraction.AtOne.KarCfg.eq_exponential_of_isComonHom and Contraction.AtOne.KarCfg.isComonHom_exponential. At main f41a84d7, for every interface and Sym infinite: the morphisms h : Q -> R with chi_1 h = h are those with exactly one literal on R in each configuration, read along any placement, Contraction.AtOne.InterfaceCfg.comp_chiOne_eq_self_iff, that is those with one output, Contraction.AtOne.InterfaceCfg.comp_chiOne_eq_self_iff_oneOutput; so the morphisms of comonoids from (Q, id_Q) to (R, id_R) are the exponentials of the morphisms Q -> R of Prog with one output, Contraction.AtOne.KarCfg.isComonHom_iff_exists_oneOutput. At main a84b4c5e, by Step 7 of the proof, with {b} the interface with the sign + and lst() := nil for any symbol nil: for R = {a} with either sign, a != b and Sym infinite, adec(R) enc(R) = id_R, Contraction.AtOne.CfgCodes.encSingle_comp_adecSingle, and enc(R) adec(R) = symm(R), Contraction.AtOne.CfgCodes.adecSingle_comp_encSingle; for R empty, adec(R) enc(R) = id_R, Contraction.AtOne.CfgCodes.encEmpty_comp_adecEmpty, and, for Sym with two symbols at least, enc(R) adec(R) = symm(R), Contraction.AtOne.CfgCodes.adecEmpty_comp_encEmpty. At main 4166745e, for every braided monoidal category in which idempotents split, in particular every symmetric one: a retract of an object with a cofree commutative comonoid, Contraction.CofreeCommComon, as in Section 7.5, has one, Contraction.CofreeCommComon.nonempty_of_retract, by the construction of Step 8 of the proof, Contraction.CofreeCommComon.ofRetract, with the comonoid split out by the idempotent q, Contraction.Comonoids.splitComonObj; and so in Kar(Cfg), for Sym infinite, Contraction.AtOne.KarCfg.nonempty_cofreeCommComon_of_retract. At main e7c47a9b, by Steps 7 (c) and 8 of the proof, for Sym infinite: for R = {a} with either sign and a != b, and for R empty, enc(R) and adec(R) are morphisms of Kar(Cfg) between R and ({b}, chi_1), as each of their configurations has exactly one literal on b, Contraction.AtOne.CfgCodes.encSingle_comp_chiOne, Contraction.AtOne.CfgCodes.chiOne_comp_adecSingle, Contraction.AtOne.CfgCodes.encEmpty_comp_chiOne and Contraction.AtOne.CfgCodes.chiOne_comp_adecEmpty; so an object (R, phi) with at most one symbol in R is a retract of ({b}, chi_1) for every symbol b not in R, through phi and the codes, Contraction.AtOne.KarCfg.retractOfAtMostOne, and it has a cofree commutative comonoid, split out of the one on ({b}, chi_1) of (1) by Step 8 with the canonical splitting in Kar(Cfg), Contraction.AtOne.KarCfg.cofree and Contraction.CofreeCommComon.ofRetractKaroubi, for a symbol b not in R. At main e7c47a9b, for Sym infinite: the wires of a relabelling of the symbols that keeps the signs commute with chi_1, Contraction.AtOne.InterfaceCfg.chiOne_comp_wiresIso_hom, so they give an isomorphism ({b'}, chi_1) -> ({b}, chi_1) of Kar(Cfg) for any two symbols, Contraction.AtOne.KarCfg.codeIso; so an object (R, phi) with at most one symbol in R is a retract of ({b}, chi_1) for every symbol b, Contraction.AtOne.KarCfg.retractCode. By hand: in (1), that the iterated multiplication is, up to unitors and bracketing, the paper's mu_R^{(n)}, which Lean defines only for n <= 2; (4) and (5); the first sentence of (2) for two or more symbols and for R = {b} with either sign; the second sentence of (2) for two or more symbols; the second sentence of (3) for two or more symbols, and that Kar(Cfg) is a Lafont category; the closure of Kar(Cfg) that this also uses is Lean at main a5527dd5, Contraction.AtOne.KarCfg.monoidalClosed.",
+   "status": "partly Lean: (1) for every interface R, by another route: convolution in the bimonoid (R, id_R), not the proof's Steps 4 to 6; in the first sentence of (2), adec(R) enc(R) = id_R for every interface R without b, and enc(R) adec(R) = symm(R) for the empty interface and the interfaces with one symbol other than b, for codes of these interfaces that Lean does not identify with those of Definition 7.9; the second sentence of (2); and (3). Like Paper III from Definition 2.7 on, Lean assumes that Sym is infinite, except for R empty in the first sentence of (2), where Lean assumes nothing for adec(R) enc(R) = id_R and two symbols for enc(R) adec(R) = symm(R). At main f5f6ab99, for every interface R and Sym infinite: (R, id_R), with the comonoid (R, [ ], e^{Delta_R}) and chi_1 : (R, id_R) -> (R, chi_1), is a cofree commutative comonoid on (R, chi_1) in Kar(Cfg), Contraction.AtOne.KarCfg.cofreeOneLiteral; the cofree extension of f is the sum over n of mu_R^{(n)} f^{tensor n} delta^{(n)} / n!, with f followed by the inclusion of (R, chi_1) and mu_R^{(n)} the iterated multiplication of (R, id_R), Contraction.AtOne.KarCfg.cofreeOneLiteral_lift_eq_sum; for Phi = (Q, id_Q) it is e^f, Contraction.AtOne.KarCfg.cofreeOneLiteral_lift_f; and the morphisms of comonoids from (Q, id_Q) to (R, id_R) are the e^h for the morphisms h : Q -> R with chi_1 h = h, Contraction.AtOne.KarCfg.eq_exponential_of_isComonHom and Contraction.AtOne.KarCfg.isComonHom_exponential. At main f41a84d7, for every interface and Sym infinite: the morphisms h : Q -> R with chi_1 h = h are those with exactly one literal on R in each configuration, read along any placement, Contraction.AtOne.InterfaceCfg.comp_chiOne_eq_self_iff, that is those with one output, Contraction.AtOne.InterfaceCfg.comp_chiOne_eq_self_iff_oneOutput; so the morphisms of comonoids from (Q, id_Q) to (R, id_R) are the exponentials of the morphisms Q -> R of Prog with one output, Contraction.AtOne.KarCfg.isComonHom_iff_exists_oneOutput. At main a84b4c5e, by Step 7 of the proof, with {b} the interface with the sign + and lst() := nil for any symbol nil: for R = {a} with either sign, a != b and Sym infinite, adec(R) enc(R) = id_R, Contraction.AtOne.CfgCodes.encSingle_comp_adecSingle, and enc(R) adec(R) = symm(R), Contraction.AtOne.CfgCodes.adecSingle_comp_encSingle; for R empty, adec(R) enc(R) = id_R, Contraction.AtOne.CfgCodes.encEmpty_comp_adecEmpty, and, for Sym with two symbols at least, enc(R) adec(R) = symm(R), Contraction.AtOne.CfgCodes.adecEmpty_comp_encEmpty. At main 4166745e, for every braided monoidal category in which idempotents split, in particular every symmetric one: a retract of an object with a cofree commutative comonoid, Contraction.CofreeCommComon, as in Section 7.5, has one, Contraction.CofreeCommComon.nonempty_of_retract, by the construction of Step 8 of the proof, Contraction.CofreeCommComon.ofRetract, with the comonoid split out by the idempotent q, Contraction.Comonoids.splitComonObj; and so in Kar(Cfg), for Sym infinite, Contraction.AtOne.KarCfg.nonempty_cofreeCommComon_of_retract. At main e7c47a9b, by Steps 7 (c) and 8 of the proof, for Sym infinite: for R = {a} with either sign and a != b, and for R empty, enc(R) and adec(R) are morphisms of Kar(Cfg) between R and ({b}, chi_1), as each of their configurations has exactly one literal on b, Contraction.AtOne.CfgCodes.encSingle_comp_chiOne, Contraction.AtOne.CfgCodes.chiOne_comp_adecSingle, Contraction.AtOne.CfgCodes.encEmpty_comp_chiOne and Contraction.AtOne.CfgCodes.chiOne_comp_adecEmpty; so an object (R, phi) with at most one symbol in R is a retract of ({b}, chi_1) for every symbol b not in R, through phi and the codes, Contraction.AtOne.KarCfg.retractOfAtMostOne, and it has a cofree commutative comonoid, split out of the one on ({b}, chi_1) of (1) by Step 8 with the canonical splitting in Kar(Cfg), Contraction.AtOne.KarCfg.cofree and Contraction.CofreeCommComon.ofRetractKaroubi, for a symbol b not in R. At main e7c47a9b, for Sym infinite: the wires of a relabelling of the symbols that keeps the signs commute with chi_1, Contraction.AtOne.InterfaceCfg.chiOne_comp_wiresIso_hom, so they give an isomorphism ({b'}, chi_1) -> ({b}, chi_1) of Kar(Cfg) for any two symbols, Contraction.AtOne.KarCfg.codeIso; so an object (R, phi) with at most one symbol in R is a retract of ({b}, chi_1) for every symbol b, Contraction.AtOne.KarCfg.retractCode. At 7fe8bc09, by Step 7 (a) of the proof, for every interface R without b and Sym infinite, with the codes of the size lists of Definition 7.9: adec(R) enc(R) = id_R, Contraction.AtOne.CfgCodes.enc_comp_adec, for the encoder and the averaged decoder, Contraction.AtOne.CfgCodes.enc and Contraction.AtOne.CfgCodes.adec. At a31ca429, by Steps 7 (c) and 8 of the proof, for Sym infinite: for every interface R without b, each configuration of enc(R) and of adec(R) has exactly one literal on b, Contraction.AtOne.CfgCodes.literalCount_encClause and Contraction.AtOne.CfgCodes.literalCount_adecClause, so chi_1 enc(R) = enc(R) and adec(R) chi_1 = adec(R), Contraction.AtOne.CfgCodes.enc_comp_chiOne and Contraction.AtOne.CfgCodes.chiOne_comp_adec, and enc(R) and adec(R) are morphisms of Kar(Cfg) between R and ({b}, chi_1), Contraction.AtOne.KarCfg.encHom and Contraction.AtOne.KarCfg.adecHom; so every object (R, phi) is a retract of ({b}, chi_1) for every symbol b not in R, through phi and the codes, Contraction.AtOne.KarCfg.retractOfNotMem, and for every symbol b, by another route than the proof's when b is in R, through a symbol not in R and Contraction.AtOne.KarCfg.codeIso, Contraction.AtOne.KarCfg.retractCodeObj: the second sentence of (2); every object (R, phi) has a cofree commutative comonoid, split out of the one of (1) on ({b}, chi_1) by Step 8, for a symbol b not in R, Contraction.AtOne.KarCfg.cofreeOf; and Kar(Cfg), symmetric monoidal closed, Contraction.AtOne.KarCfg.symmetricCategory and Contraction.AtOne.KarCfg.monoidalClosed at main a5527dd5, is a Lafont category as defined in Section 7.5, without its reading as a right adjoint of the forgetful functor from the commutative comonoids, which stays by hand, Contraction.IsLafont and Contraction.AtOne.KarCfg.isLafont: the second sentence of (3). By hand: in (1), that the iterated multiplication is, up to unitors and bracketing, the paper's mu_R^{(n)}, which Lean defines only for n <= 2; (4) and (5); and, in the first sentence of (2), adec(R) enc(R) = id_R for the interfaces R that contain b, and enc(R) adec(R) = symm(R) for two or more symbols and for R = {b} with either sign.",
    "lean": [
     {
      "name": "Contraction.AtOne.KarCfg.cofreeOneLiteral",
@@ -14321,22 +14321,22 @@
     {
      "name": "Contraction.AtOne.CfgCodes.encSingle_comp_adecSingle",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Encoders.lean",
-     "line": 492
+     "line": 495
     },
     {
      "name": "Contraction.AtOne.CfgCodes.adecSingle_comp_encSingle",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Encoders.lean",
-     "line": 541
+     "line": 544
     },
     {
      "name": "Contraction.AtOne.CfgCodes.encEmpty_comp_adecEmpty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Encoders.lean",
-     "line": 685
+     "line": 688
     },
     {
      "name": "Contraction.AtOne.CfgCodes.adecEmpty_comp_encEmpty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Encoders.lean",
-     "line": 712
+     "line": 715
     },
     {
      "name": "Contraction.CofreeCommComon",
@@ -14361,37 +14361,37 @@
     {
      "name": "Contraction.AtOne.KarCfg.nonempty_cofreeCommComon_of_retract",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 315
+     "line": 317
     },
     {
      "name": "Contraction.AtOne.CfgCodes.encSingle_comp_chiOne",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 259
+     "line": 261
     },
     {
      "name": "Contraction.AtOne.CfgCodes.chiOne_comp_adecSingle",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 271
+     "line": 273
     },
     {
      "name": "Contraction.AtOne.CfgCodes.encEmpty_comp_chiOne",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 282
+     "line": 284
     },
     {
      "name": "Contraction.AtOne.CfgCodes.chiOne_comp_adecEmpty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 295
+     "line": 297
     },
     {
      "name": "Contraction.AtOne.KarCfg.retractOfAtMostOne",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 377
+     "line": 379
     },
     {
      "name": "Contraction.AtOne.KarCfg.cofree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 423
+     "line": 425
     },
     {
      "name": "Contraction.CofreeCommComon.ofRetractKaroubi",
@@ -14401,22 +14401,97 @@
     {
      "name": "Contraction.AtOne.InterfaceCfg.chiOne_comp_wiresIso_hom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 158
+     "line": 160
     },
     {
      "name": "Contraction.AtOne.KarCfg.codeIso",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 406
+     "line": 408
     },
     {
      "name": "Contraction.AtOne.KarCfg.retractCode",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 413
+     "line": 415
+    },
+    {
+     "name": "Contraction.AtOne.CfgCodes.enc_comp_adec",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeEncoders.lean",
+     "line": 533
+    },
+    {
+     "name": "Contraction.AtOne.CfgCodes.enc",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeEncoders.lean",
+     "line": 507
+    },
+    {
+     "name": "Contraction.AtOne.CfgCodes.adec",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeEncoders.lean",
+     "line": 513
+    },
+    {
+     "name": "Contraction.AtOne.CfgCodes.literalCount_encClause",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 88
+    },
+    {
+     "name": "Contraction.AtOne.CfgCodes.literalCount_adecClause",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 103
+    },
+    {
+     "name": "Contraction.AtOne.CfgCodes.enc_comp_chiOne",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 119
+    },
+    {
+     "name": "Contraction.AtOne.CfgCodes.chiOne_comp_adec",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 133
+    },
+    {
+     "name": "Contraction.AtOne.KarCfg.encHom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 153
+    },
+    {
+     "name": "Contraction.AtOne.KarCfg.adecHom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 159
+    },
+    {
+     "name": "Contraction.AtOne.KarCfg.retractOfNotMem",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 168
+    },
+    {
+     "name": "Contraction.AtOne.KarCfg.retractCodeObj",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 177
+    },
+    {
+     "name": "Contraction.AtOne.KarCfg.cofreeOf",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 185
+    },
+    {
+     "name": "Contraction.AtOne.KarCfg.symmetricCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Karoubi.lean",
+     "line": 81
     },
     {
      "name": "Contraction.AtOne.KarCfg.monoidalClosed",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Karoubi.lean",
      "line": 126
+    },
+    {
+     "name": "Contraction.IsLafont",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/LafontCategories.lean",
+     "line": 31
+    },
+    {
+     "name": "Contraction.AtOne.KarCfg.isLafont",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 192
     }
    ],
    "proofs": [
@@ -14459,12 +14534,12 @@
    "title": "The free exponential",
    "label": "cfg:cor-free-exponential",
    "file": "sections/s8-configurations.tex",
-   "line": 586,
-   "end_line": 603,
+   "line": 614,
+   "end_line": 631,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "partly Lean",
-   "status": "partly Lean: all but m and what uses it, and, in Kar(Cfg), on the objects over interfaces with at most one symbol. At 4166745e, for every braided monoidal category, in particular every symmetric one, with cofree commutative comonoids on the objects at hand, Contraction.CofreeCommComon: !f := (f d)^sharp, Contraction.CofreeCommComon.map, is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_map, so that w and Delta are natural, with d !f = f d, Contraction.CofreeCommComon.map_der, and ! is a functor, Contraction.CofreeCommComon.map_id and Contraction.CofreeCommComon.map_comp; dig := id^sharp, Contraction.CofreeCommComon.dig, is a natural morphism of comonoids, Contraction.CofreeCommComon.isComonHom_dig and Contraction.CofreeCommComon.map_dig, with d dig = id, !d dig = id and dig dig = !dig dig, Contraction.CofreeCommComon.dig_der, Contraction.CofreeCommComon.dig_map_der and Contraction.CofreeCommComon.dig_dig, so that (!, d, dig) is a comonad when every object has a cofree commutative comonoid, Contraction.CofreeCommComon.comonad; w is a morphism of coalgebras, Contraction.CofreeCommComon.counit_mI, and a morphism of coalgebras (!Psi, dig) -> (!Phi, dig) is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_of_dig; m_I := id_I^sharp, Contraction.CofreeCommComon.mI, is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_mI, with d m_I = id_I, Contraction.CofreeCommComon.mI_der; and the promotion u^! := u^sharp, Contraction.CofreeCommComon.promotion, is !u m_I, Contraction.CofreeCommComon.mI_map, with der u^! = u, weak u^! = [] and dup u^! = u^! tensor u^!, Contraction.CofreeCommComon.promotion_der, Contraction.CofreeCommComon.promotion_counit and Contraction.CofreeCommComon.promotion_comul. At 4166745e, (I, m_I) is a coalgebra, dig m_I = !m_I m_I, the half of the monoidality of dig that does not use m, Contraction.CofreeCommComon.mI_dig. At main e7c47a9b, in Kar(Cfg), for Sym infinite, with the cofree commutative comonoids of Theorem 8.7(3) on the objects over interfaces with at most one symbol, Contraction.AtOne.KarCfg.cofree: these objects hold the unit, Contraction.AtOne.KarCfg.atMostOneSymbol_unit, and are closed under !, Contraction.AtOne.KarCfg.atMostOneSymbol_cofree, so the declarations above apply on them, and (!, d, dig) is a comonad on their full subcategory, Contraction.AtOne.KarCfg.expComonad. By hand: m := (d tensor d)^sharp and the monoidal half of the linear exponential comonad, with the coalgebra law of Delta and the half of the monoidality of dig, w and Delta that uses m; and, in Kar(Cfg), the objects over two symbols or more, the comonoids of Theorem 8.7(5) and u^sharp = e^{enc(R) u}, which use Theorem 8.7.",
+   "status": "partly Lean: all but m and what uses it, and, in Kar(Cfg), on every object, with the cofree commutative comonoids of Theorem 8.7(3) in place of those of 8.7(5). At 4166745e, for every braided monoidal category, in particular every symmetric one, with cofree commutative comonoids on the objects at hand, Contraction.CofreeCommComon: !f := (f d)^sharp, Contraction.CofreeCommComon.map, is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_map, so that w and Delta are natural, with d !f = f d, Contraction.CofreeCommComon.map_der, and ! is a functor, Contraction.CofreeCommComon.map_id and Contraction.CofreeCommComon.map_comp; dig := id^sharp, Contraction.CofreeCommComon.dig, is a natural morphism of comonoids, Contraction.CofreeCommComon.isComonHom_dig and Contraction.CofreeCommComon.map_dig, with d dig = id, !d dig = id and dig dig = !dig dig, Contraction.CofreeCommComon.dig_der, Contraction.CofreeCommComon.dig_map_der and Contraction.CofreeCommComon.dig_dig, so that (!, d, dig) is a comonad when every object has a cofree commutative comonoid, Contraction.CofreeCommComon.comonad; w is a morphism of coalgebras, Contraction.CofreeCommComon.counit_mI, and a morphism of coalgebras (!Psi, dig) -> (!Phi, dig) is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_of_dig; m_I := id_I^sharp, Contraction.CofreeCommComon.mI, is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_mI, with d m_I = id_I, Contraction.CofreeCommComon.mI_der; and the promotion u^! := u^sharp, Contraction.CofreeCommComon.promotion, is !u m_I, Contraction.CofreeCommComon.mI_map, with der u^! = u, weak u^! = [] and dup u^! = u^! tensor u^!, Contraction.CofreeCommComon.promotion_der, Contraction.CofreeCommComon.promotion_counit and Contraction.CofreeCommComon.promotion_comul. At 4166745e, (I, m_I) is a coalgebra, dig m_I = !m_I m_I, the half of the monoidality of dig that does not use m, Contraction.CofreeCommComon.mI_dig. At main e7c47a9b, in Kar(Cfg), for Sym infinite, with the cofree commutative comonoids of Theorem 8.7(3) on the objects over interfaces with at most one symbol, Contraction.AtOne.KarCfg.cofree: these objects hold the unit, Contraction.AtOne.KarCfg.atMostOneSymbol_unit, and are closed under !, Contraction.AtOne.KarCfg.atMostOneSymbol_cofree, so the declarations above apply on them, and (!, d, dig) is a comonad on their full subcategory, Contraction.AtOne.KarCfg.expComonad. At a31ca429, in Kar(Cfg), for Sym infinite, with the cofree commutative comonoids of Theorem 8.7(3) on every object, Contraction.AtOne.KarCfg.cofreeOf: the declarations above apply on every object, and (!, d, dig) is a comonad on Kar(Cfg), Contraction.AtOne.KarCfg.freeExpComonad. By hand: m := (d tensor d)^sharp and the monoidal half of the linear exponential comonad, with the coalgebra law of Delta and the half of the monoidality of dig, w and Delta that uses m; and, in Kar(Cfg), the comonoids of Theorem 8.7(5) and u^sharp = e^{enc(R) u}, which use Theorem 8.7.",
    "lean": [
     {
      "name": "Contraction.CofreeCommComon",
@@ -14589,22 +14664,32 @@
     {
      "name": "Contraction.AtOne.KarCfg.cofree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 423
+     "line": 425
     },
     {
      "name": "Contraction.AtOne.KarCfg.atMostOneSymbol_unit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 435
+     "line": 437
     },
     {
      "name": "Contraction.AtOne.KarCfg.atMostOneSymbol_cofree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 429
+     "line": 431
     },
     {
      "name": "Contraction.AtOne.KarCfg.expComonad",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 457
+     "line": 459
+    },
+    {
+     "name": "Contraction.AtOne.KarCfg.cofreeOf",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 185
+    },
+    {
+     "name": "Contraction.AtOne.KarCfg.freeExpComonad",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 198
     }
    ],
    "proofs": [
@@ -14644,8 +14729,8 @@
    "title": "The exponential of the unit",
    "label": "cfg:lem-exp-unit",
    "file": "sections/s8-configurations.tex",
-   "line": 648,
-   "end_line": 667,
+   "line": 681,
+   "end_line": 700,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -14681,8 +14766,8 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s8-configurations.tex",
-   "line": 685,
-   "end_line": 689,
+   "line": 718,
+   "end_line": 722,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -14714,8 +14799,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s8-configurations.tex",
-   "line": 719,
-   "end_line": 734,
+   "line": 752,
+   "end_line": 767,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -14724,8 +14809,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 737,
-     "end_line": 759
+     "line": 770,
+     "end_line": 792
     }
    ],
    "cites": [
@@ -14749,8 +14834,8 @@
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 780,
-   "end_line": 807,
+   "line": 813,
+   "end_line": 840,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "by hand",
@@ -14777,8 +14862,8 @@
    "title": "\\Slack\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:def-types",
    "file": "sections/s8-configurations.tex",
-   "line": 844,
-   "end_line": 858,
+   "line": 877,
+   "end_line": 891,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "none",
@@ -14811,8 +14896,8 @@
    "title": "\\Intv\\ and \\tgt\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:def-closure-types",
    "file": "sections/s8-configurations.tex",
-   "line": 860,
-   "end_line": 871,
+   "line": 893,
+   "end_line": 904,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "none",
@@ -14840,8 +14925,8 @@
    "title": "\\Slack\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:prop-slack",
    "file": "sections/s8-configurations.tex",
-   "line": 897,
-   "end_line": 913,
+   "line": 930,
+   "end_line": 946,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "partly Lean",
@@ -14983,8 +15068,8 @@
    "title": "The \\intv\\ and \\tgt\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:lem-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 998,
-   "end_line": 1027,
+   "line": 1031,
+   "end_line": 1060,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "partly Lean",
@@ -15108,8 +15193,8 @@
    "title": "Interpretations and lifts over $\\Kar(\\Cfg)$",
    "label": "cfg:def-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1084,
-   "end_line": 1108,
+   "line": 1117,
+   "end_line": 1141,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -15147,8 +15232,8 @@
    "title": "Lifts are comonads, and points of \\slack\\ types are rigid",
    "label": "cfg:prop-rigid",
    "file": "sections/s8-configurations.tex",
-   "line": 1110,
-   "end_line": 1123,
+   "line": 1143,
+   "end_line": 1156,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -15157,8 +15242,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 1126,
-     "end_line": 1143
+     "line": 1159,
+     "end_line": 1176
     },
     {
      "file": "sections/app-proofs-configurations.tex",
@@ -15202,8 +15287,8 @@
    "title": "Least and greatest lifts of the \\intv\\ and \\tgt\\ kinds",
    "label": "cfg:prop-closure-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1149,
-   "end_line": 1197,
+   "line": 1182,
+   "end_line": 1230,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -15238,8 +15323,8 @@
    "title": "MELL is sound over $\\Kar(\\Cfg)$",
    "label": "cfg:thm-sound",
    "file": "sections/s8-configurations.tex",
-   "line": 1206,
-   "end_line": 1229,
+   "line": 1239,
+   "end_line": 1262,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "partly Lean",
@@ -15356,8 +15441,8 @@
    "title": "MELL is sound in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-sound-closure",
    "file": "sections/s8-configurations.tex",
-   "line": 1263,
-   "end_line": 1287,
+   "line": 1296,
+   "end_line": 1320,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -15396,8 +15481,8 @@
    "title": "Proofs with units",
    "label": "cfg:lem-unit-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1320,
-   "end_line": 1350,
+   "line": 1353,
+   "end_line": 1383,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -15449,8 +15534,8 @@
    "title": "Test comonoids and comparison lifts",
    "label": "cfg:def-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 1364,
-   "end_line": 1389,
+   "line": 1397,
+   "end_line": 1422,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -15475,8 +15560,8 @@
    "title": "Comparison lifts are lifts",
    "label": "cfg:prop-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 1391,
-   "end_line": 1396,
+   "line": 1424,
+   "end_line": 1429,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -15514,8 +15599,8 @@
    "title": "Meets of lifts",
    "label": "cfg:prop-meets",
    "file": "sections/s8-configurations.tex",
-   "line": 1399,
-   "end_line": 1417,
+   "line": 1432,
+   "end_line": 1450,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -15551,8 +15636,8 @@
    "title": "Every lift is a meet of comparison lifts",
    "label": "cfg:thm-every-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 1424,
-   "end_line": 1433,
+   "line": 1457,
+   "end_line": 1466,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -15588,8 +15673,8 @@
    "title": "Liftings of monads",
    "label": "cfg:rem-ksu",
    "file": "sections/s8-configurations.tex",
-   "line": 1436,
-   "end_line": 1450,
+   "line": 1469,
+   "end_line": 1483,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -15617,8 +15702,8 @@
    "title": "The lifts of this section",
    "label": "cfg:ex-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1452,
-   "end_line": 1495,
+   "line": 1485,
+   "end_line": 1528,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -15656,8 +15741,8 @@
    "title": "Multiplicative linear logic over configurations",
    "label": "cfg:thm-mll",
    "file": "sections/s8-configurations.tex",
-   "line": 1511,
-   "end_line": 1534,
+   "line": 1544,
+   "end_line": 1567,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "Lean",
@@ -16317,8 +16402,8 @@
    "title": "Convex foci",
    "label": "cfg:prop-convex",
    "file": "sections/s8-configurations.tex",
-   "line": 1936,
-   "end_line": 1946,
+   "line": 1969,
+   "end_line": 1979,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -16327,8 +16412,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 1949,
-     "end_line": 1968
+     "line": 1982,
+     "end_line": 2001
     }
    ],
    "cites": [
@@ -16353,8 +16438,8 @@
    "title": "Intuitionistic multiplicative linear logic with units",
    "label": "cfg:prop-imll-units",
    "file": "sections/s8-configurations.tex",
-   "line": 1998,
-   "end_line": 2033,
+   "line": 2031,
+   "end_line": 2066,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -16393,8 +16478,8 @@
    "title": "The unit",
    "label": "cfg:rem-mll-unit",
    "file": "sections/s8-configurations.tex",
-   "line": 2070,
-   "end_line": 2126,
+   "line": 2103,
+   "end_line": 2159,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -16442,8 +16527,8 @@
    "title": "The crossed linking at finite foci",
    "label": "cfg:thm-crossed",
    "file": "sections/s8-configurations.tex",
-   "line": 2150,
-   "end_line": 2175,
+   "line": 2183,
+   "end_line": 2208,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -16489,12 +16574,12 @@
    "title": "Merging copies",
    "label": "cfg:lem-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 2228,
-   "end_line": 2240,
+   "line": 2261,
+   "end_line": 2273,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "partly Lean",
-   "status": "partly Lean: for Sym infinite, on every (R, chi_1) and its retracts with a cofree commutative comonoid, among them the objects over interfaces with at most one symbol, with Lean's tensor powers, n-fold comultiplication and symmetries, up to unitors and bracketing. At main 2073b711: a family J_n : B^{tensor n} -> !B merges copies, Contraction.AtOne.KarCfg.IsMerging, if it is invariant under the symmetries, with the sum over n of J_n Q_n the identity, Q_n J_n = P_n and Q_n J_j = 0 for j != n, where Q_n := der^{tensor n} delta^{(n)}, Contraction.CofreeCommComon.splitPow, with Q_1 read as lambda^{-1} der, Contraction.CofreeCommComon.splitPow_one, and P_n is the average of the symmetries, Contraction.AtOne.KarCfg.symmetryAverage; on (R, chi_1) with the cofree comonoid (R, id_R), J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies, Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, by another route than the proof's count of distributions: Q_n J_j from the composites at main e42bb62e, Contraction.AtOne.KarCfg.mergeCopies_comp_splitCopies and Contraction.AtOne.KarCfg.mergeCopies_comp_splitCopies_of_ne, and the sum over n of J_n Q_n from the sum over n of chi_1^n / n! = id in the convolution monoid of (R, id_R), Contraction.AtOne.KarCfg.convExp_chiOneEnd; along a retract (s, p), so does !p J_n s^{tensor n}, Contraction.AtOne.KarCfg.IsMerging.retract; so every cofree commutative comonoid on a retract of some (R, chi_1), and on an object over at most one symbol, has a family that merges copies, Contraction.AtOne.KarCfg.exists_isMerging_of_retract and Contraction.AtOne.KarCfg.exists_isMerging; u^! is the sum over n of J_n u^{tensor n} for every point u, with u^{tensor n} read as u^{tensor n} delta^{(n)} for the comonoid structure of the unit I, Contraction.AtOne.KarCfg.IsMerging.promotion_eq_sum, and !f J^B_n = J^C_n f^{tensor n} for every morphism f, Contraction.AtOne.KarCfg.IsMerging.comp_map, so the family is unique, Contraction.AtOne.KarCfg.IsMerging.unique. By hand: the retract onto ({b}, chi_1) of the second sentence of Theorem 8.7 (2) on the objects over two or more symbols, from which the first sentence of Theorem 8.7 (3), Contraction.CofreeCommComon.nonempty_of_retract, and Contraction.AtOne.KarCfg.exists_isMerging_of_retract give the lemma on them; and that the symmetries of Lean, Contraction.Comonoids.symmetry, are the paper's, each once, so that P_n is the paper's P_n.",
+   "status": "partly Lean: for Sym infinite, on every object of Kar(Cfg) and every cofree commutative comonoid on it, with Lean's tensor powers, n-fold comultiplication and symmetries, up to unitors and bracketing. At main 2073b711: a family J_n : B^{tensor n} -> !B merges copies, Contraction.AtOne.KarCfg.IsMerging, if it is invariant under the symmetries, with the sum over n of J_n Q_n the identity, Q_n J_n = P_n and Q_n J_j = 0 for j != n, where Q_n := der^{tensor n} delta^{(n)}, Contraction.CofreeCommComon.splitPow, with Q_1 read as lambda^{-1} der, Contraction.CofreeCommComon.splitPow_one, and P_n is the average of the symmetries, Contraction.AtOne.KarCfg.symmetryAverage; on (R, chi_1) with the cofree comonoid (R, id_R), J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies, Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, by another route than the proof's count of distributions: Q_n J_j from the composites at main e42bb62e, Contraction.AtOne.KarCfg.mergeCopies_comp_splitCopies and Contraction.AtOne.KarCfg.mergeCopies_comp_splitCopies_of_ne, and the sum over n of J_n Q_n from the sum over n of chi_1^n / n! = id in the convolution monoid of (R, id_R), Contraction.AtOne.KarCfg.convExp_chiOneEnd; along a retract (s, p), so does !p J_n s^{tensor n}, Contraction.AtOne.KarCfg.IsMerging.retract; so every cofree commutative comonoid on a retract of some (R, chi_1), and on an object over at most one symbol, has a family that merges copies, Contraction.AtOne.KarCfg.exists_isMerging_of_retract and Contraction.AtOne.KarCfg.exists_isMerging; u^! is the sum over n of J_n u^{tensor n} for every point u, with u^{tensor n} read as u^{tensor n} delta^{(n)} for the comonoid structure of the unit I, Contraction.AtOne.KarCfg.IsMerging.promotion_eq_sum, and !f J^B_n = J^C_n f^{tensor n} for every morphism f, Contraction.AtOne.KarCfg.IsMerging.comp_map, so the family is unique, Contraction.AtOne.KarCfg.IsMerging.unique. At a31ca429: every object is a retract of some (R, chi_1), by Step 7 (c) of the proof of Theorem 8.7, Contraction.AtOne.KarCfg.retractOfNotMem, so every cofree commutative comonoid on every object has a family that merges copies, Contraction.AtOne.KarCfg.exists_isMerging_every. By hand: that the symmetries of Lean, Contraction.Comonoids.symmetry, are the paper's, each once, so that P_n is the paper's P_n.",
    "lean": [
     {
      "name": "Contraction.AtOne.KarCfg.IsMerging",
@@ -16567,9 +16652,14 @@
      "line": 343
     },
     {
-     "name": "Contraction.CofreeCommComon.nonempty_of_retract",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/CofreeComonoids.lean",
-     "line": 352
+     "name": "Contraction.AtOne.KarCfg.retractOfNotMem",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 168
+    },
+    {
+     "name": "Contraction.AtOne.KarCfg.exists_isMerging_every",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeRetracts.lean",
+     "line": 204
     },
     {
      "name": "Contraction.Comonoids.symmetry",
@@ -16617,8 +16707,8 @@
    "title": "Proofs with tensor conclusions",
    "label": "cfg:lem-tensor-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 2348,
-   "end_line": 2356,
+   "line": 2381,
+   "end_line": 2389,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -16655,8 +16745,8 @@
    "title": "The count lift",
    "label": "cfg:thm-count-depth",
    "file": "sections/s8-configurations.tex",
-   "line": 2359,
-   "end_line": 2371,
+   "line": 2392,
+   "end_line": 2404,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -16701,8 +16791,8 @@
    "title": "Sharpness",
    "label": "cfg:rem-count-sharp",
    "file": "sections/s8-configurations.tex",
-   "line": 2396,
-   "end_line": 2406,
+   "line": 2429,
+   "end_line": 2439,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -16729,8 +16819,8 @@
    "title": "Sequents without uniform points, and classical MELL",
    "label": "cfg:prop-no-points",
    "file": "sections/s8-configurations.tex",
-   "line": 2414,
-   "end_line": 2428,
+   "line": 2447,
+   "end_line": 2461,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -16768,8 +16858,8 @@
    "title": "Proofs with an exponential conclusion",
    "label": "cfg:lem-promotion-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 2456,
-   "end_line": 2461,
+   "line": 2489,
+   "end_line": 2494,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16806,8 +16896,8 @@
    "title": "Four lifts suffice",
    "label": "cfg:thm-four-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2479,
-   "end_line": 2499,
+   "line": 2512,
+   "end_line": 2532,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16849,8 +16939,8 @@
    "title": "One lift for each focus with four scalars",
    "label": "cfg:thm-one-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 2520,
-   "end_line": 2532,
+   "line": 2553,
+   "end_line": 2565,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16888,8 +16978,8 @@
    "title": "Single lifts",
    "label": "cfg:thm-single-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2549,
-   "end_line": 2570,
+   "line": 2582,
+   "end_line": 2603,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16927,8 +17017,8 @@
    "title": "Deeper exponentials",
    "label": "cfg:thm-deeper",
    "file": "sections/s8-configurations.tex",
-   "line": 2579,
-   "end_line": 2601,
+   "line": 2612,
+   "end_line": 2634,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16963,8 +17053,8 @@
    "title": "Trees of a formula",
    "label": "cfg:lem-formula-trees",
    "file": "sections/s8-configurations.tex",
-   "line": 2641,
-   "end_line": 2660,
+   "line": 2674,
+   "end_line": 2693,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -17015,8 +17105,8 @@
    "title": "Patterns and templates",
    "label": "cfg:def-templates",
    "file": "sections/s8-configurations.tex",
-   "line": 2705,
-   "end_line": 2730,
+   "line": 2738,
+   "end_line": 2763,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -17039,8 +17129,8 @@
    "title": "Proofs act through their responses",
    "label": "cfg:lem-responses",
    "file": "sections/s8-configurations.tex",
-   "line": 2736,
-   "end_line": 2746,
+   "line": 2769,
+   "end_line": 2779,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -17076,8 +17166,8 @@
    "title": "Responses with templates come from proofs",
    "label": "cfg:lem-reconstruction",
    "file": "sections/s8-configurations.tex",
-   "line": 2753,
-   "end_line": 2757,
+   "line": 2786,
+   "end_line": 2790,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -17113,8 +17203,8 @@
    "title": "The forest and repetition lifts",
    "label": "cfg:def-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2805,
-   "end_line": 2818,
+   "line": 2838,
+   "end_line": 2851,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -17139,8 +17229,8 @@
    "title": "The forest and repetition lifts are lifts",
    "label": "cfg:prop-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2823,
-   "end_line": 2829,
+   "line": 2856,
+   "end_line": 2862,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -17177,8 +17267,8 @@
    "title": "Two lifts for positive sequents",
    "label": "cfg:thm-two-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2832,
-   "end_line": 2846,
+   "line": 2865,
+   "end_line": 2879,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -17222,8 +17312,8 @@
    "title": "Both lifts are needed",
    "label": "cfg:rem-both-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2867,
-   "end_line": 2883,
+   "line": 2900,
+   "end_line": 2916,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -17268,8 +17358,8 @@
    "title": "Rational means do not suffice",
    "label": "cfg:prop-rational-means",
    "file": "sections/s8-configurations.tex",
-   "line": 2889,
-   "end_line": 2897,
+   "line": 2922,
+   "end_line": 2930,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -17309,8 +17399,8 @@
    "title": "The exponential in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 2927,
-   "end_line": 2946,
+   "line": 2960,
+   "end_line": 2979,
    "section": "8.8",
    "section_title": "The \\intv\\ and \\tgt\\ kinds",
    "status_class": "by hand",
@@ -17352,8 +17442,8 @@
    "title": "Copies under the comonoid maps",
    "label": "cfg:cor-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 3016,
-   "end_line": 3026,
+   "line": 3049,
+   "end_line": 3059,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17362,8 +17452,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 3029,
-     "end_line": 3038
+     "line": 3062,
+     "end_line": 3071
     }
    ],
    "cites": [
@@ -17387,8 +17477,8 @@
    "title": "Plain terms survive",
    "label": "cfg:lem-survive",
    "file": "sections/s8-configurations.tex",
-   "line": 3106,
-   "end_line": 3118,
+   "line": 3139,
+   "end_line": 3151,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17425,8 +17515,8 @@
    "title": "Two ways to remove plain terms",
    "label": "cfg:cor-clean",
    "file": "sections/s8-configurations.tex",
-   "line": 3126,
-   "end_line": 3138,
+   "line": 3159,
+   "end_line": 3171,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17435,8 +17525,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 3141,
-     "end_line": 3144
+     "line": 3174,
+     "end_line": 3177
     }
    ],
    "cites": [
@@ -17461,8 +17551,8 @@
    "title": "Support and runs",
    "label": "cfg:lem-runs",
    "file": "sections/s8-configurations.tex",
-   "line": 3146,
-   "end_line": 3159,
+   "line": 3179,
+   "end_line": 3192,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17502,8 +17592,8 @@
    "title": "Decoding at a generic input",
    "label": "cfg:lem-decode",
    "file": "sections/s8-configurations.tex",
-   "line": 3168,
-   "end_line": 3173,
+   "line": 3201,
+   "end_line": 3206,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17536,8 +17626,8 @@
    "title": "Cut elimination with parameters",
    "label": "cfg:lem-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 3180,
-   "end_line": 3184,
+   "line": 3213,
+   "end_line": 3217,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17585,8 +17675,8 @@
    "title": "Exposing a name",
    "label": "cfg:lem-expose",
    "file": "sections/s8-configurations.tex",
-   "line": 3201,
-   "end_line": 3216,
+   "line": 3234,
+   "end_line": 3249,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17622,8 +17712,8 @@
    "title": "Recognition at a generic point",
    "label": "cfg:thm-generic",
    "file": "sections/s8-configurations.tex",
-   "line": 3223,
-   "end_line": 3234,
+   "line": 3256,
+   "end_line": 3267,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17664,8 +17754,8 @@
    "title": "Reading at fresh names",
    "label": "cfg:cor-fresh",
    "file": "sections/s8-configurations.tex",
-   "line": 3247,
-   "end_line": 3255,
+   "line": 3280,
+   "end_line": 3288,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17674,8 +17764,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 3258,
-     "end_line": 3263
+     "line": 3291,
+     "end_line": 3296
     }
    ],
    "cites": [
@@ -17699,8 +17789,8 @@
    "title": "Points of a term interpretation",
    "label": "cfg:lem-term-points",
    "file": "sections/s8-configurations.tex",
-   "line": 3286,
-   "end_line": 3297,
+   "line": 3319,
+   "end_line": 3330,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17738,8 +17828,8 @@
    "title": "Points are derivations",
    "label": "cfg:lem-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 3303,
-   "end_line": 3308,
+   "line": 3336,
+   "end_line": 3341,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17775,8 +17865,8 @@
    "title": "Operations with atomic results",
    "label": "cfg:thm-atomic",
    "file": "sections/s8-configurations.tex",
-   "line": 3315,
-   "end_line": 3320,
+   "line": 3348,
+   "end_line": 3353,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17816,8 +17906,8 @@
    "title": "Definability",
    "label": "cfg:cor-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 3330,
-   "end_line": 3334,
+   "line": 3363,
+   "end_line": 3367,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17826,8 +17916,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 3337,
-     "end_line": 3346
+     "line": 3370,
+     "end_line": 3379
     }
    ],
    "cites": [
@@ -17852,8 +17942,8 @@
    "title": "Removing a continuation",
    "label": "cfg:lem-continuation",
    "file": "sections/s8-configurations.tex",
-   "line": 3366,
-   "end_line": 3375,
+   "line": 3399,
+   "end_line": 3408,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17885,8 +17975,8 @@
    "title": "Readings at the foci",
    "label": "cfg:lem-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 3382,
-   "end_line": 3397,
+   "line": 3415,
+   "end_line": 3430,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17924,8 +18014,8 @@
    "title": "Two monoid foci",
    "label": "cfg:thm-monoid-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 3404,
-   "end_line": 3414,
+   "line": 3437,
+   "end_line": 3447,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17964,8 +18054,8 @@
    "title": "Two unit monoids",
    "label": "cfg:thm-unit-monoids",
    "file": "sections/s8-configurations.tex",
-   "line": 3444,
-   "end_line": 3456,
+   "line": 3477,
+   "end_line": 3489,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -18001,8 +18091,8 @@
    "title": "What the observations supply",
    "label": "cfg:rem-supply",
    "file": "sections/s8-configurations.tex",
-   "line": 3465,
-   "end_line": 3499,
+   "line": 3498,
+   "end_line": 3532,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -18031,8 +18121,8 @@
    "title": "Intrinsic observations",
    "label": "cfg:rem-intrinsic",
    "file": "sections/s8-configurations.tex",
-   "line": 3531,
-   "end_line": 3536,
+   "line": 3564,
+   "end_line": 3569,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -18059,8 +18149,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s8-configurations.tex",
-   "line": 3559,
-   "end_line": 3590,
+   "line": 3592,
+   "end_line": 3623,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -18098,8 +18188,8 @@
    "title": "Series of proofs with additives",
    "label": "cfg:def-mall-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3622,
-   "end_line": 3643,
+   "line": 3655,
+   "end_line": 3676,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "none",
@@ -18129,8 +18219,8 @@
    "title": "Cut elimination with additives",
    "label": "cfg:lem-mall-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 3645,
-   "end_line": 3650,
+   "line": 3678,
+   "end_line": 3683,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -18164,8 +18254,8 @@
    "title": "Gustave's function",
    "label": "cfg:thm-gustave",
    "file": "sections/s8-configurations.tex",
-   "line": 3662,
-   "end_line": 3684,
+   "line": 3695,
+   "end_line": 3717,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -18200,8 +18290,8 @@
    "title": "Proof structures",
    "label": "cfg:def-structures",
    "file": "sections/s8-configurations.tex",
-   "line": 3768,
-   "end_line": 3797,
+   "line": 3801,
+   "end_line": 3830,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "none",
@@ -18226,8 +18316,8 @@
    "title": "Equal series, equal structures",
    "label": "cfg:thm-equal-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3799,
-   "end_line": 3813,
+   "line": 3832,
+   "end_line": 3846,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -18263,8 +18353,8 @@
    "title": "Structures and relations",
    "label": "cfg:lem-structure-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3836,
-   "end_line": 3841,
+   "line": 3869,
+   "end_line": 3874,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -18296,8 +18386,8 @@
    "title": "A structure fixes the series",
    "label": "cfg:lem-structure-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3891,
-   "end_line": 3894,
+   "line": 3924,
+   "end_line": 3927,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -18337,8 +18427,8 @@
    "title": "The series of a proof fixes its relation",
    "label": "cfg:lem-series-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3960,
-   "end_line": 3975,
+   "line": 3993,
+   "end_line": 4008,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -18377,8 +18467,8 @@
    "title": "Proofs with cuts",
    "label": "cfg:rem-equal-series-cuts",
    "file": "sections/s8-configurations.tex",
-   "line": 4004,
-   "end_line": 4018,
+   "line": 4037,
+   "end_line": 4051,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -18404,8 +18494,8 @@
    "title": "Finite sets",
    "label": "cfg:rem-finite-sets",
    "file": "sections/s8-configurations.tex",
-   "line": 4021,
-   "end_line": 4043,
+   "line": 4054,
+   "end_line": 4076,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -18430,8 +18520,8 @@
    "title": "Two elements do not separate",
    "label": "cfg:prop-two-elements",
    "file": "sections/s8-configurations.tex",
-   "line": 4046,
-   "end_line": 4062,
+   "line": 4079,
+   "end_line": 4095,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -18464,8 +18554,8 @@
    "title": "Configurations are relational points",
    "label": "cfg:lem-relational-points",
    "file": "sections/s8-configurations.tex",
-   "line": 4095,
-   "end_line": 4104,
+   "line": 4128,
+   "end_line": 4137,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -18504,8 +18594,8 @@
    "title": "Two configurations identify a proof",
    "label": "cfg:cor-two-configurations",
    "file": "sections/s8-configurations.tex",
-   "line": 4114,
-   "end_line": 4121,
+   "line": 4147,
+   "end_line": 4154,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -18541,8 +18631,8 @@
    "title": "One configuration does not suffice",
    "label": "cfg:rem-one-configuration",
    "file": "sections/s8-configurations.tex",
-   "line": 4145,
-   "end_line": 4171,
+   "line": 4178,
+   "end_line": 4204,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -19314,12 +19404,12 @@
  "claims_in_prose": [
   {
    "file": "sections/s8-configurations.tex",
-   "line": 2278,
-   "end_line": 2302,
+   "line": 2311,
+   "end_line": 2335,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "partly Lean",
-   "status": "partly Lean: for Sym infinite, with any object P over at most one symbol in place of A, B_j := !^j P, Contraction.AtOne.KarCfg.expPow, from the cofree comonoids of Contraction.AtOne.KarCfg.cofree, the trees of depth j as families indexed by Fin k, Contraction.DepthTree, and A^{tensor |T|} and u^{tensor |T|} up to unitors and bracketing, Contraction.DepthTree.obj and Contraction.DepthTree.point. At main 668f7c92: J_T and Q_T, Contraction.AtOne.KarCfg.treeMerge and Contraction.AtOne.KarCfg.treeSplit, with the families J^{B_j}_k of Lemma 8.34, Contraction.AtOne.KarCfg.expPowMerge, which merge copies, Contraction.AtOne.KarCfg.isMerging_expPowMerge; the sum over the trees of depth j of J_T Q_T is the identity of B_j, Contraction.AtOne.KarCfg.sum_treeSplit_comp_treeMerge; and Q_T u_j = u^{tensor |T|}, with u_j, Contraction.AtOne.KarCfg.expPowPoint, Contraction.AtOne.KarCfg.expPowPoint_comp_treeSplit. At main b0899394, on the trees TranscendentalSyntax.ProofNets.ListTree: the reorderings with their permutations of the leaves, TranscendentalSyntax.ProofNets.ListTree.Reorder and TranscendentalSyntax.ProofNets.ListTree.Reorder.perm, and the groups G_T, TranscendentalSyntax.ProofNets.ListTree.reorderGroup. At main 966752fb: the trees of depth j of ListTree are those of DepthTree j, with the same numbers of leaves, Contraction.DepthTree.equivListTree and Contraction.DepthTree.leaves_toListTree. At 7271de0d: for a reordering r of T into T', a morphism pi_r from the object of T' to that of T, built from the symmetries at each node, Contraction.DepthTree.reorderMap; J_{T'} = J_T pi_r and pi_r Q_{T'} = Q_T, by induction on r from the invariance of J_k and Q_k under the symmetries, Contraction.AtOne.KarCfg.reorderMap_comp_treeMerge and Contraction.AtOne.KarCfg.treeSplit_comp_reorderMap; so Q_{T'} = pi_{r'} Q_T for the reverse reordering r', Contraction.AtOne.KarCfg.treeSplit_eq_comp_reorderMap_symm, and J_{T'} Q_{T'} = J_T pi_r Q_{T'} = J_T Q_T for every reordering T' of T, Contraction.AtOne.KarCfg.treeSplit_comp_treeMerge_of_reorder. At c2716db3: pi_r is an isomorphism, Contraction.DepthTree.isIso_reorderMap, so Q_{T'} = pi_r^{-1} Q_T, Contraction.AtOne.KarCfg.treeSplit_eq_comp_inv_reorderMap. At main 2073b711, for B = (R, chi_1): J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies for the cofree comonoid (R, id_R) of Theorem 8.7 (1), Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, moves to any other cofree comonoid on B, Contraction.AtOne.KarCfg.IsMerging.retract, and is the only such family, so it is J^B_n, Contraction.AtOne.KarCfg.IsMerging.unique. By hand: that mu_R^{(n)} merges n configurations; that pi_r is the permutation pi of the leaves, up to unitors and bracketing; that the object and the point of a tree are A^{tensor |T|} and u^{tensor |T|} up to unitors and bracketing; and the last sentence, Lemma 8.35.",
+   "status": "partly Lean: for Sym infinite, with any object P over at most one symbol in place of A, B_j := !^j P, Contraction.AtOne.KarCfg.expPow, from the cofree comonoids of Contraction.AtOne.KarCfg.cofree, the trees of depth j as families indexed by Fin k, Contraction.DepthTree, and A^{tensor |T|} and u^{tensor |T|} up to unitors and bracketing, Contraction.DepthTree.obj and Contraction.DepthTree.point. At main 668f7c92: J_T and Q_T, Contraction.AtOne.KarCfg.treeMerge and Contraction.AtOne.KarCfg.treeSplit, with the families J^{B_j}_k of Lemma 8.34, Contraction.AtOne.KarCfg.expPowMerge, which merge copies, Contraction.AtOne.KarCfg.isMerging_expPowMerge; the sum over the trees of depth j of J_T Q_T is the identity of B_j, Contraction.AtOne.KarCfg.sum_treeSplit_comp_treeMerge; and Q_T u_j = u^{tensor |T|}, with u_j, Contraction.AtOne.KarCfg.expPowPoint, Contraction.AtOne.KarCfg.expPowPoint_comp_treeSplit. At main b0899394, on the trees TranscendentalSyntax.ProofNets.ListTree: the reorderings with their permutations of the leaves, TranscendentalSyntax.ProofNets.ListTree.Reorder and TranscendentalSyntax.ProofNets.ListTree.Reorder.perm, and the groups G_T, TranscendentalSyntax.ProofNets.ListTree.reorderGroup. At main 966752fb: the trees of depth j of ListTree are those of DepthTree j, with the same numbers of leaves, Contraction.DepthTree.equivListTree and Contraction.DepthTree.leaves_toListTree. At main 9bb1e4d6: for a reordering r of T into T', a morphism pi_r from the object of T' to that of T, built from the symmetries at each node, Contraction.DepthTree.reorderMap; J_{T'} = J_T pi_r and pi_r Q_{T'} = Q_T, by induction on r from the invariance of J_k and Q_k under the symmetries, Contraction.AtOne.KarCfg.reorderMap_comp_treeMerge and Contraction.AtOne.KarCfg.treeSplit_comp_reorderMap; so Q_{T'} = pi_{r'} Q_T for the reverse reordering r', Contraction.AtOne.KarCfg.treeSplit_eq_comp_reorderMap_symm, and J_{T'} Q_{T'} = J_T pi_r Q_{T'} = J_T Q_T for every reordering T' of T, Contraction.AtOne.KarCfg.treeSplit_comp_treeMerge_of_reorder. At main 78c95bbc: pi_r is an isomorphism, Contraction.DepthTree.isIso_reorderMap, so Q_{T'} = pi_r^{-1} Q_T, Contraction.AtOne.KarCfg.treeSplit_eq_comp_inv_reorderMap. At main 2073b711, for B = (R, chi_1): J_n := mu_R^{(n)} chi_1^{tensor n} / n! merges copies for the cofree comonoid (R, id_R) of Theorem 8.7 (1), Contraction.AtOne.KarCfg.isMerging_oneLiteralMerge, moves to any other cofree comonoid on B, Contraction.AtOne.KarCfg.IsMerging.retract, and is the only such family, so it is J^B_n, Contraction.AtOne.KarCfg.IsMerging.unique. By hand: that mu_R^{(n)} merges n configurations; that pi_r is the permutation pi of the leaves, up to unitors and bracketing; that the object and the point of a tree are A^{tensor |T|} and u^{tensor |T|} up to unitors and bracketing; and the last sentence, Lemma 8.35.",
    "lean": [
     {
      "name": "Contraction.AtOne.KarCfg.expPow",
@@ -19329,7 +19419,7 @@
     {
      "name": "Contraction.AtOne.KarCfg.cofree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CofreeComonoids.lean",
-     "line": 423
+     "line": 425
     },
     {
      "name": "Contraction.DepthTree",

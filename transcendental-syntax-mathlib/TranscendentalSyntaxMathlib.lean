@@ -31,6 +31,7 @@ import TranscendentalSyntaxMathlib.Algebra.KaroubiCartesian
 import TranscendentalSyntaxMathlib.Algebra.KaroubiCofree
 import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
 import TranscendentalSyntaxMathlib.Algebra.KaroubiRigid
+import TranscendentalSyntaxMathlib.Algebra.LafontCategories
 import TranscendentalSyntaxMathlib.Algebra.MapsOfSums
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ControlTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.DegreeCharge
@@ -106,6 +107,7 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ContractionLaws
 import TranscendentalSyntaxMathlib.ContractionSystems.ContractionOfProducts
 import TranscendentalSyntaxMathlib.ContractionSystems.ContractionOrderTwo
 import TranscendentalSyntaxMathlib.ContractionSystems.ContractionSystem
+import TranscendentalSyntaxMathlib.ContractionSystems.CountingStages
 import TranscendentalSyntaxMathlib.ContractionSystems.ExactConditions
 import TranscendentalSyntaxMathlib.ContractionSystems.ExecutionCharacters
 import TranscendentalSyntaxMathlib.ContractionSystems.ExecutionPolynomial
@@ -323,6 +325,8 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Bimonoids
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Category
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CodeEncoders
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CodeRetracts
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Codes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CofreeComonoids
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CofreeOneLiteral
@@ -464,6 +468,7 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Groupoids
 import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
 import TranscendentalSyntaxMathlib.Lists.ModuloTheories.CompleteSets
+import TranscendentalSyntaxMathlib.Lists.ModuloTheories.FreeListEncoding
 import TranscendentalSyntaxMathlib.Lists.ModuloTheories.PermutationLists
 import TranscendentalSyntaxMathlib.Unification.CutHeights
 import TranscendentalSyntaxMathlib.Unification.UnifierHeight
