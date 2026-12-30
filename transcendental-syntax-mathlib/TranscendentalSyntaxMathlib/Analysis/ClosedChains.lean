@@ -12,6 +12,9 @@ wind around. For a relation `R` on letters, a closed chain of `R` of length `m`
 is related to the next, and the last to the first.
 - The chains of `R` around a word and around its nonzero powers are the same
   (`Words.chain_power`).
+- In a chain of `R` around a cycle, each letter is related to a letter of the cycle, and a letter
+  of the cycle to it (`Words.exists_rel_of_chain`), through two facts on lists related letter by
+  letter (`Words.exists_rel_right_of_forall₂`, `Words.exists_rel_left_of_forall₂`).
 - A closed chain of length `m > 0` is, in exactly one way, the power `m / d` of the rotation by
   `r < d` of the chosen word of a primitive cycle of `R` of length `d` dividing `m`
   (`Words.ChainCycle`, `Words.closedChainOf`, `Words.bijective_closedChainOf`).
@@ -86,6 +89,49 @@ theorem chain_power {R : α → α → Prop} {ν : List α} {d : ℕ} (hd : d �
   · have h1 : power (a :: t) (d + 1) = a :: (t ++ power (a :: t) d) := by
       rw [power_succ, List.cons_append]
     rw [h1, chain_coe_cons_iff, ← h1, chain_coe_cons_iff, isChain_power_append]
+
+/-! ## Neighbours in a chain around a cycle -/
+
+/-- If `R` relates two lists letter by letter, each letter of the first is related to a letter of
+the second. -/
+theorem exists_rel_right_of_forall₂ {β : Type*} {R : α → β → Prop} {l₁ : List α}
+    {l₂ : List β} (h : List.Forall₂ R l₁ l₂) {a : α} (ha : a ∈ l₁) : ∃ b ∈ l₂, R a b := by
+  induction h with
+  | nil => simp at ha
+  | cons hab _ ih =>
+    rcases List.mem_cons.1 ha with rfl | ha
+    · exact ⟨_, List.mem_cons_self, hab⟩
+    · obtain ⟨b, hb, h⟩ := ih ha
+      exact ⟨b, List.mem_cons_of_mem _ hb, h⟩
+
+/-- If `R` relates two lists letter by letter, a letter of the first is related to each letter of
+the second. -/
+theorem exists_rel_left_of_forall₂ {β : Type*} {R : α → β → Prop} {l₁ : List α}
+    {l₂ : List β} (h : List.Forall₂ R l₁ l₂) {b : β} (hb : b ∈ l₂) : ∃ a ∈ l₁, R a b := by
+  induction h with
+  | nil => simp at hb
+  | cons hab _ ih =>
+    rcases List.mem_cons.1 hb with rfl | hb
+    · exact ⟨_, List.mem_cons_self, hab⟩
+    · obtain ⟨a, ha, h⟩ := ih hb
+      exact ⟨a, List.mem_cons_of_mem _ ha, h⟩
+
+/-- In a cycle whose consecutive letters are related by `R`, the last and the first included, each
+letter is related to a letter of the cycle, and a letter of the cycle is related to it. -/
+theorem exists_rel_of_chain {R : α → α → Prop} {s : Cycle α} (h : s.Chain R) {a : α}
+    (ha : a ∈ s) : (∃ b ∈ s, R a b) ∧ ∃ b ∈ s, R b a := by
+  obtain ⟨l, rfl⟩ := exists_coe s
+  rcases l with _ | ⟨c, l⟩
+  · simp at ha
+  have hf : List.Forall₂ R (c :: l) (l ++ [c]) :=
+    List.isChain_cons_append_singleton_iff_forall₂.1 h
+  have hmem : ∀ x, x ∈ l ++ [c] ↔ x ∈ c :: l := fun x => by simp [or_comm]
+  rw [Cycle.mem_coe_iff] at ha
+  constructor
+  · obtain ⟨b, hb, hab⟩ := exists_rel_right_of_forall₂ hf ha
+    exact ⟨b, Cycle.mem_coe_iff.2 ((hmem b).1 hb), hab⟩
+  · obtain ⟨b, hb, hba⟩ := exists_rel_left_of_forall₂ hf ((hmem a).2 ha)
+    exact ⟨b, Cycle.mem_coe_iff.2 hb, hba⟩
 
 /-! ## Closed chains -/
 
