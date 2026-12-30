@@ -505,20 +505,25 @@ For a finite series of edges, $\Omega = z\omega$ gives $-\log\det(1 -
 z\omega_{AA})$ and $\Omega^\partial = z\omega_{\partial\partial} + z^2
 \omega_{\partial A}(1 - z\omega_{AA})^{-1}\omega_{A\partial}$.
 \end{theorem}
-% status: Lean, by another route: Contraction.hide_seriesOfEdges, for the
-% series of edges Contraction.seriesOfEdges of Definition def:goi-edges,
-% with the edges Contraction.edge, on locations listed without repetition,
-% and the finite case Contraction.hide_seriesOfEdges_X_smul, at main
-% 512e1b67; proved directly on the ground algebra of Proposition
-% prop:goi-ground, through Contraction.groundAlgHom, from the first display
-% of Theorem thm:goi-wick,
-% Contraction.expectation_powerSeriesMap_groundAlgHom: e^{D_A} e^S =
-% det(1 - P_A Omega)^{-1} e^Q, with P_A the projection on the locations on
-% A and Q the series of edges of Omega (1 - P_A Omega)^{-1}, as both sides
-% solve one causal differential equation,
-% Contraction.coefficientwise_locExp_seriesExp_groundEdges; the paper's
-% route, through Lemma lem:goi-cycles-paths, stays by hand; computed, check
-% C7 of the computed checks (Appendix app:checks)
+% status: Lean, by another route: on the unlabelled algebra,
+% Contraction.hide_seriesOfEdges, for the series of edges
+% Contraction.seriesOfEdges of Definition def:goi-edges, with the edges
+% Contraction.edge, on locations listed without repetition, and the
+% second sentence, Omega = z omega, Contraction.hide_seriesOfEdges_X_smul,
+% at main 512e1b67; on the classes of stellar resolution with infinitely
+% many positions, the same formula for Forget of the execution on A of
+% iota S, which is S_A by Corollary cor:closure-forgets,
+% Contraction.map_forgetLabelsAlg_algebraExecution_seriesOfEdges, at main
+% bfb8969c; proved on the ground algebra of Proposition prop:goi-ground,
+% through Contraction.groundAlgHom, from the first display of Theorem
+% thm:goi-wick, Contraction.expectation_powerSeriesMap_groundAlgHom:
+% e^{Delta_A} e^S = det(1 - P_A Omega)^{-1} e^Q on the polynomials, with
+% e^{Delta_A} the exponential of the Laplacian in that display, P_A the
+% projection on the locations on A and Q the series of edges of
+% Omega (1 - P_A Omega)^{-1}, as both sides solve one causal differential
+% equation, Contraction.coefficientwise_locExp_seriesExp_groundEdges, and
+% not by the paper's proof through Lemma lem:goi-cycles-paths; computed,
+% check C7 of the computed checks (Appendix app:checks)
 
 We read the matrix $\Omega^\partial$ as the execution formula of the
 geometry of interaction: it has the form of the solution of the feedback
