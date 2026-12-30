@@ -18,16 +18,21 @@ of these arguments and `nil`: the lemma takes the two facts about `t'` that this
 hypotheses.
 
 A balanced rule is the core's `ResourceClosure.balancedFlow` (Paper IV, Definition 2.3). Of the
-balance, the proof needs only that each variable of `t'` occurs in `t` at the same depth
-(`step_bounded`), which the equal profiles of the two arguments give
-(`exists_subtermAt?_of_profile`). The proof follows the paper's, with addresses read from the
-root. A variable `y` of `t'` at the depth `d` sits at an address `π` of `t` of length `d`, so
-`y[θ]` is the subterm of `g = t[θ]` at `π` (`Term.subtermAt?_subst`), of height at most `h - d`
-with its symbols in `S` (`boundedGround_subtermAt?`). Hence `t'[θ]` has height at most `h`, with
-its symbols in `S`: the paper bounds the depth of each symbol of `t'[θ]`, and here the same
-bound is proved by induction on `t'` (`boundedGround_subst`).
+balance, the proof needs only that each occurrence of a variable in `t'` has an occurrence of
+that variable in `t` at least as deep (`step_bounded`, the general form), which the equal
+profiles of the two arguments give, at the same depth (`exists_subtermAt?_of_profile`). The
+proof follows the paper's, with addresses read from the root. A variable `y` of `t'` at the
+depth `d` sits at an address `π` of `t` of length at least `d`, so `y[θ]` is the subterm of
+`g = t[θ]` at `π` (`Term.subtermAt?_subst`), of height at most `h - |π| ≤ h - d` with its
+symbols in `S` (`boundedGround_subtermAt?`, `boundedGround_mono`). Hence `t'[θ]` has height at
+most `h`, with its symbols in `S`: the paper bounds the depth of each symbol of `t'[θ]`, and
+here the same bound is proved by induction on `t'` (`boundedGround_subst`).
 
-Two relatives: `ResourcePath.clip_step` (`Width/Chains/Height.lean`) cuts the two ends of a step
+Relatives: `ResourcePath.depthOK` and `ResourcePath.balancedRule` (`Width/Chains/Height.lean`)
+state equal depths through one assignment of depths to the variables of both arguments, and
+`ResourceClosure.measure_depth` and `ResourceClosure.profile_of_balanced`
+(`Width/Chains/Closure.lean`) turn such an assignment, with equal lists of occurrences, into
+equal profiles. `ResourcePath.clip_step` (`Width/Chains/Height.lean`) cuts the two ends of a step
 of a balanced rule at a height and gets a step of the same rule, as the paper's truncation does
 in part (2), and the core proves part (2) with its own truncation, in
 `Truncation.localSolves_iff_bounded` (`Cycles/Truncation.lean`).
@@ -97,6 +102,13 @@ theorem boundedGround_iff {S : Symbol → Prop} :
           (ihr.mpr ⟨hv.2, by omega,
             fun a ha => hs a (List.mem_append_right (GroundBasis.symbols l) ha)⟩)
 
+/-- The set `K` grows with the height bound: a term of `K` for the bound `h` lies in `K` for every
+bound `h' ≥ h`. -/
+theorem boundedGround_mono {S : Symbol → Prop} {h h' : Nat} {g : Term Symbol}
+    (hg : BoundedGround S h g) (hh : h ≤ h') : BoundedGround S h' g := by
+  obtain ⟨hv, hgh, hs⟩ := boundedGround_iff.1 hg
+  exact boundedGround_iff.2 ⟨hv, Nat.le_trans hgh hh, hs⟩
+
 /-- The subterm at an address `π` of a ground term of height at most `h` with its symbols in `S`
 has `|π| ≤ h`, height at most `h - |π|`, and its symbols in `S`. -/
 theorem boundedGround_subtermAt? {S : Symbol → Prop} {u : Term Symbol} :
@@ -127,20 +139,19 @@ theorem boundedGround_subtermAt? {S : Symbol → Prop} {u : Term Symbol} :
           simpa only [List.length_cons, Nat.add_sub_add_right] using h₂
 
 /-- If `t` has height at most `h` with its symbols in `S`, and each variable `y` of `t` at an
-address `π` has `|π| ≤ h` and `θ y` ground, of height at most `h - |π|`, with its symbols in `S`,
-then `t[θ]` is ground, of height at most `h`, with its symbols in `S`. -/
+address `π` has `θ y` ground, of height at most `h - |π|`, with its symbols in `S`, then `t[θ]`
+is ground, of height at most `h`, with its symbols in `S`. -/
 theorem boundedGround_subst {S : Symbol → Prop} {θ : Nat → Term Symbol} :
     ∀ {t : Term Symbol} {h : Nat}, ProtectedFork.height t ≤ h →
       (∀ a ∈ GroundBasis.symbols t, S a) →
-      (∀ π y, t.subtermAt? π = some (.var y) →
-        π.length ≤ h ∧ BoundedGround S (h - π.length) (θ y)) →
+      (∀ π y, t.subtermAt? π = some (.var y) → BoundedGround S (h - π.length) (θ y)) →
       BoundedGround S h (t.subst θ) := by
   intro t
   induction t with
   | var y =>
     intro h _ _ hv
     show BoundedGround S h (θ y)
-    simpa using (hv [] y rfl).2
+    simpa using hv [] y rfl
   | symbol a =>
     intro h _ hs _
     exact BoundedGround.symbol h a (hs a (by simp [GroundBasis.symbols]))
@@ -159,35 +170,36 @@ theorem boundedGround_subst {S : Symbol → Prop} {θ : Nat → Term Symbol} :
         (ihr (Nat.le_trans (Nat.le_max_right _ _) hm)
           (fun a ha => hs a (List.mem_append_right (GroundBasis.symbols l) ha))
           fun π y hy => ?_)
-      · obtain ⟨h₁, h₂⟩ := hv (false :: π) y hy
-        refine ⟨by simp only [List.length_cons] at h₁; omega, ?_⟩
-        simpa only [List.length_cons, Nat.add_sub_add_right] using h₂
-      · obtain ⟨h₁, h₂⟩ := hv (true :: π) y hy
-        refine ⟨by simp only [List.length_cons] at h₁; omega, ?_⟩
-        simpa only [List.length_cons, Nat.add_sub_add_right] using h₂
+      · simpa only [List.length_cons, Nat.add_sub_add_right] using hv (false :: π) y hy
+      · simpa only [List.length_cons, Nat.add_sub_add_right] using hv (true :: π) y hy
 
-/-- **Lemma 5.4(1) (RES-047)**, its second sentence: a step of a rule from `K` stays in `K`. Let
-`(t, t')` be a rule each of whose variables of `t'` occurs in `t` at the same depth, as in a
-balanced rule, with `t'` of height at most `h` and its symbols in `S`. If `t[θ]` is ground, of
-height at most `h`, with its symbols in `S`, then so is `t'[θ]`. -/
+/-- The general form of the second sentence of Lemma 5.4(1): a step of a rule from `K` stays in
+`K`. Let `(t, t')` be a rule such that each occurrence of a variable in `t'` has an occurrence of
+that variable in `t` at least as deep, as in a balanced rule, with `t'` of height at most `h` and
+its symbols in `S`. If `t[θ]` is ground, of height at most `h`, with its symbols in `S`, then so
+is `t'[θ]`. -/
 theorem step_bounded {S : Symbol → Prop} {h : Nat} {t t' : Term Symbol}
     {θ : Nat → Term Symbol}
     (hd : ∀ π' y, t'.subtermAt? π' = some (.var y) →
-      ∃ π, t.subtermAt? π = some (.var y) ∧ π.length = π'.length)
+      ∃ π, t.subtermAt? π = some (.var y) ∧ π'.length ≤ π.length)
     (hh : ProtectedFork.height t' ≤ h) (hs : ∀ a ∈ GroundBasis.symbols t', S a)
     (hg : BoundedGround S h (t.subst θ)) :
     BoundedGround S h (t'.subst θ) := by
   refine boundedGround_subst hh hs fun π' y hy => ?_
   obtain ⟨π, hπ, hl⟩ := hd π' y hy
-  rw [← hl]
-  exact boundedGround_subtermAt? hg (Term.subtermAt?_subst θ hπ)
+  exact boundedGround_mono (boundedGround_subtermAt? hg (Term.subtermAt?_subst θ hπ)).2
+    (Nat.sub_le_sub_left hl h)
 
-/-- Every step of a rule `R i` from a state of `K` is a step between states: if the input of
-`R i` under `θ` is the state `s`, its output under `θ` is a state `s'` with `Step R S h i s s'`. -/
+/-- Every step of a rule `R i` from a state of `K` is a step between states, when the rule has
+the three hypotheses of `step_bounded`: each occurrence of a variable in its output `(R i).2`
+has an occurrence of that variable in its input `(R i).1` at least as deep (`hd`), its output
+has height at most `h` (`hh`), and the symbols of its output lie in `S` (`hs`). Then if the input
+of `R i` under `θ` is the state `s`, its output under `θ` is a state `s'` with
+`Step R S h i s s'`. -/
 theorem exists_step {ι : Type u} (R : ι → Term Symbol × Term Symbol) {S : Symbol → Prop}
     {h : Nat} (i : ι)
     (hd : ∀ π' y, (R i).2.subtermAt? π' = some (.var y) →
-      ∃ π, (R i).1.subtermAt? π = some (.var y) ∧ π.length = π'.length)
+      ∃ π, (R i).1.subtermAt? π = some (.var y) ∧ π'.length ≤ π.length)
     (hh : ProtectedFork.height (R i).2 ≤ h) (hs : ∀ a ∈ GroundBasis.symbols (R i).2, S a)
     (s : State S h) {θ : Nat → Term Symbol} (hθ : (R i).1.subst θ = s.val) :
     ∃ s' : State S h, Step R S h i s s' ∧ s'.val = (R i).2.subst θ := by
@@ -275,7 +287,9 @@ theorem step_bounded_balanced {S : Symbol → Prop} {h : Nat} {t t' : Term Symbo
     (hg : BoundedGround S h (t.subst θ)) :
     BoundedGround S h (t'.subst θ) := by
   obtain ⟨-, -, hp⟩ := hb
-  exact step_bounded (fun _ _ hy => exists_subtermAt?_of_profile hp hy) hh hs hg
+  refine step_bounded (fun _ _ hy => ?_) hh hs hg
+  obtain ⟨π, hπ, hl⟩ := exists_subtermAt?_of_profile hp hy
+  exact ⟨π, hπ, Nat.le_of_eq hl.symm⟩
 
 end CyclicWord
 end TranscendentalSyntax
