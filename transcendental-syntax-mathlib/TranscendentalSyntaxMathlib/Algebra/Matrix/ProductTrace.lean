@@ -1,22 +1,18 @@
 import TranscendentalSyntaxMathlib.Algebra.Matrix.IndexedTrace
 
 /-!
-# The trace of a product of matrices along a word
-
-An entry of the product `A₀ A₁ ⋯ Aₙ` of square matrices over a finite type is the sum, over the
-walks of `n + 1` steps between its two states, of the products of the entries along the walk,
-the step `j` read in `Aⱼ` (`prod_ofFn_apply`). Its trace is the sum over the closed walks, read
-on the cyclic positions (`trace_prod_ofFn`); for a constant family this is
-`Trace.trace_pow_succ`. Mathlib has no lemma for the entries or the trace of a list product of
-matrices: its `Pi.list_prod_apply` is for pointwise products of functions, and its
-`Algebra.trace_prod` for the trace on a product of two algebras.
+# The edge matrices of a finite indexed graph
 
 For the `0/1` matrices of the edges of the indices (`edgeMatrix`), the weighted adjacency matrix
 is their weighted sum (`adjacency_eq_sum`), and each closed walk of a word counts one: the trace
 of the product of the matrices of its letters is its number of closed state assignments
-(`trace_edgeMatrix_prod`).
+(`trace_edgeMatrix_prod`, from `trace_prod_ofFn`). The closed state assignments of a word over a
+finite set are finitely many (`finiteWitness`). When every index has at most one edge from each
+state, each of them is determined by its first state (`witness_root_injective`), so a word has
+at most as many closed state assignments as there are states (`card_witness_le`).
 
-Uses, from this package: `Trace.next`, `Trace.adjacency`, `Trace.Witness`.
+Uses, from this package: `Trace.next`, `Trace.adjacency`, `Trace.Witness`,
+`Trace.trace_prod_ofFn`.
 -/
 
 namespace Contraction
@@ -27,70 +23,6 @@ universe u v
 variable {X : Type u} {I : Type v} {k : Type*}
 
 open Matrix
-
-/-- An entry of the product `A₀ A₁ ⋯ Aₙ` is the sum, over the `n` interior states `q` of a walk
-from `s` to `t`, of the products of the entries along the walk, the step `j` read in `Aⱼ`. -/
-theorem prod_ofFn_apply [Fintype X] [DecidableEq X] [CommSemiring k] :
-    ∀ {n : Nat} (A : Fin (n + 1) → Matrix X X k) (s t : X),
-      (List.ofFn A).prod s t = ∑ q : Fin n → X, ∏ j : Fin (n + 1),
-        A j (Fin.cons (α := fun _ => X) s q j) (Fin.snoc (α := fun _ => X) q t j)
-  | 0, A, s, t => by
-    simp [List.ofFn_succ, Fin.snoc_zero]
-  | n + 1, A, s, t => by
-    rw [List.ofFn_succ, List.prod_cons, Matrix.mul_apply]
-    simp_rw [prod_ofFn_apply (fun j => A j.succ), Finset.mul_sum]
-    calc
-      _ = ∑ x : X × (Fin n → X), A 0 s x.1 * ∏ j : Fin (n + 1),
-            A j.succ (Fin.cons (α := fun _ => X) x.1 x.2 j)
-              (Fin.snoc (α := fun _ => X) x.2 t j) :=
-        (Fintype.sum_prod_type _).symm
-      _ = _ := ?_
-    refine Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (n + 1) => X)) _ _ fun x => ?_
-    change _ = ∏ j : Fin (n + 1 + 1), A j
-      (Fin.cons (α := fun _ => X) s (Fin.cons (α := fun _ => X) x.1 x.2) j)
-      (Fin.snoc (α := fun _ => X) (Fin.cons (α := fun _ => X) x.1 x.2) t j)
-    rw [Fin.prod_univ_succ (n := n + 1)]
-    simp only [Fin.cons_zero, Fin.cons_succ, Fin.snoc_apply_zero]
-    congr 1
-    refine Finset.prod_congr rfl fun j _ => ?_
-    have he : Fin.snoc (α := fun _ => X) (Fin.cons (α := fun _ => X) x.1 x.2) t j.succ =
-        Fin.snoc (α := fun _ => X) x.2 t j := by
-      refine Fin.lastCases ?_ (fun a => ?_) j
-      · rw [show (Fin.last n).succ = Fin.last (n + 1) from rfl, Fin.snoc_last, Fin.snoc_last]
-      · rw [show a.castSucc.succ = a.succ.castSucc from rfl, Fin.snoc_castSucc, Fin.cons_succ,
-          Fin.snoc_castSucc]
-    rw [he]
-
-/-- The trace of the product `A₀ A₁ ⋯ Aₙ` is the sum, over the closed walks `q` on the cyclic
-positions, of the products of the entries `Aⱼ (q j) (q (j + 1))`. -/
-theorem trace_prod_ofFn [Fintype X] [DecidableEq X] [CommSemiring k] {n : Nat}
-    (A : Fin (n + 1) → Matrix X X k) :
-    Matrix.trace (List.ofFn A).prod =
-      ∑ q : Fin (n + 1) → X, ∏ j : Fin (n + 1), A j (q j) (q (next j)) := by
-  unfold Matrix.trace
-  simp_rw [Matrix.diag_apply, prod_ofFn_apply]
-  calc
-    _ = ∑ x : X × (Fin n → X), ∏ j : Fin (n + 1),
-          A j (Fin.cons (α := fun _ => X) x.1 x.2 j) (Fin.snoc (α := fun _ => X) x.2 x.1 j) :=
-      (Fintype.sum_prod_type _).symm
-    _ = _ := ?_
-  refine Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (n + 1) => X)) _ _ fun x => ?_
-  refine Finset.prod_congr rfl fun j _ => ?_
-  change A j (Fin.cons (α := fun _ => X) x.1 x.2 j) (Fin.snoc (α := fun _ => X) x.2 x.1 j) =
-    A j (Fin.cons (α := fun _ => X) x.1 x.2 j) (Fin.cons (α := fun _ => X) x.1 x.2 (next j))
-  have he : Fin.snoc (α := fun _ => X) x.2 x.1 j =
-      Fin.cons (α := fun _ => X) x.1 x.2 (next j) := by
-    refine Fin.lastCases ?_ (fun a => ?_) j
-    · have hj : next (Fin.last n) = 0 := by
-        apply Fin.ext
-        simp [next]
-      rw [hj, Fin.snoc_last, Fin.cons_zero]
-    · have hj : next a.castSucc = a.succ := by
-        apply Fin.ext
-        change (a.val + 1) % (n + 1) = a.val + 1
-        exact Nat.mod_eq_of_lt (Nat.succ_lt_succ a.isLt)
-      rw [hj, Fin.snoc_castSucc, Fin.cons_succ]
-  rw [he]
 
 /-- The `0/1` matrix of the edges of the index `i`, with the sources as rows and the targets as
 columns. -/
@@ -115,28 +47,55 @@ theorem trace_edgeMatrix_prod [Fintype X] [DecidableEq X] [CommSemiring k]
       (Nat.card (Witness E w) : k) := by
   classical
   rw [trace_prod_ofFn]
-  have hq : ∀ q : Fin (n + 1) → X,
-      (∏ j : Fin (n + 1), (edgeMatrix E (w j) : Matrix X X k) (q j) (q (next j))) =
-        if ∀ j, E (w j) (q j) (q (next j)) then 1 else 0 := by
-    intro q
-    by_cases h : ∀ j, E (w j) (q j) (q (next j))
-    · rw [ite_eq_left h]
-      exact Finset.prod_eq_one fun j _ => ite_eq_left (h j)
-    · rw [ite_eq_right h]
-      obtain ⟨j, hj⟩ := not_forall.mp h
-      exact Finset.prod_eq_zero (Finset.mem_univ j) (ite_eq_right hj)
-  simp_rw [hq]
-  rw [Finset.sum_boole]
-  let s := Finset.univ.filter fun q : Fin (n + 1) → X => ∀ j, E (w j) (q j) (q (next j))
-  have hcard : s.card = Nat.card (Witness E w) := by
-    let e : ↥s ≃ Witness E w :=
-      { toFun := fun q => ⟨q.val, (Finset.mem_filter.mp q.property).2⟩
-        invFun := fun q => ⟨q.val, Finset.mem_filter.mpr ⟨Finset.mem_univ _, q.property⟩⟩
-        left_inv := fun _ => Subtype.ext rfl
-        right_inv := fun _ => Subtype.ext rfl }
-    rw [← Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_coe]
-  change (s.card : k) = _
-  rw [hcard]
+  unfold Witness
+  rw [Nat.card_eq_fintype_card,
+    Fintype.card_subtype (fun q : Fin (n + 1) → X => ∀ j, E (w j) (q j) (q (next j))),
+    Finset.card_filter (fun q : Fin (n + 1) → X => ∀ j, E (w j) (q j) (q (next j))),
+    Nat.cast_sum]
+  refine Finset.sum_congr rfl fun q _ => ?_
+  simp only [edgeMatrix]
+  rw [Fintype.prod_boole]
+  split_ifs <;> simp
+
+/-- The closed state assignments of a word over a finite set form a finite type. -/
+instance finiteWitness [Finite X] (E : I → X → X → Prop) {n : Nat} (w : Fin (n + 1) → I) :
+    Finite (Witness E w) := by
+  unfold Witness
+  infer_instance
+
+/-- When every index has at most one edge from each state, a closed state assignment is
+determined by its first state. -/
+theorem witness_root_injective (E : I → X → X → Prop)
+    (hf : ∀ i g g₁ g₂, E i g g₁ → E i g g₂ → g₁ = g₂) {n : Nat} (w : Fin (n + 1) → I) :
+    Function.Injective fun q : Witness E w => q.val 0 := by
+  intro q q' h0
+  have hall : ∀ k (hk : k < n + 1), q.val ⟨k, hk⟩ = q'.val ⟨k, hk⟩ := by
+    intro k
+    induction k with
+    | zero =>
+      intro hk
+      have e0 : (⟨0, hk⟩ : Fin (n + 1)) = 0 := Fin.ext (by simp)
+      rw [e0]
+      exact h0
+    | succ k ih =>
+      intro hk
+      have hk' : k < n + 1 := Nat.lt_of_succ_lt hk
+      have hn : next (⟨k, hk'⟩ : Fin (n + 1)) = ⟨k + 1, hk⟩ := by
+        apply Fin.ext
+        simp [next, Nat.mod_eq_of_lt hk]
+      have h₁ := q.property ⟨k, hk'⟩
+      have h₂ := q'.property ⟨k, hk'⟩
+      rw [hn] at h₁ h₂
+      rw [ih hk'] at h₁
+      exact hf _ _ _ _ h₁ h₂
+  exact Subtype.ext (funext fun j => hall j.val j.isLt)
+
+/-- **Theorem 5.5 (RES-048)** of Paper IV, the bound: when every index has at most one edge
+from each state, a word has at most as many closed state assignments as there are states. -/
+theorem card_witness_le [Finite X] (E : I → X → X → Prop)
+    (hf : ∀ i g g₁ g₂, E i g g₁ → E i g g₂ → g₁ = g₂) {n : Nat} (w : Fin (n + 1) → I) :
+    Nat.card (Witness E w) ≤ Nat.card X :=
+  Nat.card_le_card_of_injective _ (witness_root_injective E hf w)
 
 end Trace
 end CyclicWord
