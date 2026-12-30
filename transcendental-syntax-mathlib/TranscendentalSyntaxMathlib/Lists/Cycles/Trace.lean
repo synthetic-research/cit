@@ -2,101 +2,30 @@ import TranscendentalSyntaxMathlib.Algebra.Matrix.IndexedTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ProductTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.HarmonicTrace
 import TranscendentalSyntaxMathlib.Lists.Cycles.Execution
-import TranscendentalSyntaxMathlib.Lists.Cycles.Multiplicity
 
 /-!
-# Specialisation of indexed traces to ground terms
-
-A finite tuple of source indices represents the original list obtained
-by List.ofFn. Transporting finite positions along its length equality
-identifies the generic trace witness with the existing PathWitness.
+# The trace bounds and the finiteness criterion
 
 The weighted mass of the solvable words of length `n + 1` bounds `trace(Ω^(n+1))` from below,
 and `|X|` times it bounds it from above, for any relations on a finite set `X` that are partial
 maps and whose closed walks detect the solvable words (`trace_bounds_of_witness`): the display of
-Theorem 5.5 and of Lemma "Supports" (Section 6) of Paper IV. The ground terms of bounded height
-over a finite list of symbols are a case (`tupleMass_trace_bounds`).
+Theorem 5.5 and of Lemma "Supports" (Section 6) of Paper IV. For the same relations, when they
+detect the solvable words at every length, `m(1) < ∞` exactly when the harmonic trace sum is
+finite (`valueAtOne_hide_finite_iff_trace_of_witness`), that is, exactly when `ρ(Ω) < 1`
+(`valueAtOne_hide_finite_iff_spectralRadius_of_witness`): the criterion of Lemma "Supports" and
+the equivalence of Theorem 5.6.
 -/
 
 namespace Contraction
 namespace CyclicWord
 
 open TranscendentalSyntax
-open TranscendentalSyntax.CyclicWord.Truncation
 
 universe u v
 variable {ι : Type u} {Symbol : Type v}
 
-/-- Generic trace witnesses and the original bounded ground paths
-are the same finite state assignments up to the length equality. -/
-def traceWitnessEquiv (R : ι → Term Symbol × Term Symbol)
-    (S : Symbol → Prop) (H n : Nat) (w : Fin (n + 1) → ι) :
-    Trace.Witness (Step R S H) w ≃ PathWitness R S H (List.ofFn w) where
-  toFun q := ⟨fun j => q.val (Fin.cast List.length_ofFn j), by
-    intro j i hi
-    have hj : j.val < n + 1 := by simpa using j.isLt
-    rw [List.getElem?_ofFn, dite_eq_left hj] at hi
-    have he : w ⟨j.val, hj⟩ = i := Option.some.inj hi
-    subst i
-    have hs := q.property (Fin.cast List.length_ofFn j)
-    have hk : Fin.cast List.length_ofFn
-        ⟨(j.val + 1) % (List.ofFn w).length,
-          Nat.mod_lt _ (Nat.zero_lt_of_lt j.isLt)⟩ =
-        Trace.next (Fin.cast List.length_ofFn j) := by
-      apply Fin.ext
-      simp [Trace.next, List.length_ofFn]
-    change Step R S H (w ⟨j.val, hj⟩) (q.val (Fin.cast List.length_ofFn j))
-      (q.val (Fin.cast List.length_ofFn _))
-    rw [hk]
-    exact hs⟩
-  invFun q := ⟨fun j => q.val (Fin.cast List.length_ofFn.symm j), by
-    intro j
-    let a : Fin (List.ofFn w).length := Fin.cast List.length_ofFn.symm j
-    have hi : (List.ofFn w)[a.val]? = some (w j) := by
-      change (List.ofFn w)[j.val]? = some (w j)
-      rw [List.getElem?_ofFn, dite_eq_left j.isLt]
-    have hs := q.property a (w j) hi
-    have hk : (⟨(a.val + 1) % (List.ofFn w).length,
-        Nat.mod_lt _ (Nat.zero_lt_of_lt a.isLt)⟩ : Fin (List.ofFn w).length) =
-        Fin.cast List.length_ofFn.symm (Trace.next j) := by
-      apply Fin.ext
-      simp [a, Trace.next, List.length_ofFn]
-    rw [hk] at hs
-    exact hs⟩
-  left_inv q := by
-    apply Subtype.ext
-    funext j
-    have hlen : (List.ofFn w).length = n + 1 := List.length_ofFn
-    change q.val (Fin.cast hlen (Fin.cast hlen.symm j)) = q.val j
-    exact congrArg q.val (Fin.ext rfl)
-  right_inv q := by
-    apply Subtype.ext
-    funext j
-    have hlen : (List.ofFn w).length = n + 1 := List.length_ofFn
-    change q.val (Fin.cast hlen.symm (Fin.cast hlen j)) = q.val j
-    exact congrArg q.val (Fin.ext rfl)
-
-theorem card_traceWitness (R : ι → Term Symbol × Term Symbol)
-    (S : Symbol → Prop) (H n : Nat) (w : Fin (n + 1) → ι) :
-    Nat.card (Trace.Witness (Step R S H) w) =
-      Nat.card (PathWitness R S H (List.ofFn w)) :=
-  Nat.card_congr (traceWitnessEquiv R S H n w)
-
-/-- The generic matrix trace expansion uses precisely the existing
-bounded ground-path multiplicities of the original indexed words. -/
-theorem trace_groundPaths [Fintype ι] {k : Type*} [CommSemiring k]
-    (R : ι → Term Symbol × Term Symbol) (alphabet : List Symbol)
-    (H : Nat) (weight : ι → k) (n : Nat)
-    [Fintype (State (· ∈ alphabet) H)] [DecidableEq (State (· ∈ alphabet) H)] :
-    Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) weight ^ (n + 1)) =
-      ∑ w : Fin (n + 1) → ι,
-        (Nat.card (PathWitness R (· ∈ alphabet) H (List.ofFn w)) : k) *
-          ∏ j, weight (w j) := by
-  rw [Trace.trace_indexed_card]
-  simp only [card_traceWitness]
-
-/-- Weighted mass of the solvable indexed tuples, counted once per
-word, not once per bounded ground-state realization. -/
+/-- The weighted mass of the solvable words of length `n + 1`, each word counted once, however
+many closed walks it has. -/
 noncomputable def tupleMass [Fintype ι] {K : Type*} [CommSemiring K]
     (R : ι → Term Symbol × Term Symbol) (weight : ι → K) (n : Nat) : K := by
   classical
@@ -149,30 +78,9 @@ theorem trace_bounds_of_witness [Fintype ι] {X : Type*} [Fintype X] [DecidableE
     exact mul_le_mul_of_nonneg_right (hbounds w).2
       (Finset.prod_nonneg fun j _ => hw (w j))
 
-/-- The uniform bounded-multiplicity estimate transfers to the
-weighted trace at each positive length. No spectral assertion is used. It is the case of
-`trace_bounds_of_witness` for the steps between the ground terms of bounded height. -/
-theorem tupleMass_trace_bounds [Fintype ι]
-    (R : ι → Term Symbol × Term Symbol) (alphabet : List Symbol)
-    (H : Nat) (weight : ι → ℝ) (hw : ∀ i, 0 ≤ weight i) (n : Nat)
-    (f : Symbol → Symbol) (c : Symbol) (hc : c ∈ alphabet)
-    (hf : ∀ a, f a ∈ alphabet) (b : ι → Nat → Nat)
-    (hfit : ∀ i, Fits f (b i) H (R i).1 ∧ Fits f (b i) H (R i).2)
-    (hr : ∀ i, ∀ x ∈ (R i).2.vars, x ∈ (R i).1.vars)
-    [Fintype (State (· ∈ alphabet) H)] [DecidableEq (State (· ∈ alphabet) H)] :
-    tupleMass R weight n ≤
-      Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) weight ^ (n + 1)) ∧
-    Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) weight ^ (n + 1)) ≤
-      (Nat.card (State (· ∈ alphabet) H) : ℝ) * tupleMass R weight n :=
-  trace_bounds_of_witness R (Step R (· ∈ alphabet) H) weight hw n
-    (fun i _ _ _ h₁ h₂ => step_functional R _ H i (hr i) h₁ h₂) fun w => by
-      rw [← card_pathWitness_pos_iff R alphabet H (List.ofFn w) f c hc hf b hfit,
-        ← card_traceWitness, Nat.card_pos_iff]
-      exact ⟨fun h => ⟨h, inferInstance⟩, fun h => h.1⟩
-
 open scoped Classical in
-/-- The tuple mass is exactly the existing accepted rooted-list mass.
-No ground state assignments or substitution witnesses are counted. -/
+/-- The tuple mass is exactly the existing accepted rooted-list mass. Each word is counted once;
+no closed walks or substitutions are counted. -/
 theorem tupleMass_eq_wordSum [Fintype ι] {K : Type*} [CommSemiring K]
     (p : Symbol) (R : ι → Term Symbol × Term Symbol)
     (A : Symbol → Prop) (hp : A p) (weight : ι → K) (n : Nat) :
@@ -250,35 +158,32 @@ theorem harmonic_finite_iff_of_bounds (a b : Nat → ℝ) (C : ℝ)
   exact ⟨fun h => lt_of_le_of_lt hh (ENNReal.mul_lt_top ENNReal.ofReal_lt_top h),
     fun h => lt_of_le_of_lt hl h⟩
 
-/-- Finiteness of the existing execution scalar is equivalent to
-finiteness of the harmonic ground-state trace sum. Not equality of
-their values; spectral analysis is deliberately separate. -/
-theorem valueAtOne_hide_finite_iff_trace [Fintype ι]
+/-- Finiteness of the execution scalar `m(1)` is equivalent to finiteness of the harmonic trace
+sum, for any relations `E i` on a finite set `X` that are partial maps and whose closed walks
+detect the solvable words at every length: by `trace_bounds_of_witness`, with `C = |X|`. Not
+equality of their values; the spectral analysis is separate. -/
+theorem valueAtOne_hide_finite_iff_trace_of_witness [Fintype ι]
     (P : Family ℝ Symbol ι) (A : Set Symbol) (p : Symbol)
     (R : ι → Term Symbol × Term Symbol) (hp : p ∈ A)
     (hP : P.clause = TranscendentalSyntax.CyclicWord.programme p R)
     (hd : ∀ i, P.degree i = 1) (hw : ∀ i, 0 ≤ P.weight i)
-    (alphabet : List Symbol) (H : Nat)
-    (f : Symbol → Symbol) (c : Symbol) (hc : c ∈ alphabet)
-    (hf : ∀ a, f a ∈ alphabet) (b : ι → Nat → Nat)
-    (hfit : ∀ i, Fits f (b i) H (R i).1 ∧ Fits f (b i) H (R i).2)
-    (hr : ∀ i, ∀ x ∈ (R i).2.vars, x ∈ (R i).1.vars)
-    [Fintype (State (· ∈ alphabet) H)] [DecidableEq (State (· ∈ alphabet) H)] :
+    {X : Type*} [Fintype X] [DecidableEq X] (E : ι → X → X → Prop)
+    (hf : ∀ i g g₁ g₂, E i g g₁ → E i g g₂ → g₁ = g₂)
+    (hK : ∀ n, ∀ w : Fin (n + 1) → ι, Nonempty (Trace.Witness E w) ↔
+      ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ) :
     valueAtOne (seriesAugmentation (hide ℝ A P.programme)) < ⊤ ↔
       (∑' n : Nat, ENNReal.ofReal
-        (Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) P.weight ^ n) /
-          (n : ℝ))) < ⊤ := by
+        (Matrix.trace (Trace.adjacency E P.weight ^ n) / (n : ℝ))) < ⊤ := by
   classical
   rw [valueAtOne_hide_wordSum P A p R hp hP hd]
-  let C : ℝ := Nat.card (State (· ∈ alphabet) H)
   have hbounds (n : Nat) :
       (∑ w ∈ wordsOfLength P.clause (· ∈ A) (n + 1), (w.val.map P.weight).prod) ≤
-        Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) P.weight ^ (n + 1)) ∧
-      Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) P.weight ^ (n + 1)) ≤
-        C * (∑ w ∈ wordsOfLength P.clause (· ∈ A) (n + 1), (w.val.map P.weight).prod) := by
+        Matrix.trace (Trace.adjacency E P.weight ^ (n + 1)) ∧
+      Matrix.trace (Trace.adjacency E P.weight ^ (n + 1)) ≤ (Nat.card X : ℝ) *
+        (∑ w ∈ wordsOfLength P.clause (· ∈ A) (n + 1), (w.val.map P.weight).prod) := by
     rw [hP, ← tupleMass_eq_wordSum p R (· ∈ A) hp P.weight n]
-    exact tupleMass_trace_bounds R alphabet H P.weight hw n f c hc hf b hfit hr
-  apply harmonic_finite_iff_of_bounds _ _ C (Nat.cast_nonneg _)
+    exact trace_bounds_of_witness R E P.weight hw n hf (hK n)
+  apply harmonic_finite_iff_of_bounds _ _ (Nat.card X : ℝ) (Nat.cast_nonneg _)
   · intro n hn
     cases n with
     | zero => omega
@@ -288,28 +193,23 @@ theorem valueAtOne_hide_finite_iff_trace [Fintype ι]
     | zero => omega
     | succ n => exact (hbounds n).2
 
-/-- Spectral finiteness criterion for the existing harmonic execution
-scalar, under exactly the finite-state and range-restriction hypotheses
-of valueAtOne_hide_finite_iff_trace. The finite adjacency matrix is
-complexified before taking its spectral radius. This is finiteness
-equivalence, not equality of the execution and trace series values. -/
-theorem valueAtOne_hide_finite_iff_spectralRadius [Fintype ι]
+/-- The spectral criterion, the criterion of Lemma "Supports" (Section 6) of Paper IV and the
+equivalence of its Theorem 5.6: for any relations `E i` on a finite set that are partial maps
+and whose closed walks detect the solvable words at every length, `m(1) < ∞` exactly when the
+spectral radius of `Ω`, the adjacency matrix taken complex, is less than `1`. -/
+theorem valueAtOne_hide_finite_iff_spectralRadius_of_witness [Fintype ι]
     (P : Family ℝ Symbol ι) (A : Set Symbol) (p : Symbol)
     (R : ι → Term Symbol × Term Symbol) (hp : p ∈ A)
     (hP : P.clause = TranscendentalSyntax.CyclicWord.programme p R)
     (hd : ∀ i, P.degree i = 1) (hw : ∀ i, 0 ≤ P.weight i)
-    (alphabet : List Symbol) (H : Nat)
-    (f : Symbol → Symbol) (c : Symbol) (hc : c ∈ alphabet)
-    (hf : ∀ a, f a ∈ alphabet) (b : ι → Nat → Nat)
-    (hfit : ∀ i, Fits f (b i) H (R i).1 ∧ Fits f (b i) H (R i).2)
-    (hr : ∀ i, ∀ x ∈ (R i).2.vars, x ∈ (R i).1.vars)
-    [Fintype (State (· ∈ alphabet) H)] :
+    {X : Type*} [Fintype X] (E : ι → X → X → Prop)
+    (hf : ∀ i g g₁ g₂, E i g g₁ → E i g g₂ → g₁ = g₂)
+    (hK : ∀ n, ∀ w : Fin (n + 1) → ι, Nonempty (Trace.Witness E w) ↔
+      ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ) :
     valueAtOne (seriesAugmentation (hide ℝ A P.programme)) < ⊤ ↔
-      spectralRadius ℂ
-        ((Trace.adjacency (Step R (· ∈ alphabet) H) P.weight).map Complex.ofRealHom) < 1 := by
+      spectralRadius ℂ ((Trace.adjacency E P.weight).map Complex.ofRealHom) < 1 := by
   classical
-  refine (valueAtOne_hide_finite_iff_trace P A p R hp hP hd hw alphabet H
-    f c hc hf b hfit hr).trans ?_
+  refine (valueAtOne_hide_finite_iff_trace_of_witness P A p R hp hP hd hw E hf hK).trans ?_
   apply Spectral.real_harmonic_trace_finite_iff_spectralRadius
   intro s t
   unfold Trace.adjacency

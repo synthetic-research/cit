@@ -471,7 +471,6 @@ import TranscendentalSyntaxMathlib.Lists.Observation.Zeta
 import TranscendentalSyntaxMathlib.Lists.Cycles.Bridge
 import TranscendentalSyntaxMathlib.Lists.Cycles.Execution
 import TranscendentalSyntaxMathlib.Lists.Cycles.Grading
-import TranscendentalSyntaxMathlib.Lists.Cycles.Multiplicity
 import TranscendentalSyntaxMathlib.Lists.Cycles.Trace
 import TranscendentalSyntaxMathlib.Lists.Cycles.Words
 import TranscendentalSyntaxMathlib.Lists.Cycles.ReverseProbes.Cycle

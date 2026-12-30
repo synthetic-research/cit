@@ -291,17 +291,16 @@ exactly when $\omega$ is solvable. Hence, for every $n \ge 1$,
 n \, a_n \le \trace(\Omega^n) \le |K| \, n \, a_n.
 \end{leftdisplay}
 \end{theorem}
-% status: partly Lean: for rules whose variables each occur at one depth
-% and whose outputs have no new variable, over any set of symbols, with K
-% the ground terms of bounded height over a finite list of symbols that
-% contains a fallback symbol, the other symbols being folded into it,
-% Contraction.CyclicWord.trace_groundPaths,
-% Contraction.CyclicWord.card_pathWitness_le,
-% Contraction.CyclicWord.card_pathWitness_pos_iff,
-% Contraction.CyclicWord.bounded_multiplicity,
-% Contraction.CyclicWord.tupleMass_trace_bounds,
-% Contraction.CyclicWord.tupleMass_eq_wordSum, at main 603d9447;
-% by hand: an arbitrary finite K that keeps every word
+% status: Lean: for any finite K given as the terms e g for g in a finite
+% type X (the paper's K: X the subtype of the elements of K, e the
+% inclusion), over any set of symbols,
+% Contraction.CyclicWord.bridge_word and
+% Contraction.CyclicWord.bridge_trace_bounds, at c7c798d88; the display
+% with n a_n read as tupleMass R w (n - 1), by
+% Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and
+% Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; that
+% the set of Lemma lem:truncation is such a K, for balanced rules, is
+% that lemma
 
 \begin{proof}
 The entry $T_\omega(g, g')$ is the number of walks of $\omega$ in $K$ from
@@ -376,13 +375,10 @@ Moreover $\specrad(\Omega) < 1$ exactly when $1 - \Omega$ is invertible and
 the vector $(1 - \Omega)^{-1} \mathbf{1}$ has positive entries; with
 rational weights, Gaussian elimination decides it.
 \end{theorem}
-% status: partly Lean: the equivalence, for rules whose variables each
-% occur at one depth and whose outputs have no new variable, with degree 1
-% and finitely many indices, over any set of symbols, with K as in the
-% bridge,
-% Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius,
-% Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace, at main
-% 603d9447; by hand: an arbitrary finite K, the bounds and the test
+% status: partly Lean: the equivalence, with degree 1 and finitely many
+% indices, over any set of symbols, for any finite K given as in the
+% bridge, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at
+% e623c4baa; by hand: the bounds and the test
 
 \begin{proof}
 Dividing the bridge by $n$ and summing gives $\mval \le c(\Omega) \le |K|

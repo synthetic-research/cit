@@ -611,11 +611,10 @@ follow the same order without adding redundant direct imports.
 | `TranscendentalSyntaxMathlib/Lists/Observation/ScannerSize.lean` | Paper IV, Theorem 3.3(3) (RES-013), the rank of the scanner against its size: with the natural logarithm and cube roots, `D = Θ((n_D / log n_D)^{1/3})` for the number `n_D` of bits of the scanner (`scanner_depth_bounds`), so that its rank `2^D` is `2^{Θ((n_D / log n_D)^{1/3})}` (`scanner_rank_bounds`), from the exact counts and binary-logarithm bounds of the core's `ResourceScanner.bits_cube_bounds`. |
 | `TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean` | Concrete broad/fine residual ranks, the actual hidden scanner's weight and residual, scalar erasure and clause-variant transport; for the scanner of Paper IV, Theorem 3.3(2) (RES-013), the weight `1` of its class (`scanner_autCard_one`, `scanner_groupoidWeight_one`); for Paper IV, Proposition 3.8 (RES-015), the coefficient and the residual of the one class of the split scanner (`split_scanner_coefficient`). |
 | `TranscendentalSyntaxMathlib/Lists/Observation/Zeta.lean` | Actual scalar adequacy under replacement, masking, relabelling, aggregation and common-support normalisation. The colourings it uses are in `TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Colourings.lean`. |
-| `TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean` | Theorem 5.5 (RES-048) of Paper IV, *The bridge*, for any finite set `K` such that every rule has at most one step from each element of `K` into `K` (`StepIn`) and every solvable word has a closed walk in `K`: `trace(T_ω)` is the number of closed walks of `ω` in `K`, at most `\|K\|`, and positive exactly when `ω` is solvable (`bridge_word`, from `Trace.card_witness_le` and `card_witness_pos_iff`), and with weights in `[0, ∞)` the weighted mass of the solvable words of length `n + 1`, the paper's `N a_N` at `N = n + 1`, is at most `trace(Ω^(n+1))`, which is at most `\|K\|` times it (`bridge_trace_bounds`, a case of `trace_bounds_of_witness`). |
+| `TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean` | Theorem 5.5 (RES-048) of Paper IV, *The bridge*, for any finite set `K` such that every rule has at most one step from each element of `K` into `K` (`StepIn`) and every solvable word has a closed walk in `K`: `trace(T_ω)` is the number of closed walks of `ω` in `K`, at most `\|K\|`, and positive exactly when `ω` is solvable (`bridge_word`, from `Trace.card_witness_le` and `card_witness_pos_iff`), and with weights in `[0, ∞)` the weighted mass of the solvable words of length `n + 1`, the paper's `N a_N` at `N = n + 1`, is at most `trace(Ω^(n+1))`, which is at most `\|K\|` times it (`bridge_trace_bounds`, a case of `trace_bounds_of_witness`); and, for the same `K` and a family of rules of degree `1`, `m(1) < ∞` exactly when `ρ(Ω) < 1`, the equivalence of Theorem 5.6 (RES-049) (`bridge_finite_iff_spectralRadius`, a case of `valueAtOne_hide_finite_iff_spectralRadius_of_witness`). |
 | `TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean` | The existing execution quotient and symmetry-weighted coefficients agree with rooted accepted indexed words; the degree-one harmonic word sum is the existing measurement at one. |
 | `TranscendentalSyntaxMathlib/Lists/Cycles/Grading.lean` | With positive source degrees, the accepted rooted words of each total degree form a finite set, and each coefficient of the augmented weighted execution of a two-literal programme is a finite sum over them, each word's weight divided by its length (`coeff_augmented_wordSum_positive`). |
-| `TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean` | A range-restricted indexed rule has at most one ground successor for a given ground input; a nonempty closed path is determined by its root state, so its witness count is bounded by the finite state cardinality. |
-| `TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean` | Transport from bounded ground paths to the matrix trace; the trace bounds by the weighted mass of the solvable words for any relations that are partial maps on a finite set and whose closed walks detect the solvable words (`trace_bounds_of_witness`), of which the comparison by the finite state cardinality is a case (`tupleMass_trace_bounds`); and `valueAtOne_hide_finite_iff_spectralRadius` for the existing hiding scalar. |
+| `TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean` | The trace bounds by the weighted mass of the solvable words for any relations that are partial maps on a finite set and whose closed walks detect the solvable words (`trace_bounds_of_witness`), and, for the same relations, `m(1) < ∞` exactly when `ρ(Ω) < 1` (`valueAtOne_hide_finite_iff_spectralRadius_of_witness`, through the harmonic trace sum, `valueAtOne_hide_finite_iff_trace_of_witness`). |
 | `TranscendentalSyntaxMathlib/Lists/Cycles/Words.lean` | Automorphisms of an indexed cyclic word are its index-preserving rotations; orbit size times automorphism cardinality equals word length. |
 | `TranscendentalSyntaxMathlib/Lists/Cycles/ReverseProbes/Cycle.lean` | Indexed cycle and scalar interaction correspondences. |
 | `TranscendentalSyntaxMathlib/Lists/Cycles/ReverseProbes/LengthSum.lean` | The fixed-length reverse-probe coefficient: sum genuine groupoid weights over forward-word classes using finite orbit cardinalities, including periodic words and repeated source indices. |
@@ -954,14 +953,15 @@ been formalised.
 
 See the [module index](#what-is-formalised) above.
 
-The spectral finiteness theorem assumes finite indexed rules, a selected port, the prescribed
-two-literal programme, degree one, nonnegative real weights, a finite alphabet
-with fallback symbol and compatible depth truncation (`Fits`), range restriction,
-and a finite type of bounded ground states. Its radius is taken over the complexified
-weighted adjacency matrix. The conclusion is an equivalence of finiteness, not
-equality of the two scalar values. The core supplies the cyclic-word, bounded-state,
-and truncation results in `transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean`, `States.lean` and
-`Truncation.lean`.
+The spectral finiteness theorem (`valueAtOne_hide_finite_iff_spectralRadius_of_witness`)
+assumes finitely many indexed rules on one selected symbol, the prescribed two-literal
+programme, degree one, nonnegative real weights, and relations on a finite type that are
+partial maps and whose closed walks detect the solvable words at every length;
+`bridge_finite_iff_spectralRadius` is its case for the steps inside a finite set of terms.
+Its radius is taken over the complexified weighted adjacency matrix. The conclusion is an
+equivalence of finiteness, not equality of the two scalar values. The core supplies the
+cyclic-word results and the closed walks of words in
+`transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean` and `GroundWalks.lean`.
 
 The mathematical proof was checked at commit
 [`a92169f`](https://github.com/synthetic-research/transcendental-syntax/commit/a92169fe8e958fe22146df3cb85e9dc1de55a42d)

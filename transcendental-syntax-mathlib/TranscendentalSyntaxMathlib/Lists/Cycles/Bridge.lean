@@ -29,20 +29,23 @@ closed walk of a word `ω` of length `n + 1` in `K` is a `Trace.Witness`. Then:
   words of length `n + 1` (`tupleMass`) is at most `trace(Ω^(n+1))`, which is at most `|K|` times
   it. It is the case of `trace_bounds_of_witness`, for any relations that are partial maps on a
   finite set and whose closed walks detect the solvable words.
+* `bridge_finite_iff_spectralRadius`, the equivalence of Theorem 5.6 (RES-049), "Finiteness",
+  for the same `K`: for a family of rules of degree `1`, `m(1) < ∞` exactly when `ρ(Ω) < 1`. It
+  is the case of `valueAtOne_hide_finite_iff_spectralRadius_of_witness`.
 
 The display is the paper's at `N = n + 1 ≥ 1`, since `tupleMass R weight n` is `N a_N`. By its
 definition, it is the sum of the weights of the solvable words of length `N`, which
 `tupleMass_eq_wordSum` writes as a sum over the accepted words of length `N` (`wordsOfLength`), and
 by Proposition 5.2(3) (`coeff_augmented_wordSum`), `a_N` is that sum divided by `N`. For balanced
-rules, the set of Lemma 5.4 is such a `K`; the second package proves this case for the ground terms
-of bounded height over a finite list of symbols (`trace_groundPaths`, `tupleMass_trace_bounds`,
-the latter also a case of `trace_bounds_of_witness`).
+rules, the set of Lemma 5.4 is such a `K`.
 
 Uses, from the core: `Term` with `var` and `subst`; `CyclicWord.LocalSolves`,
 `CyclicWord.interaction`, `CyclicWord.programme`, `Interaction.Solvable`,
 `CyclicWord.solvable_iff_local`, `CyclicWord.localSolves_of_closedWalk`. From this package:
 `Trace.Witness`, `Trace.adjacency`, `Trace.edgeMatrix`, `Trace.trace_edgeMatrix_prod`,
-`Trace.card_witness_le`, `tupleMass`, `trace_bounds_of_witness`.
+`Trace.card_witness_le`, `tupleMass`, `trace_bounds_of_witness`; `Family` with `clause`, `degree`,
+`weight` and `programme`, `hide`, `seriesAugmentation`, `valueAtOne`,
+`valueAtOne_hide_finite_iff_spectralRadius_of_witness`.
 -/
 
 namespace Contraction
@@ -129,6 +132,25 @@ theorem bridge_trace_bounds [Fintype ι] [Fintype X] [DecidableEq X] (p : Symbol
   trace_bounds_of_witness R (StepIn R e) weight hw n hf fun w =>
     ⟨fun ⟨q⟩ => localSolves_of_witness R e q,
       fun hs => hK w ((TranscendentalSyntax.CyclicWord.solvable_iff_local p R _).2 hs)⟩
+
+/-- **Theorem 5.6 (RES-049)**, the equivalence: for a family of rules of degree `1` with weights
+in `[0, ∞)`, when every rule has at most one step from each element of `K` into `K` and every
+solvable word has a closed walk in `K`, `m(1) < ∞` exactly when the spectral radius of `Ω`, taken
+complex, is less than `1`. -/
+theorem bridge_finite_iff_spectralRadius [Fintype ι] [Fintype X]
+    (P : Family ℝ Symbol ι) (A : Set Symbol) (p : Symbol) (R : ι → Term Symbol × Term Symbol)
+    (hp : p ∈ A) (hP : P.clause = TranscendentalSyntax.CyclicWord.programme p R)
+    (hd : ∀ i, P.degree i = 1) (hw : ∀ i, 0 ≤ P.weight i) (e : X → Term Symbol)
+    (hf : ∀ i g g₁ g₂, StepIn R e i g g₁ → StepIn R e i g g₂ → g₁ = g₂)
+    (hK : ∀ n, ∀ w : Fin (n + 1) → ι,
+      (TranscendentalSyntax.CyclicWord.interaction (List.ofFn w)).Solvable
+          (TranscendentalSyntax.CyclicWord.programme p R) →
+        Nonempty (Trace.Witness (StepIn R e) w)) :
+    valueAtOne (seriesAugmentation (hide ℝ A P.programme)) < ⊤ ↔
+      spectralRadius ℂ ((Trace.adjacency (StepIn R e) P.weight).map Complex.ofRealHom) < 1 :=
+  valueAtOne_hide_finite_iff_spectralRadius_of_witness P A p R hp hP hd hw (StepIn R e) hf
+    fun n w => ⟨fun ⟨q⟩ => localSolves_of_witness R e q,
+      fun hs => hK n w ((TranscendentalSyntax.CyclicWord.solvable_iff_local p R _).2 hs)⟩
 
 end CyclicWord
 end Contraction

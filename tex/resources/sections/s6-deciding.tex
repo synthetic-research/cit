@@ -240,7 +240,17 @@ n \, a_n \le \trace(\Omega_K^n) \le |K| \, n \, a_n,
 \end{leftdisplay}
 and $\mval < \infty$ exactly when $\specrad(\Omega_K) < 1$.
 \end{lemma}
-% status: partly Lean: Contraction.CyclicWord.tupleMass_trace_bounds and Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius, at main 603d9447, for the set K of Lemma lem:truncation; by hand: any finite set K with partial maps, proof in the paper
+% status: Lean: for any finite set K, given as a finite type X with the
+% partial maps as relations E i, and with solvability read as local
+% solvability, by TranscendentalSyntax.CyclicWord.solvable_iff_local, at
+% main 603d9447, since the hypothesis on K is taken in that form: the
+% display, Contraction.CyclicWord.trace_bounds_of_witness, with n a_n
+% read as tupleMass R w (n - 1), by
+% Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and
+% Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; the
+% criterion, with degree 1 and finitely many indices,
+% Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness,
+% at e623c4baa
 
 \begin{proof}
 Expanding the power, and since the maps are partial functions,
