@@ -21,11 +21,13 @@ labelled list whose positions are all of `S` (`StellarList`). The last sentence 
 package on positions in one type, with `R_k` the configurations of Paper II's linear contraction
 system of labelled configurations (`Contraction.toConfigurations`).
 
-(C1)–(C4) come from Paper II's laws for labelled configurations on positions in one type
-(`PlacedLabelledConfiguration.label_of_contract_eq_some`, `map_contract`, `contract_mul`,
-`contract_empty` and `contract_union`), moved to finite types of positions with `map` and
-`comap`, and not by the paper's route through Lemma 3.13 (*Transport*), Lemma 2.8 (*Locality*)
-and Fact 2.4 (*Staged unification*); so this proof does not depend on Lemma 3.13.
+(C1), (C3) and (C4) come from Paper II's laws for labelled configurations on positions in one type
+(`PlacedLabelledConfiguration.label_of_contract_eq_some`, `contract_mul`, `contract_empty` and
+`contract_union`), and (C2) from `PlacedLabelledConfiguration.map_contract`, which moves a
+contraction along an embedding of positions; all are moved to finite types of positions with `map`
+and `comap`. The paper's proof takes (C2) from Lemma 3.13 (*Transport*) and (C3) from Lemma 2.8
+(*Locality*); this proof uses neither, so it does not depend on Lemma 3.13. (C4) rests on Fact 2.4
+(*Staged unification*) through Paper II's `contract_union`, as in the paper.
 
 * `StellarConfiguration.label_contract`: (C1).
 * `StellarConfiguration.contract_transport`: (C2).
