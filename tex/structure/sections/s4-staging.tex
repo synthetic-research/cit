@@ -639,7 +639,24 @@ degrees agree. So
 X_A = \Int_{(A, \Req(X))}(X).
 \end{leftdisplay}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: for Paper II's programmes over R_cat, with weights
+% in a field and positions in one infinite type, read over R_k of stellar
+% resolution (Contraction.LabelledProgramme.toProgramme), with
+% Int_{(A,R)}(X) Contraction.LinearContractionSystem.GroupoidOver.Accepted
+% A R: an interaction is accepted on A relative to R exactly when its links
+% are a connected interaction matching of (A, R) whose contraction is not
+% 0, Contraction.LabelledProgramme.acceptedOn_iff, and E carries its
+% residual to the residual of the contraction,
+% Contraction.LabelledProgramme.famResidual_eq, at main 27cd76cd; with
+% Int_{A,R}(X) Contraction.LabelledProgramme.InteractionGroupoid A R, the
+% reading is a functor, Contraction.LabelledProgramme.toAccepted, full and
+% faithful, Contraction.LabelledProgramme.toAcceptedFullyFaithful, and a
+% bijection of the objects, Contraction.LabelledProgramme.acceptedEquiv,
+% with the weights and degrees equal by definition, and the second display
+% is the reading with R = Req(X), X_A being
+% Contraction.LabelledProgramme.execution, at main 27a6d138; by hand: the
+% lemma for Paper I's R_c on finite types of positions and every groupoid
+% over R_c, proof in the paper
 
 \begin{proof}
 The selection $(A, \selr)$ gives a pair of complementary labels one mark
@@ -1369,7 +1386,7 @@ that keeps weights and degrees. In stellar resolution this holds for the
 selection $(A, \selr)$, for every requirement $\selr$, whenever no label of
 $W$ is a literal on $A$.
 \end{corollary}
-% status: partly Lean: all but the last sentence, for every contraction
+% status: Lean: all but the last sentence, for every contraction
 % system with (C2) and C/∅ = C, and X and W in universes that Int_σ keeps,
 % so that Int_σ(X) + W is a sum of groupoids in one universe:
 % Contraction.ContractionSystem.execution_sum_cases, with
@@ -1384,9 +1401,17 @@ $W$ is a literal on $A$.
 % set {1} is a one-element type; the positions outside a matching form a
 % subtype; selections give marks to every pair of types, read only on the
 % complementary pairs; and an equivalence of groupoids is a functor that is
-% full, faithful and essentially surjective; by hand: the last sentence, on
-% stellar resolution, which rests on Lemma "Stellar resolution is a
-% contraction system", proof in the paper
+% full, faithful and essentially surjective; and the last sentence, for
+% Paper I's R_c on finite types of positions, with these universes and
+% readings: Contraction.stellarSystem_execution_sum_cases,
+% Contraction.stellarSystem_sumLone_isEquivalence and
+% Contraction.stellarSystem_sumLone_keeps, at e49353fa, through
+% Contraction.ContractionSystem.inert_symbolSelection and
+% Contraction.ContractionSystem.inertAgainst_symbolSelection. There (A, R)
+% is Contraction.ContractionSystem.symbolSelection; that no label of W is
+% a literal on A reads: no type of W is in
+% Contraction.ContractionSystem.typesOn A; and C/∅ = C holds up to the
+% canonical bijection, Contraction.stellarSystem_contract_empty
 
 \begin{proof}
 A link at an instance carrying an object of $W$ would be a pair with a mark
