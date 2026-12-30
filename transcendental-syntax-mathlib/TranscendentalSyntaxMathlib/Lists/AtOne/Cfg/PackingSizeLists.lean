@@ -11,7 +11,7 @@ an index type `ι`, with the symbol `sym a` and the sign `sg a` of each `a` in `
 `Lists/AtOne/Cfg/CodeEncoders.lean`, whose codes of size lists (`CfgCodes.sizeCode`, listing the
 symbols in the order of `Finset.univ.toList`) and numbering of places (`CfgCodes.numbering`) this
 module uses. The packing goes into a symbol `b` with the sign `+`, and `nil` is the symbol of the
-empty list. `Lists/AtOne/Cfg/Packing.lean` proves the same for one symbol.
+empty list.
 
 * **Literals symbol by symbol.** For a family `u` of terms over the places of a size list,
   `[a^±(u_p) : p]` lists the literals symbol by symbol, in the order of the codes
