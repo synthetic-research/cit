@@ -298,6 +298,7 @@ import TranscendentalSyntaxMathlib.Lists.Families.Orbits
 import TranscendentalSyntaxMathlib.Lists.Families.Relabelling
 import TranscendentalSyntaxMathlib.Lists.Families.StagedFamily
 import TranscendentalSyntaxMathlib.Lists.Families.StagingOnSets
+import TranscendentalSyntaxMathlib.Lists.Classical.DeterminantFormula
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Automorphisms
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Counts
@@ -412,6 +413,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgClosedPredicates
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgFoci
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgStarAutonomy
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
@@ -436,6 +438,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Evaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.FullAbstractionWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InnerColours
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceDuals
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceEvaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceScalars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Interfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.LabelledConfigurations
