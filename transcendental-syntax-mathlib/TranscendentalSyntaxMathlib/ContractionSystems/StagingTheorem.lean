@@ -435,6 +435,34 @@ theorem staging_of_conditionA_of_coveringOn (hX : OverTypes L X)
   ⟨K.staging_of_conditionA h2 hX ha, (K.staging_of_coveringOn h1 h2 h3 h4 hX hb).1,
     K.stagingMap_isEquivalence h1 h2 h3 h4 hX ha hb, K.stagingMap_keeps h1 h2 h3 h4 hX ha⟩
 
+/-- **`Θ` of Theorem 4.24(i) with collapse as its functor back**, under (a) and (b): the
+equivalence whose functor is that of `stagingMap`, and whose functor back sends an execution `Δ`
+of `(A ∪ B, R₂)`, read in `Int_{(A ∪ B, Q'')}(X)` and then in `Int_σ(X)` with the marks `1`, to
+its collapse (Theorem 4.18); its counit is made of the renamings `collapseIso`, read through
+these identifications. -/
+noncomputable def stagingMapEquivalence (hX : OverTypes L X)
+    (ha : K.StagingConditionA L R₁ R₂ A B) (hb : K.CoveringOn L (A ∩ B) R₁) :
+    (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)).Obj ≌
+      (int h2 (K.symbolSelection R₂ (A ∪ B)) X).Obj :=
+  have hm : MarksAtMostOne (K.symbolSelection R₁ A * K.symbolSelection R₂ B) X :=
+    marksAtMostOne_of_simpleOn hX (K.simpleOn_symbolSelection_mul_iff.2 hb)
+  have := forgetMarks_isEquivalence h2 hm
+  have := intRelabel_isEquivalence h2 (K.support_symbolSelection_mul R₁ R₂ A B) (X := X)
+  have := intAgree_isEquivalence h2 hX (K.agreeOn_stagedRequired_iff.2 ha)
+  (((equivalenceOfPreimages
+        (.ofFullyFaithful (expand h1 h2 h3 h4 (σ := K.symbolSelection R₁ A)
+          (σ' := K.symbolSelection R₂ B) (X := X)).functor)
+        (collapseObj h1 h2 h3 h4) (collapseIso h1 h2 h3 h4)).trans
+      (equivalenceOfPreimages (.ofFullyFaithful (forgetMarks h2).functor) Execution.unmark
+        fun Δ => eqToIso Δ.forgetMarks_unmark)).trans
+    (equivalenceOfPreimages
+      (.ofFullyFaithful (intRelabel h2 (K.support_symbolSelection_mul R₁ R₂ A B)).functor)
+      (Execution.relabel (K.support_symbolSelection_mul R₁ R₂ A B).symm)
+      fun Δ => Iso.refl Δ)).trans
+    (equivalenceOfPreimages
+      (.ofFullyFaithful (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).functor)
+      (Execution.agree hX (K.agreeOn_stagedRequired_iff.2 ha).symm) fun Δ => Iso.refl Δ)
+
 end Theta
 
 end ContractionSystem

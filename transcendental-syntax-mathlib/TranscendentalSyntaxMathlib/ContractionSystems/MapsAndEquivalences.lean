@@ -315,6 +315,23 @@ theorem intMap_isEquivalence (F : MapOver X Y) [F.functor.IsEquivalence] :
     (eqToIso (congrArg MapOver.functor (intMap_comp h2 σ F' F)).symm ≪≫ intMapIso h2 σ hγ ≪≫
       eqToIso (congrArg MapOver.functor (intMap_id h2 σ)))
 
+/-- **`Int_σ` of an equivalence with a given functor back** (Paper I, Lemma 4.11(3)): for a map
+`F` over `R_k`, a functor `H` back, `ε : H F ≅ 𝟭` and `η : F H ≅ 𝟭` with `F(η_x) = ε_{F x}`, the
+equivalence of `Int_σ(F)` with the functor back `Int_σ(F')`, for the map back
+`F' := MapOver.quasiInverse F H ε`; its counit has the components `(id, (ε_{x_v})_v)`
+(`intMapIso`). -/
+noncomputable def intMapEquivalence (F : MapOver X Y) (H : Y.Obj ⥤ X.Obj)
+    (ε : H ⋙ F.functor ≅ 𝟭 Y.Obj) (η : F.functor ⋙ H ≅ 𝟭 X.Obj)
+    (hη : ∀ x, F.functor.map (η.hom.app x) = ε.hom.app (F.functor.obj x)) :
+    Execution σ X ≌ Execution σ Y :=
+  CategoryTheory.Equivalence.mk (intMap F h2 σ).functor (intMap (F.quasiInverse H ε) h2 σ).functor
+    (eqToIso (congrArg MapOver.functor (intMap_comp h2 σ F (F.quasiInverse H ε))).symm ≪≫
+      intMapIso h2 σ (F.comp_quasiInverse_isoOverBy H ε η hη) ≪≫
+      eqToIso (congrArg MapOver.functor (intMap_id h2 σ))).symm
+    (eqToIso (congrArg MapOver.functor (intMap_comp h2 σ (F.quasiInverse H ε) F)).symm ≪≫
+      intMapIso h2 σ (F.quasiInverse_comp_isoOverBy H ε) ≪≫
+      eqToIso (congrArg MapOver.functor (intMap_id h2 σ)))
+
 /-! ### Full and faithful maps -/
 
 /-- `E_σ(G, a)` is faithful when `G` is: a morphism of `E_σ(X)` is determined by its morphism
