@@ -72,8 +72,8 @@ import TranscendentalSyntax.Ground.FlatRank
 import TranscendentalSyntax.Ground.ProbeContexts
 import TranscendentalSyntax.Ground.Relabel
 import TranscendentalSyntax.Width.Chains.Composition
-import TranscendentalSyntax.Width.Chains.PathClosure
 import TranscendentalSyntax.Width.Chains.OverlayAddresses
+import TranscendentalSyntax.Width.Chains.PathClosure
 import TranscendentalSyntax.Width.BinaryClauses.CappedProgrammes
 import TranscendentalSyntax.Width.BinaryClauses.Size
 import TranscendentalSyntax.Width.Patterns.FiniteSupport

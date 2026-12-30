@@ -19,7 +19,8 @@ the other.
 * `subtermAt?_subst_rename`, `varAt_subst_rename_iff` and `height_subst_rename`: a substitution
   that sends each variable of `t` to a variable adds no address to `t`, keeps the addresses of
   its variables, and keeps its height.
-* `not_absent_of_subtermAt?`: the variable at an address of `t` occurs in `t`.
+* `not_absent_of_subtermAt?`: the variable at an address of `t` occurs in `t`, and
+  `not_varAt_symbol`: no variable sits at an address of a symbol.
 * `VarAt.eq_of_prefix` and `VarAt.eq_of_prefixes`: variables sit at leaves, so no two distinct
   addresses of `va(t)` are comparable, and two addresses of `va(t)` that are prefixes of one
   address are equal.
@@ -28,8 +29,7 @@ Lemma 2.5, "Overlay" (RES-006), is proved with these facts in
 `Width/Chains/OverlayAddresses.lean`.
 
 Uses, from the core: `Term` with `var`, `symbol`, `pair` and `subst`; `Term.Absent`;
-`ProtectedFork.height`. From Lean's library: `List.prefix_or_prefix_of_prefix`, `List.append_nil`,
-`Option.some.inj`, `Option.map_eq_some_iff`.
+`ProtectedFork.height`.
 -/
 
 namespace TranscendentalSyntax
@@ -143,6 +143,13 @@ theorem not_absent_of_subtermAt? {t : Term Symbol} {π : List Bool} {y : Nat}
       cases b
       · exact fun hy => ih (t := l) h hy.1
       · exact fun hy => ih (t := r) h hy.2
+
+/-- No variable sits at an address of a symbol. -/
+theorem not_varAt_symbol (s : Symbol) (π : List Bool) : ¬ VarAt (.symbol s) π := by
+  rintro ⟨y, hy⟩
+  cases π with
+  | nil => cases hy
+  | cons _ _ => cases hy
 
 /-- **A renaming keeps the addresses of the variables**: if `θ` sends each variable of `t` to a
 variable, then `va(t[θ]) = va(t)`. -/

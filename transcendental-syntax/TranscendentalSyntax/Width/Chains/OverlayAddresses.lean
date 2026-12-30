@@ -17,25 +17,29 @@ unifier, let `θ` be a principal unifier of it, and `t̄ := t[θ] = t'[θ]` (`ov
 3. for every variable `y` of `t` or of `t'`, at the address `π`, `y[θ] = t̄|π`;
 4. `hgt(t̄) = max(hgt(t), hgt(t'))`.
 
-The proof is the paper's, through the structural overlay `c` of `t` and `t'` (`Overlay`, with
-`overlay_exists`, `Overlay.realize` and `Overlay.agrees`). The addresses of `c` are those of `t`
-and `t'` (`Overlay.isSome_iff`), its variables sit at the longer members of the comparable pairs
-(`Overlay.varAt_iff`), and its height is the larger height (`Overlay.height_eq`); none of these
-needs linearity. A principal unifier sends each variable of `c` to a variable, and `c[θ] = t̄`
-(`principal_overlay`), so `t̄` has the addresses, the variable addresses and the height of `c`.
-Part (3), and the kinds in part (1), hold for every unifier (`Term.subtermAt?_subst`). The
-linearity of `t̄` is `principal_middle_linear`, and a linear term has each variable at one
-address only (`linear_address_unique`).
+The proof follows the paper's first two steps: the structural overlay `c` of `t` and `t'`
+(`Overlay`, with `overlay_exists`) and its addresses, by induction. The addresses of `c` are
+those of `t` and `t'` (`Overlay.isSome_iff`), its variables sit at the longer members of the
+comparable pairs (`Overlay.varAt_iff`), and its height is the larger height (`Overlay.height_eq`);
+none of these needs linearity. The last two steps differ. The paper builds a unifier `θ₀` from
+`c`, shows that it is principal, and writes `θ = θ₀σ` by Lemma "Principal unifiers" of Paper I.
+Here a round trip shows instead that every principal unifier `θ` renames the variables of `c`
+(`principal_overlay`): `Overlay.realize` gives a unifier `ν` with `t[ν] = c`, principality gives
+`ν = θσ` for a substitution `σ`, and `Overlay.agrees` gives `c[θ] = t̄`; so `c[θ][σ] = c`, and `θ`
+sends the variables of `c` to distinct variables. Hence `t̄` has the addresses and the variable
+addresses of `c`, and part (4) comes from `Overlay.height_eq`, proved by induction on the
+overlay, not from part (1). Part (3), and the kinds in part (1), hold for every unifier
+(`Term.subtermAt?_subst`). The linearity of `t̄` is `principal_middle_linear`, and a linear term
+has each variable at one address only (`linear_address_unique`).
 
 Uses, from the core: `Term` with `var`, `symbol`, `pair`, `subst`, `subst_comp` and
-`subst_congr_of_absent`; `Term.Absent`; `ProtectedFork.height`; `Width/Chains/Overlay.lean`
-(`Overlay`, `Linear`, `Disjoint`, `overlay_exists`, `Overlay.realize`, `Overlay.agrees`);
-`Width/Chains/Closure.lean` (`subst_eq_on_occ`, `principal_middle_linear`);
-`FiniteUnification.Principal`, `Solves` and `solves_cons_iff`; `Terms/Unification/Addresses.lean`
-(`subtermAt?`, `VarAt`, `subtermAt?_subst`, `subtermAt?_subst_rename`, `varAt_subst_rename_iff`,
-`height_subst_rename`, `not_absent_of_subtermAt?`, `VarAt.eq_of_prefixes`). From Lean's library:
-`List.nil_prefix`, `List.prefix_nil`, `List.cons_prefix_cons`, `Option.isSome_map`, `Nat.zero_max`,
-`Nat.max_zero`.
+`subst_congr_of_absent`, `Term.var.inj`; `Term.Absent`; `ProtectedFork.height`;
+`Width/Chains/Overlay.lean` (`Overlay` with `left`, `right`, `symbol` and `pair`, `Linear`,
+`Disjoint`, `overlay_exists`, `Overlay.realize`, `Overlay.agrees`); `Width/Chains/Closure.lean`
+(`subst_eq_on_occ`, `principal_middle_linear`); `FiniteUnification.Principal`, `Solves` and
+`solves_cons_iff`; `Terms/Unification/Addresses.lean` (`subtermAt?`, `VarAt`, `subtermAt?_subst`,
+`subtermAt?_subst_rename`, `varAt_subst_rename_iff`, `height_subst_rename`,
+`not_absent_of_subtermAt?`, `not_varAt_symbol`, `VarAt.eq_of_prefixes`).
 -/
 
 namespace TranscendentalSyntax
@@ -46,15 +50,16 @@ universe u
 variable {Symbol : Type u}
 
 /-- **The overlay under a principal unifier.** For linear terms `a` and `b` with no common
-variable and a principal unifier `θ` of `a ≐ b`, the structural overlay `c` of `a` and `b`
-has `c[θ] = a[θ]`, and `θ` sends each variable of `c` to a variable. -/
-theorem principal_overlay {a b : Term Symbol} {θ : Nat → Term Symbol}
+variable, a structural overlay `c` of `a` and `b`, and a principal unifier `θ` of `a ≐ b`, the
+substitution `θ` renames the variables of `c`: it sends each of them to a variable, and distinct
+ones to distinct variables; and `c[θ] = a[θ]`. -/
+theorem principal_overlay {a b c : Term Symbol} {θ : Nat → Term Symbol} (hc : Overlay a b c)
     (ha : Linear a) (hb : Linear b) (hd : Disjoint a b)
     (hθ : FiniteUnification.Principal [(a, b)] θ) :
-    ∃ c, Overlay a b c ∧ (∀ x, ¬ Term.Absent x c → ∃ y, θ x = .var y) ∧
+    (∀ x, ¬ Term.Absent x c → ∃ y, θ x = .var y) ∧
+      (∀ x₁ x₂, ¬ Term.Absent x₁ c → ¬ Term.Absent x₂ c → θ x₁ = θ x₂ → x₁ = x₂) ∧
       c.subst θ = a.subst θ := by
   have he := ((FiniteUnification.solves_cons_iff a b [] θ).mp hθ.1).1
-  obtain ⟨c, hc⟩ := overlay_exists he
   obtain ⟨ν, hνa, hνb⟩ := hc.realize ha hb hd
   have hn : FiniteUnification.Solves [(a, b)] ν :=
     (FiniteUnification.solves_cons_iff a b [] ν).mpr
@@ -64,16 +69,21 @@ theorem principal_overlay {a b : Term Symbol} {θ : Nat → Term Symbol}
   have hround : c.subst (fun z => (θ z).subst σ) = c := by
     rw [← Term.subst_comp, hca, Term.subst_comp, ← hνa]
     exact Term.subst_congr_of_absent fun x _ => (hσ x).symm
-  refine ⟨c, hc, fun x hx => ?_, hca⟩
-  have h : (θ x).subst σ = .var x := ResourceClosure.subst_eq_on_occ hround x hx
-  cases hx' : θ x with
-  | var y => exact ⟨y, rfl⟩
-  | symbol _ =>
-    rw [hx'] at h
-    cases h
-  | pair _ _ =>
-    rw [hx'] at h
-    cases h
+  have hback : ∀ x, ¬ Term.Absent x c → (θ x).subst σ = .var x := fun x hx =>
+    ResourceClosure.subst_eq_on_occ hround x hx
+  refine ⟨fun x hx => ?_, fun x₁ x₂ h₁ h₂ h₁₂ => ?_, hca⟩
+  · have h := hback x hx
+    cases hx' : θ x with
+    | var y => exact ⟨y, rfl⟩
+    | symbol _ =>
+      rw [hx'] at h
+      cases h
+    | pair _ _ =>
+      rw [hx'] at h
+      cases h
+  · have e : Term.var x₁ = (Term.var x₂ : Term Symbol) := by
+      rw [← hback x₁ h₁, ← hback x₂ h₂, h₁₂]
+    exact Term.var.inj e
 
 /-- **The addresses of a structural overlay** are those of its two terms. -/
 theorem Overlay.isSome_iff {a b c : Term Symbol} (h : Overlay a b c) (π : List Bool) :
@@ -97,13 +107,6 @@ theorem Overlay.isSome_iff {a b c : Term Symbol} (h : Overlay a b c) (π : List 
       cases d
       · exact ih₁ π
       · exact ih₂ π
-
-/-- No variable sits at an address of a symbol. -/
-theorem not_varAt_symbol (s : Symbol) (π : List Bool) : ¬ Term.VarAt (.symbol s) π := by
-  rintro ⟨y, hy⟩
-  cases π with
-  | nil => cases hy
-  | cons _ _ => cases hy
 
 /-- **The variables of a structural overlay** sit at the longer members of the comparable pairs
 of addresses of variables of its two terms, either member when the two are equal. -/
@@ -136,8 +139,8 @@ theorem Overlay.varAt_iff {a b c : Term Symbol} (h : Overlay a b c) (α : List B
           exact hπ
         · exact hπ
   | symbol s =>
-    exact ⟨fun hα => absurd hα (not_varAt_symbol s α),
-      fun ⟨π, _, hπ, _⟩ => absurd hπ (not_varAt_symbol s π)⟩
+    exact ⟨fun hα => absurd hα (Term.not_varAt_symbol s α),
+      fun ⟨π, _, hπ, _⟩ => absurd hπ (Term.not_varAt_symbol s π)⟩
   | @pair a₁ a₂ b₁ b₂ c₁ c₂ _ _ ih₁ ih₂ =>
     constructor
     · intro hα
@@ -218,13 +221,13 @@ theorem linear_address_unique {t : Term Symbol} (ht : Linear t) {α β : List Bo
         · exact congrArg (List.cons true) (ihr hr (α := α) (β := β) hα hβ)
 
 /-- **Lemma 2.5 of Paper IV** (*Overlay*, RES-006), with addresses read from the root. For linear
-terms `a` and `b` with no common variable and a principal unifier `θ` of `a ≐ b`, the unified
-term `a[θ]` (1) has the addresses of `a` and of `b`, with `(a|π)[θ]` or `(b|π)[θ]` at each of
-them, so a pair or a symbol where `a` or `b` has one, and (3) `y[θ]` at the address of each
-variable `y` of `a` or `b`; (2) its variables sit at the longer members of the comparable pairs
-of addresses of variables of `a` and of `b`, comparable pairs whose members are prefixes of one
-address are equal, it has each variable at one address only, and it is linear; and (4) its
-height is the larger of the heights of `a` and `b`. -/
+terms `a` and `b` with no common variable and a principal unifier `θ` of `a ≐ b`, the unified term
+`a[θ]` (1) has exactly the addresses of `a` and of `b`, with `(a|π)[θ]` or `(b|π)[θ]` at each of
+them, so a pair or a symbol where `a` or `b` has one, and (3) `y[θ]` at the address of each variable
+`y` of `a` or `b`; (2) its variables sit at the longer members of the comparable pairs of addresses
+of variables of `a` and of `b`, comparable pairs whose members are prefixes of one address are
+equal, it has each variable at one address only, and it is linear; and (4) its height is the larger
+of the heights of `a` and `b`. -/
 theorem overlay_addresses {a b : Term Symbol} {θ : Nat → Term Symbol}
     (ha : Linear a) (hb : Linear b) (hd : Disjoint a b)
     (hθ : FiniteUnification.Principal [(a, b)] θ) :
@@ -243,7 +246,8 @@ theorem overlay_addresses {a b : Term Symbol} {θ : Nat → Term Symbol}
     ProtectedFork.height (a.subst θ) =
       max (ProtectedFork.height a) (ProtectedFork.height b) := by
   have he := ((FiniteUnification.solves_cons_iff a b [] θ).mp hθ.1).1
-  obtain ⟨c, hc, hren, hca⟩ := principal_overlay ha hb hd hθ
+  obtain ⟨c, hc⟩ := overlay_exists he
+  obtain ⟨hren, -, hca⟩ := principal_overlay hc ha hb hd hθ
   have hlin := ResourceClosure.principal_middle_linear ha hb hd hθ
   refine ⟨fun π => ?_, fun π u hu => ?_, fun α => ?_,
     fun α π₁ π₂ π₁' π₂' h₁ h₂ h₁' h₂' p₁ p₂ p₁' p₂' =>
