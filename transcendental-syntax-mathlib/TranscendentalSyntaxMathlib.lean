@@ -382,6 +382,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Packing
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingEmpty
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingMorphisms
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingNaturality
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingSizeLists
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Placements
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.RealElements
