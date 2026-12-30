@@ -749,7 +749,7 @@
    "section": "2.5",
    "section_title": "Interactions and execution",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1)-(3), for every groupoid over Paper I's R_c on finite types of positions, a programme being one, with Int_{A,R}(X) Contraction.StellarList.GroupoidOver.InteractionGroupoid A R and Int_A(X) Contraction.StellarList.Programme.InteractionGroupoid: (1) Contraction.StellarList.GroupoidOver.isIso_interactionGroupoid, Contraction.StellarList.GroupoidOver.finite_hom_interactionGroupoid and Contraction.StellarList.GroupoidOver.acceptedOn_image_iff; (2) Contraction.StellarList.GroupoidOver.residualFunctor, with Contraction.StellarList.GroupoidOver.residualFunctor_map_apply and Contraction.StellarList.GroupoidOver.posMap_eq_occurrenceMap; (3) Contraction.StellarList.GroupoidOver.interactionWeight_eq_of_hom, Contraction.StellarList.GroupoidOver.interactionDegree_eq_of_hom, Contraction.StellarList.GroupoidOver.nonempty_iso_residual and Contraction.StellarList.GroupoidOver.exists_perm_plainResidual; at main e351704d. There Int_{A,R}(X) is the category of elements of the accepted sets of links, Contraction.IndexedFamily.PairProperty.Elements, with the readings of Transport, and the weight and the degree of an interaction are those of its family of instances, Contraction.StellarList.GroupoidOver.interactionWeight and Contraction.StellarList.GroupoidOver.interactionDegree. Also, for plain programmes, the plain residuals of isomorphic interactions are variants (Interaction.Iso.resolvent_variant), at main 8438f77d; by hand: (4), proof in the paper",
+   "status": "partly Lean: (1)-(3), for every groupoid over Paper I's R_c on finite types of positions, a programme being one, with Int_{A,R}(X) Contraction.StellarList.GroupoidOver.InteractionGroupoid A R and Int_A(X) Contraction.StellarList.Programme.InteractionGroupoid: (1) Contraction.StellarList.GroupoidOver.isIso_interactionGroupoid, Contraction.StellarList.GroupoidOver.finite_hom_interactionGroupoid and Contraction.StellarList.GroupoidOver.acceptedOn_image_iff; (2) Contraction.StellarList.GroupoidOver.residualFunctor, with Contraction.StellarList.GroupoidOver.residualFunctor_map_apply and Contraction.StellarList.GroupoidOver.posMap_eq_occurrenceMap; (3) Contraction.StellarList.GroupoidOver.interactionWeight_eq_of_hom, Contraction.StellarList.GroupoidOver.interactionDegree_eq_of_hom, Contraction.StellarList.GroupoidOver.nonempty_iso_residual and Contraction.StellarList.GroupoidOver.exists_perm_plainResidual; at main e351704d. There Int_{A,R}(X) is the category of elements of the accepted sets of links, Contraction.IndexedFamily.PairProperty.Elements, with the readings of Transport, and the weight and the degree of an interaction are those of its family of instances, Contraction.StellarList.GroupoidOver.interactionWeight and Contraction.StellarList.GroupoidOver.interactionDegree, at main e351704d. Also, for plain programmes, the plain residuals of isomorphic interactions are variants (Interaction.Iso.resolvent_variant), at main 8438f77d; by hand: (4), proof in the paper",
    "lean": [
     {
      "name": "Contraction.StellarList.GroupoidOver.InteractionGroupoid",
@@ -835,8 +835,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 372,
-     "end_line": 403
+     "line": 373,
+     "end_line": 404
     }
    ],
    "cites": [
@@ -870,8 +870,8 @@
    "title": "Equivalence over $\\Rc$",
    "label": "def:equivalence",
    "file": "sections/s2-calculus.tex",
-   "line": 821,
-   "end_line": 826,
+   "line": 822,
+   "end_line": 827,
    "section": "2.5",
    "section_title": "Interactions and execution",
    "status_class": "none",
@@ -898,8 +898,8 @@
    "title": "Forgetting",
    "label": "def:forget",
    "file": "sections/s2-calculus.tex",
-   "line": 845,
-   "end_line": 853,
+   "line": 846,
+   "end_line": 854,
    "section": "2.5",
    "section_title": "Interactions and execution",
    "status_class": "none",
@@ -924,8 +924,8 @@
    "title": "Labels and requirements at work",
    "label": "ex:labels-at-work",
    "file": "sections/s2-calculus.tex",
-   "line": 878,
-   "end_line": 920,
+   "line": 879,
+   "end_line": 921,
    "section": "2.5",
    "section_title": "Interactions and execution",
    "status_class": "partly Lean",
@@ -1043,7 +1043,7 @@
    "section": "3.1",
    "section_title": "Contraction systems",
    "status_class": "Lean",
-   "status": "Lean, for Paper I's R_c on finite types of positions: Contraction.stellarSystem_isContractionSystem, at main 82ee9093. The data (1)-(4) are Contraction.stellarSystem: the finite sets of positions are finite types, their disjoint union is Sum and the empty set PEmpty, and the positions outside the pairs of N are the subtype Contraction.Unmatched N; s_* is Contraction.StellarConfiguration.transport, the map along s, the product is Contraction.StellarConfiguration.mul, the two factors side by side through the two tags, and C/N is Contraction.StellarConfiguration.contract, Paper II's contraction read back on Unmatched N, with \"undefined\" read as none. (C1)-(C4) hold up to the identifications Contraction.Unmatched.emptyEquiv, Contraction.Unmatched.unionEquiv and Contraction.Unmatched.inlEquiv: Contraction.stellarSystem_typesKept, Contraction.stellarSystem_natural, Contraction.stellarSystem_local and Contraction.stellarSystem_staged; (R) is Contraction.stellarSystem_realisedOn, and no type is complementary to itself, Contraction.stellarSystem_not_compl_self. An object of R_c is a finite type with a labelled list whose positions are all of it, Contraction.StellarList, with the morphisms Contraction.StellarList.Hom, and E is Contraction.StellarList.toConfigurations, with Contraction.StellarList.toConfigurationsFullyFaithful and Contraction.StellarList.toConfigurations_surjective. The last sentence also holds on positions in one type, with R_k the configurations of Paper II's linear contraction system of labelled configurations, its Proposition \"Stellar resolution\"(1): Contraction.toConfigurations, with Contraction.toConfigurationsFullyFaithful and Contraction.toConfigurations_surjective, at main 27cd76cd",
+   "status": "Lean, for Paper I's R_c on finite types of positions: Contraction.stellarSystem_isContractionSystem, at main 82ee9093. The data (1)-(4) are Contraction.stellarSystem: the finite sets of positions are finite types, their disjoint union is Sum and the empty set PEmpty, and the positions outside the pairs of N are the subtype Contraction.Unmatched N; s_* is Contraction.StellarConfiguration.transport, the map along s, the product is Contraction.StellarConfiguration.mul, the two factors side by side through the two tags, and C/N is Contraction.StellarConfiguration.contract, Paper II's contraction read back on Unmatched N, with \"undefined\" read as none. (C1)-(C4) hold up to the identifications Contraction.Unmatched.emptyEquiv, Contraction.Unmatched.unionEquiv and Contraction.Unmatched.inlEquiv: Contraction.stellarSystem_typesKept, Contraction.stellarSystem_natural, Contraction.stellarSystem_local and Contraction.stellarSystem_staged; (R) is Contraction.stellarSystem_realisedOn, and no type is complementary to itself, Contraction.stellarSystem_not_compl_self. An object of R_c is a finite type with a labelled list whose positions are all of it, Contraction.StellarList, with the morphisms Contraction.StellarList.Hom, and E is Contraction.StellarList.toConfigurations, with Contraction.StellarList.toConfigurationsFullyFaithful and Contraction.StellarList.toConfigurations_surjective, at main 82ee9093. The last sentence also holds on positions in one type, with R_k the configurations of Paper II's linear contraction system of labelled configurations, its Proposition \"Stellar resolution\"(1): Contraction.toConfigurations, with Contraction.toConfigurationsFullyFaithful and Contraction.toConfigurations_surjective, at main 27cd76cd",
    "lean": [
     {
      "name": "Contraction.stellarSystem_isContractionSystem",
@@ -1196,8 +1196,8 @@
    "title": "Selections",
    "label": "def:selection",
    "file": "sections/s3-staging.tex",
-   "line": 338,
-   "end_line": 361,
+   "line": 339,
+   "end_line": 362,
    "section": "3.2",
    "section_title": "Selections",
    "status_class": "none",
@@ -1222,8 +1222,8 @@
    "title": "Multiplicities",
    "label": "def:multiplicities",
    "file": "sections/s3-staging.tex",
-   "line": 380,
-   "end_line": 397,
+   "line": 381,
+   "end_line": 398,
    "section": "3.2",
    "section_title": "Selections",
    "status_class": "none",
@@ -1248,8 +1248,8 @@
    "title": "The two groupoids of a selection",
    "label": "def:two-groupoids",
    "file": "sections/s3-staging.tex",
-   "line": 419,
-   "end_line": 453,
+   "line": 420,
+   "end_line": 454,
    "section": "3.3",
    "section_title": "Two stages are one",
    "status_class": "none",
@@ -1278,8 +1278,8 @@
    "title": "Expansion and collapse",
    "label": "def:expand",
    "file": "sections/s3-staging.tex",
-   "line": 489,
-   "end_line": 524,
+   "line": 490,
+   "end_line": 525,
    "section": "3.3",
    "section_title": "Two stages are one",
    "status_class": "none",
@@ -1302,8 +1302,8 @@
    "title": "Two stages are one marked stage",
    "label": "thm:marked-stage",
    "file": "sections/s3-staging.tex",
-   "line": 532,
-   "end_line": 563,
+   "line": 533,
+   "end_line": 564,
    "section": "3.3",
    "section_title": "Two stages are one",
    "status_class": "Lean",
@@ -1526,8 +1526,8 @@
    "title": "Modules and contexts",
    "label": "def:contexts",
    "file": "sections/s3-staging.tex",
-   "line": 690,
-   "end_line": 700,
+   "line": 691,
+   "end_line": 701,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1550,8 +1550,8 @@
    "title": "The staging theorem",
    "label": "thm:staging",
    "file": "sections/s3-staging.tex",
-   "line": 770,
-   "end_line": 838,
+   "line": 771,
+   "end_line": 839,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -1731,8 +1731,8 @@
    "title": "Executing twice",
    "label": "ex:executing-twice",
    "file": "sections/s3-staging.tex",
-   "line": 1000,
-   "end_line": 1054,
+   "line": 1001,
+   "end_line": 1055,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1760,8 +1760,8 @@
    "title": "Contextual equivalence",
    "label": "def:ctx-equiv",
    "file": "sections/s3-staging.tex",
-   "line": 1129,
-   "end_line": 1145,
+   "line": 1130,
+   "end_line": 1146,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1784,8 +1784,8 @@
    "title": "The laws",
    "label": "cor:laws",
    "file": "sections/s3-staging.tex",
-   "line": 1189,
-   "end_line": 1218,
+   "line": 1190,
+   "end_line": 1219,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -1880,8 +1880,8 @@
    "title": "Staging adds multiplicities",
    "label": "thm:multiplicities",
    "file": "sections/s3-staging.tex",
-   "line": 1268,
-   "end_line": 1309,
+   "line": 1269,
+   "end_line": 1310,
    "section": "3.5",
    "section_title": "Multiplicities",
    "status_class": "partly Lean",
@@ -2096,8 +2096,8 @@
    "proofs": [
     {
      "file": "sections/s3-staging.tex",
-     "line": 1379,
-     "end_line": 1397
+     "line": 1380,
+     "end_line": 1398
     }
    ],
    "cites": [
@@ -4279,7 +4279,7 @@
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
-   "status": "Lean, for every groupoid over Paper I's R_c on finite types of positions, a programme being one (Contraction.StellarList.Programme): (1) Contraction.StellarList.GroupoidOver.admissible_occurrenceMap_iff, Contraction.StellarList.GroupoidOver.connected_occurrenceMap_iff, Contraction.StellarList.GroupoidOver.solvable_occurrenceMap_iff and Contraction.StellarList.GroupoidOver.completeOn_occurrenceMap_iff; (2) Contraction.StellarList.GroupoidOver.residualHom, with Contraction.StellarList.GroupoidOver.residualHom_toEquiv_apply; at main e351704d. There the morphisms of R_c are Contraction.StellarList.Hom; the instances of an interaction, with their objects, are a family, Contraction.ContractionSystem.Family, and its occurrences the positions of the family; the variables of each instance are renamed apart injectively, through the code of the instance; and the map of occurrences carries the links of one interaction onto those of the other when the image of the first set of links is the second; and R is any set of labels, expressions up to renaming. Also, for two programmes on the same indices, the instances kept and at each index a renaming of its labelled list that keeps the labels (Contraction.LabelledRenaming): (1) Contraction.complementary_labels_movePositions_iff, Contraction.connected_movePositions_iff, Contraction.solvable_movePositions_iff, Contraction.completeRelative_movePositions_iff; (2) read as residuals that are variants, with a permutation of the unlinked occurrences, Contraction.residualWith_movePositions_perm, Contraction.residual_variant_movePositions, at main 6afc9a01",
+   "status": "Lean, for every groupoid over Paper I's R_c on finite types of positions, a programme being one (Contraction.StellarList.Programme): (1) Contraction.StellarList.GroupoidOver.admissible_occurrenceMap_iff, Contraction.StellarList.GroupoidOver.connected_occurrenceMap_iff, Contraction.StellarList.GroupoidOver.solvable_occurrenceMap_iff and Contraction.StellarList.GroupoidOver.completeOn_occurrenceMap_iff; (2) Contraction.StellarList.GroupoidOver.residualHom, with Contraction.StellarList.GroupoidOver.residualHom_toEquiv_apply; at main e351704d. There the morphisms of R_c are Contraction.StellarList.Hom; the instances of an interaction, with their objects, are a family, Contraction.ContractionSystem.Family, and its occurrences the positions of the family; the variables of each instance are renamed apart injectively, through the code of the instance; and the map of occurrences carries the links of one interaction onto those of the other when the image of the first set of links is the second; and R is any set of labels, expressions up to renaming, at main e351704d. Also, for two programmes on the same indices, the instances kept and at each index a renaming of its labelled list that keeps the labels (Contraction.LabelledRenaming): (1) Contraction.complementary_labels_movePositions_iff, Contraction.connected_movePositions_iff, Contraction.solvable_movePositions_iff, Contraction.completeRelative_movePositions_iff; (2) read as residuals that are variants, with a permutation of the unlinked occurrences, Contraction.residualWith_movePositions_perm, Contraction.residual_variant_movePositions, at main 6afc9a01",
    "lean": [
     {
      "name": "Contraction.StellarList.Programme",
@@ -4365,8 +4365,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 332,
-     "end_line": 370
+     "line": 333,
+     "end_line": 371
     }
    ],
    "cites": [
@@ -4397,8 +4397,8 @@
    "title": "Covers",
    "label": "fact:covers",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 405,
-   "end_line": 411,
+   "line": 406,
+   "end_line": 412,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -4428,8 +4428,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 417,
-     "end_line": 436
+     "line": 418,
+     "end_line": 437
     }
    ],
    "cites": [],
@@ -4452,8 +4452,8 @@
    "title": "Pruning",
    "label": "def:pruning",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 441,
-   "end_line": 449,
+   "line": 442,
+   "end_line": 450,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "none",
@@ -4478,8 +4478,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 451,
-   "end_line": 459,
+   "line": 452,
+   "end_line": 460,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
@@ -4488,8 +4488,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 462,
-     "end_line": 486
+     "line": 463,
+     "end_line": 487
     }
    ],
    "cites": [
@@ -4515,8 +4515,8 @@
    "title": "Executing private symbols",
    "label": "prop:private-execution",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 488,
-   "end_line": 502,
+   "line": 489,
+   "end_line": 503,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "partly Lean",
@@ -4531,8 +4531,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 507,
-     "end_line": 523
+     "line": 508,
+     "end_line": 524
     }
    ],
    "cites": [
@@ -4558,8 +4558,8 @@
    "title": "The requirement after execution",
    "label": "lem:requirement-after-execution",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 534,
-   "end_line": 541,
+   "line": 535,
+   "end_line": 542,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
@@ -4568,8 +4568,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 544,
-     "end_line": 553
+     "line": 545,
+     "end_line": 554
     }
    ],
    "cites": [
@@ -7713,8 +7713,8 @@
   },
   {
    "file": "sections/s3-staging.tex",
-   "line": 917,
-   "end_line": 949,
+   "line": 918,
+   "end_line": 950,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -7776,8 +7776,8 @@
   },
   {
    "file": "sections/s3-staging.tex",
-   "line": 968,
-   "end_line": 980,
+   "line": 969,
+   "end_line": 981,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -7851,8 +7851,8 @@
   },
   {
    "file": "sections/app-proofs-calculus.tex",
-   "line": 555,
-   "end_line": 577,
+   "line": 556,
+   "end_line": 578,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
