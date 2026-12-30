@@ -98,15 +98,15 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-046](#res-046) | Theorem 5.3 | The symbolic automaton | by hand |  | [sections/s5-automaton.tex:157](../sections/s5-automaton.tex#L157) |
 | [RES-047](#res-047) | Lemma 5.4 | A finite set of ground terms | partly Lean | 6 | [sections/s5-automaton.tex:220](../sections/s5-automaton.tex#L220) |
 | [RES-048](#res-048) | Theorem 5.5 | The bridge | Lean | 4 | [sections/s5-automaton.tex:282](../sections/s5-automaton.tex#L282) |
-| [RES-049](#res-049) | Theorem 5.6 | Finiteness | partly Lean | 1 | [sections/s5-automaton.tex:368](../sections/s5-automaton.tex#L368) |
-| [RES-050](#res-050) | Proposition 5.7 |  | cited |  | [sections/s5-automaton.tex:416](../sections/s5-automaton.tex#L416) |
-| [RES-051](#res-051) | Lemma 5.8 |  | by hand |  | [sections/s5-automaton.tex:493](../sections/s5-automaton.tex#L493) |
-| [RES-052](#res-052) | Theorem 5.9 | Rational values | by hand |  | [sections/s5-automaton.tex:516](../sections/s5-automaton.tex#L516) |
-| [RES-222](#res-222) | Remark 5.10 | Signed weights |  |  | [sections/s5-automaton.tex:578](../sections/s5-automaton.tex#L578) |
-| [RES-053](#res-053) | Theorem 5.11 | Comparing with one | by hand |  | [sections/s5-automaton.tex:609](../sections/s5-automaton.tex#L609) |
-| [RES-054](#res-054) | Proposition 5.12 | One stack | by hand |  | [sections/s5-automaton.tex:668](../sections/s5-automaton.tex#L668) |
-| [RES-055](#res-055) | Lemma 5.13 |  | by hand |  | [sections/s5-automaton.tex:700](../sections/s5-automaton.tex#L700) |
-| [RES-056](#res-056) | Theorem 5.14 | Outside the fragment | by hand |  | [sections/s5-automaton.tex:732](../sections/s5-automaton.tex#L732) |
+| [RES-049](#res-049) | Theorem 5.6 | Finiteness | partly Lean | 5 | [sections/s5-automaton.tex:368](../sections/s5-automaton.tex#L368) |
+| [RES-050](#res-050) | Proposition 5.7 |  | cited |  | [sections/s5-automaton.tex:423](../sections/s5-automaton.tex#L423) |
+| [RES-051](#res-051) | Lemma 5.8 |  | by hand |  | [sections/s5-automaton.tex:500](../sections/s5-automaton.tex#L500) |
+| [RES-052](#res-052) | Theorem 5.9 | Rational values | by hand |  | [sections/s5-automaton.tex:523](../sections/s5-automaton.tex#L523) |
+| [RES-222](#res-222) | Remark 5.10 | Signed weights |  |  | [sections/s5-automaton.tex:585](../sections/s5-automaton.tex#L585) |
+| [RES-053](#res-053) | Theorem 5.11 | Comparing with one | by hand |  | [sections/s5-automaton.tex:616](../sections/s5-automaton.tex#L616) |
+| [RES-054](#res-054) | Proposition 5.12 | One stack | by hand |  | [sections/s5-automaton.tex:675](../sections/s5-automaton.tex#L675) |
+| [RES-055](#res-055) | Lemma 5.13 |  | by hand |  | [sections/s5-automaton.tex:707](../sections/s5-automaton.tex#L707) |
+| [RES-056](#res-056) | Theorem 5.14 | Outside the fragment | by hand |  | [sections/s5-automaton.tex:739](../sections/s5-automaton.tex#L739) |
 | [RES-057](#res-057) | Example 6.1 | `A cycle of $2^d$ instances` |  |  | [sections/s6-deciding.tex:19](../sections/s6-deciding.tex#L19) |
 | [RES-058](#res-058) | Definition 6.2 | The problems |  |  | [sections/s6-deciding.tex:125](../sections/s6-deciding.tex#L125) |
 | [RES-059](#res-059) | Lemma 6.3 | Supports | Lean | 5 | [sections/s6-deciding.tex:226](../sections/s6-deciding.tex#L226) |
@@ -3011,9 +3011,9 @@ n \, a_n \le \trace(\Omega^n) \le |K| \, n \, a_n.
 <a id="res-049"></a>
 
 - Label `thm:spectral`; [sections/s5-automaton.tex:368–377](../sections/s5-automaton.tex#L368); Section 5.4 (When the scalar is finite).
-- Proofs: [sections/s5-automaton.tex:383–396](../sections/s5-automaton.tex#L383).
-- Status: partly Lean: the equivalence, with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at e623c4baa; by hand: the bounds and the test
-- Lean: [`Contraction.CyclicWord.bridge_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L140).
+- Proofs: [sections/s5-automaton.tex:390–403](../sections/s5-automaton.tex#L390).
+- Status: partly Lean: with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, the equivalence, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at e623c4baa, and the bounds, Contraction.CyclicWord.bridge_logDet_bounds, and the test, Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff, at a4681c5a0; by hand: that Gaussian elimination decides the criterion with rational weights, a clause that the printed proof does not argue; there Lean proves only that the computable test Contraction.CyclicWord.Spectral.finitenessTest, through the determinant and the adjugate over Q, decides it, Contraction.CyclicWord.adjacency_finitenessTest_iff, at a4681c5a0
+- Lean: [`Contraction.CyclicWord.bridge_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L140), [`Contraction.CyclicWord.bridge_logDet_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean#L47), [`Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean#L96), [`Contraction.CyclicWord.Spectral.finitenessTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Matrix/NonnegativeMatrices.lean#L260), [`Contraction.CyclicWord.adjacency_finitenessTest_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean#L107).
 - Cites: [Theorem 5.5](#res-048).
 - Cited by: [Remark 5.10](#res-222), [Theorem 5.11](#res-053), [Proposition A.17](#res-102).
 - Fingerprint `cc71032169147959`, proofs `3192cbcaad247e06`.
@@ -3033,7 +3033,7 @@ rational weights, Gaussian elimination decides it.
 
 <a id="res-050"></a>
 
-- Label `auto:prop:ground`; [sections/s5-automaton.tex:416–422](../sections/s5-automaton.tex#L416); Section 5.4 (When the scalar is finite).
+- Label `auto:prop:ground`; [sections/s5-automaton.tex:423–429](../sections/s5-automaton.tex#L423); Section 5.4 (When the scalar is finite).
 - Status: cited, [II] Theorem "Determinant and execution formula" (the coefficient of the empty configuration); on weighted graphs, Bowen and Lanford, and Seiller 2024, Proposition 1.13; the short proof in the paper is by hand
 - Cited by: [Proposition A.17](#res-102).
 - Fingerprint `beb4e8f94943d594`.
@@ -3050,7 +3050,7 @@ $\mval = -\log\det(1 - \Omega)$ when $\specrad(\Omega) < 1$, and $\mval =
 
 <a id="res-051"></a>
 
-- Label `auto:lem:powers`; [sections/s5-automaton.tex:493–497](../sections/s5-automaton.tex#L493); Section 5.5 (The values).
+- Label `auto:lem:powers`; [sections/s5-automaton.tex:500–504](../sections/s5-automaton.tex#L500); Section 5.5 (The values).
 - Proofs: [sections/app-proofs-automaton.tex:210–249](../sections/app-proofs-automaton.tex#L210).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#res-045).
@@ -3067,7 +3067,7 @@ and every $d \ge 1$, $\omega$ is solvable exactly when $\omega^d$ is.
 
 <a id="res-052"></a>
 
-- Label `thm:rational`; [sections/s5-automaton.tex:516–555](../sections/s5-automaton.tex#L516); Section 5.5 (The values).
+- Label `thm:rational`; [sections/s5-automaton.tex:523–562](../sections/s5-automaton.tex#L523); Section 5.5 (The values).
 - Proofs: [sections/app-proofs-automaton.tex:252–387](../sections/app-proofs-automaton.tex#L252).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.4](#res-047), [Lemma 5.8](#res-051), [Proposition 5.2](#res-045), [Lemma A.14](#res-099), [Proposition 2.8](#res-009), [Theorem 5.3](#res-046).
@@ -3119,7 +3119,7 @@ $1 \le k \le |K|$.
 
 <a id="res-222"></a>
 
-- Label `auto:rem:signed`; [sections/s5-automaton.tex:578–603](../sections/s5-automaton.tex#L578); Section 5.5 (The values).
+- Label `auto:rem:signed`; [sections/s5-automaton.tex:585–610](../sections/s5-automaton.tex#L585); Section 5.5 (The values).
 - Cites: [Definition 5.1](#res-044), [Theorem 5.9](#res-052), [Proposition 5.2](#res-045), [Lemma 5.4](#res-047), [Lemma 5.8](#res-051), [Theorem 5.6](#res-049).
 - Fingerprint `4979400f8865ed7f`.
 
@@ -3154,7 +3154,7 @@ with the real logarithm $\log|\zeta(x)|$ and $i^2 = -1$.
 
 <a id="res-053"></a>
 
-- Label `thm:compare-one`; [sections/s5-automaton.tex:609–626](../sections/s5-automaton.tex#L609); Section 5.5 (The values).
+- Label `thm:compare-one`; [sections/s5-automaton.tex:616–633](../sections/s5-automaton.tex#L616); Section 5.5 (The values).
 - Proofs: [sections/app-proofs-automaton.tex:390–492](../sections/app-proofs-automaton.tex#L390).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.9](#res-052), [Proposition 5.2](#res-045), [Theorem 5.6](#res-049), [Lemma A.14](#res-099), [Theorem 5.3](#res-046).
@@ -3183,7 +3183,7 @@ No bound on the complexity of these procedures is claimed.
 
 <a id="res-054"></a>
 
-- Label `auto:prop:one-stack`; [sections/s5-automaton.tex:668–681](../sections/s5-automaton.tex#L668); Section 5.6 (Beyond balance).
+- Label `auto:prop:one-stack`; [sections/s5-automaton.tex:675–688](../sections/s5-automaton.tex#L675); Section 5.6 (Beyond balance).
 - Proofs: [sections/app-proofs-automaton.tex:495–609](../sections/app-proofs-automaton.tex#L495).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#res-045).
@@ -3208,7 +3208,7 @@ convergence $1$.
 
 <a id="res-055"></a>
 
-- Label `auto:lem:reset`; [sections/s5-automaton.tex:700–710](../sections/s5-automaton.tex#L700); Section 5.6 (Beyond balance).
+- Label `auto:lem:reset`; [sections/s5-automaton.tex:707–717](../sections/s5-automaton.tex#L707); Section 5.6 (Beyond balance).
 - Proofs: [sections/app-proofs-automaton.tex:612–644](../sections/app-proofs-automaton.tex#L612).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 5.14](#res-056), [Example 6.1](#res-057), [Proposition A.17](#res-102), [Lemma A.21](#res-106), [Proposition A.22](#res-107), [Proposition A.23](#res-108).
@@ -3230,7 +3230,7 @@ $\Xi(1) \ge 1$.
 
 <a id="res-056"></a>
 
-- Label `auto:thm:outside`; [sections/s5-automaton.tex:732–767](../sections/s5-automaton.tex#L732); Section 5.6 (Beyond balance).
+- Label `auto:thm:outside`; [sections/s5-automaton.tex:739–774](../sections/s5-automaton.tex#L739); Section 5.6 (Beyond balance).
 - Proofs: [sections/app-proofs-automaton.tex:647–845](../sections/app-proofs-automaton.tex#L647).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.13](#res-055).

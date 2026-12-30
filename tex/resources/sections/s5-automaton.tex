@@ -375,10 +375,17 @@ Moreover $\specrad(\Omega) < 1$ exactly when $1 - \Omega$ is invertible and
 the vector $(1 - \Omega)^{-1} \mathbf{1}$ has positive entries; with
 rational weights, Gaussian elimination decides it.
 \end{theorem}
-% status: partly Lean: the equivalence, with degree 1 and finitely many
-% indices, over any set of symbols, for any finite K given as in the
-% bridge, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at
-% e623c4baa; by hand: the bounds and the test
+% status: partly Lean: with degree 1 and finitely many indices, over any
+% set of symbols, for any finite K given as in the bridge, the
+% equivalence, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at
+% e623c4baa, and the bounds, Contraction.CyclicWord.bridge_logDet_bounds,
+% and the test, Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff,
+% at a4681c5a0; by hand: that Gaussian elimination decides the criterion with
+% rational weights, a clause that the printed proof does not argue; there
+% Lean proves only that the computable test
+% Contraction.CyclicWord.Spectral.finitenessTest, through the determinant
+% and the adjugate over Q, decides it,
+% Contraction.CyclicWord.adjacency_finitenessTest_iff, at a4681c5a0
 
 \begin{proof}
 Dividing the bridge by $n$ and summing gives $\mval \le c(\Omega) \le |K|
