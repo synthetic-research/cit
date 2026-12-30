@@ -17,9 +17,10 @@ paper's set `{F, G, H}` is the family indexed by itself. The trefoil identity ta
 the proof encodes the family by the triples themselves. The theorem's last two sentences, on the
 total weights of the three iterated graph executions and on the case `z = 1`, are not proved here.
 
-The proof is the paper's. No vertex of `H` is in `V(F) ∩ V(G)`, so `enc H` has no literal on
-`A_{FG}`. Staging (Corollary 5.18), Theorem 7.14, independent parts (Corollary 5.17(3)) and
-Lemma A.16 give
+The proof is the paper's, except for its first step: `enc H` has no literal on `A_{FG}`, since
+the symbols of the edges of `H` have the side `H` and those of `A_{FG}` the sides `F` and `G`,
+by the injectivity of the encoding; the paper argues that no vertex of `H` is in `V(F) ∩ V(G)`.
+Staging (Corollary 5.18), Theorem 7.14, independent parts (Corollary 5.17(3)) and Lemma A.16 give
 `S_A = ((enc F + enc G)_{A_{FG}} + enc H)_{A_{FH} ∪ A_{GH}}`
 `= ⟦F, G⟧_z [] + (enc(F ⋈ G) + enc H)_{A_{(F ⋈ G) H}}`,
 and Theorem 7.14 in `𝔇_{FG}` gives the first line. The encodings contain no `[]`, so comparing the

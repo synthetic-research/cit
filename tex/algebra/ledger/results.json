@@ -8733,17 +8733,17 @@
     {
      "name": "Contraction.GradedGraph.Encoding.hide_encode_add_encode_add_encode",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphTrefoil.lean",
-     "line": 239
+     "line": 240
     },
     {
      "name": "Contraction.GradedGraph.Encoding.hide_encode_add_encode_add_encode_rotate",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphTrefoil.lean",
-     "line": 220
+     "line": 221
     },
     {
      "name": "Contraction.GradedGraph.trefoil",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphTrefoil.lean",
-     "line": 291
+     "line": 292
     }
    ],
    "proofs": [
