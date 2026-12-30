@@ -33,6 +33,9 @@ the empty list. In diagrammatic order, `f ≫ g` is the paper's `g ∘ f`.
 
 Not here: Theorem 8.7 (2) for two or more symbols and for `R = {b}` with either sign, its second
 sentence, which needs `χ_1` and Kar(Cfg), and the packing of Definition 7.9 and Lemma 7.10.
+For every interface `R` without `b`, `adec(R) ∘ enc(R) = id_R` is in
+`Lists/AtOne/Cfg/CodeEncoders.lean`, and the second sentence of (2), on every object, in
+`Lists/AtOne/Cfg/CodeRetracts.lean`.
 
 Package declarations used: `Logic.Prog.homSign`, `Logic.Prog.ports` (from
 `ExecutionRules/Category.lean`); `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`);

@@ -35,7 +35,7 @@ operator of a linear contraction system.
   nilpotence of `T`, which makes the coefficients polynomials in `τ`, is not needed.
 
 The package declarations used are `MultiplicityOperators.coefficientwise` with
-`coeff_coefficientwise`
+`coeff_coefficientwise`, and `coefficientwise_add` and `coefficientwise_C`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`), and `seriesExp`,
 `seriesLog`, `coeff_seriesExp`, `coeff_pow_eq_zero_of_lt`, `constantCoeff_seriesExp`,
 `constantCoeff_seriesLog` and `seriesExp_seriesLog`
@@ -230,23 +230,12 @@ section Series
 
 variable {k : Type*} [Field k] {A : Type*} [CommRing A] [Module k A]
 
-theorem coefficientwise_add (T : Module.End k A) (F G : PowerSeries A) :
-    coefficientwise T (F + G) = coefficientwise T F + coefficientwise T G := by
-  ext n
-  simp
-
 theorem coefficientwise_X_mul (T : Module.End k A) (F : PowerSeries A) :
     coefficientwise T (X * F) = X * coefficientwise T F := by
   ext n
   rcases n with _ | n
   · simp
   · rw [coeff_coefficientwise, coeff_succ_X_mul, coeff_succ_X_mul, coeff_coefficientwise]
-
-theorem coefficientwise_C (T : Module.End k A) (a : A) :
-    coefficientwise T (C a) = C (T a) := by
-  ext n
-  rw [coeff_coefficientwise, coeff_C, coeff_C]
-  split_ifs <;> simp
 
 theorem fusionBracket_coefficientwise_add_left (T : Module.End k A) (F F' G : PowerSeries A) :
     fusionBracket (coefficientwise T) (F + F') G =

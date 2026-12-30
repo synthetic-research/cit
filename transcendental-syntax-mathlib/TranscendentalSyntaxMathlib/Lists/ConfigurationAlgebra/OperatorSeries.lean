@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.ContractionSystems.ClassSeries
+import TranscendentalSyntaxMathlib.ContractionSystems.OrderTwoOperators
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Operator
 
 /-!

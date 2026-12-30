@@ -47,10 +47,10 @@ Uses, from the core: `Clause`; `Term` with `var` and `pair`; `ResourceInteractio
 this package: `Width/RouteFlows.lean` (`OneSymbol` with the field `mem`, `HasPosition`,
 `hasPosition_flowsOn`, `oneSymbol_flowsOn`), `Width/WordMatchings.lean` (`flowsOn`),
 `Width/Matchings.lean` (`SatisfiesH`, `UniformHeight`), `Width/ProgrammeWords.lean` (`Partners`,
-`CoversWords`), `Width/SlotProducts.lean` (`rotationFlow`), `Width/TwoClauses.lean`
-(`parallelFlow`, `twoClauseFlows`, `twoClauses`, `OneSymbol.twoClauses_one`,
-`OneSymbol.satisfiesH_iff_twoClauses`) and `Width/TwoClauseCounts.lean`
-(`OneSymbol.uniformHeight_iff_words`, `OneSymbol.uniformHeight_iff_twoClauses`). From Mathlib:
+`CoversWords`), `Width/SlotProducts.lean` (`rotationFlow`), `Width/TwoClauses.lean` (`parallelFlow`,
+`twoClauseFlows`, `twoClauses`, `OneSymbol.twoClauses_one`, `OneSymbol.satisfiesH_iff_twoClauses`),
+`Width/TwoClauseCounts.lean` (`OneSymbol.uniformHeight_iff_twoClauses`) and `Width/WordHeights.lean`
+(`OneSymbol.uniformHeight_iff_words`). From Mathlib:
 `Fintype` with `card_pos_iff` and `equivFinOfCardEq`; `Equiv.symm` and `Equiv.symm_apply_apply`,
 for the equivalences `≃`; `LT.lt.ne'`. From Lean's library, besides the rules of equality and of
 the connectives: `Nat.exists_eq_add_one_of_ne_zero`, `Subtype` with `val`, `Nonempty`, `Fin`,

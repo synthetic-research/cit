@@ -40,12 +40,25 @@ selection `σ_R(τ, B)`: it requires `R ∩ 𝕋_B` and marks a forced complemen
   `m = 1_{A₁} + ⋯ + 1_{Aₙ}`, so staging commutes (`execution_comm`);
   `execution_execution_indicator` (**Corollary 5.8(3)**):
   `(S_A)_B = log cp_{A ∪ B,R} e^{D_{A ∪ B} + D^free_{A ∩ B}} e^S`.
+* `MultiplicityOperators.coefficientwise`, an operator applied coefficientwise to series, and its
+  calculus: it commutes with sums (`coefficientwise_add`, `coefficientwise_sum`), constants
+  (`coefficientwise_C`), the derivative in `z` (`coefficientwise_derivative`) and the
+  multiplication by a series of scalars (`coefficientwise_map_mul`); it is additive in the
+  operator (`coefficientwise_add_left`, `coefficientwise_zero_left`); the multiplication by `p`
+  becomes the multiplication by the constant series `p` (`coefficientwise_mulLeft`); and a linear
+  map `δ` with the Leibniz rule stays one (`coefficientwise_mul_of_leibniz`), with **the chain
+  rule** `δ(e^S) = δ(S) e^S` for a series `S` without constant term (`coefficientwise_seriesExp`),
+  which Proposition 4.20(2) (ALG-152) uses. The lemmas of the chain rule, `coefficientwise_add`
+  and `coefficientwise_C` are in the namespace `Contraction`. These are also tools for a Lean
+  proof of Theorem 7.6 (ALG-099) on the ground algebra, other than the paper's proof through
+  Lemma 7.7.
 
 The package declarations used are `LocallyNilpotent`, `locExp`, `locExp_apply_of_apply_eq_zero`,
-`locExp_apply_congr`, `locExp_comm` and `locExp_add_of_commute` (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`),
-and `seriesExp`, `seriesLog`, `constantCoeff_seriesExp`, `constantCoeff_seriesLog`,
-`seriesExp_seriesLog` and `seriesLog_seriesExp` (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`).
-No core declaration is used.
+`locExp_apply_congr`, `locExp_comm` and `locExp_add_of_commute`
+(`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`), and `seriesExp`, `seriesLog`,
+`constantCoeff_seriesExp`, `constantCoeff_seriesLog`, `derivative_seriesExp`, `seriesExp_add`,
+`seriesExp_zero`, `seriesExp_seriesLog` and `seriesLog_seriesExp`
+(`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`). No core declaration is used.
 -/
 
 namespace Contraction
@@ -293,6 +306,26 @@ theorem coefficientwise_comm_of_commute {T T' : Module.End k A} (h : Commute T T
     coefficientwise T (coefficientwise T' F) = coefficientwise T' (coefficientwise T F) := by
   rw [← coefficientwise_mul, ← coefficientwise_mul, h.eq]
 
+/-- An operator applied coefficientwise commutes with finite sums of series. -/
+theorem coefficientwise_sum {ι : Type*} (T : Module.End k A) (s : Finset ι)
+    (F : ι → PowerSeries A) :
+    coefficientwise T (∑ i ∈ s, F i) = ∑ i ∈ s, coefficientwise T (F i) := by
+  ext n
+  simp [map_sum]
+
+/-- Applying a sum of operators coefficientwise is the sum of their coefficientwise
+applications. -/
+theorem coefficientwise_add_left (S T : Module.End k A) (F : PowerSeries A) :
+    coefficientwise (S + T) F = coefficientwise S F + coefficientwise T F := by
+  ext n
+  simp
+
+/-- The zero operator applied coefficientwise gives the zero series. -/
+theorem coefficientwise_zero_left (F : PowerSeries A) :
+    coefficientwise (0 : Module.End k A) F = 0 := by
+  ext n
+  simp
+
 variable (O : MultiplicityOperators k A Sym (Sym → k))
 
 /-- The expectations fix `1` when the contraction operators kill it and the projections keep it,
@@ -383,6 +416,108 @@ theorem execution_execution_indicator (hone : ∀ m, O.multiplicityExpectation m
 
 end Series
 
+/-! ## Calculus of coefficientwise operators -/
+
+section SeriesCalculus
+
+variable {A : Type*} [CommRing A] [Algebra k A]
+
+/-- An operator applied coefficientwise is linear over the series of scalars. -/
+theorem coefficientwise_map_mul (T : Module.End k A) (a : PowerSeries k) (F : PowerSeries A) :
+    coefficientwise T (map (algebraMap k A) a * F) =
+      map (algebraMap k A) a * coefficientwise T F := by
+  ext n
+  simp only [coeff_coefficientwise, coeff_mul, coeff_map, ← Algebra.smul_def, map_sum, map_smul]
+
+/-- The multiplication by `p`, applied coefficientwise, is the multiplication by the constant
+series `p`. -/
+theorem coefficientwise_mulLeft (p : A) (F : PowerSeries A) :
+    coefficientwise (LinearMap.mulLeft k p) F = C p * F := by
+  ext n
+  rw [coeff_coefficientwise, coeff_C_mul, LinearMap.mulLeft_apply]
+
+end SeriesCalculus
+
 end MultiplicityOperators
+
+/-! ## The chain rule
+
+These lemmas are in the namespace `Contraction`, where the status of Proposition 4.20 (ALG-152)
+cites `coefficientwise_seriesExp`. -/
+
+section ChainRule
+
+open MultiplicityOperators
+
+variable {k A : Type*} [Field k] [CommRing A] [Module k A]
+
+/-- An operator applied coefficientwise is additive in the series. -/
+theorem coefficientwise_add (T : Module.End k A) (F G : PowerSeries A) :
+    coefficientwise T (F + G) = coefficientwise T F + coefficientwise T G := by
+  ext n
+  simp
+
+/-- An operator applied coefficientwise sends the constant series `a` to the constant series
+`T a`. -/
+theorem coefficientwise_C (T : Module.End k A) (a : A) :
+    coefficientwise T (C a) = C (T a) := by
+  ext n
+  rw [coeff_coefficientwise, coeff_C, coeff_C]
+  split_ifs <;> simp
+
+/-- A derivation applied coefficientwise is a derivation of the series. -/
+theorem coefficientwise_mul_of_leibniz {δ : Module.End k A}
+    (hδ : ∀ x y, δ (x * y) = δ x * y + x * δ y) (F G : PowerSeries A) :
+    coefficientwise δ (F * G) = coefficientwise δ F * G + F * coefficientwise δ G := by
+  ext n
+  simp only [coeff_coefficientwise, coeff_mul, map_add, map_sum, hδ, Finset.sum_add_distrib]
+
+/-- A linear map applied coefficientwise commutes with the derivative in `z`. -/
+theorem coefficientwise_derivative (δ : Module.End k A) (F : PowerSeries A) :
+    coefficientwise δ (d⁄dX F) = d⁄dX (coefficientwise δ F) := by
+  ext n
+  rw [coeff_coefficientwise, coeff_derivative, coeff_derivative, coeff_coefficientwise, mul_comm,
+    ← Nat.cast_succ, ← nsmul_eq_mul, map_nsmul, nsmul_eq_mul, mul_comm]
+
+/-- **The chain rule**: a derivation `δ` of a commutative `ℚ`-algebra, applied coefficientwise,
+sends `e^S` to `δ(S) e^S`, for a series `S` without constant term. -/
+theorem coefficientwise_seriesExp [Algebra ℚ A] {δ : Module.End k A}
+    (hδ : ∀ x y, δ (x * y) = δ x * y + x * δ y) {S : PowerSeries A} (hS : constantCoeff S = 0) :
+    coefficientwise δ (seriesExp S) = coefficientwise δ S * seriesExp S := by
+  have : HasUniqueDiv A := .of_module_rat A
+  have hδ1 : δ 1 = 0 := by
+    have h := hδ 1 1
+    rw [one_mul, mul_one, one_mul] at h
+    simpa using h
+  set W := coefficientwise δ (seriesExp S) - coefficientwise δ S * seriesExp S with hW
+  have h1 : d⁄dX (coefficientwise δ (seriesExp S)) =
+      coefficientwise δ (seriesExp S) * d⁄dX S + seriesExp S * coefficientwise δ (d⁄dX S) := by
+    rw [← coefficientwise_derivative, derivative_seriesExp hS, coefficientwise_mul_of_leibniz hδ]
+  have h2 : d⁄dX (coefficientwise δ S * seriesExp S) =
+      coefficientwise δ S * (seriesExp S * d⁄dX S) + seriesExp S * coefficientwise δ (d⁄dX S) := by
+    rw [Derivation.leibniz, derivative_seriesExp hS, ← coefficientwise_derivative, smul_eq_mul,
+      smul_eq_mul]
+  have hW' : d⁄dX W = W * d⁄dX S := by
+    rw [hW, map_sub, h1, h2]
+    ring
+  have hW0 : constantCoeff W = 0 := by
+    rw [hW, map_sub, map_mul, constantCoeff_coefficientwise, constantCoeff_coefficientwise,
+      constantCoeff_seriesExp hS, hS, hδ1, map_zero, zero_mul, sub_zero]
+  have hneg : constantCoeff (-S) = 0 := by rw [map_neg, hS, neg_zero]
+  have hY : W * seriesExp (-S) = 0 := by
+    refine derivative.ext ?_ ?_
+    · rw [Derivation.leibniz, derivative_seriesExp hneg, hW', map_neg, map_zero, smul_eq_mul,
+        smul_eq_mul]
+      ring
+    · rw [map_mul, hW0, zero_mul, map_zero]
+  have hexp : seriesExp (-S) * seriesExp S = 1 := by
+    rw [← seriesExp_add hneg hS, neg_add_cancel, seriesExp_zero]
+  have hW00 : W = 0 := by
+    calc W = W * (seriesExp (-S) * seriesExp S) := by rw [hexp, mul_one]
+      _ = W * seriesExp (-S) * seriesExp S := by rw [mul_assoc]
+      _ = 0 := by rw [hY, zero_mul]
+  exact sub_eq_zero.1 hW00
+
+end ChainRule
 
 end Contraction
