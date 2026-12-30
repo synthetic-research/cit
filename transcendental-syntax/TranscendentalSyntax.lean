@@ -95,6 +95,7 @@ import TranscendentalSyntax.Width.SplitScanner.Composite
 import TranscendentalSyntax.Width.SplitScanner.Full
 import TranscendentalSyntax.Width.SplitScanner.Intrinsic
 import TranscendentalSyntax.Cycles.Cycle
+import TranscendentalSyntax.Cycles.GroundWalks
 import TranscendentalSyntax.Cycles.Loop
 import TranscendentalSyntax.Cycles.States
 import TranscendentalSyntax.Cycles.Truncation
