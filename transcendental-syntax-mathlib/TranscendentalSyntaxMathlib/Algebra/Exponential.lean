@@ -19,6 +19,14 @@ gives these facts for any locally nilpotent linear operator on a vector space.
 * `locExp_add_of_commute`: `e^{D + D'} = e^D e^{D'}` for commuting locally nilpotent `D`, `D'`, over
   a field of characteristic `0`.
 * `locExp_comm`: an operator commuting with `D` commutes with `e^D`.
+* `locExp_apply_of_commutator`: if `D T = T D + S` and `S` commutes with `D`, then
+  `e^D T = T e^D + S e^D` for a locally nilpotent `D` over a field of characteristic `0`
+  (`locExp_mul_of_commutator`, as operators), from `D^{n+1} T = T D^{n+1} + (n + 1) S Dⁿ`
+  (`pow_succ_apply_of_commutator`), which holds over any field. With it,
+  `Lists/ConfigurationAlgebra/LaplacianCommutators.lean` moves the exponential of the Laplacian in
+  the formal Gaussian expectation of Theorem 7.2 of Paper II past a literal, a tool for a Lean
+  proof of Theorem 7.6 (ALG-099) on the ground algebra, other than the paper's proof through
+  Lemma 7.7.
 -/
 
 namespace Contraction
@@ -195,5 +203,59 @@ theorem locExp_add_of_commute [CharZero k] {D D' : Module.End k V} (hD : Locally
       sum_const_zero]
   rw [mul_apply_eq_comp, locExp_apply (hD.add hD' h) hab, locExp_apply hD' hb,
     locExp_apply hD ha', expSum_add_of_commute h ha hb]
+
+/-! ## Commutators -/
+
+/-- The powers against a commutator: if `D T = T D + S` and `S` commutes with `D`, then
+`D^{n+1} T = T D^{n+1} + (n + 1) S Dⁿ`. -/
+theorem pow_succ_apply_of_commutator {D T S : Module.End k V} (h : D * T = T * D + S)
+    (hS : Commute S D) (n : ℕ) (x : V) :
+    (D ^ (n + 1)) (T x) = T ((D ^ (n + 1)) x) + (n + 1) • S ((D ^ n) x) := by
+  have hD : ∀ y, D (T y) = T (D y) + S y := fun y => by
+    rw [← mul_apply_eq_comp D T, h, LinearMap.add_apply, mul_apply_eq_comp]
+  have hDS : ∀ y, D (S y) = S (D y) := fun y => by
+    rw [← mul_apply_eq_comp D S, ← hS.eq, mul_apply_eq_comp]
+  have hpow : ∀ (m : ℕ) (y : V), (D ^ (m + 1)) y = D ((D ^ m) y) := fun m y => by
+    rw [pow_succ', mul_apply_eq_comp]
+  induction n with
+  | zero => simp only [zero_add, pow_one, pow_zero, one_apply_eq_self, one_smul, hD]
+  | succ n ih =>
+    rw [hpow (n + 1) (T x), ih, map_add, map_nsmul, hD, hDS, ← hpow, ← hpow,
+      succ_nsmul' (S ((D ^ (n + 1)) x)) (n + 1)]
+    exact add_assoc _ _ _
+
+/-- **The exponential against a commutator.** If `D T = T D + S` and `S` commutes with `D`, then
+`e^D T = T e^D + S e^D`, for a locally nilpotent `D` over a field of characteristic `0`. -/
+theorem locExp_apply_of_commutator [CharZero k] {D T S : Module.End k V}
+    (hD : LocallyNilpotent D) (h : D * T = T * D + S) (hS : Commute S D) (x : V) :
+    locExp D (T x) = T (locExp D x) + S (locExp D x) := by
+  obtain ⟨n, hn⟩ := hD x
+  have hn1 : (D ^ (n + 1)) x = 0 := pow_apply_eq_zero_of_le hn (Nat.le_succ n)
+  have hTn : (D ^ (n + 1)) (T x) = 0 := by
+    rw [pow_succ_apply_of_commutator h hS, hn1, hn, map_zero, map_zero, smul_zero, add_zero]
+  have hterm : ∀ i ∈ range n, ((i + 1).factorial : k)⁻¹ • (D ^ (i + 1)) (T x) =
+      T (((i + 1).factorial : k)⁻¹ • (D ^ (i + 1)) x) + S ((i.factorial : k)⁻¹ • (D ^ i) x) := by
+    intro i _
+    have ha : ((i + 1 : ℕ) : k) ≠ 0 := Nat.cast_ne_zero.2 (Nat.succ_ne_zero i)
+    have hfac : ((i + 1).factorial : k)⁻¹ * ((i + 1 : ℕ) : k) = (i.factorial : k)⁻¹ := by
+      rw [Nat.factorial_succ, Nat.cast_mul, mul_inv, mul_right_comm, inv_mul_cancel₀ ha, one_mul]
+    rw [pow_succ_apply_of_commutator h hS, smul_add, map_smul, map_smul,
+      ← Nat.cast_smul_eq_nsmul k, smul_smul, hfac]
+  have hS0 : S ((n.factorial : k)⁻¹ • (D ^ n) x) = 0 := by rw [hn, smul_zero, map_zero]
+  rw [locExp_apply hD hTn, locExp_apply hD hn1, expSum, expSum,
+    sum_range_succ' (fun i => ((i.factorial : k)⁻¹) • (D ^ i) (T x)) n, map_sum, map_sum,
+    sum_range_succ (fun i => S (((i.factorial : k)⁻¹) • (D ^ i) x)) n, hS0, add_zero,
+    sum_congr rfl hterm, sum_add_distrib,
+    sum_range_succ' (fun i => T (((i.factorial : k)⁻¹) • (D ^ i) x)) n]
+  simp only [Nat.factorial_zero, Nat.cast_one, inv_one, one_smul, pow_zero, one_apply_eq_self]
+  exact add_right_comm _ _ _
+
+/-- `e^D T = (T + S) e^D` as operators, when `D T = T D + S` and `S` commutes with `D`. -/
+theorem locExp_mul_of_commutator [CharZero k] {D T S : Module.End k V}
+    (hD : LocallyNilpotent D) (h : D * T = T * D + S) (hS : Commute S D) :
+    locExp D * T = (T + S) * locExp D :=
+  LinearMap.ext fun x => by
+    rw [mul_apply_eq_comp, mul_apply_eq_comp, LinearMap.add_apply,
+      locExp_apply_of_commutator hD h hS]
 
 end Contraction

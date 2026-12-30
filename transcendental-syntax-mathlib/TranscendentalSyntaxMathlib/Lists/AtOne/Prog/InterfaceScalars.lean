@@ -13,7 +13,8 @@ read in `Sym` as series, through `InterfaceProg.scalarEquiv`, `InterfaceProg.hom
   (`InterfaceProg.comp_comm`, with `InterfaceProg.scalarEquiv_comp` and
   `InterfaceProg.scalarEquiv_id`); it is zero-sum-free (`InterfaceProg.comp_eq_id_iff`) and
   nontrivial (`InterfaceProg.scalar_emptyConfiguration_ne_id`);
-* (2) `s_∞` is absorbing (`InterfaceProg.comp_scalarInfinity`);
+* (2) `s_∞` is absorbing (`InterfaceProg.comp_scalarInfinity`), on both sides by (1)
+  (`InterfaceProg.scalarInfinity_comp`);
 * (3) the action `f ↦ f + s` on every hom-set (`InterfaceProg.addScalar`) is an action of the
   monoid of scalars, `f + 0 = f` and `(f + s) + t = f + (s + t)` (`InterfaceProg.addScalar_id`,
   `InterfaceProg.addScalar_addScalar`); it adds the series of `s` to that of `f`, read in `Sym`
@@ -98,6 +99,12 @@ theorem comp_scalarInfinity (s : (empty : InterfaceProg Sym) ⟶ empty) :
     s ≫ scalarInfinity = scalarInfinity :=
   scalar_ext (by
     rw [scalarEquiv_comp, scalarEquiv_scalar, Series.add_infinity (scalarEquiv s).2])
+
+/-- **`s_∞` absorbs on the left** (Paper III at main 34894def, Lemma 2.14(1) and (2), LOG-013):
+`s_∞ + s = s_∞`, as the scalars commute. -/
+theorem scalarInfinity_comp (s : (empty : InterfaceProg Sym) ⟶ empty) :
+    scalarInfinity ≫ s = scalarInfinity :=
+  (comp_comm _ _).trans (comp_scalarInfinity s)
 
 /-! ## The action of the scalars and the vacuum -/
 

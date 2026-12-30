@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 314 numbered environments: 33 Corollary, 59 Definition, 32 Example, 4 Fact, 62 Lemma, 56 Proposition, 4 Question, 18 Remark, 46 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 35 Lean, 131 by hand, 35 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 37 Lean, 128 by hand, 36 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.6](#str-010), [Fact 3.17](#str-034), [Corollary 6.21](#str-121), [Corollary 6.22](#str-122), [Proposition 7.13](#str-146), [Theorem 7.22](#str-312), [Proposition 7.23](#str-313), [Theorem 8.5](#str-162), [Proposition 8.7](#str-164), [Proposition 8.13](#str-170).
 
@@ -20,17 +20,17 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-004](#str-004) | Example 1.4 | Witness symmetry | partly Lean | 4 | [sections/s1-problem.tex:345](../sections/s1-problem.tex#L345) |
 | [STR-005](#str-005) | Definition 2.1 | Syntax |  |  | [sections/s2-calculus.tex:21](../sections/s2-calculus.tex#L21) |
 | [STR-006](#str-006) | Definition 2.2 | Unifiers |  |  | [sections/s2-calculus.tex:91](../sections/s2-calculus.tex#L91) |
-| [STR-007](#str-007) | Lemma 2.3 | Principal unifiers | by hand |  | [sections/s2-calculus.tex:121](../sections/s2-calculus.tex#L121) |
-| [STR-008](#str-008) | Fact 2.4 | Staged unification | Lean | 3 | [sections/s2-calculus.tex:149](../sections/s2-calculus.tex#L149) |
-| [STR-009](#str-009) | Definition 2.5 | Complementary literals |  |  | [sections/s2-calculus.tex:191](../sections/s2-calculus.tex#L191) |
-| [STR-010](#str-010) | Fact 2.6 | Complementarity descends from instances | Lean | 1 | [sections/s2-calculus.tex:230](../sections/s2-calculus.tex#L230) |
-| [STR-011](#str-011) | Definition 2.7 | Contraction along a matching |  |  | [sections/s2-calculus.tex:245](../sections/s2-calculus.tex#L245) |
-| [STR-012](#str-012) | Lemma 2.8 | Locality | by hand |  | [sections/s2-calculus.tex:338](../sections/s2-calculus.tex#L338) |
-| [STR-013](#str-013) | Definition 2.9 | Plain programmes |  |  | [sections/s2-calculus.tex:374](../sections/s2-calculus.tex#L374) |
-| [STR-014](#str-014) | Definition 2.10 | Interactions over a plain programme |  |  | [sections/s2-calculus.tex:407](../sections/s2-calculus.tex#L407) |
-| [STR-015](#str-015) | Definition 2.11 | Plain residuals |  |  | [sections/s2-calculus.tex:439](../sections/s2-calculus.tex#L439) |
-| [STR-016](#str-016) | Definition 2.12 | Isomorphisms |  |  | [sections/s2-calculus.tex:472](../sections/s2-calculus.tex#L472) |
-| [STR-017](#str-017) | Definition 2.13 | Completeness |  |  | [sections/s2-calculus.tex:500](../sections/s2-calculus.tex#L500) |
+| [STR-007](#str-007) | Lemma 2.3 | Principal unifiers | Lean | 2 | [sections/s2-calculus.tex:121](../sections/s2-calculus.tex#L121) |
+| [STR-008](#str-008) | Fact 2.4 | Staged unification | Lean | 3 | [sections/s2-calculus.tex:152](../sections/s2-calculus.tex#L152) |
+| [STR-009](#str-009) | Definition 2.5 | Complementary literals |  |  | [sections/s2-calculus.tex:194](../sections/s2-calculus.tex#L194) |
+| [STR-010](#str-010) | Fact 2.6 | Complementarity descends from instances | Lean | 1 | [sections/s2-calculus.tex:233](../sections/s2-calculus.tex#L233) |
+| [STR-011](#str-011) | Definition 2.7 | Contraction along a matching |  |  | [sections/s2-calculus.tex:248](../sections/s2-calculus.tex#L248) |
+| [STR-012](#str-012) | Lemma 2.8 | Locality | Lean | 11 | [sections/s2-calculus.tex:341](../sections/s2-calculus.tex#L341) |
+| [STR-013](#str-013) | Definition 2.9 | Plain programmes |  |  | [sections/s2-calculus.tex:393](../sections/s2-calculus.tex#L393) |
+| [STR-014](#str-014) | Definition 2.10 | Interactions over a plain programme |  |  | [sections/s2-calculus.tex:426](../sections/s2-calculus.tex#L426) |
+| [STR-015](#str-015) | Definition 2.11 | Plain residuals |  |  | [sections/s2-calculus.tex:458](../sections/s2-calculus.tex#L458) |
+| [STR-016](#str-016) | Definition 2.12 | Isomorphisms |  |  | [sections/s2-calculus.tex:491](../sections/s2-calculus.tex#L491) |
+| [STR-017](#str-017) | Definition 2.13 | Completeness |  |  | [sections/s2-calculus.tex:519](../sections/s2-calculus.tex#L519) |
 | [STR-018](#str-018) | Definition 3.1 | Labelled expressions |  |  | [sections/s3-remember.tex:109](../sections/s3-remember.tex#L109) |
 | [STR-019](#str-019) | Definition 3.2 | Requirement |  |  | [sections/s3-remember.tex:136](../sections/s3-remember.tex#L136) |
 | [STR-020](#str-020) | Definition 3.3 | `The groupoid $\Rc$` |  |  | [sections/s3-remember.tex:184](../sections/s3-remember.tex#L184) |
@@ -92,13 +92,13 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-075](#str-075) | Theorem 4.33 | The algebra of execution | partly Lean | 10 | [sections/s4-staging.tex:2124](../sections/s4-staging.tex#L2124) |
 | [STR-076](#str-076) | Theorem 4.34 | Staging adds multiplicities | partly Lean | 41 | [sections/s4-staging.tex:2227](../sections/s4-staging.tex#L2227) |
 | [STR-077](#str-077) | Corollary 4.35 | Forgetting stage marks | by hand |  | [sections/s4-staging.tex:2354](../sections/s4-staging.tex#L2354) |
-| [STR-078](#str-078) | Corollary 4.36 | Counting stages | by hand |  | [sections/s4-staging.tex:2412](../sections/s4-staging.tex#L2412) |
-| [STR-079](#str-079) | Corollary 4.37 | Two stages | by hand |  | [sections/s4-staging.tex:2453](../sections/s4-staging.tex#L2453) |
-| [STR-080](#str-080) | Theorem 4.38 | Exactness | by hand |  | [sections/s4-staging.tex:2489](../sections/s4-staging.tex#L2489) |
-| [STR-081](#str-081) | Corollary 4.39 | Unique factorisation | by hand |  | [sections/s4-staging.tex:2528](../sections/s4-staging.tex#L2528) |
-| [STR-082](#str-082) | Theorem 4.40 | Idempotence | by hand |  | [sections/s4-staging.tex:2574](../sections/s4-staging.tex#L2574) |
-| [STR-083](#str-083) | Remark 4.41 | Where multiplicities matter |  |  | [sections/s4-staging.tex:2630](../sections/s4-staging.tex#L2630) |
-| [STR-084](#str-084) | Proposition 4.42 | Each property is needed | by hand |  | [sections/s4-staging.tex:2746](../sections/s4-staging.tex#L2746) |
+| [STR-078](#str-078) | Corollary 4.36 | Counting stages | partly Lean | 6 | [sections/s4-staging.tex:2412](../sections/s4-staging.tex#L2412) |
+| [STR-079](#str-079) | Corollary 4.37 | Two stages | by hand |  | [sections/s4-staging.tex:2465](../sections/s4-staging.tex#L2465) |
+| [STR-080](#str-080) | Theorem 4.38 | Exactness | by hand |  | [sections/s4-staging.tex:2501](../sections/s4-staging.tex#L2501) |
+| [STR-081](#str-081) | Corollary 4.39 | Unique factorisation | by hand |  | [sections/s4-staging.tex:2540](../sections/s4-staging.tex#L2540) |
+| [STR-082](#str-082) | Theorem 4.40 | Idempotence | by hand |  | [sections/s4-staging.tex:2586](../sections/s4-staging.tex#L2586) |
+| [STR-083](#str-083) | Remark 4.41 | Where multiplicities matter |  |  | [sections/s4-staging.tex:2642](../sections/s4-staging.tex#L2642) |
+| [STR-084](#str-084) | Proposition 4.42 | Each property is needed | by hand |  | [sections/s4-staging.tex:2758](../sections/s4-staging.tex#L2758) |
 | [STR-085](#str-085) | Example 5.1 | A fixed requirement |  |  | [sections/s5-polynomial.tex:12](../sections/s5-polynomial.tex#L12) |
 | [STR-086](#str-086) | Definition 5.2 | Groupoids over a groupoid |  |  | [sections/s5-polynomial.tex:118](../sections/s5-polynomial.tex#L118) |
 | [STR-087](#str-087) | Definition 5.3 | Polynomials |  |  | [sections/s5-polynomial.tex:144](../sections/s5-polynomial.tex#L144) |
@@ -542,8 +542,9 @@ $\sigma$.
 <a id="str-007"></a>
 
 - Label `lem:principal-unique`; [sections/s2-calculus.tex:121–128](../sections/s2-calculus.tex#L121); Section 2.2 (Solving equations).
-- Proofs: [sections/s2-calculus.tex:131–143](../sections/s2-calculus.tex#L131).
-- Status: by hand, proof in the paper
+- Proofs: [sections/s2-calculus.tex:134–146](../sections/s2-calculus.tex#L134).
+- Status: Lean, for finite sets of equations, read as lists, and items for expressions: the first sentence Contraction.principal_factor_renaming, the second Contraction.principal_subst_variant, for families on any index type, at f925aa18
+- Lean: [`Contraction.principal_factor_renaming`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L217), [`Contraction.principal_subst_variant`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PrincipalUnifiers.lean#L45).
 - Cited by: [Lemma 3.13](#str-030), [Theorem 9.1](#str-171), [Lemma B.6](#str-216).
 - Fingerprint `ad5dc322c0b24501`, proofs `30306d5c66d43118`.
 
@@ -560,8 +561,8 @@ the whole family.
 
 <a id="str-008"></a>
 
-- Label `fact:staged-unification`; [sections/s2-calculus.tex:149–161](../sections/s2-calculus.tex#L149); Section 2.2 (Solving equations).
-- Proofs: [sections/s2-calculus.tex:166–177](../sections/s2-calculus.tex#L166).
+- Label `fact:staged-unification`; [sections/s2-calculus.tex:152–164](../sections/s2-calculus.tex#L152); Section 2.2 (Solving equations).
+- Proofs: [sections/s2-calculus.tex:169–180](../sections/s2-calculus.tex#L169).
 - Status: Lean FiniteUnification.Principal.factor_append, FiniteUnification.Principal.compose_append, FiniteUnification.Principal.solvable_append_iff, at main 8438f77d
 - Lean: [`FiniteUnification.Principal.factor_append`](../../../transcendental-syntax/TranscendentalSyntax/Terms/Unification/StagedUnification.lean#L86), [`FiniteUnification.Principal.compose_append`](../../../transcendental-syntax/TranscendentalSyntax/Terms/Unification/StagedUnification.lean#L102), [`FiniteUnification.Principal.solvable_append_iff`](../../../transcendental-syntax/TranscendentalSyntax/Terms/Unification/StagedUnification.lean#L118).
 - Cited by: [Lemma 4.5](#str-048), [Proposition 4.42](#str-084), [Theorem 6.20](#str-120), [Theorem 6.28](#str-253), [Theorem 7.8](#str-400), [Lemma A.14](#str-188), [Lemma A.21](#str-263), [Lemma A.56](#str-317), [Lemma A.57](#str-318).
@@ -585,7 +586,7 @@ unifier of $E$.
 
 <a id="str-009"></a>
 
-- Label `def:complementary`; [sections/s2-calculus.tex:191–200](../sections/s2-calculus.tex#L191); Section 2.3 (Links and contraction).
+- Label `def:complementary`; [sections/s2-calculus.tex:194–203](../sections/s2-calculus.tex#L194); Section 2.3 (Links and contraction).
 - Cited by: [Lemma 4.5](#str-048), [Lemma A.3](#str-180), [Lemma A.22](#str-264).
 - Fingerprint `f77e9613c98573b8`.
 
@@ -604,7 +605,7 @@ A \emph{partner} of a literal is a literal complementary to it.
 
 <a id="str-010"></a>
 
-- Label `fact:descent`; [sections/s2-calculus.tex:230–235](../sections/s2-calculus.tex#L230); Section 2.3 (Links and contraction).
+- Label `fact:descent`; [sections/s2-calculus.tex:233–238](../sections/s2-calculus.tex#L233); Section 2.3 (Links and contraction).
 - Status: Lean Literal.Complementary.of_subst, at main 8438f77d
 - Lean: [`Literal.Complementary.of_subst`](../../../transcendental-syntax/TranscendentalSyntax/Interactions/Literals.lean#L93).
 - Cited by: [Corollary 3.18](#str-035), [Proposition 3.22](#str-039), [Theorem 6.8](#str-108), [Proposition 6.29](#str-254), [Lemma 6.50](#str-278), [Lemma 7.9](#str-142), [Theorem 7.20](#str-153), [Theorem 7.24](#str-155), [Lemma A.14](#str-188), [Lemma A.16](#str-256), [Proposition A.38](#str-198), [Proposition A.40](#str-200), [Lemma A.50](#str-203), [Theorem A.51](#str-204), [Theorem A.53](#str-206), [Lemma A.56](#str-317), [Lemma A.57](#str-318), [Theorem C.4](#str-226).
@@ -621,7 +622,7 @@ For literals $\ell$, $m$ and substitutions $\theta$, $\theta'$,
 
 <a id="str-011"></a>
 
-- Label `calculus:contraction`; [sections/s2-calculus.tex:245–258](../sections/s2-calculus.tex#L245); Section 2.3 (Links and contraction).
+- Label `calculus:contraction`; [sections/s2-calculus.tex:248–261](../sections/s2-calculus.tex#L248); Section 2.3 (Links and contraction).
 - Cited by: [Lemma 2.8](#str-012), [Lemma 4.5](#str-048), [Remark 4.6](#str-049), [Proposition 4.42](#str-084).
 - Fingerprint `3a26ec35b9953063`.
 
@@ -644,9 +645,10 @@ If $E(N)$ is not solvable, $K/N$ is undefined.
 
 <a id="str-012"></a>
 
-- Label `lem:locality`; [sections/s2-calculus.tex:338–349](../sections/s2-calculus.tex#L338); Section 2.3 (Links and contraction).
+- Label `lem:locality`; [sections/s2-calculus.tex:341–352](../sections/s2-calculus.tex#L341); Section 2.3 (Links and contraction).
 - Proofs: [sections/app-proofs-calculus.tex:154–175](../sections/app-proofs-calculus.tex#L154).
-- Status: by hand, proof in the paper
+- Status: Lean Contraction.PlacedList.locality, at f925aa18, with lists of equations for sets, reading a list as a Contraction.PlacedList: the indices of the list are its field positions, its expression at r is the item at r, and two lists are equal when they have the same positions and the same item at each; K ⊔ K' is Contraction.PlacedList.glue, "no variable in common" is Contraction.PlacedList.Apart, a matching is Contraction.PlacedList.IsMatching, E(N) is Contraction.PlacedList.equations, K/N computed with θ_N is Contraction.PlacedList.contractWith, K'[θ_N] is Contraction.PlacedList.subst, and the variables of a list are Contraction.PlacedList.itemVars; the last sentence by another route, Contraction.PlacedList.principal_renames_apart: from the first sentence of Lemma "Principal unifiers" and a principal unifier that fixes the variables outside E(N) and maps those of E(N) to terms in them, Contraction.exists_tidy_principal, not the proof's Lemma "Variables outside the equations"
+- Lean: [`Contraction.PlacedList.locality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L168), [`Contraction.PlacedList`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L109), [`Contraction.PlacedList.glue`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L304), [`Contraction.PlacedList.Apart`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L269), [`Contraction.PlacedList.IsMatching`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L61), [`Contraction.PlacedList.equations`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean#L100), [`Contraction.PlacedList.contractWith`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean#L210), [`Contraction.PlacedList.subst`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L124), [`Contraction.PlacedList.itemVars`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean#L202), [`Contraction.PlacedList.principal_renames_apart`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Locality.lean#L129), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199).
 - Cites: [Definition 2.7](#str-011), [Lemma A.1](#str-178).
 - Cited by: [Lemma 4.5](#str-048), [Remark 4.6](#str-049), [Lemma A.14](#str-188).
 - Fingerprint `62917c6891473134`, proofs `91d0449414fcba36`.
@@ -668,7 +670,7 @@ not occur in $K/N$.
 
 <a id="str-013"></a>
 
-- Label `calculus:plain`; [sections/s2-calculus.tex:374–390](../sections/s2-calculus.tex#L374); Section 2.4 (Plain programmes and interactions).
+- Label `calculus:plain`; [sections/s2-calculus.tex:393–409](../sections/s2-calculus.tex#L393); Section 2.4 (Plain programmes and interactions).
 - Cited by: [Definition 3.6](#str-023).
 - Fingerprint `912a5e8a0affec77`.
 
@@ -694,7 +696,7 @@ has a partner in $\lit(P)$.
 
 <a id="str-014"></a>
 
-- Label `calculus:interaction`; [sections/s2-calculus.tex:407–434](../sections/s2-calculus.tex#L407); Section 2.4 (Plain programmes and interactions).
+- Label `calculus:interaction`; [sections/s2-calculus.tex:426–453](../sections/s2-calculus.tex#L426); Section 2.4 (Plain programmes and interactions).
 - Cited by: [Definition 3.7](#str-024).
 - Fingerprint `5c122b84a23d2277`.
 
@@ -730,7 +732,7 @@ two links between the same two instances, are allowed.
 
 <a id="str-015"></a>
 
-- Label `calculus:residual`; [sections/s2-calculus.tex:439–447](../sections/s2-calculus.tex#L439); Section 2.4 (Plain programmes and interactions).
+- Label `calculus:residual`; [sections/s2-calculus.tex:458–466](../sections/s2-calculus.tex#L458); Section 2.4 (Plain programmes and interactions).
 - Fingerprint `f55ae2edae6200f2`.
 
 ```latex
@@ -747,7 +749,7 @@ r(\Gamma) := \bigl(\, e_o[\theta_\Gamma] \,\bigr)_{o \in \occ(\Gamma)
 
 <a id="str-016"></a>
 
-- Label `calculus:iso`; [sections/s2-calculus.tex:472–479](../sections/s2-calculus.tex#L472); Section 2.4 (Plain programmes and interactions).
+- Label `calculus:iso`; [sections/s2-calculus.tex:491–498](../sections/s2-calculus.tex#L491); Section 2.4 (Plain programmes and interactions).
 - Cited by: [Example 1.4](#str-004).
 - Fingerprint `9ba626ed2ac0699e`.
 
@@ -764,7 +766,7 @@ class of interactions.
 
 <a id="str-017"></a>
 
-- Label `calculus:completeness`; [sections/s2-calculus.tex:500–509](../sections/s2-calculus.tex#L500); Section 2.5 (Completeness).
+- Label `calculus:completeness`; [sections/s2-calculus.tex:519–528](../sections/s2-calculus.tex#L519); Section 2.5 (Completeness).
 - Fingerprint `82b13d5444d169a1`.
 
 ```latex
@@ -2624,7 +2626,8 @@ Let $m$ be a multiplicity and $L$ a set of types.
 
 - Label `cor:counting-stages`; [sections/s4-staging.tex:2412–2440](../sections/s4-staging.tex#L2412); Section 4.5 (Multiplicities).
 - Proofs: [sections/app-proofs-staging.tex:456–494](../sections/app-proofs-staging.tex#L456).
-- Status: by hand, proof in the paper
+- Status: partly Lean: (1), for every contraction system with (C2), and (2), for every contraction system with (C1)–(C4), both for every groupoid X over R_k: (1) Contraction.ContractionSystem.tsum_one_div_natCard_forgetStageMarks, with U_m Contraction.ContractionSystem.forgetStageMarks and N_m Contraction.ContractionSystem.Execution.stageMarkCount; (2) for n ≥ 1 Contraction.ContractionSystem.classMass_symbolStages and for n = 0 Contraction.ContractionSystem.classMass_eq_tsum_symbolSelection_empty, with μ Contraction.GroupoidOver.classMass, at a34a11c3; U_m is U_{(m, R)} read into Int_{(|m|, R)}(X) by the identity on executions, the sums are unordered sums in [0, ∞], and in (2) the sets A_i are a list; by hand: (3), on stellar resolution, which rests on Lemmas "Stellar resolution is a contraction system" and "The stellar reading"
+- Lean: [`Contraction.ContractionSystem.tsum_one_div_natCard_forgetStageMarks`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L296), [`Contraction.ContractionSystem.forgetStageMarks`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L218), [`Contraction.ContractionSystem.Execution.stageMarkCount`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L232), [`Contraction.ContractionSystem.classMass_symbolStages`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L420), [`Contraction.ContractionSystem.classMass_eq_tsum_symbolSelection_empty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L442), [`Contraction.GroupoidOver.classMass`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L111).
 - Cites: [Proposition 4.20](#str-402), [Theorem 4.34](#str-076), [Lemma 4.11](#str-054).
 - Cited by: [Corollary 4.37](#str-079), [Theorem 4.40](#str-082).
 - Fingerprint `e99d80e4cd8920a4`, proofs `f12c00acd148d6ea`.
@@ -2663,8 +2666,8 @@ Let $m$ be a multiplicity and $X$ a groupoid over $\Rk$.
 
 <a id="str-079"></a>
 
-- Label `cor:two-stages`; [sections/s4-staging.tex:2453–2472](../sections/s4-staging.tex#L2453); Section 4.5 (Multiplicities).
-- Proofs: [sections/s4-staging.tex:2475–2483](../sections/s4-staging.tex#L2475).
+- Label `cor:two-stages`; [sections/s4-staging.tex:2465–2484](../sections/s4-staging.tex#L2465); Section 4.5 (Multiplicities).
+- Proofs: [sections/s4-staging.tex:2487–2495](../sections/s4-staging.tex#L2487).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.34](#str-076), [Corollary 4.36](#str-078).
 - Cited by: [Remark 4.41](#str-083).
@@ -2695,8 +2698,8 @@ Let $A$ and $B$ be sets of symbols and $X$ a groupoid over $\Rk$.
 
 <a id="str-080"></a>
 
-- Label `thm:exactness`; [sections/s4-staging.tex:2489–2503](../sections/s4-staging.tex#L2489); Section 4.5 (Multiplicities).
-- Proofs: [sections/s4-staging.tex:2506–2515](../sections/s4-staging.tex#L2506).
+- Label `thm:exactness`; [sections/s4-staging.tex:2501–2515](../sections/s4-staging.tex#L2501); Section 4.5 (Multiplicities).
+- Proofs: [sections/s4-staging.tex:2518–2527](../sections/s4-staging.tex#L2518).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.35](#str-077), [Theorem 4.34](#str-076), [Lemma 4.5](#str-048).
 - Cited by: [Remark 4.41](#str-083), [Proposition 4.42](#str-084).
@@ -2722,7 +2725,7 @@ three conditions are equivalent.
 
 <a id="str-081"></a>
 
-- Label `cor:factorisation`; [sections/s4-staging.tex:2528–2551](../sections/s4-staging.tex#L2528); Section 4.5 (Multiplicities).
+- Label `cor:factorisation`; [sections/s4-staging.tex:2540–2563](../sections/s4-staging.tex#L2540); Section 4.5 (Multiplicities).
 - Proofs: [sections/app-proofs-staging.tex:496–534](../sections/app-proofs-staging.tex#L496).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.35](#str-077), [Theorem 4.34](#str-076), [Proposition 4.20](#str-402), [Theorem 4.18](#str-061).
@@ -2757,7 +2760,7 @@ groupoid of the factorisations of $\Delta$.
 
 <a id="str-082"></a>
 
-- Label `thm:idempotence`; [sections/s4-staging.tex:2574–2606](../sections/s4-staging.tex#L2574); Section 4.5 (Multiplicities).
+- Label `thm:idempotence`; [sections/s4-staging.tex:2586–2618](../sections/s4-staging.tex#L2586); Section 4.5 (Multiplicities).
 - Proofs: [sections/app-proofs-staging.tex:536–586](../sections/app-proofs-staging.tex#L536).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.19](#str-062), [Lemma 4.22](#str-064), [Theorem 4.24](#str-066), [Corollary 4.36](#str-078).
@@ -2802,7 +2805,7 @@ Let $L$ be a set of types and $A$ a set of symbols.
 
 <a id="str-083"></a>
 
-- Label `rem:multiplicity-scope`; [sections/s4-staging.tex:2630–2668](../sections/s4-staging.tex#L2630); Section 4.5 (Multiplicities).
+- Label `rem:multiplicity-scope`; [sections/s4-staging.tex:2642–2680](../sections/s4-staging.tex#L2642); Section 4.5 (Multiplicities).
 - Cites: [Theorem 4.24](#str-066), [Corollary 4.35](#str-077), [Theorem 4.34](#str-076), [Theorem 4.38](#str-080), [Corollary 4.37](#str-079), [Lemma 4.9](#str-052), [Lemma 4.22](#str-064).
 - Cites sections: `sec:polynomial`.
 - Fingerprint `28a05d33b7a2f359`.
@@ -2851,7 +2854,7 @@ supports add only where nothing cancels.
 
 <a id="str-084"></a>
 
-- Label `prop:staging-witnesses`; [sections/s4-staging.tex:2746–2847](../sections/s4-staging.tex#L2746); Section 4.6 (What staging uses).
+- Label `prop:staging-witnesses`; [sections/s4-staging.tex:2758–2859](../sections/s4-staging.tex#L2758); Section 4.6 (What staging uses).
 - Proofs: [sections/app-proofs-staging.tex:592–822](../sections/app-proofs-staging.tex#L592).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.9](#str-026), [Corollary 4.35](#str-077), [Theorem 4.38](#str-080), [Theorem 4.24](#str-066), [Theorem 4.40](#str-082), [Definition 2.7](#str-011), [Lemma 4.5](#str-048), [Fact 2.4](#str-008), [Example 4.29](#str-071), [Example 6.6](#str-106), [Example 6.1](#str-101), [Lemma 4.19](#str-062).

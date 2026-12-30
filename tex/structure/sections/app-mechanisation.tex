@@ -42,7 +42,10 @@ commit \texttt{f2f38184} for Lemmas~\ref{lem:fibred-cardinality},
 and at commit \texttt{e6feedd8} for the rest of it, and at commit
 \texttt{7f7513c5} for Corollary~\ref{cor:characters-executions}, and at
 commit \texttt{143f8608} for Corollary~\ref{cor:factoring}, and at commits
-\texttt{c0bffab5} and \texttt{c11c43bd} for Corollary~\ref{thm:gassmann},
+and at commit \texttt{f925aa18} for Lemmas~\ref{lem:principal-unique}
+and~\ref{lem:locality},
+\texttt{c0bffab5} and \texttt{c11c43bd} for Corollary~\ref{thm:gassmann}, and at
+commit \texttt{a34a11c3} for Corollary~\ref{cor:counting-stages},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -97,8 +100,14 @@ that no item covers and says what is by hand; ``package'' refers to its
 section on the second package.}
 \label{tab:lean}
 \endlastfoot
+Lemma~\ref{lem:principal-unique} & package &
+  as stated, for finite sets of equations, read as lists, for families on
+  any index type \\
 Facts~\ref{fact:descent} and~\ref{fact:staged-unification} & F31, F33 &
   as stated, with lists of equations for sets \\
+Lemma~\ref{lem:locality} & package &
+  as stated, with lists of equations for sets and the positions of all
+  lists in one type \\
 Lemma~\ref{proofs-calculus:outside} & --- &
   (1) and~(2), with lists of equations for sets; (3) is by hand \\
 Definitions~\ref{def:completion}, \ref{def:execution}
@@ -221,6 +230,14 @@ Proposition~\ref{prop:coherence};
   selections that give marks to every pair of types; the equality of the
   other composites, with more stages or more units, and the statement for
   programmes are by hand \\
+Corollary~\ref{cor:counting-stages}(1) and~(2) & package &
+  as stated, (1) for every contraction system with \textup{(C2)} and~(2) for
+  every contraction system with \textup{(C1)}--\textup{(C4)}, both for every
+  groupoid over $\Rk$; with $U_m$ the map $U_{(m, \selr)}$ of
+  Proposition~\ref{staging:prop:compare} read into $\Int_{(|m|, \selr)}(X)$
+  by the identity on executions, the sums unordered sums in $[0, \infty]$,
+  and in~(2) the sets $A_i$ a list, with $n = 0$ a separate statement; (3),
+  on stellar resolution, is by hand \\
 Theorem~\ref{thm:staging} & package &
   for $X$ whose groups are trivial and $W$ free of $A$: expansion is an
   equivalence of groupoids from $\Int_B(X_A + W)$ onto
