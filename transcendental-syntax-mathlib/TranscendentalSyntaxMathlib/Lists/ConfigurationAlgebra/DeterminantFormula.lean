@@ -8,9 +8,10 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Wick
 # The determinant and execution formula
 
 Paper II (Algebra) at main 34894defa, Section 7.2: Theorem 7.6 (ALG-099), *Determinant and
-execution formula*, for the series of edges of Definition 7.5, proved directly on the ground
-algebra of Proposition 7.1 from the formal Gaussian expectation of Theorem 7.2 (ALG-097), *Wick*;
-the paper's proof, through Lemma 7.7 (ALG-100), is not formalised. For locations `λ_i` listed
+execution formula*, for the series of edges of Definition 7.5, by a Lean proof on the ground
+algebra of Proposition 7.1, from the formal Gaussian expectation of Theorem 7.2 (ALG-097), *Wick*,
+other than the paper's proof through Lemma 7.7 (ALG-100), which is not formalised. For locations
+`λ_i` listed
 without repetition and a matrix `Ω` of series without constant term, the series of edges is
 `S = ∑_{i,j} Ω_{ij} [λ_i⁻, λ_j⁺]` (`seriesOfEdges`, with the edges `edge`), and
 `S_A = -log det(1 - Ω_AA) [] + ∑_{λ, λ' ∈ U_∂} Ω^∂_{λλ'} [λ⁻, λ'⁺]` with
@@ -20,8 +21,10 @@ without repetition and a matrix `Ω` of series without constant term, the series
 * On the ground algebra, with `φ̄_λ = [λ⁻]` and `φ_λ = [λ⁺]`, the series of edges of `K` is
   `∑_{i,j} K_{ij} φ̄_{λ_i} φ_{λ_j}` (`groundEdges`), with its partial derivatives
   (`coefficientwise_pderiv_neg_groundEdges`, `coefficientwise_pderiv_pos_groundEdges`).
-* The key identity `e^{Δ_A} e^S = det(1 - P_A Ω)⁻¹ e^Q`, where `P_A` is the diagonal projection
-  on the locations on `A` (`onMatrix`) and `Q` is the series of edges of `M = Ω (1 - P_A Ω)⁻¹`
+* The key identity `e^{Δ_A} e^S = det(1 - P_A Ω)⁻¹ e^Q`, with `e^{Δ_A}` the exponential of the
+  Laplacian in the formal Gaussian expectation of Theorem 7.2, where `P_A` is the diagonal
+  projection on the locations on `A` (`onMatrix`) and `Q` is the series of edges of
+  `M = Ω (1 - P_A Ω)⁻¹`
   (`coefficientwise_locExp_seriesExp_groundEdges`): both sides solve the causal equation
   `H' = ∑_{i,j} Ω'_{ij} T_i T'_j H` (`edgeField`, `eq_of_derivative_eq_of_causal`), with
   `T_i = φ̄_{λ_i} + [λ_i on A] ∂/∂φ_{λ_i}` and `T'_j = φ_{λ_j} + [λ_j on A] ∂/∂φ̄_{λ_j}`
@@ -35,6 +38,9 @@ without repetition and a matrix `Ω` of series without constant term, the series
   (`groundAlgHom_X_mul_X`, `map_groundAlgHom_groundEdges`).
 * The logarithm: `log (c e^T) = log c + T` (`seriesLog_map_mul_seriesExp`) and
   `log c⁻¹ = -log c` (`seriesLog_inv`).
+* For a derivation `D`, the cases of the Leibniz rule and the chain rule of
+  `MultiplicityOperators.lean` (`leibniz_of_derivation`, `coefficientwise_derivation_mul`,
+  `coefficientwise_derivation_seriesExp`).
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `ConfigurationAlgebra` (`Algebra.lean`); `Configuration.mk` (`Configuration.lean`); `hide`
@@ -54,14 +60,14 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 and `constantCoeff_effectiveBoundary` (`Boundary/Elimination.lean`), `derivative_harmonic`
 (`FormalHarmonic.lean`), `constantCoeff_det_one_sub` and `derivative_det_one_sub`
 (`FormalLogDet.lean`), and `geometric`, `geometric_mul_one_sub` and `one_sub_mul_geometric`
-(`SeriesGeometric.lean`); and `MatrixVariation.map_derivation_mul` (`TraceDerivative.lean`); and
-from `TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`, in the namespace
-`MultiplicityOperators`: `coefficientwise`, `coeff_coefficientwise`,
-`coeff_mul_coefficientwise_congr`, `coefficientwise_C`, `coefficientwise_add_left`,
-`coefficientwise_derivation_mul`, `coefficientwise_derivative`, `coefficientwise_map_mul`,
-`coefficientwise_mul`, `coefficientwise_mulLeft`, `coefficientwise_seriesExp`,
-`coefficientwise_sum`, `coefficientwise_zero_left` and `constantCoeff_coefficientwise`. The core
-declarations used are `Sign`, `Sign.neg` and `Sign.pos`.
+(`SeriesGeometric.lean`); `MatrixVariation.map_derivation_mul` (`TraceDerivative.lean`); and
+`FormalSeries.coeff_mul_congr` (`FormalGeometric.lean`); and from
+`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`: in the namespace
+`MultiplicityOperators`, `coefficientwise`, `coeff_coefficientwise`, `coefficientwise_add_left`,
+`coefficientwise_map_mul`, `coefficientwise_mul`, `coefficientwise_mulLeft`,
+`coefficientwise_sum`, `coefficientwise_zero_left` and `constantCoeff_coefficientwise`; and
+`coefficientwise_C`, `coefficientwise_derivative`, `coefficientwise_mul_of_leibniz` and
+`coefficientwise_seriesExp`. The core declarations used are `Sign`, `Sign.neg` and `Sign.pos`.
 -/
 
 namespace Contraction
@@ -69,6 +75,34 @@ namespace Contraction
 open Finset PowerSeries MultiplicityOperators MatrixSeries MatrixVariation
 
 universe u
+
+/-! ## Derivations applied coefficientwise -/
+
+section Derivations
+
+variable {k A : Type*} [Field k] [CommRing A] [Algebra k A]
+
+/-- A derivation, as a linear map, satisfies the Leibniz rule of `coefficientwise_seriesExp`. -/
+theorem leibniz_of_derivation (D : Derivation k A A) (x y : A) :
+    (D : Module.End k A) (x * y) = (D : Module.End k A) x * y + x * (D : Module.End k A) y := by
+  simp only [Derivation.coeFn_coe, Derivation.leibniz, smul_eq_mul]
+  ring
+
+/-- A derivation applied coefficientwise is a derivation of the series. -/
+theorem coefficientwise_derivation_mul (D : Derivation k A A) (F G : PowerSeries A) :
+    coefficientwise (D : Module.End k A) (F * G) =
+      coefficientwise (D : Module.End k A) F * G + F * coefficientwise (D : Module.End k A) G :=
+  coefficientwise_mul_of_leibniz (leibniz_of_derivation D) F G
+
+/-- The chain rule for a derivation: it takes `e^Q` to `D(Q) e^Q`, for a series `Q` without
+constant term. -/
+theorem coefficientwise_derivation_seriesExp [Algebra ℚ A] (D : Derivation k A A)
+    {Q : PowerSeries A} (hQ : constantCoeff Q = 0) :
+    coefficientwise (D : Module.End k A) (seriesExp Q) =
+      coefficientwise (D : Module.End k A) Q * seriesExp Q :=
+  coefficientwise_seriesExp (leibniz_of_derivation D) hQ
+
+end Derivations
 
 section Edges
 
@@ -264,7 +298,9 @@ theorem coeff_edgeField_congr (A : Set Symbol) (loc : ι → GroundLocation Symb
     (h : ∀ m ≤ n, coeff m G = coeff m H) :
     coeff n (edgeField A loc Ω G) = coeff n (edgeField A loc Ω H) := by
   simp only [edgeField, map_sum]
-  exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => coeff_mul_coefficientwise_congr _ _ h
+  refine sum_congr rfl fun i _ => sum_congr rfl fun j _ =>
+    FormalSeries.coeff_mul_congr _ _ _ _ n (fun _ _ => rfl) fun m hm => ?_
+  rw [coeff_coefficientwise, coeff_coefficientwise, h m hm]
 
 /-- The left side solves the differential equation. -/
 theorem derivative_coefficientwise_locExp_seriesExp [CharZero k] (A : Set Symbol)
@@ -382,7 +418,7 @@ theorem coefficientwise_posOperator_seriesExp [CharZero k] (A : Set Symbol)
   · have hrow : (fun b => (onMatrix k A loc * M) j b) = fun b => M j b := by
       funext b
       rw [onMatrix, Matrix.diagonal_mul, ite_eq_left hj, one_mul]
-    rw [ite_eq_left hj, coefficientwise_seriesExp _ hQ,
+    rw [ite_eq_left hj, coefficientwise_derivation_seriesExp _ hQ,
       coefficientwise_pderiv_neg_groundEdges hloc, hrow]
   · have hrow : (fun b => (onMatrix k A loc * M) j b) = 0 := by
       funext b
@@ -413,7 +449,7 @@ theorem coefficientwise_negOperator_mul_seriesExp [CharZero k] (A : Set Symbol)
       funext a
       rw [onMatrix, Matrix.mul_diagonal, ite_eq_left hi, mul_one]
     rw [ite_eq_left hi, coefficientwise_derivation_mul,
-      coefficientwise_pderiv_pos_groundPosForm hloc, coefficientwise_seriesExp _ hQ,
+      coefficientwise_pderiv_pos_groundPosForm hloc, coefficientwise_derivation_seriesExp _ hQ,
       coefficientwise_pderiv_pos_groundEdges hloc, hcol, onMatrix, Matrix.diagonal_apply_eq,
       ite_eq_left hi, one_mul]
     ring
@@ -503,7 +539,7 @@ theorem coefficientwise_locExp_seriesExp_groundEdges [CharZero k] (A : Set Symbo
   have hB := constantCoeff_onMatrix_mul A loc hΩ
   have hM := constantCoeff_mul_eq_zero (N := geometric (onMatrix k A loc * Ω)) hΩ
   refine eq_of_derivative_eq_of_causal (L := edgeField A loc Ω)
-    (fun G H n h => coeff_edgeField_congr A loc Ω h)
+    (fun n h => coeff_edgeField_congr A loc Ω h)
     (derivative_coefficientwise_locExp_seriesExp A loc hΩ) (derivative_gaussianSide A hloc hΩ) ?_
   rw [constantCoeff_coefficientwise, constantCoeff_seriesExp (constantCoeff_groundEdges loc hΩ),
     map_mul, constantCoeff_seriesExp (constantCoeff_groundEdges loc hM), mul_one,

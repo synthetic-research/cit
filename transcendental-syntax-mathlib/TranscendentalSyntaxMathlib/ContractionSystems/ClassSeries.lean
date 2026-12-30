@@ -1,5 +1,4 @@
 import TranscendentalSyntaxMathlib.ContractionSystems.ExactConditions
-import TranscendentalSyntaxMathlib.ContractionSystems.OrderTwoOperators
 import TranscendentalSyntaxMathlib.ContractionSystems.RequiredPositionSeries
 
 /-!
@@ -46,7 +45,7 @@ The package declarations used are `LinearContractionSystem` with `TypesKept`, `N
 `Classes`, `rep` and `ClassAlgebra` (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`);
 `algebraExpectation` (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`);
 `MultiplicityOperators.coefficientwise`, `coeff_coefficientwise`, `coefficientwise_mul`,
-`coefficientwise_one` and `support_add_nat`
+`coefficientwise_one`, `support_add_nat` and `coefficientwise_C`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`). No core declaration
 is used.
 -/

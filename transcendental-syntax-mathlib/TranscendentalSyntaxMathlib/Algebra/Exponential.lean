@@ -20,10 +20,13 @@ gives these facts for any locally nilpotent linear operator on a vector space.
   a field of characteristic `0`.
 * `locExp_comm`: an operator commuting with `D` commutes with `e^D`.
 * `locExp_apply_of_commutator`: if `D T = T D + S` and `S` commutes with `D`, then
-  `e^D T = T e^D + S e^D` over a field of characteristic `0` (`locExp_mul_of_commutator`, as
-  operators), from `D^{n+1} T = T D^{n+1} + (n + 1) S Dⁿ` (`pow_succ_apply_of_commutator`). Paper II
-  at main 34894defa moves its Gaussian expectation past a literal this way in the direct proof of
-  Theorem 7.6 (`Lists/ConfigurationAlgebra/LaplacianCommutators.lean`).
+  `e^D T = T e^D + S e^D` for a locally nilpotent `D` over a field of characteristic `0`
+  (`locExp_mul_of_commutator`, as operators), from `D^{n+1} T = T D^{n+1} + (n + 1) S Dⁿ`
+  (`pow_succ_apply_of_commutator`), which holds over any field. With it,
+  `Lists/ConfigurationAlgebra/LaplacianCommutators.lean` moves the exponential of the Laplacian in
+  the formal Gaussian expectation of Theorem 7.2 of Paper II past a literal, a tool for a Lean
+  proof of Theorem 7.6 (ALG-099) on the ground algebra, other than the paper's proof through
+  Lemma 7.7.
 -/
 
 namespace Contraction
