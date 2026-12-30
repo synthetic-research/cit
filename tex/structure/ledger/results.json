@@ -1129,43 +1129,53 @@
    "end_line": 434,
    "section": "3.4",
    "section_title": "Execution is a programme",
-   "status_class": "partly Lean",
-   "status": "partly Lean: for two programmes on the same indices, the instances kept and at each index a renaming of its labelled list that keeps the labels (Contraction.LabelledRenaming): (1) Contraction.complementary_labels_movePositions_iff, Contraction.connected_movePositions_iff, Contraction.solvable_movePositions_iff, Contraction.completeRelative_movePositions_iff; (2) read as residuals that are variants, with a permutation of the unlinked occurrences, Contraction.residualWith_movePositions_perm, Contraction.residual_variant_movePositions, at main 6afc9a01; by hand: other bijections of the instances, morphisms that rename labels or depend on the instance, and the map of occurrences itself as the morphism of (2), proof in the paper",
+   "status_class": "Lean",
+   "status": "Lean, for every groupoid over Paper I's R_c on finite types of positions, a programme being one (Contraction.StellarList.Programme): (1) Contraction.StellarList.GroupoidOver.admissible_occurrenceMap_iff, Contraction.StellarList.GroupoidOver.connected_occurrenceMap_iff, Contraction.StellarList.GroupoidOver.solvable_occurrenceMap_iff and Contraction.StellarList.GroupoidOver.completeOn_occurrenceMap_iff; (2) Contraction.StellarList.GroupoidOver.residualHom, with Contraction.StellarList.GroupoidOver.residualHom_toEquiv_apply; at af1adab2. There the morphisms of R_c are Contraction.StellarList.Hom; the instances of an interaction, with their objects, are a family, Contraction.ContractionSystem.Family, and its occurrences the positions of the family; the variables of each instance are renamed apart injectively, through the code of the instance; and the map of occurrences carries the links of one interaction onto those of the other when the image of the first set of links is the second; and R is any set of labels, expressions up to renaming",
    "lean": [
     {
-     "name": "Contraction.LabelledRenaming",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
-     "line": 86
+     "name": "Contraction.StellarList.Programme",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarGroupoids.lean",
+     "line": 108
     },
     {
-     "name": "Contraction.complementary_labels_movePositions_iff",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
-     "line": 357
+     "name": "Contraction.StellarList.GroupoidOver.admissible_occurrenceMap_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 401
     },
     {
-     "name": "Contraction.connected_movePositions_iff",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
-     "line": 369
+     "name": "Contraction.StellarList.GroupoidOver.connected_occurrenceMap_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 433
     },
     {
-     "name": "Contraction.solvable_movePositions_iff",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
-     "line": 397
+     "name": "Contraction.StellarList.GroupoidOver.solvable_occurrenceMap_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 467
     },
     {
-     "name": "Contraction.completeRelative_movePositions_iff",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
-     "line": 377
+     "name": "Contraction.StellarList.GroupoidOver.completeOn_occurrenceMap_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 478
     },
     {
-     "name": "Contraction.residualWith_movePositions_perm",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
-     "line": 262
+     "name": "Contraction.StellarList.GroupoidOver.residualHom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 520
     },
     {
-     "name": "Contraction.residual_variant_movePositions",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
-     "line": 311
+     "name": "Contraction.StellarList.GroupoidOver.residualHom_toEquiv_apply",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 540
+    },
+    {
+     "name": "Contraction.StellarList.Hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 386
+    },
+    {
+     "name": "Contraction.ContractionSystem.Family",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean",
+     "line": 105
     }
    ],
    "proofs": [
@@ -1207,17 +1217,87 @@
    "title": "The residual functor",
    "label": "prop:groupoid",
    "file": "sections/s3-remember.tex",
-   "line": 459,
-   "end_line": 476,
+   "line": 462,
+   "end_line": 479,
    "section": "3.4",
    "section_title": "Execution is a programme",
-   "status_class": "partly Lean",
-   "status": "partly Lean: for plain programmes, the plain residuals of isomorphic interactions are variants (Interaction.Iso.resolvent_variant), at main 8438f77d; by hand: the rest, proof in the paper",
+   "status_class": "Lean",
+   "status": "Lean, for every groupoid over Paper I's R_c on finite types of positions, a programme being one, with Int_{A,R}(X) Contraction.StellarList.GroupoidOver.InteractionGroupoid A R and Int_A(X) Contraction.StellarList.Programme.InteractionGroupoid: (1) Contraction.StellarList.GroupoidOver.isIso_interactionGroupoid, Contraction.StellarList.GroupoidOver.finite_hom_interactionGroupoid and Contraction.StellarList.GroupoidOver.acceptedOn_image_iff; (2) Contraction.StellarList.GroupoidOver.residualFunctor, with Contraction.StellarList.GroupoidOver.residualFunctor_map_apply and Contraction.StellarList.GroupoidOver.posMap_eq_occurrenceMap; (3) Contraction.StellarList.GroupoidOver.interactionWeight_eq_of_hom, Contraction.StellarList.GroupoidOver.interactionDegree_eq_of_hom, Contraction.StellarList.GroupoidOver.nonempty_iso_residual and Contraction.StellarList.GroupoidOver.exists_perm_plainResidual; at af1adab2. There Int_{A,R}(X) is the category of elements of the accepted sets of links, Contraction.IndexedFamily.PairProperty.Elements, with the readings of Transport, and the weight and the degree of an interaction are those of its family of instances, Contraction.StellarList.GroupoidOver.interactionWeight and Contraction.StellarList.GroupoidOver.interactionDegree",
    "lean": [
     {
-     "name": "Interaction.Iso.resolvent_variant",
-     "path": "transcendental-syntax/TranscendentalSyntax/Interactions/Invariance.lean",
-     "line": 342
+     "name": "Contraction.StellarList.GroupoidOver.InteractionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 583
+    },
+    {
+     "name": "Contraction.StellarList.Programme.InteractionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 676
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.isIso_interactionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 622
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.finite_hom_interactionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 587
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.acceptedOn_image_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 563
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.residualFunctor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 598
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.residualFunctor_map_apply",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 614
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.posMap_eq_occurrenceMap",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 554
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.interactionWeight_eq_of_hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 657
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.interactionDegree_eq_of_hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 663
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.nonempty_iso_residual",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 627
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.exists_perm_plainResidual",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 634
+    },
+    {
+     "name": "Contraction.IndexedFamily.PairProperty.Elements",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean",
+     "line": 277
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.interactionWeight",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 647
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.interactionDegree",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarInteractions.lean",
+     "line": 653
     }
    ],
    "proofs": [
@@ -1251,8 +1331,8 @@
    "title": "Execution",
    "label": "def:execution",
    "file": "sections/s3-remember.tex",
-   "line": 489,
-   "end_line": 504,
+   "line": 509,
+   "end_line": 524,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1279,8 +1359,8 @@
    "title": null,
    "label": "prop:execution-programme",
    "file": "sections/s3-remember.tex",
-   "line": 506,
-   "end_line": 509,
+   "line": 526,
+   "end_line": 529,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1289,8 +1369,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 512,
-     "end_line": 518
+     "line": 532,
+     "end_line": 538
     }
    ],
    "cites": [
@@ -1324,8 +1404,8 @@
    "title": "Covers",
    "label": "fact:covers",
    "file": "sections/s3-remember.tex",
-   "line": 535,
-   "end_line": 541,
+   "line": 555,
+   "end_line": 561,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "Lean",
@@ -1378,8 +1458,8 @@
    "title": "Residuals never link",
    "label": "cor:exposed",
    "file": "sections/s3-remember.tex",
-   "line": 551,
-   "end_line": 561,
+   "line": 571,
+   "end_line": 581,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1388,8 +1468,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 564,
-     "end_line": 573
+     "line": 584,
+     "end_line": 593
     }
    ],
    "cites": [
@@ -1414,8 +1494,8 @@
    "title": "Equivalence over $\\Rc$",
    "label": "def:equivalence",
    "file": "sections/s3-remember.tex",
-   "line": 585,
-   "end_line": 590,
+   "line": 605,
+   "end_line": 610,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1442,8 +1522,8 @@
    "title": "Execution respects equivalence",
    "label": "lem:A2",
    "file": "sections/s3-remember.tex",
-   "line": 600,
-   "end_line": 606,
+   "line": 620,
+   "end_line": 626,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1495,8 +1575,8 @@
    "title": "Forgetting",
    "label": "def:forget",
    "file": "sections/s3-remember.tex",
-   "line": 623,
-   "end_line": 631,
+   "line": 643,
+   "end_line": 651,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1521,8 +1601,8 @@
    "title": "Equivalent obligations",
    "label": "prop:obligations-equivalent",
    "file": "sections/s3-remember.tex",
-   "line": 649,
-   "end_line": 668,
+   "line": 669,
+   "end_line": 688,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "by hand",
@@ -1531,8 +1611,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 671,
-     "end_line": 683
+     "line": 691,
+     "end_line": 703
     }
    ],
    "cites": [
@@ -1553,8 +1633,8 @@
    "title": "Pruning",
    "label": "def:pruning",
    "file": "sections/s3-remember.tex",
-   "line": 702,
-   "end_line": 710,
+   "line": 722,
+   "end_line": 730,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "none",
@@ -1579,8 +1659,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-remember.tex",
-   "line": 712,
-   "end_line": 720,
+   "line": 732,
+   "end_line": 740,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "by hand",
@@ -1620,8 +1700,8 @@
    "title": "Executing private symbols",
    "label": "prop:private-execution",
    "file": "sections/s3-remember.tex",
-   "line": 728,
-   "end_line": 742,
+   "line": 748,
+   "end_line": 762,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",
@@ -1665,8 +1745,8 @@
    "title": "Labels and requirements at work",
    "label": "ex:labels-at-work",
    "file": "sections/s3-remember.tex",
-   "line": 759,
-   "end_line": 805,
+   "line": 779,
+   "end_line": 825,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",

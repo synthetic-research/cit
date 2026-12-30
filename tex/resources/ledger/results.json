@@ -3690,45 +3690,35 @@
    "end_line": 293,
    "section": "5.3",
    "section_title": "A finite set of ground terms",
-   "status_class": "partly Lean",
-   "status": "partly Lean: for rules whose variables each occur at one depth and whose outputs have no new variable, over any set of symbols, with K the ground terms of bounded height over a finite list of symbols that contains a fallback symbol, the other symbols being folded into it, Contraction.CyclicWord.trace_groundPaths, Contraction.CyclicWord.card_pathWitness_le, Contraction.CyclicWord.card_pathWitness_pos_iff, Contraction.CyclicWord.bounded_multiplicity, Contraction.CyclicWord.tupleMass_trace_bounds, Contraction.CyclicWord.tupleMass_eq_wordSum, at main 603d9447; by hand: an arbitrary finite K that keeps every word",
+   "status_class": "Lean",
+   "status": "Lean: for any finite K given as the terms e g for g in a finite type X (the paper's K: X the subtype of the elements of K, e the inclusion), over any set of symbols, Contraction.CyclicWord.bridge_word and Contraction.CyclicWord.bridge_trace_bounds, at c7c798d88; the display with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; that the set of Lemma lem:truncation is such a K, for balanced rules, is that lemma",
    "lean": [
     {
-     "name": "Contraction.CyclicWord.trace_groundPaths",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
-     "line": 87
+     "name": "Contraction.CyclicWord.bridge_word",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean",
+     "line": 100
     },
     {
-     "name": "Contraction.CyclicWord.card_pathWitness_le",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean",
-     "line": 54
-    },
-    {
-     "name": "Contraction.CyclicWord.card_pathWitness_pos_iff",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean",
-     "line": 63
-    },
-    {
-     "name": "Contraction.CyclicWord.bounded_multiplicity",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean",
-     "line": 85
-    },
-    {
-     "name": "Contraction.CyclicWord.tupleMass_trace_bounds",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
-     "line": 155
+     "name": "Contraction.CyclicWord.bridge_trace_bounds",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean",
+     "line": 121
     },
     {
      "name": "Contraction.CyclicWord.tupleMass_eq_wordSum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
-     "line": 176
+     "line": 84
+    },
+    {
+     "name": "Contraction.CyclicWord.coeff_augmented_wordSum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean",
+     "line": 298
     }
    ],
    "proofs": [
     {
      "file": "sections/s5-automaton.tex",
-     "line": 306,
-     "end_line": 316
+     "line": 305,
+     "end_line": 315
     }
    ],
    "cites": [
@@ -3752,29 +3742,24 @@
    "title": "Finiteness",
    "label": "thm:spectral",
    "file": "sections/s5-automaton.tex",
-   "line": 369,
-   "end_line": 378,
+   "line": 368,
+   "end_line": 377,
    "section": "5.4",
    "section_title": "When the scalar is finite",
    "status_class": "partly Lean",
-   "status": "partly Lean: the equivalence, for rules whose variables each occur at one depth and whose outputs have no new variable, with degree 1 and finitely many indices, over any set of symbols, with K as in the bridge, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius, Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace, at main 603d9447; by hand: an arbitrary finite K, the bounds and the test",
+   "status": "partly Lean: the equivalence, with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at e623c4baa; by hand: the bounds and the test",
    "lean": [
     {
-     "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
-     "line": 296
-    },
-    {
-     "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
-     "line": 256
+     "name": "Contraction.CyclicWord.bridge_finite_iff_spectralRadius",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean",
+     "line": 140
     }
    ],
    "proofs": [
     {
      "file": "sections/s5-automaton.tex",
-     "line": 387,
-     "end_line": 400
+     "line": 383,
+     "end_line": 396
     }
    ],
    "cites": [
@@ -3799,8 +3784,8 @@
    "title": null,
    "label": "auto:prop:ground",
    "file": "sections/s5-automaton.tex",
-   "line": 420,
-   "end_line": 426,
+   "line": 416,
+   "end_line": 422,
    "section": "5.4",
    "section_title": "When the scalar is finite",
    "status_class": "cited",
@@ -3825,8 +3810,8 @@
    "title": null,
    "label": "auto:lem:powers",
    "file": "sections/s5-automaton.tex",
-   "line": 497,
-   "end_line": 501,
+   "line": 493,
+   "end_line": 497,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -3860,8 +3845,8 @@
    "title": "Rational values",
    "label": "thm:rational",
    "file": "sections/s5-automaton.tex",
-   "line": 520,
-   "end_line": 559,
+   "line": 516,
+   "end_line": 555,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -3900,8 +3885,8 @@
    "title": "Signed weights",
    "label": "auto:rem:signed",
    "file": "sections/s5-automaton.tex",
-   "line": 582,
-   "end_line": 607,
+   "line": 578,
+   "end_line": 603,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "none",
@@ -3931,8 +3916,8 @@
    "title": "Comparing with one",
    "label": "thm:compare-one",
    "file": "sections/s5-automaton.tex",
-   "line": 613,
-   "end_line": 630,
+   "line": 609,
+   "end_line": 626,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -3967,8 +3952,8 @@
    "title": "One stack",
    "label": "auto:prop:one-stack",
    "file": "sections/s5-automaton.tex",
-   "line": 672,
-   "end_line": 685,
+   "line": 668,
+   "end_line": 681,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -3999,8 +3984,8 @@
    "title": null,
    "label": "auto:lem:reset",
    "file": "sections/s5-automaton.tex",
-   "line": 704,
-   "end_line": 714,
+   "line": 700,
+   "end_line": 710,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -4036,8 +4021,8 @@
    "title": "Outside the fragment",
    "label": "auto:thm:outside",
    "file": "sections/s5-automaton.tex",
-   "line": 736,
-   "end_line": 771,
+   "line": 732,
+   "end_line": 767,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -4135,25 +4120,40 @@
    "end_line": 242,
    "section": "6.2",
    "section_title": "Walks and finite supports",
-   "status_class": "partly Lean",
-   "status": "partly Lean: Contraction.CyclicWord.tupleMass_trace_bounds and Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius, at main 603d9447, for the set K of Lemma lem:truncation; by hand: any finite set K with partial maps, proof in the paper",
+   "status_class": "Lean",
+   "status": "Lean: for any finite set K, given as a finite type X with the partial maps as relations E i, and with solvability read as local solvability, by TranscendentalSyntax.CyclicWord.solvable_iff_local, at main 603d9447, since the hypothesis on K is taken in that form: the display, Contraction.CyclicWord.trace_bounds_of_witness, with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; the criterion, with degree 1 and finitely many indices, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness, at e623c4baa",
    "lean": [
     {
-     "name": "Contraction.CyclicWord.tupleMass_trace_bounds",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
-     "line": 155
+     "name": "CyclicWord.solvable_iff_local",
+     "path": "transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean",
+     "line": 115
     },
     {
-     "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius",
+     "name": "Contraction.CyclicWord.trace_bounds_of_witness",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
-     "line": 296
+     "line": 40
+    },
+    {
+     "name": "Contraction.CyclicWord.tupleMass_eq_wordSum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
+     "line": 84
+    },
+    {
+     "name": "Contraction.CyclicWord.coeff_augmented_wordSum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean",
+     "line": 298
+    },
+    {
+     "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
+     "line": 200
     }
    ],
    "proofs": [
     {
      "file": "sections/s6-deciding.tex",
-     "line": 245,
-     "end_line": 262
+     "line": 255,
+     "end_line": 272
     }
    ],
    "cites": [
@@ -4179,8 +4179,8 @@
    "title": "A sign test",
    "label": "dec:det-test",
    "file": "sections/s6-deciding.tex",
-   "line": 269,
-   "end_line": 273,
+   "line": 279,
+   "end_line": 283,
    "section": "6.2",
    "section_title": "Walks and finite supports",
    "status_class": "by hand",
@@ -4189,8 +4189,8 @@
    "proofs": [
     {
      "file": "sections/s6-deciding.tex",
-     "line": 276,
-     "end_line": 284
+     "line": 286,
+     "end_line": 294
     }
    ],
    "cites": [
@@ -4214,8 +4214,8 @@
    "title": "A succinct sign test",
    "label": "dec:succinct",
    "file": "sections/s6-deciding.tex",
-   "line": 293,
-   "end_line": 300,
+   "line": 303,
+   "end_line": 310,
    "section": "6.2",
    "section_title": "Walks and finite supports",
    "status_class": "by hand",
@@ -4248,8 +4248,8 @@
    "title": "The cost of deciding",
    "label": "thm:table",
    "file": "sections/s6-deciding.tex",
-   "line": 320,
-   "end_line": 342,
+   "line": 330,
+   "end_line": 352,
    "section": "6.3",
    "section_title": "The table",
    "status_class": "partly Lean",
@@ -4313,8 +4313,8 @@
    "title": "Comparing and deciding",
    "label": "dec:rem-order",
    "file": "sections/s6-deciding.tex",
-   "line": 377,
-   "end_line": 429,
+   "line": 387,
+   "end_line": 439,
    "section": "6.3",
    "section_title": "The table",
    "status_class": "none",
@@ -4345,8 +4345,8 @@
    "title": "Frames",
    "label": "dec:compiler",
    "file": "sections/s6-deciding.tex",
-   "line": 503,
-   "end_line": 518,
+   "line": 513,
+   "end_line": 528,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -4383,8 +4383,8 @@
    "title": "Finiteness at one variable",
    "label": "thm:posslp",
    "file": "sections/s6-deciding.tex",
-   "line": 576,
-   "end_line": 582,
+   "line": 586,
+   "end_line": 592,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -4424,8 +4424,8 @@
    "title": "Pivots",
    "label": "dec:pivots",
    "file": "sections/s6-deciding.tex",
-   "line": 592,
-   "end_line": 596,
+   "line": 602,
+   "end_line": 606,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -4459,8 +4459,8 @@
    "title": "A sign filter",
    "label": "dec:sign-filter",
    "file": "sections/s6-deciding.tex",
-   "line": 617,
-   "end_line": 621,
+   "line": 627,
+   "end_line": 631,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -4493,8 +4493,8 @@
    "title": "One weight",
    "label": "dec:one-weight",
    "file": "sections/s6-deciding.tex",
-   "line": 666,
-   "end_line": 696,
+   "line": 676,
+   "end_line": 706,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -4528,8 +4528,8 @@
    "title": "A polynomial support",
    "label": "lem:support",
    "file": "sections/s6-deciding.tex",
-   "line": 727,
-   "end_line": 740,
+   "line": 737,
+   "end_line": 750,
    "section": "6.6",
    "section_title": "Two variables",
    "status_class": "partly Lean",
@@ -4585,8 +4585,8 @@
    "title": "Deciding the rank",
    "label": "thm:rank-complexity",
    "file": "sections/s6-deciding.tex",
-   "line": 839,
-   "end_line": 861,
+   "line": 849,
+   "end_line": 871,
    "section": "6.8",
    "section_title": "Deciding the rank",
    "status_class": "by hand",

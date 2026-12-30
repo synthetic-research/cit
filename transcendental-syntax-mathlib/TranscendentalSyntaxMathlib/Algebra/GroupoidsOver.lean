@@ -17,6 +17,9 @@ weights in `[0, ∞]`, Paper II in the field; here they lie in any type `W`.
   here the results that need them take `[∀ y y', Finite (y ⟶ y')]`.
 * `GroupoidOver.Bundled B W`: the papers' groupoid over `B`, with its objects and the finiteness
   of its hom-sets bundled.
+* `GroupoidOver.baseChange`, `GroupoidOver.Bundled.baseChange`: the base change along a functor
+  `F : B ⥤ B'` and a map of weights `φ : W → W'`, the same groupoid over `B'` through `F`, with
+  the weights `φ(w(y))` and the same degrees.
 * `MapOver X X'`: a map `(G, a)` over `B`, a functor `G` with a natural isomorphism `a : p ⇒ p' G`;
   `MapOver.Keeps`: it keeps weights and degrees.
 * `MapOver.id`, `MapOver.comp`: maps over `B` compose by `(G', a')(G, a) := (G'G, (a'_{Gy} a_y)_y)`,
@@ -34,7 +37,7 @@ namespace Contraction
 
 open CategoryTheory
 
-universe u v u' v' u'' v'' u''' v''' u'''' v'''' w
+universe u v u' v' u'' v'' u''' v''' u'''' v'''' w w'
 
 /-- **A groupoid over** a groupoid `B`: a groupoid `Y` with a functor `p` to `B`, a weight `w(y)`
 in `W` and a degree `n(y)` in `ℕ` for each object, equal on isomorphic objects. -/
@@ -66,6 +69,45 @@ attribute [instance] Bundled.groupoid Bundled.finiteHom
 end GroupoidOver
 
 variable {B : Type u} [Groupoid.{v} B] {W : Type w}
+
+namespace GroupoidOver
+
+variable {B' : Type u''} [Groupoid.{v''} B'] {W' : Type w'} {Y : Type u'} [Groupoid.{v'} Y]
+
+/-- **The base change** of a groupoid over `B` along a functor `F : B ⥤ B'` and a map of weights
+`φ : W → W'`: the same groupoid `Y`, over `B'` through `F`, with the weights `φ(w(y))` and the
+same degrees. -/
+def baseChange (F : B ⥤ B') (φ : W → W') (X : GroupoidOver B W Y) : GroupoidOver B' W' Y where
+  proj := X.proj ⋙ F
+  weight y := φ (X.weight y)
+  degree := X.degree
+  weight_eq_of_hom f := congrArg φ (X.weight_eq_of_hom f)
+  degree_eq_of_hom := X.degree_eq_of_hom
+
+/-- The functor to `B'` of a base change is the functor to `B` followed by `F`. -/
+@[simp] theorem baseChange_proj (F : B ⥤ B') (φ : W → W') (X : GroupoidOver B W Y) :
+    (X.baseChange F φ).proj = X.proj ⋙ F :=
+  rfl
+
+/-- The weights of a base change are the weights read through `φ`. -/
+@[simp] theorem baseChange_weight (F : B ⥤ B') (φ : W → W') (X : GroupoidOver B W Y) (y : Y) :
+    (X.baseChange F φ).weight y = φ (X.weight y) :=
+  rfl
+
+/-- A base change keeps the degrees. -/
+@[simp] theorem baseChange_degree (F : B ⥤ B') (φ : W → W') (X : GroupoidOver B W Y) :
+    (X.baseChange F φ).degree = X.degree :=
+  rfl
+
+/-- **The base change** of a groupoid over `B` with its objects and the finiteness of its hom-sets
+bundled, along a functor `F : B ⥤ B'` and a map of weights `φ : W → W'`: the same objects and
+morphisms, over `B'` through `F`. -/
+def Bundled.baseChange (F : B ⥤ B') (φ : W → W') (X : Bundled.{u, v, u', v', w} B W) :
+    Bundled.{u'', v'', u', v', w'} B' W' where
+  Obj := X.Obj
+  over := X.over.baseChange F φ
+
+end GroupoidOver
 
 /-- **A map over `B`** `(G, a) : Y → Y'`: a functor `G` with a natural isomorphism
 `a : p ⇒ p' G`. -/
@@ -110,8 +152,10 @@ def comp (F : MapOver X X') (F' : MapOver X' X'') : MapOver X X'' where
   functor := F.functor ⋙ F'.functor
   iso := F.iso ≪≫ Functor.isoWhiskerLeft F.functor F'.iso ≪≫ (Functor.associator _ _ _).symm
 
+/-- The functor of the identity map over `B` is the identity functor. -/
 theorem id_functor : (MapOver.id X).functor = 𝟭 Y := rfl
 
+/-- The functor of a composite map over `B` is the composite `G'G` of the functors. -/
 theorem comp_functor (F : MapOver X X') (F' : MapOver X' X'') :
     (F.comp F').functor = F.functor ⋙ F'.functor := rfl
 
@@ -140,9 +184,11 @@ theorem comp_id (F : MapOver X X') : F.comp (MapOver.id X') = F :=
 
 end Laws
 
+/-- The identity map over `B` keeps weights and degrees. -/
 theorem Keeps.id : (MapOver.id X).Keeps :=
   ⟨fun _ => rfl, fun _ => rfl⟩
 
+/-- Maps over `B` that keep weights and degrees compose to one that keeps them. -/
 theorem Keeps.comp {F : MapOver X X'} {F' : MapOver X' X''} (h : F.Keeps) (h' : F'.Keeps) :
     (F.comp F').Keeps :=
   ⟨fun y => (h'.weight _).trans (h.weight y), fun y => (h'.degree _).trans (h.degree y)⟩
