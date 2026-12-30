@@ -20,10 +20,11 @@ a literal on `A` reads: no type of `W` is in `ContractionSystem.typesOn A`.
   and `GroupoidOver.inr_comp_sumOverConfigurations`).
 * `GroupoidOver.sumInteractions`: the inclusion with `ι_W` over `R_c`, `G_*` of the inclusion of
   `X` on `Int_{A,R}(X)` and `ι_W` followed by `G_*` of the inclusion of `W` on `W`. Through the
-  readings it is the inclusion with `ι_W` over `R_k` followed by `Int_{(A,R)}` of
-  `sumOverConfigurations` (`GroupoidOver.sumInteractionsIso`); so it is an equivalence
-  (`GroupoidOver.sumInteractions_isEquivalence`), and it keeps weights and degrees
-  (`GroupoidOver.sumInteractions_keeps`).
+  readings its functor is that of the inclusion with `ι_W` over `R_k` followed by `Int_{(A,R)}` of
+  `sumOverConfigurations`, as functors: the two composites are isomorphic, equal on the two parts
+  (`GroupoidOver.sumInteractionsIso`); that this isomorphism is one over `R_k` is not stated. So
+  the inclusion is an equivalence (`GroupoidOver.sumInteractions_isEquivalence`), and it keeps
+  weights and degrees (`GroupoidOver.sumInteractions_keeps`).
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`:
 `MapOver.baseChange`, `MapOver.baseChange_ofBaseChange` and `MapOver.ofBaseChange`
