@@ -48,10 +48,12 @@ selection `σ_R(τ, B)`: it requires `R ∩ 𝕋_B` and marks a forced complemen
   becomes the multiplication by the constant series `p` (`coefficientwise_mulLeft`); and a linear
   map `δ` with the Leibniz rule stays one (`coefficientwise_mul_of_leibniz`), with **the chain
   rule** `δ(e^S) = δ(S) e^S` for a series `S` without constant term (`coefficientwise_seriesExp`),
-  which Proposition 4.20(2) (ALG-152) uses. The lemmas of the chain rule, `coefficientwise_add`
-  and `coefficientwise_C` are in the namespace `Contraction`. These are also tools for a Lean
-  proof of Theorem 7.6 (ALG-099) on the ground algebra, other than the paper's proof through
-  Lemma 7.7.
+  which Proposition 4.20(2) (ALG-152) uses. A derivation satisfies the Leibniz rule
+  (`leibniz_of_derivation`), and for it the two lemmas read `coefficientwise_derivation_mul` and
+  `coefficientwise_derivation_seriesExp`. The lemmas of the chain rule and of derivations,
+  `coefficientwise_add` and `coefficientwise_C` are in the namespace `Contraction`. These are also
+  tools for a Lean proof of Theorem 7.6 (ALG-099) on the ground algebra, other than the paper's
+  proof through Lemma 7.7.
 
 The package declarations used are `LocallyNilpotent`, `locExp`, `locExp_apply_of_apply_eq_zero`,
 `locExp_apply_congr`, `locExp_comm` and `locExp_add_of_commute`
@@ -519,5 +521,35 @@ theorem coefficientwise_seriesExp [Algebra ℚ A] {δ : Module.End k A}
   exact sub_eq_zero.1 hW00
 
 end ChainRule
+
+/-! ## Derivations applied coefficientwise -/
+
+section Derivations
+
+open MultiplicityOperators
+
+variable {k A : Type*} [Field k] [CommRing A] [Algebra k A]
+
+/-- A derivation, as a linear map, satisfies the Leibniz rule of `coefficientwise_seriesExp`. -/
+theorem leibniz_of_derivation (D : Derivation k A A) (x y : A) :
+    (D : Module.End k A) (x * y) = (D : Module.End k A) x * y + x * (D : Module.End k A) y := by
+  simp only [Derivation.coeFn_coe, Derivation.leibniz, smul_eq_mul]
+  ring
+
+/-- The case of `coefficientwise_mul_of_leibniz` for a derivation `D`. -/
+theorem coefficientwise_derivation_mul (D : Derivation k A A) (F G : PowerSeries A) :
+    coefficientwise (D : Module.End k A) (F * G) =
+      coefficientwise (D : Module.End k A) F * G + F * coefficientwise (D : Module.End k A) G :=
+  coefficientwise_mul_of_leibniz (leibniz_of_derivation D) F G
+
+/-- The chain rule for a derivation: it takes `e^Q` to `D(Q) e^Q`, for a series `Q` without
+constant term. -/
+theorem coefficientwise_derivation_seriesExp [Algebra ℚ A] (D : Derivation k A A)
+    {Q : PowerSeries A} (hQ : constantCoeff Q = 0) :
+    coefficientwise (D : Module.End k A) (seriesExp Q) =
+      coefficientwise (D : Module.End k A) Q * seriesExp Q :=
+  coefficientwise_seriesExp (leibniz_of_derivation D) hQ
+
+end Derivations
 
 end Contraction
