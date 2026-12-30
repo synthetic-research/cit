@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 314 numbered environments: 33 Corollary, 59 Definition, 32 Example, 4 Fact, 62 Lemma, 56 Proposition, 4 Question, 18 Remark, 46 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 37 Lean, 130 by hand, 34 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 37 Lean, 129 by hand, 35 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.6](#str-010), [Fact 3.17](#str-034), [Corollary 6.21](#str-121), [Corollary 6.22](#str-122), [Proposition 7.13](#str-146), [Theorem 7.22](#str-312), [Proposition 7.23](#str-313), [Theorem 8.5](#str-162), [Proposition 8.7](#str-164), [Proposition 8.13](#str-170).
 
@@ -92,13 +92,13 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-075](#str-075) | Theorem 4.33 | The algebra of execution | partly Lean | 10 | [sections/s4-staging.tex:2124](../sections/s4-staging.tex#L2124) |
 | [STR-076](#str-076) | Theorem 4.34 | Staging adds multiplicities | partly Lean | 41 | [sections/s4-staging.tex:2227](../sections/s4-staging.tex#L2227) |
 | [STR-077](#str-077) | Corollary 4.35 | Forgetting stage marks | by hand |  | [sections/s4-staging.tex:2354](../sections/s4-staging.tex#L2354) |
-| [STR-078](#str-078) | Corollary 4.36 | Counting stages | by hand |  | [sections/s4-staging.tex:2412](../sections/s4-staging.tex#L2412) |
-| [STR-079](#str-079) | Corollary 4.37 | Two stages | by hand |  | [sections/s4-staging.tex:2453](../sections/s4-staging.tex#L2453) |
-| [STR-080](#str-080) | Theorem 4.38 | Exactness | by hand |  | [sections/s4-staging.tex:2489](../sections/s4-staging.tex#L2489) |
-| [STR-081](#str-081) | Corollary 4.39 | Unique factorisation | by hand |  | [sections/s4-staging.tex:2528](../sections/s4-staging.tex#L2528) |
-| [STR-082](#str-082) | Theorem 4.40 | Idempotence | by hand |  | [sections/s4-staging.tex:2574](../sections/s4-staging.tex#L2574) |
-| [STR-083](#str-083) | Remark 4.41 | Where multiplicities matter |  |  | [sections/s4-staging.tex:2630](../sections/s4-staging.tex#L2630) |
-| [STR-084](#str-084) | Proposition 4.42 | Each property is needed | by hand |  | [sections/s4-staging.tex:2746](../sections/s4-staging.tex#L2746) |
+| [STR-078](#str-078) | Corollary 4.36 | Counting stages | partly Lean | 6 | [sections/s4-staging.tex:2412](../sections/s4-staging.tex#L2412) |
+| [STR-079](#str-079) | Corollary 4.37 | Two stages | by hand |  | [sections/s4-staging.tex:2465](../sections/s4-staging.tex#L2465) |
+| [STR-080](#str-080) | Theorem 4.38 | Exactness | by hand |  | [sections/s4-staging.tex:2501](../sections/s4-staging.tex#L2501) |
+| [STR-081](#str-081) | Corollary 4.39 | Unique factorisation | by hand |  | [sections/s4-staging.tex:2540](../sections/s4-staging.tex#L2540) |
+| [STR-082](#str-082) | Theorem 4.40 | Idempotence | by hand |  | [sections/s4-staging.tex:2586](../sections/s4-staging.tex#L2586) |
+| [STR-083](#str-083) | Remark 4.41 | Where multiplicities matter |  |  | [sections/s4-staging.tex:2642](../sections/s4-staging.tex#L2642) |
+| [STR-084](#str-084) | Proposition 4.42 | Each property is needed | by hand |  | [sections/s4-staging.tex:2758](../sections/s4-staging.tex#L2758) |
 | [STR-085](#str-085) | Example 5.1 | A fixed requirement |  |  | [sections/s5-polynomial.tex:12](../sections/s5-polynomial.tex#L12) |
 | [STR-086](#str-086) | Definition 5.2 | Groupoids over a groupoid |  |  | [sections/s5-polynomial.tex:118](../sections/s5-polynomial.tex#L118) |
 | [STR-087](#str-087) | Definition 5.3 | Polynomials |  |  | [sections/s5-polynomial.tex:144](../sections/s5-polynomial.tex#L144) |
@@ -2626,7 +2626,8 @@ Let $m$ be a multiplicity and $L$ a set of types.
 
 - Label `cor:counting-stages`; [sections/s4-staging.tex:2412–2440](../sections/s4-staging.tex#L2412); Section 4.5 (Multiplicities).
 - Proofs: [sections/app-proofs-staging.tex:456–494](../sections/app-proofs-staging.tex#L456).
-- Status: by hand, proof in the paper
+- Status: partly Lean: (1), for every contraction system with (C2), and (2), for every contraction system with (C1)–(C4), both for every groupoid X over R_k: (1) Contraction.ContractionSystem.tsum_one_div_natCard_forgetStageMarks, with U_m Contraction.ContractionSystem.forgetStageMarks and N_m Contraction.ContractionSystem.Execution.stageMarkCount; (2) for n ≥ 1 Contraction.ContractionSystem.classMass_symbolStages and for n = 0 Contraction.ContractionSystem.classMass_eq_tsum_symbolSelection_empty, with μ Contraction.GroupoidOver.classMass, at a34a11c3; U_m is U_{(m, R)} read into Int_{(|m|, R)}(X) by the identity on executions, the sums are unordered sums in [0, ∞], and in (2) the sets A_i are a list; by hand: (3), on stellar resolution, which rests on Lemmas "Stellar resolution is a contraction system" and "The stellar reading"
+- Lean: [`Contraction.ContractionSystem.tsum_one_div_natCard_forgetStageMarks`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L296), [`Contraction.ContractionSystem.forgetStageMarks`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L218), [`Contraction.ContractionSystem.Execution.stageMarkCount`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L232), [`Contraction.ContractionSystem.classMass_symbolStages`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L420), [`Contraction.ContractionSystem.classMass_eq_tsum_symbolSelection_empty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L442), [`Contraction.GroupoidOver.classMass`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CountingStages.lean#L111).
 - Cites: [Proposition 4.20](#str-402), [Theorem 4.34](#str-076), [Lemma 4.11](#str-054).
 - Cited by: [Corollary 4.37](#str-079), [Theorem 4.40](#str-082).
 - Fingerprint `e99d80e4cd8920a4`, proofs `f12c00acd148d6ea`.
@@ -2665,8 +2666,8 @@ Let $m$ be a multiplicity and $X$ a groupoid over $\Rk$.
 
 <a id="str-079"></a>
 
-- Label `cor:two-stages`; [sections/s4-staging.tex:2453–2472](../sections/s4-staging.tex#L2453); Section 4.5 (Multiplicities).
-- Proofs: [sections/s4-staging.tex:2475–2483](../sections/s4-staging.tex#L2475).
+- Label `cor:two-stages`; [sections/s4-staging.tex:2465–2484](../sections/s4-staging.tex#L2465); Section 4.5 (Multiplicities).
+- Proofs: [sections/s4-staging.tex:2487–2495](../sections/s4-staging.tex#L2487).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.34](#str-076), [Corollary 4.36](#str-078).
 - Cited by: [Remark 4.41](#str-083).
@@ -2697,8 +2698,8 @@ Let $A$ and $B$ be sets of symbols and $X$ a groupoid over $\Rk$.
 
 <a id="str-080"></a>
 
-- Label `thm:exactness`; [sections/s4-staging.tex:2489–2503](../sections/s4-staging.tex#L2489); Section 4.5 (Multiplicities).
-- Proofs: [sections/s4-staging.tex:2506–2515](../sections/s4-staging.tex#L2506).
+- Label `thm:exactness`; [sections/s4-staging.tex:2501–2515](../sections/s4-staging.tex#L2501); Section 4.5 (Multiplicities).
+- Proofs: [sections/s4-staging.tex:2518–2527](../sections/s4-staging.tex#L2518).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.35](#str-077), [Theorem 4.34](#str-076), [Lemma 4.5](#str-048).
 - Cited by: [Remark 4.41](#str-083), [Proposition 4.42](#str-084).
@@ -2724,7 +2725,7 @@ three conditions are equivalent.
 
 <a id="str-081"></a>
 
-- Label `cor:factorisation`; [sections/s4-staging.tex:2528–2551](../sections/s4-staging.tex#L2528); Section 4.5 (Multiplicities).
+- Label `cor:factorisation`; [sections/s4-staging.tex:2540–2563](../sections/s4-staging.tex#L2540); Section 4.5 (Multiplicities).
 - Proofs: [sections/app-proofs-staging.tex:496–534](../sections/app-proofs-staging.tex#L496).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.35](#str-077), [Theorem 4.34](#str-076), [Proposition 4.20](#str-402), [Theorem 4.18](#str-061).
@@ -2759,7 +2760,7 @@ groupoid of the factorisations of $\Delta$.
 
 <a id="str-082"></a>
 
-- Label `thm:idempotence`; [sections/s4-staging.tex:2574–2606](../sections/s4-staging.tex#L2574); Section 4.5 (Multiplicities).
+- Label `thm:idempotence`; [sections/s4-staging.tex:2586–2618](../sections/s4-staging.tex#L2586); Section 4.5 (Multiplicities).
 - Proofs: [sections/app-proofs-staging.tex:536–586](../sections/app-proofs-staging.tex#L536).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.19](#str-062), [Lemma 4.22](#str-064), [Theorem 4.24](#str-066), [Corollary 4.36](#str-078).
@@ -2804,7 +2805,7 @@ Let $L$ be a set of types and $A$ a set of symbols.
 
 <a id="str-083"></a>
 
-- Label `rem:multiplicity-scope`; [sections/s4-staging.tex:2630–2668](../sections/s4-staging.tex#L2630); Section 4.5 (Multiplicities).
+- Label `rem:multiplicity-scope`; [sections/s4-staging.tex:2642–2680](../sections/s4-staging.tex#L2642); Section 4.5 (Multiplicities).
 - Cites: [Theorem 4.24](#str-066), [Corollary 4.35](#str-077), [Theorem 4.34](#str-076), [Theorem 4.38](#str-080), [Corollary 4.37](#str-079), [Lemma 4.9](#str-052), [Lemma 4.22](#str-064).
 - Cites sections: `sec:polynomial`.
 - Fingerprint `28a05d33b7a2f359`.
@@ -2853,7 +2854,7 @@ supports add only where nothing cancels.
 
 <a id="str-084"></a>
 
-- Label `prop:staging-witnesses`; [sections/s4-staging.tex:2746–2847](../sections/s4-staging.tex#L2746); Section 4.6 (What staging uses).
+- Label `prop:staging-witnesses`; [sections/s4-staging.tex:2758–2859](../sections/s4-staging.tex#L2758); Section 4.6 (What staging uses).
 - Proofs: [sections/app-proofs-staging.tex:592–822](../sections/app-proofs-staging.tex#L592).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.9](#str-026), [Corollary 4.35](#str-077), [Theorem 4.38](#str-080), [Theorem 4.24](#str-066), [Theorem 4.40](#str-082), [Definition 2.7](#str-011), [Lemma 4.5](#str-048), [Fact 2.4](#str-008), [Example 4.29](#str-071), [Example 6.6](#str-106), [Example 6.1](#str-101), [Lemma 4.19](#str-062).
