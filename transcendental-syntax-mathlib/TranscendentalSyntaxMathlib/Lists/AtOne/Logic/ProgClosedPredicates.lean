@@ -26,10 +26,12 @@ the monoidal structure of `InterfaceProg Sym` needs.
   identities there (`InterfaceProg.associator_hom_eq_eqToHom`,
   `InterfaceProg.braiding_hom_eq_eqToHom`, `InterfaceProg.rightUnitor_hom_eq_eqToHom`); on all
   interfaces it holds along the associator, the symmetry and the right unitor, which carry the
-  relabellings.
+  relabellings. Item 4 holds for all predicates, closed or not.
 * `InterfaceProg.fatalScalars` (Proposition 3.14(5)), from `Focus.tfae_of_absorbing`, as `s_∞`
-  absorbs on both sides (`InterfaceProg.comp_scalarInfinity`, `InterfaceProg.scalarInfinity_comp`,
-  Lemma 2.14(2), LOG-013).
+  absorbs on both sides (`InterfaceProg.comp_scalarInfinity` and
+  `InterfaceProg.scalarInfinity_comp`, from
+  `TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceScalars`, Lemma 2.14(1) and (2),
+  LOG-013).
 * `InterfaceProg.absorbedScalars` (Proposition 3.15), from
   `TranscendentalSyntaxMathlib.Types.Scalars`, as the scalars commute and are zero-sum-free
   (`InterfaceProg.comp_comm`, `InterfaceProg.comp_eq_id_iff`, Lemma 2.14).
@@ -44,6 +46,75 @@ the monoidal structure of `InterfaceProg Sym` needs.
   `InterfaceProg.tightAllTestsAdjunction`, `InterfaceProg.tightAllPointsAdjunction`); and
   `L' = L` and `G' = G` exactly then (`InterfaceProg.closedAllTests_eq_allTests_iff`,
   `InterfaceProg.closedAllPoints_eq_allPoints_iff`).
+
+Package declarations used: `InterfaceProg.associator_hom_eq_eqToHom`,
+`InterfaceProg.braiding_hom_eq_eqToHom`, `InterfaceProg.rightUnitor_hom_eq_eqToHom`,
+`InterfaceProg.tensorObj_assoc_of_disjoint`, `InterfaceProg.tensorObj_comm_of_disjoint`,
+`InterfaceProg.tensorObj_tensorUnit` (from `Lists/AtOne/Prog/DisjointInterfaces.lean`);
+`InterfaceProg.comp_comm`, `InterfaceProg.comp_eq_id_iff`, `InterfaceProg.comp_scalarInfinity`,
+`InterfaceProg.scalarInfinity`, `InterfaceProg.scalarInfinity_comp`, `InterfaceProg.zeroPoint`,
+`InterfaceProg.zeroTest` (from `Lists/AtOne/Prog/InterfaceScalars.lean`); the field
+`Interface.symbols`, `InterfaceProg` (from `Lists/AtOne/Prog/Interfaces.lean`);
+`Logic.Focus.par_iInter_left`, `Logic.Focus.par_iInter_right`, `Logic.Focus.par_mono` (from
+`Types/Par.lean`); `Logic.Focus`, `Logic.Focus.ClosedPredicates`, `Logic.Focus.IsClosed`,
+`Logic.Focus.IsTestClosed`, `Logic.Focus.Orthogonal`, `Logic.Focus.closedEquiv`,
+`Logic.Focus.closure`, `Logic.Focus.closure_eq_testPolar`, `Logic.Focus.closure_iUnion_closure`,
+`Logic.Focus.closure_subset_iff`, `Logic.Focus.extent_bot`, `Logic.Focus.extent_iInf`,
+`Logic.Focus.extent_iSup`, `Logic.Focus.extent_top`, `Logic.Focus.isClosed_closure`,
+`Logic.Focus.isClosed_iff_exists`, `Logic.Focus.isClosed_testPolar`, `Logic.Focus.mapsTo_closure`,
+`Logic.Focus.mapsTo_testClosure`, `Logic.Focus.mapsTo_testPolar_iff`,
+`Logic.Focus.mapsTo_testPolar_iff_closure`, `Logic.Focus.mapsTo_testPolar_iff_testClosure`,
+`Logic.Focus.mem_testPolar`, `Logic.Focus.orthogonal_comp_iff`, `Logic.Focus.polar`,
+`Logic.Focus.polarEquiv`, `Logic.Focus.polar_anti`, `Logic.Focus.polar_closure`,
+`Logic.Focus.polar_closure_iUnion`, `Logic.Focus.polar_iInter`, `Logic.Focus.polar_iUnion`,
+`Logic.Focus.subset_closure`, `Logic.Focus.subset_testPolar_iff`, `Logic.Focus.testClosure`,
+`Logic.Focus.testPolar` (from `Types/Polars.lean`); `Logic.Focus.ClosedUnderSums`,
+`Logic.Focus.SatisfiesU0`, `Logic.Focus.absorbed`, `Logic.Focus.absorbed_eq_accepted_iff`,
+`Logic.Focus.absorbed_of_closed_under_sums`, `Logic.Focus.accepted`,
+`Logic.Focus.closure_singleton_id`, `Logic.Focus.fatal`, `Logic.Focus.id_mem_polar_sums_iff`,
+`Logic.Focus.isClosed_absorbed`, `Logic.Focus.isClosed_accepted`,
+`Logic.Focus.isTestClosed_absorbed`, `Logic.Focus.isTestClosed_accepted`,
+`Logic.Focus.mapsTo_absorbed_absorbed_iff`, `Logic.Focus.mapsTo_absorbed_accepted_iff`,
+`Logic.Focus.mapsTo_accepted_absorbed_iff`, `Logic.Focus.mapsTo_accepted_accepted_iff`,
+`Logic.Focus.polar_absorbed_of_comm`, `Logic.Focus.polar_accepted`,
+`Logic.Focus.polar_singleton_id`, `Logic.Focus.polar_sums_eq_empty`, `Logic.Focus.sums`,
+`Logic.Focus.testClosure_singleton_id`, `Logic.Focus.testPolar_absorbed`,
+`Logic.Focus.testPolar_accepted_of_comm`, `Logic.Focus.tfae_of_absorbing` (from
+`Types/Scalars.lean`); `Logic.Focus.closure_pointSums_closure_left`,
+`Logic.Focus.closure_pointSums_closure_right`, `Logic.Focus.image_tensor_associator`,
+`Logic.Focus.image_tensor_braiding`, `Logic.Focus.image_tensor_rightUnitor`, `Logic.Focus.par`,
+`Logic.Focus.polar_par`, `Logic.Focus.polar_pointSums_closure_left`,
+`Logic.Focus.polar_pointSums_closure_right`, `Logic.Focus.tensor`,
+`Logic.Focus.tensor_closure_iUnion_left`, `Logic.Focus.tensor_closure_iUnion_right`,
+`Logic.Focus.tensor_mono`, `Logic.Focus.testPar`, `Logic.Focus.testTensor`, `Logic.pointSums` (from
+`Types/Tensor.lean`); `Logic.IntervalType`, `Logic.IntervalType.allPointsAdjunction`,
+`Logic.IntervalType.allTestsAdjunction`, `Logic.IntervalType.closedAllPointsAdjunction`,
+`Logic.IntervalType.closedAllTestsAdjunction`, `Logic.IntervalType.forget`,
+`Logic.IntervalType.forget_preservesColimits`, `Logic.IntervalType.forget_preservesLimits`,
+`Logic.SlackType`, the field `Logic.SlackType.Hom.hom`, `Logic.SlackType.IsInterval`,
+`Logic.SlackType.IsMap`, `Logic.SlackType.IsTight`, `Logic.SlackType.allPoints`,
+`Logic.SlackType.allPointsAdjunction`, `Logic.SlackType.allPointsFunctor`,
+`Logic.SlackType.allPoints_isInterval_iff`, `Logic.SlackType.allPoints_isInterval_iff_of_absorbing`,
+`Logic.SlackType.allTests`, `Logic.SlackType.allTestsAdjunction`, `Logic.SlackType.allTestsFunctor`,
+`Logic.SlackType.allTests_isInterval_iff`, `Logic.SlackType.allTests_isInterval_iff_of_absorbing`,
+`Logic.SlackType.closedAllPoints`, `Logic.SlackType.closedAllPoints_eq_allPoints_iff`,
+`Logic.SlackType.closedAllTests`, `Logic.SlackType.closedAllTests_eq_allTests_iff`,
+`Logic.SlackType.forget`, `Logic.SlackType.forget_preservesColimits`,
+`Logic.SlackType.forget_preservesLimits`, the field `Logic.SlackType.interface`,
+`Logic.SlackType.isMap_allPoints`, `Logic.SlackType.isMap_allTests`,
+`Logic.SlackType.isMap_closedAllPoints`, `Logic.SlackType.isMap_closedAllTests`,
+`Logic.SlackType.isTight_allPoints`, `Logic.SlackType.isTight_allTests`,
+`Logic.SlackType.isTight_closedAllPoints`, `Logic.SlackType.isTight_closedAllTests`,
+`Logic.TightType`, `Logic.TightType.allPointsAdjunction`, `Logic.TightType.allTestsAdjunction`,
+`Logic.TightType.closedAllPointsAdjunction`, `Logic.TightType.closedAllTestsAdjunction`,
+`Logic.TightType.forget`, `Logic.TightType.forget_preservesColimits`,
+`Logic.TightType.forget_preservesLimits` (from `Types/Types.lean`).
+
+No core declarations are used.
+
+The lists give the declarations that the code writes; the module's terms also contain others, which
+are not listed: instances, fields and constructors that Lean fills in, and declarations in the
+statements of those listed or in the definitions that Lean unfolds.
 -/
 
 namespace Contraction.AtOne.InterfaceProg
@@ -52,15 +123,7 @@ open CategoryTheory MonoidalCategory Set Contraction.Logic Contraction.Logic.Sla
 
 universe w w' u
 
-variable {Sym : Type u}
-
-/-- **`s_∞` absorbs on the left** (Paper III at main 34894def, Lemma 2.14(2), LOG-013):
-`s_∞ + s = s_∞`, as the scalars commute. -/
-theorem scalarInfinity_comp (s : (empty : InterfaceProg Sym) ⟶ empty) :
-    scalarInfinity ≫ s = scalarInfinity :=
-  (comp_comm _ _).trans (comp_scalarInfinity s)
-
-variable [Infinite Sym] (q : Focus (𝟙_ (InterfaceProg Sym)) (𝟙_ (InterfaceProg Sym)))
+variable {Sym : Type u} [Infinite Sym] (q : Focus (𝟙_ (InterfaceProg Sym)) (𝟙_ (InterfaceProg Sym)))
 
 /-! ## Section 3: closed predicates -/
 
@@ -143,8 +206,8 @@ the paper relabels copies, the same along the associator and the symmetry; on th
 `pol(q) = cl{ζ}`, closed, is a unit: `U ⊗ pol(q) = U` for closed `U`, along `R ⊗ I = R`
 (`tensorObj_tensorUnit`), the right unitor; (3) the tensor preserves all joins in each argument,
 the empty join included, the par all meets of closed predicates in each argument, the empty meet
-included, and both are monotone; (4) `pol(U ⊗ V) = pol(U) ⅋ pol(V)` for closed `U` and `V`, and
-`pol(U ⅋ V) = pol(U) ⊗ pol(V)`. -/
+included, and both are monotone; (4) `pol(U ⊗ V) = pol(U) ⅋ pol(V)` and
+`pol(U ⅋ V) = pol(U) ⊗ pol(V)`, for all `U` and `V`, closed or not, the first by (1). -/
 theorem closedTensorPar :
     (∀ (R S : InterfaceProg Sym) (E : Set (𝟙_ (InterfaceProg Sym) ⟶ R))
         (F : Set (𝟙_ (InterfaceProg Sym) ⟶ S)),
@@ -188,7 +251,7 @@ theorem closedTensorPar :
         (V V' : Set (𝟙_ (InterfaceProg Sym) ⟶ S)), U ⊆ U' → V ⊆ V' →
       q.tensor U V ⊆ q.tensor U' V' ∧ q.par U V ⊆ q.par U' V') ∧
     ∀ (R S : InterfaceProg Sym) (U : Set (𝟙_ (InterfaceProg Sym) ⟶ R))
-        (V : Set (𝟙_ (InterfaceProg Sym) ⟶ S)), q.IsClosed U → q.IsClosed V →
+        (V : Set (𝟙_ (InterfaceProg Sym) ⟶ S)),
       q.polar (q.tensor U V) = q.testPar (q.polar U) (q.polar V) ∧
         q.polar (q.par U V) = q.testTensor (q.polar U) (q.polar V) :=
   ⟨fun _ _ E F => ⟨q.polar_pointSums_closure_left E F, q.polar_pointSums_closure_right E F⟩,
@@ -201,7 +264,7 @@ theorem closedTensorPar :
     fun _ _ _ U V W => ⟨q.closure_pointSums_closure_left (pointSums U V) W,
       q.closure_pointSums_closure_right U (pointSums V W), q.image_tensor_associator U V W⟩,
     fun _ _ U V => q.image_tensor_braiding U V,
-    by rw [Focus.closure_eq_testPolar, Focus.polar_singleton_unit],
+    by rw [Focus.closure_eq_testPolar, Focus.polar_singleton_id],
     q.isClosed_testPolar _,
     fun R _ hU => ⟨by rw [← rightUnitor_hom_eq_eqToHom R]; exact q.image_tensor_rightUnitor hU,
       q.image_tensor_rightUnitor hU⟩,
@@ -210,7 +273,10 @@ theorem closedTensorPar :
     fun _ _ _ _ hU V => q.par_iInter_left hU V,
     fun _ _ _ U _ hV => q.par_iInter_right U hV,
     fun _ _ _ _ _ _ hU hV => ⟨q.tensor_mono hU hV, q.par_mono hU hV⟩,
-    fun _ _ U V hU hV => ⟨q.polar_tensor hU hV, q.polar_par U V⟩⟩
+    fun _ _ U V => ⟨by
+      rw [Focus.tensor, Focus.polar_closure, Focus.testPar, ← Focus.closure_eq_testPolar,
+        ← Focus.closure_eq_testPolar, q.polar_pointSums_closure_left,
+        q.polar_pointSums_closure_right], q.polar_par U V⟩⟩
 
 /-! ## Section 3: scalars -/
 
@@ -235,6 +301,7 @@ other than `ζ` and accepts one other than `ζ`, no scalar satisfies `pol(q + q)
 `Prog` commute and are zero-sum-free (`comp_comm`, `comp_eq_id_iff`). -/
 theorem absorbedScalars :
     (q.polar {𝟙 (𝟙_ (InterfaceProg Sym))} = q.accepted ∧
+      q.testPolar {𝟙 (𝟙_ (InterfaceProg Sym))} = q.accepted ∧
       q.testPolar q.accepted = q.absorbed ∧ q.polar q.accepted = q.absorbed ∧
       q.testPolar q.absorbed = q.accepted ∧ q.polar q.absorbed = q.accepted ∧
       q.IsClosed q.accepted ∧ q.IsTestClosed q.accepted ∧
@@ -251,7 +318,8 @@ theorem absorbedScalars :
     (q.ClosedUnderSums → ∀ c, q c → c ∈ q.absorbed) ∧
     (q.absorbed = {𝟙 (𝟙_ (InterfaceProg Sym))} →
       ∀ a, q a → a ≠ 𝟙 (𝟙_ (InterfaceProg Sym)) → q.polar q.sums = ∅) :=
-  ⟨⟨q.polar_singleton_id, q.testPolar_accepted_of_comm comp_comm, q.polar_accepted,
+  ⟨⟨q.polar_singleton_id, Set.ext fun _ => by simp [Focus.mem_testPolar],
+      q.testPolar_accepted_of_comm comp_comm, q.polar_accepted,
       q.testPolar_absorbed, q.polar_absorbed_of_comm comp_comm, q.isClosed_accepted,
       q.isTestClosed_accepted comp_comm, q.isClosed_absorbed comp_comm, q.isTestClosed_absorbed,
       q.closure_singleton_id comp_comm, q.testClosure_singleton_id⟩,
@@ -303,22 +371,34 @@ theorem closedAllPoints_eq_allPoints_iff (R : InterfaceProg Sym) :
 
 /-- **Theorem 4.2(3)** for the paper's own `Prog`: if `q` rejects `s_∞`, then `L ⊣ U` on interval
 types, with identities as units and counits. -/
-noncomputable def intervalAllTestsAdjunction (hqz : ¬ q scalarInfinity) :=
+noncomputable def intervalAllTestsAdjunction (hqz : ¬ q scalarInfinity) :
+    (IsInterval q).lift (allTestsFunctor q)
+        (fun R => allTests_isInterval_iff.2 (isClosed_empty_of_not q hqz R).1) ⊣
+      (IsInterval q).ι ⋙ SlackType.forget q :=
   IntervalType.allTestsAdjunction q fun R => (isClosed_empty_of_not q hqz R).1
 
 /-- **Theorem 4.2(3)** for the paper's own `Prog`: if `q` rejects `s_∞`, then `U ⊣ G` on interval
 types, with identities as units and counits. -/
-noncomputable def intervalAllPointsAdjunction (hqz : ¬ q scalarInfinity) :=
+noncomputable def intervalAllPointsAdjunction (hqz : ¬ q scalarInfinity) :
+    (IsInterval q).ι ⋙ SlackType.forget q ⊣
+      (IsInterval q).lift (allPointsFunctor q)
+        (fun R => allPoints_isInterval_iff.2 (isClosed_empty_of_not q hqz R).2) :=
   IntervalType.allPointsAdjunction q fun R => (isClosed_empty_of_not q hqz R).2
 
 /-- **Theorem 4.2(3)** for the paper's own `Prog`: if `q` rejects `s_∞`, then `L ⊣ U` on tight
 types, with identities as units and counits. -/
-noncomputable def tightAllTestsAdjunction (hqz : ¬ q scalarInfinity) :=
+noncomputable def tightAllTestsAdjunction (hqz : ¬ q scalarInfinity) :
+    (IsTight q).lift (allTestsFunctor q)
+        (fun R => isTight_allTests (isClosed_empty_of_not q hqz R).1) ⊣
+      (IsTight q).ι ⋙ SlackType.forget q :=
   TightType.allTestsAdjunction q fun R => (isClosed_empty_of_not q hqz R).1
 
 /-- **Theorem 4.2(3)** for the paper's own `Prog`: if `q` rejects `s_∞`, then `U ⊣ G` on tight
 types, with identities as units and counits. -/
-noncomputable def tightAllPointsAdjunction (hqz : ¬ q scalarInfinity) :=
+noncomputable def tightAllPointsAdjunction (hqz : ¬ q scalarInfinity) :
+    (IsTight q).ι ⋙ SlackType.forget q ⊣
+      (IsTight q).lift (allPointsFunctor q)
+        (fun R => isTight_allPoints (isClosed_empty_of_not q hqz R).2) :=
   TightType.allPointsAdjunction q fun R => (isClosed_empty_of_not q hqz R).2
 
 /-- **Theorem 4.2 for the paper's own `Prog`** (Paper III at main 34894def, LOG-029), at every

@@ -12,8 +12,28 @@ with pairwise no common symbol `(R ⊗ S) ⊗ Q = R ⊗ (S ⊗ Q)` and `R ⊗ S 
 `Prog` are identities (`InterfaceProg.associator_hom_eq_eqToHom`,
 `InterfaceProg.braiding_hom_eq_eqToHom`, `InterfaceProg.rightUnitor_hom_eq_eqToHom`): wires of
 relabellings that keep every symbol (`Interface.val_assoc`, `Interface.val_swap`,
-`Interface.val_rightUnit`, `InterfaceProg.eq_eqToHom_of_hom_eq_wires`). Equalities of Paper III
-between predicates on these interfaces, as in Proposition 3.11(2) (LOG-019), are then equalities.
+`Interface.val_rightUnit`, `InterfaceProg.eq_eqToHom_of_hom_eq_wires`). So the equalities of
+Paper III between predicates on these interfaces, as in Proposition 3.11(2) (LOG-019), are literal
+equalities of predicates on one interface.
+
+Package declarations used: `Logic.Prog`, `Logic.Prog.Relabelling`, `Logic.Prog.Relabelling.symm`,
+the field `Logic.Prog.Relabelling.toEquiv`, `Logic.Prog.id_eq_wires`, `Logic.Prog.wires` (from
+`ExecutionRules/Category.lean`); `Logic.Prog.Relabelling.swap`, `Logic.Prog.associator_hom_def`,
+`Logic.Prog.rightUnitor_hom_def`, `Logic.Prog.tensorHom_def'`, `Logic.Prog.tensorHom_id_wires`,
+`Logic.Prog.tensorHom_wires_id`, `Logic.Prog.wiresIso_hom`, `Logic.Prog.wiresIso_inv`,
+`Logic.Prog.wires_comp_wires`, `Logic.Prog.wires_congr` (from `ExecutionRules/Monoidal.lean`);
+`Interface`, `Interface.copy_of_disjoint`, `Interface.disjoint_empty_right`, `Interface.empty`,
+`Interface.emptyRelabelling`, the field `Interface.sign`, `Interface.signed`,
+`Interface.signed_tensor_of_disjoint`, the field `Interface.symbols`, `Interface.tensor`,
+`Interface.tensorRelabelling`, `Interface.toProg`, `InterfaceProg`, `InterfaceProg.inducingData`,
+`InterfaceProg.toCalculus`, `InterfaceProg.εIso`, `InterfaceProg.μIso` (from
+`Lists/AtOne/Prog/Interfaces.lean`).
+
+No core declarations are used.
+
+The lists give the declarations that the code writes; the module's terms also contain others, which
+are not listed: instances, fields and constructors that Lean fills in, and declarations in the
+statements of those listed or in the definitions that Lean unfolds.
 -/
 
 namespace Contraction.AtOne
