@@ -29,10 +29,10 @@ occurrences of `δ`; it is connected, as each link keeps its instances (`Reaches
 of its occurrences comes from one of `δ`, as the position maps are onto, so a literal on `A`
 there is linked.
 
-Uses, from the core: `Term` with `var`, `subst` and `rename`, `Term.subst_rename`; `Item` with
-`literal`, `literal.injEq`, `term`, `subst` and `rename`, `Item.subst_comp`; `Literal` with `sign`,
-`symbol`, `arg`, `subst` and `rename`; `Clause`; `Occurrence` with `mk`, `mk.injEq`, `inst` and
-`pos`; `slot`, `unslot`, `unslot_slot`; `Interaction` with `instances`, `links`, `item`, `literal`,
+Uses, from the core: `Term` with `var` and `rename`, `Term.subst_rename`, `Term.subst_var`; `Item`
+with `subst` and `rename`, `Item.subst_comp`, `Item.literal_of_subst`; `Literal` with `sign`,
+`symbol` and `arg`; `Clause`; `Occurrence` with `mk`, `mk.injEq`, `inst` and `pos`; `slot`,
+`unslot`, `unslot_slot`; `Interaction` with `instances`, `links`, `item`, `literal`,
 `endpoints`, `occurrences`, `argument`, `equations`, `itemWith` and `Reaches`;
 `Interaction.Admissible` with `nonempty`, `complementary`, `disjoint` and `connected`;
 `Interaction.Accepted` with `admissible` and `complete`; `Completion`, `Completion.closed`,
@@ -69,9 +69,9 @@ def replaceSubst (ρ : Nat → Nat → Term Symbol) (v : Nat) : Term Symbol :=
   | none => .var v
 
 /-- The data of Lemma 2.9, for the interaction `δ` of `P` and the substitution `θ`: for each
-instance `n` of `δ`, with index `i`, the position map `s n` is a bijection from the positions of
-`P i` onto those of `P' (i' n)`, and the item of `P' (i' n)` at `s n r`, under `ρ n`, is the item
-of `P i` at `r`, renamed by the instance `n`, under `θ`. -/
+of its instances `n`, with index `i`, the position map `s n` is a bijection from the positions
+of `P i` onto those of `P' (i' n)`, and the item of `P' (i' n)` at `s n r`, under `ρ n`, is the
+item of `P i` at `r`, renamed by the instance `n`, under `θ`. -/
 structure Replaces (P : ι → Clause Symbol) (P' : ι' → Clause Symbol) (δ : Interaction ι)
     (θ : Nat → Term Symbol) (i' : Nat → ι') (s : Nat → Nat → Nat)
     (ρ : Nat → Nat → Term Symbol) : Prop where
@@ -126,13 +126,8 @@ theorem literal_replace (h : Replaces P P' δ θ i' s ρ) {o : Occurrence} {a : 
   obtain ⟨x', hx', he⟩ := h.item o.inst i o.pos _ hn hr
   have hi : (δ.replace i' s).item P' (moveOcc s o) = some x' :=
     item_eq_some.2 ⟨i' o.inst, getElem?_replace (n := o.inst) (inst_lt_of_item_eq_some hx), hx'⟩
-  cases x' with
-  | term t => simp [Item.subst, Item.rename] at he
-  | literal a' =>
-    simp only [Item.subst, Item.rename, Item.literal.injEq] at he
-    refine ⟨a', literal_eq_some.2 hi, ?_, ?_⟩
-    · simpa [Literal.subst] using congrArg Literal.sign he
-    · simpa [Literal.subst] using congrArg Literal.symbol he
+  obtain ⟨a', rfl, hsa, hya⟩ := Item.literal_of_subst he
+  exact ⟨a', literal_eq_some.2 hi, hsa, hya⟩
 
 /-- The ends of the links of `δ.replace i' s` are the moved ends of the links of `δ`. -/
 theorem endpoints_replace : (δ.replace i' s).endpoints = δ.endpoints.map (moveOcc s) := by
@@ -197,16 +192,14 @@ theorem replace_accepted (h : Replaces P P' δ θ i' s ρ) {A : Symbol → Prop}
     obtain ⟨x', hx'', he⟩ := h.item n i r x hi hx
     rw [hr'] at hx''
     obtain rfl := Option.some.inj hx''
-    cases x with
-    | term t => simp [Item.subst, Item.rename] at he
-    | literal a =>
-      simp only [Item.subst, Item.rename, Item.literal.injEq] at he
-      have hsym : a'.symbol = a.symbol := by simpa [Literal.subst] using congrArg Literal.symbol he
-      have hm : (⟨n, r⟩ : Occurrence) ∈ δ.endpoints :=
-        hδ.complete ⟨n, r⟩ a (literal_eq_some.2 (item_eq_some.2 ⟨i, hi, hx⟩))
-          (by simpa [Completion.Requires, hsym] using hreq)
-      rw [endpoints_replace]
-      exact List.mem_map_of_mem hm
+    rw [Item.rename, Item.subst_comp] at he
+    obtain ⟨a, rfl, -, hsym⟩ := Item.literal_of_subst he.symm
+    have hsym : a'.symbol = a.symbol := hsym.symm
+    have hm : (⟨n, r⟩ : Occurrence) ∈ δ.endpoints :=
+      hδ.complete ⟨n, r⟩ a (literal_eq_some.2 (item_eq_some.2 ⟨i, hi, hx⟩))
+        (by simpa [Completion.Requires, hsym] using hreq)
+    rw [endpoints_replace]
+    exact List.mem_map_of_mem hm
 
 end Interaction
 end TranscendentalSyntax
