@@ -3624,12 +3624,12 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.curryRight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceCurrying.lean",
-     "line": 549
+     "line": 534
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.relabel_curryRight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceCurrying.lean",
-     "line": 560
+     "line": 545
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.isMap_tensor_iff_isMap_par",
