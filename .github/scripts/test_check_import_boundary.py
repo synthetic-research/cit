@@ -313,12 +313,14 @@ class PackageTest(unittest.TestCase):
         # The equational theories reach the core's module of ranked terms only.
         self.assertEqual(package_reach("EquationalTheories"),
                          {"EquationalTheories", "core:Sources/RankedTerms"})
-        # The classical cases reach the configuration algebra, with what it reaches, and the
-        # boundary elimination of matrices, with the matrices; no other folder reaches them.
+        # The classical cases reach the configuration algebra, with what it reaches, the
+        # boundary elimination of matrices, with the matrices, and the interaction graphs of
+        # Analysis, which reaches nothing else; no other folder reaches them.
+        self.assertEqual(package_reach("Analysis"), {"Analysis"})
         self.assertEqual(package_reach("Lists/Classical"),
                          {"Lists/Classical", "Lists/ConfigurationAlgebra", "ContractionSystems",
                           "Algebra", "core:Interactions", "core:Terms/Unification", "core:Terms",
-                          "Algebra/Matrix/Boundary", "Algebra/Matrix"})
+                          "Algebra/Matrix/Boundary", "Algebra/Matrix", "Analysis"})
         for folder in PACKAGE_FOLDERS:
             if folder != "Lists/Classical":
                 self.assertNotIn("Lists/Classical", package_reach(folder))

@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 212 numbered environments: 36 Corollary, 31 Definition, 20 Example, 1 Fact, 32 Lemma, 2 Observation, 45 Proposition, 13 Remark, 32 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 47 Lean, 80 by hand, 1 cited, 18 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 47 Lean, 79 by hand, 1 cited, 19 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.4](#alg-005).
 
@@ -221,11 +221,11 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-199](#alg-199) | Lemma A.12 | Pinning | Lean | 5 | [sections/app-proofs-contraction.tex:2718](../sections/app-proofs-contraction.tex#L2718) |
 | [ALG-203](#alg-203) | Lemma A.13 | Half-pins | Lean | 7 | [sections/app-proofs-contraction.tex:2755](../sections/app-proofs-contraction.tex#L2755) |
 | [ALG-119](#alg-119) | Lemma A.14 | The cycle-index ring | by hand |  | [sections/app-proofs-coefficients.tex:583](../sections/app-proofs-coefficients.tex#L583) |
-| [ALG-120](#alg-120) | Lemma A.15 |  | by hand |  | [sections/app-proofs-classical.tex:63](../sections/app-proofs-classical.tex#L63) |
-| [ALG-121](#alg-121) | Lemma A.16 |  | by hand |  | [sections/app-proofs-classical.tex:148](../sections/app-proofs-classical.tex#L148) |
-| [ALG-188](#alg-188) | Lemma A.17 | Doubling | by hand |  | [sections/app-proofs-classical.tex:206](../sections/app-proofs-classical.tex#L206) |
-| [ALG-189](#alg-189) | Lemma A.18 | Exponential decay | by hand |  | [sections/app-proofs-classical.tex:236](../sections/app-proofs-classical.tex#L236) |
-| [ALG-190](#alg-190) | Lemma A.19 | Inversion | partly Lean | 7 | [sections/app-proofs-classical.tex:273](../sections/app-proofs-classical.tex#L273) |
+| [ALG-120](#alg-120) | Lemma A.15 |  | partly Lean | 8 | [sections/app-proofs-classical.tex:63](../sections/app-proofs-classical.tex#L63) |
+| [ALG-121](#alg-121) | Lemma A.16 |  | by hand |  | [sections/app-proofs-classical.tex:164](../sections/app-proofs-classical.tex#L164) |
+| [ALG-188](#alg-188) | Lemma A.17 | Doubling | by hand |  | [sections/app-proofs-classical.tex:222](../sections/app-proofs-classical.tex#L222) |
+| [ALG-189](#alg-189) | Lemma A.18 | Exponential decay | by hand |  | [sections/app-proofs-classical.tex:252](../sections/app-proofs-classical.tex#L252) |
+| [ALG-190](#alg-190) | Lemma A.19 | Inversion | partly Lean | 7 | [sections/app-proofs-classical.tex:289](../sections/app-proofs-classical.tex#L289) |
 
 ## Entries
 
@@ -5458,7 +5458,7 @@ with the symbols of $\mathfrak{D}$ at the other vertices.
 <a id="alg-105"></a>
 
 - Label `lem:goi-junctions`; [sections/s7-classical.tex:941–958](../sections/s7-classical.tex#L941); Section 7.3 (Interaction graphs).
-- Proofs: [sections/app-proofs-classical.tex:89–105](../sections/app-proofs-classical.tex#L89).
+- Proofs: [sections/app-proofs-classical.tex:105–121](../sections/app-proofs-classical.tex#L105).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 7.14](#alg-106).
 - Fingerprint `e1d53a539eeca916`, proofs `9b31dd5a14fcbd16`.
@@ -5487,7 +5487,7 @@ at a shared vertex.
 <a id="alg-106"></a>
 
 - Label `thm:goi-execution`; [sections/s7-classical.tex:966–977](../sections/s7-classical.tex#L966); Section 7.3 (Interaction graphs).
-- Proofs: [sections/app-proofs-classical.tex:107–146](../sections/app-proofs-classical.tex#L107).
+- Proofs: [sections/app-proofs-classical.tex:123–162](../sections/app-proofs-classical.tex#L123).
 - Status: by hand, proof in the paper; computed, check C7 of the computed checks (Appendix app:checks)
 - Cites: [Theorem 7.6](#alg-099), [Lemma 7.13](#alg-105).
 - Cites sections: `sec:goi-det`.
@@ -5587,7 +5587,7 @@ without its hypothesis $V(G) \cup V(H) \subseteq V(F)$, as in
 <a id="alg-110"></a>
 
 - Label `cor:goi-det`; [sections/s7-classical.tex:1128–1140](../sections/s7-classical.tex#L1128); Section 7.3 (Interaction graphs).
-- Proofs: [sections/app-proofs-classical.tex:164–181](../sections/app-proofs-classical.tex#L164).
+- Proofs: [sections/app-proofs-classical.tex:180–197](../sections/app-proofs-classical.tex#L180).
 - Status: by hand, proof in the paper; computed, check C7 of the computed checks (Appendix app:checks)
 - Cites: [Proposition 7.33](#alg-113), [Lemma A.15](#alg-120).
 - Cites sections: `sec:classical-forced`, `sec:goi-det`.
@@ -5614,7 +5614,7 @@ $\sm FG = -\log\det(1 - \omega_{\widehat F} \omega_{\widehat G})$.
 - Label `prop:goi-forced`; [sections/s7-classical.tex:1235–1249](../sections/s7-classical.tex#L1235); Section 7.4 (Which measurements merging keeps).
 - Proofs: [sections/s7-classical.tex:1282–1356](../sections/s7-classical.tex#L1282).
 - Status: partly Lean: the forcing, with the hypothesis as stated, Contraction.Words.determinant_forced_of_mergingUnchanged, at main c39cc1df, for a function on the reals with values in [0, infinity] of which only the values on (0, 1) are used; F and G are Contraction.Words.testF and Contraction.Words.testG, graphs of Definition def:goi-seiller as Contraction.Words.WeightedGraph, and that merging does not change the measurement is Contraction.Words.MergingUnchanged, with the merged graph Contraction.Words.WeightedGraph.merged and the measurement Contraction.Words.graphMeasurement over the alternating 1-circuits Contraction.Words.Circuit, all at main c39cc1df; for any vertices v and v', as the paragraph before the proposition reads it, the alternating 1-circuits of F and G are the primitive words up to rotation, with their weights, Contraction.Words.circuitEquiv and Contraction.Words.circuitWeight_circuitEquiv, and after merging the measurement is m(w_1 + ... + w_k), Contraction.Words.graphMeasurement_merged_parallel, at main c39cc1df; so the hypothesis is the identity of the proof, a sum over the circuits Contraction.Words.PrimitiveCycle at their weights Contraction.Words.weight, Contraction.Words.mergingUnchanged_iff, at main c39cc1df, which is the hypothesis of Contraction.Words.determinant_forced, at main 2bda7da9; under the proof's hypotheses only, superadditivity and the identity on k edges of equal weight for infinitely many k at each point, Contraction.Words.forced_of_superadditive, at main 2bda7da9; the finite-valued case also as a corollary of Theorem thm:classical-regularity, Contraction.Words.determinant_forced_of_finite, at main 5a3c791a; equalities, one line each: m(x) = infinity, or m(x) = -c log(1 - x), at every x in (0, 1), in [0, infinity]; departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; v and v' are the vertices 0 and 1 of Fin 2; by hand: the converse, proof in the paper
-- Lean: [`Contraction.Words.determinant_forced_of_mergingUnchanged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L108), [`Contraction.Words.testF`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L52), [`Contraction.Words.testG`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L56), [`Contraction.Words.WeightedGraph`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L65), [`Contraction.Words.MergingUnchanged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L88), [`Contraction.Words.WeightedGraph.merged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L86), [`Contraction.Words.graphMeasurement`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L126), [`Contraction.Words.Circuit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L115), [`Contraction.Words.circuitEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L374), [`Contraction.Words.circuitWeight_circuitEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L392), [`Contraction.Words.graphMeasurement_merged_parallel`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L458), [`Contraction.Words.PrimitiveCycle`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PrimitiveWords.lean#L741), [`Contraction.Words.weight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PrimitiveWords.lean#L713), [`Contraction.Words.mergingUnchanged_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L94), [`Contraction.Words.determinant_forced`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/ForcedDeterminant.lean#L328), [`Contraction.Words.forced_of_superadditive`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/ForcedDeterminant.lean#L188), [`Contraction.Words.determinant_forced_of_finite`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L578).
+- Lean: [`Contraction.Words.determinant_forced_of_mergingUnchanged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L108), [`Contraction.Words.testF`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L52), [`Contraction.Words.testG`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L56), [`Contraction.Words.WeightedGraph`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L68), [`Contraction.Words.MergingUnchanged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L88), [`Contraction.Words.WeightedGraph.merged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L89), [`Contraction.Words.graphMeasurement`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L130), [`Contraction.Words.Circuit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L118), [`Contraction.Words.circuitEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L378), [`Contraction.Words.circuitWeight_circuitEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L396), [`Contraction.Words.graphMeasurement_merged_parallel`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean#L462), [`Contraction.Words.PrimitiveCycle`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PrimitiveWords.lean#L741), [`Contraction.Words.weight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PrimitiveWords.lean#L713), [`Contraction.Words.mergingUnchanged_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L94), [`Contraction.Words.determinant_forced`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/ForcedDeterminant.lean#L328), [`Contraction.Words.forced_of_superadditive`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/ForcedDeterminant.lean#L188), [`Contraction.Words.determinant_forced_of_finite`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L578).
 - Cites: [Corollary 7.15](#alg-107).
 - Cites sections: `sec:goi-det`.
 - Cited by: [Corollary 7.26](#alg-122), [Theorem 7.29](#alg-320).
@@ -5641,7 +5641,7 @@ and after merging.
 <a id="alg-180"></a>
 
 - Label `thm:classical-general`; [sections/s7-classical.tex:1407–1425](../sections/s7-classical.tex#L1407); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/app-proofs-classical.tex:332–421](../sections/app-proofs-classical.tex#L332).
+- Proofs: [sections/app-proofs-classical.tex:348–437](../sections/app-proofs-classical.tex#L348).
 - Status: Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a, and A_m as Contraction.Words.generator, at main 5a3c791a: (1), the series of A_m(y) converges absolutely, Contraction.Words.MergingKeeps.summable_generator_series, at main ef66e50c; A_m extends in exactly one way to an additive function on the reals, Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator, at main ef66e50c; the extension is summable, with summability as Contraction.Words.Admissible, at main 5a3c791a, Contraction.Words.MergingKeeps.admissible_of_eq_generator, at main ef66e50c; and m = m_{A_m}, with m_A as Contraction.Words.ofGenerator, at main 5a3c791a, Contraction.Words.MergingKeeps.eq_ofGenerator_of_eq_generator, at main ef66e50c; (2), its first sentence: m_A(x) converges absolutely, Contraction.Words.Admissible.summable_pow, at main 5a3c791a, m_A passes the test, Contraction.Words.Admissible.mergingKeeps_ofGenerator, and A_{m_A} = A, Contraction.Words.Admissible.generator_ofGenerator, at main ef66e50c; the converse in (2), that A is summable and A_{m_A} = A when m_A(x) converges for every x in (0, 1) and m_A passes the test, Contraction.Words.admissible_of_tendsto_of_mergingKeeps, at main 1598ae50; the last sentence: onto, Contraction.Words.mergingKeeps_iff_additive, at main 5a3c791a; one to one, Contraction.Words.Admissible.ext_of_ofGenerator; linear, on a vector space, Contraction.Words.Admissible.add, Contraction.Words.Admissible.const_smul, Contraction.Words.ofGenerator_add and Contraction.Words.ofGenerator_const_smul; at main ef66e50c; passing the test, Contraction.Words.PassesTest, is Contraction.Words.MergingKeeps, by Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df; equalities, one line each: m = m_{A_m} and A_{m_A} = A at every point of (0, 1); the extension is the only additive map that agrees with A_m on (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; the graphs of the test have the vertices 0 and 1 of Fin 2; A_m(y) sums mu(d) m(y^d)/d, the terms mu(d)/d m(y^d) of the paper; summability sums |A(w_u)|/|u| over all words, the empty word giving 0; in the converse, m_A is a function m to which the partial sums of m_A(x) converge at every x in (0, 1)
 - Lean: [`Contraction.Words.MergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean#L102), [`Contraction.Words.generator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementGenerator.lean#L172), [`Contraction.Words.MergingKeeps.summable_generator_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementGenerator.lean#L214), [`Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L468), [`Contraction.Words.Admissible`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L71), [`Contraction.Words.MergingKeeps.admissible_of_eq_generator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L476), [`Contraction.Words.ofGenerator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L77), [`Contraction.Words.MergingKeeps.eq_ofGenerator_of_eq_generator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L483), [`Contraction.Words.Admissible.summable_pow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L96), [`Contraction.Words.Admissible.mergingKeeps_ofGenerator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L503), [`Contraction.Words.Admissible.generator_ofGenerator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L509), [`Contraction.Words.admissible_of_tendsto_of_mergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L561), [`Contraction.Words.mergingKeeps_iff_additive`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L444), [`Contraction.Words.Admissible.ext_of_ofGenerator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L515), [`Contraction.Words.Admissible.add`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L522), [`Contraction.Words.Admissible.const_smul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L531), [`Contraction.Words.ofGenerator_add`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L538), [`Contraction.Words.ofGenerator_const_smul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L547), [`Contraction.Words.PassesTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L117), [`Contraction.Words.passesTest_iff_mergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L124).
 - Cites: [Lemma A.19](#alg-190).
@@ -5766,7 +5766,7 @@ not all the functions that pass the test.
 <a id="alg-181"></a>
 
 - Label `thm:classical-logarithmic`; [sections/s7-classical.tex:1682–1690](../sections/s7-classical.tex#L1682); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/app-proofs-classical.tex:423–485](../sections/app-proofs-classical.tex#L423).
+- Proofs: [sections/app-proofs-classical.tex:439–501](../sections/app-proofs-classical.tex#L439).
 - Status: Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a: the law, Contraction.Words.MergingKeeps.logarithmic_law, at main 5a3c791a; the equivalence of the law with exactly one additive Lambda, for every m, Contraction.Words.logarithmic_law_iff, at main ef66e50c, and so Lambda, Contraction.Words.MergingKeeps.existsUnique_logarithm, at main ef66e50c; passing the test, Contraction.Words.PassesTest, is Contraction.Words.MergingKeeps, by Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df; equalities, one line each: the law holds at all a and b in (0, 1); m(x) = Lambda(-log(1 - x)) at every x in (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; the graphs of the test have the vertices 0 and 1 of Fin 2
 - Lean: [`Contraction.Words.MergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean#L102), [`Contraction.Words.MergingKeeps.logarithmic_law`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/LogarithmicLaw.lean#L329), [`Contraction.Words.logarithmic_law_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L248), [`Contraction.Words.MergingKeeps.existsUnique_logarithm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L296), [`Contraction.Words.PassesTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L117), [`Contraction.Words.passesTest_iff_mergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L124).
 - Cites: [Theorem 7.20](#alg-180), [Lemma A.19](#alg-190).
@@ -5813,7 +5813,7 @@ For a function $m$ that passes the test, the following are equivalent:
 <a id="alg-122"></a>
 
 - Label `prop:classical-signed`; [sections/s7-classical.tex:1803–1817](../sections/s7-classical.tex#L1803); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/s7-classical.tex:1837–1840](../sections/s7-classical.tex#L1837), [sections/app-proofs-classical.tex:495–588](../sections/app-proofs-classical.tex#L495).
+- Proofs: [sections/s7-classical.tex:1837–1840](../sections/s7-classical.tex#L1837), [sections/app-proofs-classical.tex:511–604](../sections/app-proofs-classical.tex#L511).
 - Status: Lean: Contraction.Words.measurements_any_sign_real, at main 2bda7da9, by the second proof; with the test as Contraction.Words.MergingKeeps, by the first proof, Contraction.Words.MergingKeeps.measurements_any_sign_of_regularity, at main 5a3c791a; the second proof for values in a real Banach space, Contraction.Words.measurements_any_sign, at main 2bda7da9, and under its weaker hypotheses, Contraction.Words.eq_neg_log_smul_of_merging, at main 2bda7da9; the hypothesis, that m passes the test, Contraction.Words.PassesTest, is Contraction.Words.MergingKeeps, by Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df, the hypothesis of both proofs; equalities, one line each: m(x) = -c log(1 - x) at every x in (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; the graphs of the test have the vertices 0 and 1 of Fin 2; a generalisation: neither C >= 0 nor x_0 < 1 is assumed
 - Lean: [`Contraction.Words.measurements_any_sign_real`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/SignedMeasurements.lean#L567), [`Contraction.Words.MergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean#L102), [`Contraction.Words.MergingKeeps.measurements_any_sign_of_regularity`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L560), [`Contraction.Words.measurements_any_sign`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/SignedMeasurements.lean#L521), [`Contraction.Words.eq_neg_log_smul_of_merging`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/SignedMeasurements.lean#L431), [`Contraction.Words.PassesTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L117), [`Contraction.Words.passesTest_iff_mergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L124).
 - Cites: [Proposition 7.19](#alg-111), [Theorem 7.25](#alg-182), [Corollary 7.15](#alg-107).
@@ -5870,7 +5870,7 @@ near $0$, although it vanishes at every rational point.
 <a id="alg-186"></a>
 
 - Label `prop:classical-algebraic`; [sections/s7-classical.tex:1915–1919](../sections/s7-classical.tex#L1915); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/app-proofs-classical.tex:590–639](../sections/app-proofs-classical.tex#L590).
+- Proofs: [sections/app-proofs-classical.tex:606–655](../sections/app-proofs-classical.tex#L606).
 - Status: Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a, and the additive extension A of A_m, Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator, at main ef66e50c, with c := A(1), Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic_of_eq_generator, at main ef66e50c; with c written as m(1/2)/log 2, Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic, at main a5e3e02f; and A(x) = A(1) x at every real algebraic x for every summable additive A, Contraction.Words.Admissible.eq_mul_of_isAlgebraic, at main a5e3e02f; passing the test, Contraction.Words.PassesTest, is Contraction.Words.MergingKeeps, by Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df; equalities, one line each: m(x) = -c log(1 - x) at every real algebraic x in (0, 1); c = m(1/2)/log 2 as real numbers; departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; the graphs of the test have the vertices 0 and 1 of Fin 2
 - Lean: [`Contraction.Words.MergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean#L102), [`Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L468), [`Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic_of_eq_generator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/AlgebraicPoints.lean#L314), [`Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/AlgebraicPoints.lean#L332), [`Contraction.Words.Admissible.eq_mul_of_isAlgebraic`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/AlgebraicPoints.lean#L292), [`Contraction.Words.PassesTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L117), [`Contraction.Words.passesTest_iff_mergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L124).
 - Cites: [Theorem 7.20](#alg-180).
@@ -5995,7 +5995,7 @@ the conclusion directly.
 <a id="alg-112"></a>
 
 - Label `lem:classical-trace`; [sections/s7-classical.tex:2170–2178](../sections/s7-classical.tex#L2170); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/app-proofs-classical.tex:641–660](../sections/app-proofs-classical.tex#L641).
+- Proofs: [sections/app-proofs-classical.tex:657–676](../sections/app-proofs-classical.tex#L657).
 - Status: by hand, proof in the paper
 - Cites sections: `sec:goi-det`.
 - Cited by: [Proposition 7.33](#alg-113).
@@ -6016,7 +6016,7 @@ $P := \omega_{\widehat F} \omega_{\widehat G}$ and $N \ge 1$,
 <a id="alg-113"></a>
 
 - Label `prop:classical-spectral`; [sections/s7-classical.tex:2188–2206](../sections/s7-classical.tex#L2188); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/app-proofs-classical.tex:662–704](../sections/app-proofs-classical.tex#L662).
+- Proofs: [sections/app-proofs-classical.tex:678–720](../sections/app-proofs-classical.tex#L678).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.32](#alg-112), [Lemma A.15](#alg-120).
 - Cited by: [Corollary 7.18](#alg-110).
@@ -6074,7 +6074,7 @@ multiplied by $\hbar^{b(\Gamma)}$.
 <a id="alg-115"></a>
 
 - Label `prop:loop-expansion`; [sections/s7-classical.tex:2321–2336](../sections/s7-classical.tex#L2321); Section 7.5 (The loop expansion).
-- Proofs: [sections/app-proofs-classical.tex:706–734](../sections/app-proofs-classical.tex#L706).
+- Proofs: [sections/app-proofs-classical.tex:722–750](../sections/app-proofs-classical.tex#L722).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.9](#alg-033), [Proposition 2.11](#alg-012), [Proposition 4.22](#alg-041), [Definition 7.34](#alg-114).
 - Cited by: [Corollary 7.37](#alg-117), [Theorem 7.38](#alg-159), [Corollary 7.41](#alg-118).
@@ -6102,7 +6102,7 @@ tree.
 <a id="alg-116"></a>
 
 - Label `lem:rescaling`; [sections/s7-classical.tex:2385–2396](../sections/s7-classical.tex#L2385); Section 7.5 (The loop expansion).
-- Proofs: [sections/app-proofs-classical.tex:736–757](../sections/app-proofs-classical.tex#L736).
+- Proofs: [sections/app-proofs-classical.tex:752–773](../sections/app-proofs-classical.tex#L752).
 - Status: by hand, proof in the paper
 - Cited by: [Corollary 7.37](#alg-117), [Corollary 7.41](#alg-118).
 - Fingerprint `c7d78259f165a312`, proofs `7e20e9a9ff588e66`.
@@ -6125,7 +6125,7 @@ positive literals of $K$.
 <a id="alg-117"></a>
 
 - Label `cor:loop-staging`; [sections/s7-classical.tex:2406–2421](../sections/s7-classical.tex#L2406); Section 7.5 (The loop expansion).
-- Proofs: [sections/app-proofs-classical.tex:759–803](../sections/app-proofs-classical.tex#L759).
+- Proofs: [sections/app-proofs-classical.tex:775–819](../sections/app-proofs-classical.tex#L775).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.16](#alg-055), [Corollary 5.17](#alg-056), [Corollary 5.18](#alg-057), [Definition 7.34](#alg-114), [Definition 5.23](#alg-062), [Lemma 7.36](#alg-116), [Definition 4.6](#alg-030), [Theorem 5.24](#alg-063), [Proposition 7.35](#alg-115), [Theorem 4.9](#alg-033).
 - Fingerprint `ad91a196b18f91bb`, proofs `12d2e2ae1750d071`.
@@ -6593,8 +6593,9 @@ $\Exp(F_1 + F_2) = \Exp F_1 \, \Exp F_2$.
 <a id="alg-120"></a>
 
 - Label `lem:goi-graded`; [sections/app-proofs-classical.tex:63–74](../sections/app-proofs-classical.tex#L63); Section A.5 (Proofs for Section~\ref{sec:classical}).
-- Proofs: [sections/app-proofs-classical.tex:77–87](../sections/app-proofs-classical.tex#L77).
-- Status: by hand, proof in the paper
+- Proofs: [sections/app-proofs-classical.tex:93–103](../sections/app-proofs-classical.tex#L93).
+- Status: partly Lean: the first sentence, for graded graphs Contraction.GradedGraph: only finitely many alternating paths and 1-circuits have a weight of order at most n, Contraction.GradedGraph.finite_altPath_order_le and Contraction.GradedGraph.finite_circuit_order_le; so graph execution and merging give graded graphs, Contraction.GradedGraph.graphExecution and Contraction.GradedGraph.merged, and the graded measurement Contraction.GradedGraph.gradedMeasurement converges: in each degree only finitely many of its terms are nonzero, Contraction.GradedGraph.finite_support_coeff_negLogOneSub, and its coefficient is the sum over the finitely many circuits of order at most n, Contraction.GradedGraph.coeff_gradedMeasurement, at e39c5c35; departures, one line each: the field is any commutative ring, a Q-algebra for the measurement; the edges form any type, those of nonzero weight countably many; by hand: the rest, on nonnegative coefficients and values at 1, proof in the paper
+- Lean: [`Contraction.GradedGraph`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean#L60), [`Contraction.GradedGraph.finite_altPath_order_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean#L241), [`Contraction.GradedGraph.finite_circuit_order_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean#L271), [`Contraction.GradedGraph.graphExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean#L256), [`Contraction.GradedGraph.merged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean#L131), [`Contraction.GradedGraph.gradedMeasurement`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean#L308), [`Contraction.GradedGraph.finite_support_coeff_negLogOneSub`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean#L315), [`Contraction.GradedGraph.coeff_gradedMeasurement`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean#L323).
 - Cited by: [Corollary 7.15](#alg-107), [Theorem 7.16](#alg-108), [Corollary 7.18](#alg-110), [Proposition 7.33](#alg-113).
 - Fingerprint `21bcf35abb829771`, proofs `4d6900caeb0bcce2`.
 
@@ -6615,8 +6616,8 @@ extension before Prop.~16 when some exceed $1$.
 
 <a id="alg-121"></a>
 
-- Label `lem:goi-inherited`; [sections/app-proofs-classical.tex:148–153](../sections/app-proofs-classical.tex#L148); Section A.5 (Proofs for Section~\ref{sec:classical}).
-- Proofs: [sections/app-proofs-classical.tex:156–162](../sections/app-proofs-classical.tex#L156).
+- Label `lem:goi-inherited`; [sections/app-proofs-classical.tex:164–169](../sections/app-proofs-classical.tex#L164); Section A.5 (Proofs for Section~\ref{sec:classical}).
+- Proofs: [sections/app-proofs-classical.tex:172–178](../sections/app-proofs-classical.tex#L172).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 7.16](#alg-108).
 - Fingerprint `b76573b20ec7377d`, proofs `c3b663296a079a31`.
@@ -6632,8 +6633,8 @@ $\enc H$ is the same in both encodings.
 
 <a id="alg-188"></a>
 
-- Label `lem:classical-doubling`; [sections/app-proofs-classical.tex:206–213](../sections/app-proofs-classical.tex#L206); Section A.5 (Proofs for Section~\ref{sec:classical}).
-- Proofs: [sections/app-proofs-classical.tex:216–234](../sections/app-proofs-classical.tex#L216).
+- Label `lem:classical-doubling`; [sections/app-proofs-classical.tex:222–229](../sections/app-proofs-classical.tex#L222); Section A.5 (Proofs for Section~\ref{sec:classical}).
+- Proofs: [sections/app-proofs-classical.tex:232–250](../sections/app-proofs-classical.tex#L232).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma A.18](#alg-189).
 - Fingerprint `64a47283a053e3da`, proofs `a4a6f6169873b092`.
@@ -6651,8 +6652,8 @@ $k \ge 1$, with $2(w_1 + \dots + w_k) < 1$. Then
 
 <a id="alg-189"></a>
 
-- Label `lem:classical-decay`; [sections/app-proofs-classical.tex:236–243](../sections/app-proofs-classical.tex#L236); Section A.5 (Proofs for Section~\ref{sec:classical}).
-- Proofs: [sections/app-proofs-classical.tex:246–271](../sections/app-proofs-classical.tex#L246).
+- Label `lem:classical-decay`; [sections/app-proofs-classical.tex:252–259](../sections/app-proofs-classical.tex#L252); Section A.5 (Proofs for Section~\ref{sec:classical}).
+- Proofs: [sections/app-proofs-classical.tex:262–287](../sections/app-proofs-classical.tex#L262).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.17](#alg-188).
 - Cited by: [Lemma A.19](#alg-190).
@@ -6671,8 +6672,8 @@ $k \ge 1$, with a sum $S < 1$. There is $\rho > 1$ with
 
 <a id="alg-190"></a>
 
-- Label `lem:classical-inversion`; [sections/app-proofs-classical.tex:273–284](../sections/app-proofs-classical.tex#L273); Section A.5 (Proofs for Section~\ref{sec:classical}).
-- Proofs: [sections/app-proofs-classical.tex:306–330](../sections/app-proofs-classical.tex#L306).
+- Label `lem:classical-inversion`; [sections/app-proofs-classical.tex:289–300](../sections/app-proofs-classical.tex#L289); Section A.5 (Proofs for Section~\ref{sec:classical}).
+- Proofs: [sections/app-proofs-classical.tex:322–346](../sections/app-proofs-classical.tex#L322).
 - Status: partly Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a: (1), the series of A_m(y) converges absolutely, Contraction.Words.MergingKeeps.summable_generator_series, at main ef66e50c, and m(y) is the sum of A_m(y^n)/n, Contraction.Words.MergingKeeps.hasSum_generator, at main 5a3c791a, with absolute convergence, Contraction.Words.MergingKeeps.summable_abs_generator_pow, at main ef66e50c; (2) with the weight 1 in place of rho'^M, Contraction.Words.MergingKeeps.summable_generator_words, at main 5a3c791a, which is what the proofs of Theorems thm:classical-general and thm:classical-logarithmic use; passing the test, Contraction.Words.PassesTest, is Contraction.Words.MergingKeeps, by Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df; departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; the graphs of the test have the vertices 0 and 1 of Fin 2; (2) sums over all words, the empty word included, which adds one term; by hand: (2) with a weight rho'^M for some rho' > 1, proof in the paper
 - Lean: [`Contraction.Words.MergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean#L102), [`Contraction.Words.MergingKeeps.summable_generator_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementGenerator.lean#L214), [`Contraction.Words.MergingKeeps.hasSum_generator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementGenerator.lean#L234), [`Contraction.Words.MergingKeeps.summable_abs_generator_pow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L491), [`Contraction.Words.MergingKeeps.summable_generator_words`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementGenerator.lean#L318), [`Contraction.Words.PassesTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L117), [`Contraction.Words.passesTest_iff_mergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean#L124).
 - Cites: [Lemma A.18](#alg-189).

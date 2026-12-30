@@ -98,7 +98,7 @@ PACKAGE_FOLDERS = {
     "UniformPoints": ["ProofNets"],
     "Lists/ConfigurationAlgebra": ["ContractionSystems", "core:Interactions"],
     "Lists/Families": ["Lists/ConfigurationAlgebra", "Lists/Execution/Weighted"],
-    "Lists/Classical": ["Lists/ConfigurationAlgebra", "Algebra/Matrix/Boundary"],
+    "Lists/Classical": ["Lists/ConfigurationAlgebra", "Algebra/Matrix/Boundary", "Analysis"],
     "Lists/Execution/Weighted": ["Analysis", "core:Staging/Labelled"],
     "Lists/Execution/Symmetric": ["Lists/Execution/Weighted"],
     "Lists/AtOne": ["Lists/ConfigurationAlgebra", "Lists/Execution/Weighted", "core:Ground"],

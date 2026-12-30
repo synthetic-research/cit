@@ -238,7 +238,7 @@ The edge Cycles → Width/Chains was added for Lemma 5.4 of Paper IV, whose seco
 | UniformPoints | ProofNets |
 | Lists/ConfigurationAlgebra | ContractionSystems; core Interactions |
 | Lists/Families | Lists/ConfigurationAlgebra, Lists/Execution/Weighted |
-| Lists/Classical | Lists/ConfigurationAlgebra, Algebra/Matrix/Boundary |
+| Lists/Classical | Lists/ConfigurationAlgebra, Algebra/Matrix/Boundary, Analysis |
 | Lists/Execution/Weighted | Analysis; core Staging/Labelled |
 | Lists/Execution/Symmetric | Lists/Execution/Weighted |
 | Lists/AtOne | Lists/ConfigurationAlgebra, Lists/Execution/Weighted; core Ground |
@@ -265,7 +265,7 @@ The folder FeynmanCategories was added after the move, for the restricted flatte
 
 The edge Lists/Families → Lists/Execution/Weighted was not computed from the imports: the owner decided it on 2026-12-16, for step 4's one type of interactions (Section 9). The theory of families is restated on the core's type of interactions, whose isomorphisms on the instances (`InstanceIso`) live in Lists/Execution/Weighted. That folder reaches only Analysis and the core, so the edge makes no cycle.
 
-The folder Lists/Classical holds Paper II's classical cases (Section 7), with the edges Lists/Classical → Lists/ConfigurationAlgebra and Lists/Classical → Algebra/Matrix/Boundary, through which it also reaches Algebra/Matrix. Its first module, DeterminantFormula, proves Theorem 7.6 with determinants, their formal logarithms and the boundary elimination of matrices, which Lists/ConfigurationAlgebra does not reach; an edge from Lists/ConfigurationAlgebra to the matrices would widen what every folder above it reaches. No other folder reaches Lists/Classical.
+The folder Lists/Classical holds Paper II's classical cases (Section 7), with the edges Lists/Classical → Lists/ConfigurationAlgebra and Lists/Classical → Algebra/Matrix/Boundary, through which it also reaches Algebra/Matrix, and Lists/Classical → Analysis. Its first module, DeterminantFormula, proves Theorem 7.6 with determinants, their formal logarithms and the boundary elimination of matrices, which Lists/ConfigurationAlgebra does not reach; an edge from Lists/ConfigurationAlgebra to the matrices would widen what every folder above it reaches. Its second module, GradedGraphs, states Seiller's interaction graphs with weights in formal power series (Definition 7.11) on the graphs of Analysis, generalised to any type of weights; Analysis reaches no other folder, so the edge makes no cycle. No other folder reaches Lists/Classical.
 
 What the graph guarantees, checked on the computed graph:
 - **The abstract folders never import the list model or the core's term language.**

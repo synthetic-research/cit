@@ -8529,8 +8529,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 89,
-     "end_line": 105
+     "line": 105,
+     "end_line": 121
     }
    ],
    "cites": [],
@@ -8561,8 +8561,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 107,
-     "end_line": 146
+     "line": 123,
+     "end_line": 162
     }
    ],
    "cites": [
@@ -8706,8 +8706,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 164,
-     "end_line": 181
+     "line": 180,
+     "end_line": 197
     }
    ],
    "cites": [
@@ -8757,7 +8757,7 @@
     {
      "name": "Contraction.Words.WeightedGraph",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 65
+     "line": 68
     },
     {
      "name": "Contraction.Words.MergingUnchanged",
@@ -8767,32 +8767,32 @@
     {
      "name": "Contraction.Words.WeightedGraph.merged",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 86
+     "line": 89
     },
     {
      "name": "Contraction.Words.graphMeasurement",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 126
+     "line": 130
     },
     {
      "name": "Contraction.Words.Circuit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 115
+     "line": 118
     },
     {
      "name": "Contraction.Words.circuitEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 374
+     "line": 378
     },
     {
      "name": "Contraction.Words.circuitWeight_circuitEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 392
+     "line": 396
     },
     {
      "name": "Contraction.Words.graphMeasurement_merged_parallel",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean",
-     "line": 458
+     "line": 462
     },
     {
      "name": "Contraction.Words.PrimitiveCycle",
@@ -8966,8 +8966,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 332,
-     "end_line": 421
+     "line": 348,
+     "end_line": 437
     }
    ],
    "cites": [
@@ -9335,8 +9335,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 423,
-     "end_line": 485
+     "line": 439,
+     "end_line": 501
     }
    ],
    "cites": [
@@ -9469,8 +9469,8 @@
     },
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 495,
-     "end_line": 588
+     "line": 511,
+     "end_line": 604
     }
    ],
    "cites": [
@@ -9631,8 +9631,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 590,
-     "end_line": 639
+     "line": 606,
+     "end_line": 655
     }
    ],
    "cites": [
@@ -9881,8 +9881,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 641,
-     "end_line": 660
+     "line": 657,
+     "end_line": 676
     }
    ],
    "cites": [],
@@ -9915,8 +9915,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 662,
-     "end_line": 704
+     "line": 678,
+     "end_line": 720
     }
    ],
    "cites": [
@@ -9977,8 +9977,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 706,
-     "end_line": 734
+     "line": 722,
+     "end_line": 750
     }
    ],
    "cites": [
@@ -10016,8 +10016,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 736,
-     "end_line": 757
+     "line": 752,
+     "end_line": 773
     }
    ],
    "cites": [],
@@ -10049,8 +10049,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 759,
-     "end_line": 803
+     "line": 775,
+     "end_line": 819
     }
    ],
    "cites": [
@@ -10784,14 +10784,55 @@
    "end_line": 74,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: the first sentence, for graded graphs Contraction.GradedGraph: only finitely many alternating paths and 1-circuits have a weight of order at most n, Contraction.GradedGraph.finite_altPath_order_le and Contraction.GradedGraph.finite_circuit_order_le; so graph execution and merging give graded graphs, Contraction.GradedGraph.graphExecution and Contraction.GradedGraph.merged, and the graded measurement Contraction.GradedGraph.gradedMeasurement converges: in each degree only finitely many of its terms are nonzero, Contraction.GradedGraph.finite_support_coeff_negLogOneSub, and its coefficient is the sum over the finitely many circuits of order at most n, Contraction.GradedGraph.coeff_gradedMeasurement, at e39c5c35; departures, one line each: the field is any commutative ring, a Q-algebra for the measurement; the edges form any type, those of nonzero weight countably many; by hand: the rest, on nonnegative coefficients and values at 1, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.GradedGraph",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean",
+     "line": 60
+    },
+    {
+     "name": "Contraction.GradedGraph.finite_altPath_order_le",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean",
+     "line": 241
+    },
+    {
+     "name": "Contraction.GradedGraph.finite_circuit_order_le",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean",
+     "line": 271
+    },
+    {
+     "name": "Contraction.GradedGraph.graphExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean",
+     "line": 256
+    },
+    {
+     "name": "Contraction.GradedGraph.merged",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean",
+     "line": 131
+    },
+    {
+     "name": "Contraction.GradedGraph.gradedMeasurement",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean",
+     "line": 308
+    },
+    {
+     "name": "Contraction.GradedGraph.finite_support_coeff_negLogOneSub",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean",
+     "line": 315
+    },
+    {
+     "name": "Contraction.GradedGraph.coeff_gradedMeasurement",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GradedGraphs.lean",
+     "line": 323
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 77,
-     "end_line": 87
+     "line": 93,
+     "end_line": 103
     }
    ],
    "cites": [],
@@ -10815,8 +10856,8 @@
    "title": null,
    "label": "lem:goi-inherited",
    "file": "sections/app-proofs-classical.tex",
-   "line": 148,
-   "end_line": 153,
+   "line": 164,
+   "end_line": 169,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -10825,8 +10866,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 156,
-     "end_line": 162
+     "line": 172,
+     "end_line": 178
     }
    ],
    "cites": [],
@@ -10847,8 +10888,8 @@
    "title": "Doubling",
    "label": "lem:classical-doubling",
    "file": "sections/app-proofs-classical.tex",
-   "line": 206,
-   "end_line": 213,
+   "line": 222,
+   "end_line": 229,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -10857,8 +10898,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 216,
-     "end_line": 234
+     "line": 232,
+     "end_line": 250
     }
    ],
    "cites": [],
@@ -10879,8 +10920,8 @@
    "title": "Exponential decay",
    "label": "lem:classical-decay",
    "file": "sections/app-proofs-classical.tex",
-   "line": 236,
-   "end_line": 243,
+   "line": 252,
+   "end_line": 259,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -10889,8 +10930,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 246,
-     "end_line": 271
+     "line": 262,
+     "end_line": 287
     }
    ],
    "cites": [
@@ -10913,8 +10954,8 @@
    "title": "Inversion",
    "label": "lem:classical-inversion",
    "file": "sections/app-proofs-classical.tex",
-   "line": 273,
-   "end_line": 284,
+   "line": 289,
+   "end_line": 300,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "partly Lean",
@@ -10959,8 +11000,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 306,
-     "end_line": 330
+     "line": 322,
+     "end_line": 346
     }
    ],
    "cites": [
