@@ -26,8 +26,9 @@ step "The inherited symbols" makes it `enc(G ⋈ H)`.
   of their edges (`GradedGraph.Encoding.vertexSymbols`,
   `GradedGraph.Encoding.unionSym_mem_vertexSymbols`), and `enc G + enc H` as the series of edges
   of `Ω` (`GradedGraph.Encoding.encode_add_encode_eq_seriesOfEdges`).
-- The inherited symbols: at a vertex of `G ⋈ H`, its side other than `G ⋈ H` stands for its side
-  other than the graph that contains it (`GradedGraph.Encoding.liftSide_otherSide_execFamily`);
+- The inherited symbols: at a vertex `v` of `G ⋈ H`, its side other than `G ⋈ H` stands for its
+  side other than the graph `h(v)` of `G` and `H` that contains it
+  (`GradedGraph.Encoding.liftSide_otherSide_execFamily`);
   so an edge `ξ` of `G ⋈ H` has the tail symbol `f_ξ` and the head symbol `g_ξ`
   (`GradedGraph.Encoding.tailSym_inherit`, `GradedGraph.Encoding.headSym_inherit`), and
   `⟨ξ⟩ = [f_ξ⁻, g_ξ⁺]` (`GradedGraph.Encoding.edgeConf_inherit`).
@@ -150,7 +151,7 @@ variable {k V D : Type*} [Field k] {E : D → Type*} {G : (d : D) → GradedGrap
   {Symbol : Type u} (enc : Encoding G Symbol) (t : GroundTerm Symbol) {d₀ d₁ : D}
 
 open Classical in
-/-- The first sentence of the proof of **Theorem 7.14**: `enc G + enc H` is the series of edges
+/-- The second sentence of the proof of **Theorem 7.14**: `enc G + enc H` is the series of edges
 `∑_{s,s'} Ω_{ss'} [s⁻, s'⁺]` (Definition 7.5) of the matrix `Ω` of the edges of `G` and `H` on a
 finite set `T` of symbols that contains their symbols, with the ground term `t` as every
 argument. -/

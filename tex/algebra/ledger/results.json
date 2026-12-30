@@ -8617,12 +8617,12 @@
     {
      "name": "Contraction.GradedGraph.Encoding.hide_encode_add_encode",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphExecution.lean",
-     "line": 380
+     "line": 381
     },
     {
      "name": "Contraction.GradedGraph.Encoding.edgeConf_inherit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphExecution.lean",
-     "line": 316
+     "line": 317
     },
     {
      "name": "Contraction.GradedGraph.Encoding.neg_seriesLog_det_symbolMatrix",
@@ -8637,7 +8637,7 @@
     {
      "name": "Contraction.GradedGraph.Encoding.seriesOfEdges_effectiveBoundary_eq_encode",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphExecution.lean",
-     "line": 329
+     "line": 330
     }
    ],
    "proofs": [
