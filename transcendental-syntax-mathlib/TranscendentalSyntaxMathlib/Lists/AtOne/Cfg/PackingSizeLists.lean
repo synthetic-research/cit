@@ -50,7 +50,8 @@ list them in the order of an enumeration `a_1, …, a_k`. Every enumeration is t
 `ι` and injective `sym`: for `ι = ULift (Fin k)`, send the `i`-th element of `Finset.univ.toList`
 to `a_i`. So the statements hold for every enumeration.
 
-Not here: Lemma 7.10 (3) and (4), and the readings as morphisms of `Prog`.
+Not here: Lemma 7.10 (3) and (4), and the readings as morphisms of `Prog`, which
+`Lists/AtOne/Cfg/PackingInterfaceMorphisms.lean` gives for every interface.
 
 Package declarations used: `capLiteral`, `cappedClause`, `item_rename_subst_of_vars`,
 `mem_heads_of_mem_out`, `mk_map_rename_of_injective`, `not_mem_offList`, `offList` (from
