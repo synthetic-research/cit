@@ -64,7 +64,7 @@ FOLDERS = {
     "Width/Patterns": ["Ground", "Width/BinaryClauses"],
     "Width/Scanner": ["Width/BinaryClauses"],
     "Width/SplitScanner": ["Width/Scanner", "Ground"],
-    "Cycles": ["Execution"],
+    "Cycles": ["Execution", "Width/Chains"],
     "Cycles/ReverseProbes": ["Cycles", "Width/BinaryClauses"],
     "Cycles/Counters": ["Cycles"],
     "Sources": ["Execution"],
