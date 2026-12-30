@@ -15,6 +15,11 @@ for power series over any commutative `ℚ`-algebra `B`.
   and series with constant term `1` (`seriesLog_seriesExp`, `seriesExp_seriesLog`), with
   `e^(F + G) = e^F e^G` (`seriesExp_add`), and they commute with every ring homomorphism applied
   coefficientwise (`map_seriesExp`, `map_seriesLog`).
+* For a series `c` with constant coefficient `1` and a series `T` without constant term,
+  `log (ψ(c) e^T) = ψ(log c) + T` for a ring homomorphism `ψ` applied coefficientwise
+  (`seriesLog_map_mul_seriesExp`) and, over a field of characteristic zero, `log c⁻¹ = -log c`
+  (`seriesLog_inv`); an algebra map applied coefficientwise fixes the series of scalars
+  (`map_toRingHom_map_algebraMap`).
 * `(e^F)' = e^F F'` (`derivative_seriesExp`), the derivative commutes with every ring
   homomorphism applied coefficientwise (`derivative_map`), and a causal differential equation
   `G' = L(G)`, in which the coefficient of degree `n` of `L(G)` depends only on those of `G` of
@@ -187,7 +192,51 @@ theorem map_seriesLog {B' : Type*} [CommRing B'] [Algebra ℚ B'] (φ : B →+* 
   rw [h, map_log, map_sub, map_one]
   rfl
 
+/-- `log (ψ(c) e^T) = ψ(log c) + T`, for a series `c` with constant coefficient `1`, a series
+`T` without constant term and a ring homomorphism `ψ` applied coefficientwise. -/
+theorem seriesLog_map_mul_seriesExp {B' : Type*} [CommRing B'] [Algebra ℚ B'] (ψ : B →+* B')
+    {c : PowerSeries B} (hc : constantCoeff c = 1) {T : PowerSeries B'}
+    (hT : constantCoeff T = 0) :
+    seriesLog (map ψ c * seriesExp T) = map ψ (seriesLog c) + T := by
+  have hl := constantCoeff_seriesLog hc
+  have h2 : constantCoeff (map ψ (seriesLog c)) = 0 := by
+    rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply, hl,
+      map_zero]
+  have h1 : map ψ c = seriesExp (map ψ (seriesLog c)) := by
+    rw [← map_seriesExp ψ hl, seriesExp_seriesLog hc]
+  have h3 : constantCoeff (map ψ (seriesLog c) + T) = 0 := by rw [map_add, h2, hT, add_zero]
+  rw [h1, ← seriesExp_add h2 hT, seriesLog_seriesExp h3]
+
 end Exp
+
+section Field
+
+variable {k : Type*} [Field k] [CharZero k]
+
+/-- `log D⁻¹ = -log D`, for a series `D` with constant coefficient `1`, over a field of
+characteristic zero. -/
+theorem seriesLog_inv {D : PowerSeries k} (hD : constantCoeff D = 1) :
+    seriesLog D⁻¹ = -seriesLog D := by
+  have hDi : constantCoeff D⁻¹ = 1 := by rw [PowerSeries.constantCoeff_inv, hD, inv_one]
+  have h1 := constantCoeff_seriesLog hD
+  have h2 := constantCoeff_seriesLog hDi
+  have h : seriesExp (seriesLog D⁻¹ + seriesLog D) = seriesExp 0 := by
+    rw [seriesExp_add h2 h1, seriesExp_seriesLog hDi, seriesExp_seriesLog hD, seriesExp_zero,
+      PowerSeries.inv_mul_cancel D (by rw [hD]; exact one_ne_zero)]
+  have h3 : constantCoeff (seriesLog D⁻¹ + seriesLog D) = 0 := by rw [map_add, h2, h1, add_zero]
+  have h' := congrArg seriesLog h
+  rw [seriesLog_seriesExp h3, seriesLog_seriesExp (map_zero _)] at h'
+  exact eq_neg_of_add_eq_zero_left h'
+
+end Field
+
+/-- An algebra map applied coefficientwise fixes the series of scalars. -/
+theorem map_toRingHom_map_algebraMap {k B B' : Type*} [CommSemiring k] [Semiring B]
+    [Semiring B'] [Algebra k B] [Algebra k B'] (φ : B →ₐ[k] B') (c : PowerSeries k) :
+    map φ.toRingHom (map (algebraMap k B) c) = map (algebraMap k B') c := by
+  refine PowerSeries.ext fun n => ?_
+  rw [coeff_map, coeff_map, coeff_map]
+  exact φ.commutes _
 
 /-! ## Differential equations -/
 

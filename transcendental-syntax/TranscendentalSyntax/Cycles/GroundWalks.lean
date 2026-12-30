@@ -20,7 +20,8 @@ exactly when its local equations, with one substitution at each position, have a
 (`solvable_iff_local`, `LocalSolves`). Sending the remaining variables of a solution to a symbol
 `c`, the paper's `nil`, keeps it a solution (`localSolves_ground`), whose terms are then ground: a
 closed walk (`closedWalk_of_localSolves`). Conversely, the substitutions of the steps of a closed
-walk solve the local equations (`localSolves_of_closedWalk`). These two lemmas do for closed walks
+walk solve the local equations (`localSolves_of_closedWalk`), whether or not its terms are ground:
+the lemma asks only for a substitution at each step. These two lemmas do for closed walks
 what `Truncation.path_of_bounded` and `Truncation.local_of_path` (`Cycles/States.lean`) do for
 closed paths through bounded states.
 
@@ -92,16 +93,22 @@ theorem closedWalk_of_localSolves (c : Symbol) {R : ι → Term Symbol × Term S
   · rw [hg _ k hk]
     exact ground_term_subst _ (hτ _) _
 
-/-- The substitutions of the steps of a closed walk of a word solve its local equations. -/
+/-- The substitutions of the steps of a closed walk of a word solve its local equations. The
+terms of the walk need not be ground: each step `(g j, g (j + 1))` of the rule at the position `j`
+only needs a substitution that sends the input of the rule to `g j` and its output to
+`g (j + 1)`, the positions read modulo the length of the word. -/
 theorem localSolves_of_closedWalk {R : ι → Term Symbol × Term Symbol} {w : List ι}
-    {g : Nat → Term Symbol} (h : ClosedWalk R w g) : ∃ σ, LocalSolves R w σ := by
+    {g : Nat → Term Symbol}
+    (h : ∀ j < w.length, ∀ i : ι, w[j]? = some i → ∃ θ : Nat → Term Symbol,
+      (R i).1.subst θ = g j ∧ (R i).2.subst θ = g ((j + 1) % w.length)) :
+    ∃ σ, LocalSolves R w σ := by
   have hex : ∀ j : Nat, ∃ τ : Nat → Term Symbol, ∀ i : ι, w[j]? = some i →
       (R i).1.subst τ = g j ∧ (R i).2.subst τ = g ((j + 1) % w.length) := by
     intro j
     by_cases hj : j < w.length
     · let i := w[j]
       have hi : w[j]? = some i := List.getElem?_eq_getElem hj
-      obtain ⟨_, _, τ, h₁, h₂⟩ := h j hj i hi
+      obtain ⟨τ, h₁, h₂⟩ := h j hj i hi
       refine ⟨τ, ?_⟩
       intro k hk
       have he : k = i := Option.some.inj (hk.symm.trans hi)
@@ -125,7 +132,7 @@ theorem solvable_iff_closedWalk (p : Symbol) (P : ι → Term Symbol × Term Sym
   · rintro ⟨σ, hs⟩
     exact closedWalk_of_localSolves p hs
   · rintro ⟨g, hg⟩
-    exact localSolves_of_closedWalk hg
+    exact localSolves_of_closedWalk fun j hj i hi => (hg j hj i hi).2.2
 
 /-- **Proposition 5.2(2) (RES-045)**, its second sentence: the rotations of a solvable word are
 solvable. Here `z` is the rotation of the word `w` of length `n` by `k < n`: the letter of `w` at
