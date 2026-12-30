@@ -22,7 +22,18 @@ Definition 3.3, STR-020).
   degrees at least `1` and a requirement `Req(X)` that contains what the labels of every `p(x)`
   require, the representation invariant.
 
-The package declarations used are listed after the first compilation.
+The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`:
+`GroupoidOver.Bundled`, `GroupoidOver.Bundled.Obj`, `GroupoidOver.Bundled.baseChange`,
+`GroupoidOver.Bundled.groupoid`, `GroupoidOver.Bundled.over`, `GroupoidOver.degree`,
+`GroupoidOver.proj` and `GroupoidOver.weight` (`GroupoidsOver.lean`). From
+`TranscendentalSyntaxMathlib/ContractionSystems/`: `ContractionSystem.Configurations`,
+`ContractionSystem.GroupoidOver` and `ContractionSystem.instGroupoidConfigurations`
+(`PartialSystems.lean`). From `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`: `Label`,
+`Label.Complementary`, `Label.mk` and `PlacedLabelledList.label`
+(`PlacedLabelledConfiguration.lean`); `StellarConfiguration` and `stellarSystem`
+(`StellarSystem.lean`); and `StellarList`, `StellarList.S`, `StellarList.instGroupoid`,
+`StellarList.list` and `StellarList.toConfigurations` (`StellarSystemAxioms.lean`). No core
+declaration is used.
 -/
 
 namespace Contraction

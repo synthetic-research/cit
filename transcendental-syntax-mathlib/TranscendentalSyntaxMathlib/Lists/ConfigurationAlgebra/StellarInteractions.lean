@@ -46,7 +46,48 @@ an interaction are a family of objects, `ContractionSystem.Family` of the groupo
 Lemma 3.13 and Proposition 3.14 hold here for every groupoid over `R_c`, of which a programme is
 one; the paper states them for programmes.
 
-The package declarations used are listed after the first compilation.
+The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`:
+`IndexedFamily.FamConnected`, `IndexedFamily.MarkedPairs`, `IndexedFamily.MarkedPairs.map`,
+`IndexedFamily.MarkedPairs.pairs`, `IndexedFamily.Meets`, `IndexedFamily.PairProperty`,
+`IndexedFamily.PairProperty.Elements`, `IndexedFamily.PairProperty.holds`,
+`IndexedFamily.PairProperty.mk`, `IndexedFamily.PairProperty.pairSets`,
+`IndexedFamily.PairProperty.val_eq_map_of_hom`, `IndexedFamily.Pos`, `IndexedFamily.posMap`,
+`IndexedFamily.posMap_comp` and `IndexedFamily.posMap_id` (`FamilyComponents.lean`); the instance
+that the hom-sets of a category of elements are finite (`GroupoidSeries.lean`);
+`GroupoidOver.Bundled.Obj`, `GroupoidOver.Bundled.finiteHom`, `GroupoidOver.Bundled.groupoid`,
+`GroupoidOver.Bundled.over`, `GroupoidOver.degree`, `GroupoidOver.degree_eq_of_hom`,
+`GroupoidOver.proj`, `GroupoidOver.weight` and `GroupoidOver.weight_eq_of_hom`
+(`GroupoidsOver.lean`); and `IndexedFamily`, `IndexedFamily.Hom.map`, `IndexedFamily.Hom.perm`,
+`IndexedFamily.Index`, `IndexedFamily.decEq`, `IndexedFamily.fintype`, `IndexedFamily.groupoid`,
+`IndexedFamily.instFiniteHom` and `IndexedFamily.member` (`IndexedFamilies.lean`). From
+`TranscendentalSyntaxMathlib/ContractionSystems/`: `ContractionSystem.Family`,
+`ContractionSystem.Family.Pos` and `ContractionSystem.GroupoidOver.positionsFunctor`
+(`Families.lean`); and `ContractionSystem.Configurations`,
+`ContractionSystem.Configurations.finite`, `ContractionSystem.instGroupoidConfigurations` and
+`Unmatched` (`PartialSystems.lean`). From `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
+`Item.mem_vars_rename`, `Item.rename_congr`, `Item.rename_rename` and `exists_perm_extend`
+(`Configuration.lean`); `Item.arg`, `Item.arg_subst`, `Item.head` and `Item.head_rename`
+(`Matching.lean`); `PlacedList`, `PlacedList.item`, `PlacedList.itemVars`,
+`PlacedList.mem_itemVars`, `PlacedList.mk` and `PlacedList.positions` (`PlacedConfiguration.lean`);
+`Complementary`, `PlacedList.equations`, `PlacedList.principal_unifier`,
+`PlacedList.solves_equations_iff` and `PlacedList.unifier` (`PlacedContraction.lean`);
+`Item.IsInstance`, `Item.IsInstance.trans`, `Item.Renaming`, `Item.isInstance_rename`,
+`Item.isInstance_subst`, `Label`, `Label.Complementary`, `Label.mk`, `Label.mk_eq_mk`, `Label.sym`,
+`PlacedLabelledList.isInstance`, `PlacedLabelledList.label`, `PlacedLabelledList.mk` and
+`PlacedLabelledList.values` (`PlacedLabelledConfiguration.lean`); `IndexedFamily.instanceCode` and
+`IndexedFamily.instanceCode_injective` (`ProgrammeInteractions.lean`); `StellarList.GroupoidOver`,
+`StellarList.GroupoidOver.list`, `StellarList.GroupoidOver.overConfigurations`,
+`StellarList.Programme`, `StellarList.Programme.requirement` and
+`StellarList.Programme.toGroupoidOver` (`StellarGroupoids.lean`); `StellarConfiguration` and
+`stellarSystem` (`StellarSystem.lean`); `StellarList`, `StellarList.Hom`,
+`StellarList.Hom.exists_rename`, `StellarList.Hom.ext`, `StellarList.Hom.label_renaming`,
+`StellarList.Hom.mk`, `StellarList.Hom.toEquiv`, `StellarList.S`, `StellarList.instGroupoid`,
+`StellarList.list`, `StellarList.mem_positions` and `StellarList.mk` (`StellarSystemAxioms.lean`);
+and `exists_perm_of_principal` (`Unifier.lean`). The core declarations used are
+`FiniteUnification.Equation`, `FiniteUnification.FactorsThrough`, `FiniteUnification.Principal`,
+`FiniteUnification.Solves`, `Item`, `Item.rename`, `Item.subst`, `Item.subst_comp`,
+`Item.subst_congr`, `Item.vars`, `Sign`, `Term`, `Term.rename`, `Term.subst`, `Term.subst_rename`
+and `Term.var`.
 -/
 
 namespace Contraction
