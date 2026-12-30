@@ -48,9 +48,34 @@ Not here: Lemma 7.10 (3) and (4), and the readings as morphisms of `Prog`. The c
 symbols in the order of `Finset.univ.toList`, one order fixed for each index type, and `dec(R)`
 and `symm(R)` depend on it, as the paper's codes depend on the enumeration `a_1, …, a_k`.
 
-PKGLIST
+Package declarations used: `capLiteral`, `cappedClause`, `item_rename_subst_of_vars`,
+`mem_heads_of_mem_out`, `mk_map_rename_of_injective`, `not_mem_offList`, `offList` (from
+`Lists/AtOne/Cappings.lean`); `CfgCodes.Place`, `CfgCodes.adecClause`,
+`CfgCodes.eq_of_subst_sizeCode_eq`, `CfgCodes.numbering`, `CfgCodes.numbering_injective`,
+`CfgCodes.principal_sizeCode`, `CfgCodes.sizeCode`, `CfgCodes.subst_sizeCode` (from
+`Lists/AtOne/Cfg/CodeEncoders.lean`); `CfgCodes.argsAt`, `CfgCodes.argsAt_eq_nil`,
+`CfgCodes.argsAt_ofFn`, `CfgCodes.capEquation`, `CfgCodes.capping₁`,
+`CfgCodes.exists_eq_of_mem_vars_rename`, `CfgCodes.exists_equiv_get_of_perm`,
+`CfgCodes.exists_of_literal_mem_map`, `CfgCodes.exists_principal_of_solvable₁`,
+`CfgCodes.literalsOn_map_rename`, `CfgCodes.mk_resolvent_capping₁`, `CfgCodes.offList_map_rename`,
+`CfgCodes.oneHub`, `CfgCodes.presents_oneHub`, `CfgCodes.solvable_capping₁_iff`,
+`CfgCodes.tsum_mul_fiber`, `CfgCodes.tsum_subtype_eq_ite`, `Programme.series_apply_eq_tsum`,
+`Series.execution_add_caps₁`, `Series.single_apply_eq_mul` (from `Lists/AtOne/Cfg/Packing.lean`);
+`CfgSeries`, `CfgSeries.single`, `CfgSeries.single_apply_of_ne`, `CfgSeries.single_apply_self`,
+`CfgSeries.smul_apply`, `CfgSeries.sum_apply`, `CfgSeries.toSeries`, `CfgSeries.tsum_apply` (from
+`Lists/AtOne/Cfg/Product.lean`); `CfgWires.unifier`, `CfgWires.unifier_apply`,
+`CfgWires.unifier_apply_of_not_mem` (from `Lists/AtOne/Cfg/Wires.lean`); `isOn`, `literalsOn`,
+`map_literalsOn`, `signedLiteral` (from `Lists/AtOne/Identity.lean`); `Series.single` (from
+`Lists/AtOne/Scalars.lean`); `Programme`, `Programme.Presents`, `Series`, `Series.execution`,
+`Configuration.heads`, `Configuration.mk_out`, `Configuration.out` (from `Lists/AtOne/Series.lean`);
+`Configuration`, `Configuration.mk`, `Configuration.mk_eq_mk`, `Configuration.mk_map_rename`,
+`Configuration.mk_perm`, `Configuration.ofFamily` (from
+`Lists/ConfigurationAlgebra/Configuration.lean`).
 
-CORELIST
+Core declarations used: `Clause`, `FiniteUnification.Principal`, `Interaction.Solvable`,
+`Interaction.resolvent`, `Item`, `Item.literal`, `Item.rename`, `Item.subst`, `Item.term`,
+`Literal.sign`, `Literal.symbol`, `Programme`, `Sign`, `Sign.neg`, `Sign.pos`, `Term`,
+`Term.rename`, `Term.subst`, `Term.var`, `slot`, `slot_inj`.
 -/
 
 universe u
@@ -601,6 +626,7 @@ theorem capping_pack_dec_iff [DecidableEq Sym] {sym : ι → Sym} (hsym : Functi
   · rintro ⟨hm, rfl⟩
     exact ⟨rfl, hres hm⟩
 
+omit [DecidableEq ι] in
 /-- Summing the weights `σ(E) / |G_n|` of the packed clauses of `D` over their families of
 permutations gives `σ(D)`. -/
 theorem tsum_packIndex_eq {sym : ι → Sym} (σ : Series Sym) (D : Configuration Sym) :
