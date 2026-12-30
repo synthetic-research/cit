@@ -17,8 +17,15 @@ the two factors side by side through the two tags, and `C/N` reads Paper II's co
 `Unmatched N` (`comap`), with "undefined" read as `none`. The axioms hold up to the canonical
 identifications `Unmatched.emptyEquiv`, `Unmatched.unionEquiv` and `Unmatched.inlEquiv`. The
 groupoid `R_c` is read on finite types of positions: an object is a finite type `S` with a
-labelled list whose positions are all of `S` (`StellarList`). Paper II reads the last sentence on
-positions in one type (`Contraction.toConfigurations`).
+labelled list whose positions are all of `S` (`StellarList`). The last sentence is also in the
+package on positions in one type, with `R_k` the configurations of Paper II's linear contraction
+system of labelled configurations (`Contraction.toConfigurations`).
+
+(C1)–(C4) come from Paper II's laws for labelled configurations on positions in one type
+(`PlacedLabelledConfiguration.label_of_contract_eq_some`, `map_contract`, `contract_mul`,
+`contract_empty` and `contract_union`), moved to finite types of positions with `map` and
+`comap`, and not by the paper's route through Lemma 3.13 (*Transport*), Lemma 2.8 (*Locality*)
+and Fact 2.4 (*Staged unification*); so this proof does not depend on Lemma 3.13.
 
 * `StellarConfiguration.label_contract`: (C1).
 * `StellarConfiguration.contract_transport`: (C2).
