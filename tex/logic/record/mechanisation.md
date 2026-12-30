@@ -161,13 +161,14 @@ the status comment of Lemma 7.7 give declarations of the first file at
 main `c3983416`, where the branch landed.
 
 The rows of Definition 7.9 and Lemma 7.10, in part, give declarations at the
-commit `bcbdcced`, and say so. There `Lists/AtOne/Cfg/PackingSizeLists.lean`
-defines the decoder, the symmetriser and the packing of Definition 7.9 on
-series for every interface R without b, with the codes of size lists and the
-numbering of places of `Lists/AtOne/Cfg/CodeEncoders.lean`, which list the
-symbols in the order of `Finset.univ.toList`, and proves Lemma 7.10(1) and (2)
-for series and the remark's symm(R) = pk_R(dec(R)), by the computation of the
-paper's proof. The status comment of Lemma 7.10 names these at that commit.
+commit `bcbdcced` of the branch that adds them to `main`, and say so. There
+`Lists/AtOne/Cfg/PackingSizeLists.lean` defines the decoder, the symmetriser
+and the packing of Definition 7.9 on series for every interface R without b,
+with the codes of size lists and the numbering of places of
+`Lists/AtOne/Cfg/CodeEncoders.lean`, which list the symbols in the order of
+`Finset.univ.toList`, and proves Lemma 7.10(1) and (2) for series and the
+remark's symm(R) = pk_R(dec(R)), by the computation of the paper's proof. The
+status comment of Lemma 7.10 names these at that commit.
 
 The row of Lemma 7.7 also gives declarations at main `0f2b7847`, which added
 `ExecutionRules/Pairing.lean`,

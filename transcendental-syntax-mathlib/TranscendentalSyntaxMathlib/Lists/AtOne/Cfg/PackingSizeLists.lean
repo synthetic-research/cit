@@ -7,7 +7,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Packing
 Paper III (Logic) at main e351704d: the decoder, the symmetriser and the packing of
 Definition 7.9 (LOG-095) for every interface `R`, on series; Lemma 7.10 (LOG-096) (1) and (2)
 for series; and the remark after Definition 7.9, `symm(R) = pk_R(dec(R))`. The symbols of `R` are
-an index type `ι`, with the symbol `sym a` and the sign `sg a` of each `a` in `Sym`, as in
+an index type `ι`, with the symbol `sym a` and the sign `sg a` of each `a` in `ι`, as in
 `Lists/AtOne/Cfg/CodeEncoders.lean`, whose codes of size lists (`CfgCodes.sizeCode`, listing the
 symbols in the order of `Finset.univ.toList`) and numbering of places (`CfgCodes.numbering`) this
 module uses. The packing goes into a symbol `b` with the sign `+`, and `nil` is the symbol of the
@@ -41,12 +41,16 @@ empty list. `Lists/AtOne/Cfg/Packing.lean` proves the same for one symbol.
 * **The symmetriser is the packing of the decoder**: `pk(dec) = symm`, the packing into `b'`
   (`CfgPacking.packSeries_decSeries`).
 * **Lemma 7.10 (2), for series**: when each clause of `τ` has one literal on `b`, with the sign
-  `+`, and none on the symbols, `pk((τ + dec)_{b}) = (τ + symm)_{b}`
+  `+`, and none on the symbols, `pk((τ + dec)_{b}) = (τ + symm)_{b}`, with the packing and the
+  symmetriser into a copy `b'` of `b` with `b' ≠ b`
   (`CfgPacking.packSeries_execution_decSeries`).
 
-Not here: Lemma 7.10 (3) and (4), and the readings as morphisms of `Prog`. The codes list the
-symbols in the order of `Finset.univ.toList`, one order fixed for each index type, and `dec(R)`
-and `symm(R)` depend on it, as the paper's codes depend on the enumeration `a_1, …, a_k`.
+The codes list the symbols in the order of `Finset.univ.toList` on `ι`, as the codes of Paper III
+list them in the order of an enumeration `a_1, …, a_k`. Every enumeration is that order for some
+`ι` and injective `sym`: for `ι = ULift (Fin k)`, send the `i`-th element of `Finset.univ.toList`
+to `a_i`. So the statements hold for every enumeration.
+
+Not here: Lemma 7.10 (3) and (4), and the readings as morphisms of `Prog`.
 
 Package declarations used: `capLiteral`, `cappedClause`, `item_rename_subst_of_vars`,
 `mem_heads_of_mem_out`, `mk_map_rename_of_injective`, `not_mem_offList`, `offList` (from
@@ -904,8 +908,9 @@ variable {Sym : Type u} (nil : Sym) {ι : Type u} [Fintype ι] [DecidableEq ι]
 
 /-- **Lemma 7.10 (2), for series** (Paper III at main e351704d, LOG-096, for every interface):
 when each clause of `τ` has one literal on `b`, with the sign `+`, and none on the symbols `sym`,
-distinct and other than `b`, packing the decoding of `τ` into `b'` is executing `τ` with the
-symmetriser onto `b'`: `pk((τ + dec)_{b}) = (τ + symm)_{b}`. -/
+distinct and other than `b`, then for a copy `b'` of `b` with `b' ≠ b`, packing the decoding of
+`τ` into `b'` is executing `τ` with the symmetriser onto `b'`:
+`pk((τ + dec)_{b}) = (τ + symm)_{b}`, with the packing and the symmetriser into `b'`. -/
 theorem packSeries_execution_decSeries [DecidableEq Sym] {sym : ι → Sym}
     (hsym : Function.Injective sym) {b b' : Sym} (sg : ι → Sign) (hb : ∀ a, sym a ≠ b)
     (hbb' : b' ≠ b) {τ : Series Sym}
