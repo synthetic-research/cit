@@ -46,6 +46,20 @@ theorem geometric_mul_one_sub (A : Matrix n n (PowerSeries R))
   change geometric A * (1 - entries (pack A)) = 1 at h'
   simpa only [entries_pack] using h'
 
+/-- `(1 - A)⁻¹ = 1 + A (1 - A)⁻¹`, for `(1 - A)⁻¹ = ∑_m Aᵐ`. -/
+theorem geometric_eq_one_add_mul {A : Matrix n n (PowerSeries R)}
+    (hA : ∀ i j, (A i j).constantCoeff = 0) : geometric A = 1 + A * geometric A := by
+  have h := one_sub_mul_geometric A hA
+  rw [Matrix.sub_mul, Matrix.one_mul, sub_eq_iff_eq_add] at h
+  exact h
+
+/-- A product `Ω N` has no constant term when `Ω` has none, for rectangular matrices. -/
+theorem constantCoeff_mul_eq_zero {l m p : Type*} [Fintype m] {Ω : Matrix l m (PowerSeries R)}
+    {N : Matrix m p (PowerSeries R)} (hΩ : ∀ i j, (Ω i j).constantCoeff = 0) (i : l) (j : p) :
+    ((Ω * N) i j).constantCoeff = 0 := by
+  rw [Matrix.mul_apply, map_sum]
+  exact Finset.sum_eq_zero fun x _ => by rw [map_mul, hΩ, zero_mul]
+
 /-- Powers cannot contribute below their exponent. -/
 theorem coeff_pow_eq_zero_of_lt (A : Matrix n n (PowerSeries R))
     (hA : ∀ i j, (A i j).constantCoeff = 0)

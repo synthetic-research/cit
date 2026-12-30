@@ -315,8 +315,9 @@ class PackageTest(unittest.TestCase):
         # The classical cases reach the configuration algebra, with what it reaches, and the
         # boundary elimination of matrices, with the matrices; no other folder reaches them.
         self.assertEqual(package_reach("Lists/Classical"),
-                         package_reach("Lists/ConfigurationAlgebra")
-                         | {"Lists/Classical", "Algebra/Matrix/Boundary", "Algebra/Matrix"})
+                         {"Lists/Classical", "Lists/ConfigurationAlgebra", "ContractionSystems",
+                          "Algebra", "core:Interactions", "core:Terms/Unification", "core:Terms",
+                          "Algebra/Matrix/Boundary", "Algebra/Matrix"})
         for folder in PACKAGE_FOLDERS:
             if folder != "Lists/Classical":
                 self.assertNotIn("Lists/Classical", package_reach(folder))
