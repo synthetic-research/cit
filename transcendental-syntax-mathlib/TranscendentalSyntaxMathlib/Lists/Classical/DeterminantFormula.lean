@@ -19,8 +19,8 @@ with the edges `edge`), and
 `Ω^∂ = Ω_∂∂ + Ω_∂A (1 - Ω_AA)⁻¹ Ω_A∂` (`hide_seriesOfEdges`); a finite series has `Ω = zω`
 (`hide_seriesOfEdges_X_smul`). On the classes of stellar resolution with infinitely many
 positions, the same formula gives `Forget` of the execution on `A` of `ιS`, the series labelled
-by itself, which is `S_A` by Corollary 4.3 (ALG-029)
-(`map_forgetLabelsAlg_algebraExecution_seriesOfEdges`).
+by itself, relative to any `R` that contains every literal on `A`, as completeness does, which is
+`S_A` by Corollary 4.3 (ALG-029) (`map_forgetLabelsAlg_algebraExecution_seriesOfEdges`).
 
 * On the ground algebra, with `φ̄_λ = [λ⁻]` and `φ_λ = [λ⁺]`, the series of edges of `K` is
   `∑_{i,j} K_{ij} φ̄_{λ_i} φ_{λ_j}` (`groundEdges`), with its partial derivatives
