@@ -180,6 +180,7 @@ import TranscendentalSyntaxMathlib.Types.Polars
 import TranscendentalSyntaxMathlib.Types.Scalars
 import TranscendentalSyntaxMathlib.Types.StarAutonomous
 import TranscendentalSyntaxMathlib.Types.Tensor
+import TranscendentalSyntaxMathlib.Types.TensorEnds
 import TranscendentalSyntaxMathlib.Types.Types
 import TranscendentalSyntaxMathlib.Connections.FiveFoci
 import TranscendentalSyntaxMathlib.Connections.NoBestClosing
@@ -416,6 +417,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgSlackTensor
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgStarAutonomy
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgTensorEnds
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Records
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordsCount
