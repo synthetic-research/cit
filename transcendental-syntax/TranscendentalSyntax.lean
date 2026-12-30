@@ -96,6 +96,7 @@ import TranscendentalSyntax.Width.SplitScanner.Intrinsic
 import TranscendentalSyntax.Cycles.Cycle
 import TranscendentalSyntax.Cycles.Loop
 import TranscendentalSyntax.Cycles.States
+import TranscendentalSyntax.Cycles.BoundedSteps
 import TranscendentalSyntax.Cycles.Truncation
 import TranscendentalSyntax.Cycles.Words
 import TranscendentalSyntax.Cycles.ReverseProbes.WordClasses

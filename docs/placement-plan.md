@@ -144,7 +144,7 @@ flowchart BT
     Ground --> Execution
     Width --> Ground
     Cycles --> Execution
-    Cycles -->|"ReverseProbes only"| Width
+    Cycles -->|"Chains, and BinaryClauses for ReverseProbes"| Width
     Sources --> Staging
     Examples --> Sources
     Examples --> Cycles
@@ -173,14 +173,14 @@ flowchart BT
   Connections -.->|"I3"| Types
 ```
 
-The picture shows top-level folders only. The check works on the finer graph below, and where the two differ the tables decide. The one labelled edge is an example: only `Cycles/ReverseProbes/` imports from `Width/`.
+The picture shows top-level folders only. The check works on the finer graph below, and where the two differ the tables decide. The one labelled edge is an example: `Cycles/` imports only `Width/Chains/` from `Width/`, and only `Cycles/ReverseProbes/` imports `Width/BinaryClauses/`.
 
 **The rule.** The check holds a list of permitted edges between the folders of the tables below. A module may import:
 - modules in its own folder;
 - modules in any folder that its folder reaches through permitted edges;
 - in the second package, Mathlib.
 
-This is a graph, not an order of folders. An order would let every folder import every earlier one. The graph allows only the dependencies the mathematics has. For example, `Cycles/` may import neither `Width/` nor `Ground/`. Only its sub-folder `Cycles/ReverseProbes/` imports `Width/BinaryClauses/`, for three of Paper IV's results on binary clauses. A new dependency means adding an edge to the list, in a reviewed change.
+This is a graph, not an order of folders. An order would let every folder import every earlier one. The graph allows only the dependencies the mathematics has. For example, `Cycles/` may import neither `Ground/` nor any of `Width/` but `Width/Chains/`, whose balanced flows Lemma 5.4 of Paper IV uses. Only its sub-folder `Cycles/ReverseProbes/` imports `Width/BinaryClauses/`, for three of Paper IV's results on binary clauses. A new dependency means adding an edge to the list, in a reviewed change.
 
 **How the tables were made.**
 - They are computed from today's imports between library modules (825 in the inventory).
@@ -206,7 +206,7 @@ This is a graph, not an order of folders. An order would let every folder import
 | Width/Patterns | Ground, Width/BinaryClauses |
 | Width/Scanner | Width/BinaryClauses |
 | Width/SplitScanner | Width/Scanner, Ground |
-| Cycles | Execution |
+| Cycles | Execution, Width/Chains |
 | Cycles/ReverseProbes | Cycles, Width/BinaryClauses |
 | Cycles/Counters | Cycles |
 | Sources | Execution |
