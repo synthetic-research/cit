@@ -3,8 +3,8 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSystemAxiom
 /-!
 # Groupoids over `R_c` and programmes in stellar resolution
 
-Paper I (Structure) at main 34894def, Section 3.2, for the groupoid `R_c` on finite types of
-positions of `Lists/ConfigurationAlgebra/StellarSystemAxioms.lean` (`StellarList`,
+Paper I (Structure) at main 34894def, Sections 3.2 and 3.3, for the groupoid `R_c` on finite types
+of positions of `Lists/ConfigurationAlgebra/StellarSystemAxioms.lean` (`StellarList`,
 Definition 3.3, STR-020).
 
 * `StellarList.GroupoidOver`: a groupoid over `R_c`, the papers' bundled form

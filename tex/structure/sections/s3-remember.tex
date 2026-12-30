@@ -446,7 +446,8 @@ requirement $\selr$:
 % of the family; the variables of each instance are renamed apart
 % injectively, through the code of the instance; and the map of
 % occurrences carries the links of one interaction onto those of the
-% other when the image of the first set of links is the second
+% other when the image of the first set of links is the second; and R is
+% any set of labels, expressions up to renaming
 
 The renamings of the instances combine into one renaming $\rho$ of the
 variables of $\Gamma$, which carries $E(\Gamma)$ onto $E(\Gamma')$; so the
@@ -484,7 +485,8 @@ Let $X$ be a programme, $A$ a set of symbols and $\selr$ a requirement.
 % Contraction.StellarList.GroupoidOver.finite_hom_interactionGroupoid and
 % Contraction.StellarList.GroupoidOver.acceptedOn_image_iff; (2)
 % Contraction.StellarList.GroupoidOver.residualFunctor, with
-% Contraction.StellarList.GroupoidOver.residualFunctor_map_apply; (3)
+% Contraction.StellarList.GroupoidOver.residualFunctor_map_apply and
+% Contraction.StellarList.GroupoidOver.posMap_eq_occurrenceMap; (3)
 % Contraction.StellarList.GroupoidOver.interactionWeight_eq_of_hom,
 % Contraction.StellarList.GroupoidOver.interactionDegree_eq_of_hom,
 % Contraction.StellarList.GroupoidOver.nonempty_iso_residual and
@@ -500,9 +502,9 @@ Isomorphisms compose componentwise, and their occurrence maps compose, as
 $p$ is a functor. The key step is Lemma~\ref{lem:transport} with
 $s_v := p(g_v)$: an isomorphism carries accepted interactions to accepted
 ones, and the restriction of its occurrence map is a morphism of residuals.
-The proof is in Appendix~\ref{proofs-calculus:groupoid}. For plain
-programmes, Lean proves that the plain residuals of isomorphic interactions
-are variants.
+The proof is in Appendix~\ref{proofs-calculus:groupoid}. Lean proves the
+proposition for every groupoid over $\Rc$ on finite types of positions
+(Table~\ref{tab:lean}).
 
 \begin{definition}[Execution]\label{def:execution}
 The \emph{execution} of a programme $X$ on a set of symbols $A$ is the
