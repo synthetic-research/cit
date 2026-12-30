@@ -21,10 +21,10 @@ paper's definitions:
   copies of Definition 2.7 read only the symbols, and its dual has the signs of `R ⊗ S`.
 * `A ⅋s B = (A* ⊗s B*)*` and `⊥s = 1s*`, as isomorphisms of slack types along these equalities,
   the identity on series (`InterfaceProg.parDualIso`, `InterfaceProg.slackParUnitDualIso`); for
-  interval types `A ⅋ B = (A* ⊗ B*)*` and `⊥ = 1*` (`InterfaceProg.intervalParDualIso`,
-  `InterfaceProg.parUnitDualIso`), as the dual of `clp(A)` is `clt(A*)`
-  (`InterfaceProg.dualType_closePointsObj`) and `pol(q) = Stab(q)` on the tests of `I`, the
-  scalars commuting.
+  interval types, likewise as isomorphisms along these equalities, `A ⅋ B = (A* ⊗ B*)*` and
+  `⊥ = 1*` (`InterfaceProg.intervalParDualIso`, `InterfaceProg.parUnitDualIso`), as the dual of
+  `clp(A)` is `clt(A*)` (`InterfaceProg.dualType_closePointsObj`) and `pol(q) = Stab(q)` on the
+  tests of `I`, the scalars commuting.
 * The par of `A*` and `B` is the internal hom `A ⊸ B`, an equality of slack types on `R* ⊗ S`
   (`InterfaceProg.par_dualType_eq_linearHom`), and the interval par of `A*` and `B` is
   `clt(A ⊸ B)` (`InterfaceProg.intervalPar_dualType_eq_intervalHom`).
@@ -47,9 +47,9 @@ Package declarations used: `Logic.Prog.Hom.series`, `Logic.Prog.hom_ext` (from
 `ExecutionRules/Rules.lean`); `InterfaceProg.comp_ihomUnitIso_hom`, `InterfaceProg.dualType`,
 `InterfaceProg.ihomUnitIso`, `InterfaceProg.polar_image_testPoint`,
 `InterfaceProg.testPolar_image_pointTest` (from `Lists/AtOne/Logic/ProgDuals.lean`);
-`InterfaceProg.cap_point`, `InterfaceProg.pointTest`, `InterfaceProg.testPoint` (from
-`Lists/AtOne/Prog/InterfaceDuals.lean`); `InterfaceProg.comp_eqToHom_hom_series'`,
-`InterfaceProg.elim_empty`, `InterfaceProg.eqToHom_comp_hom_series'`, `InterfaceProg.pointAt`,
+`InterfaceProg.cap_point`, `InterfaceProg.comp_eqToHom_hom_series`,
+`InterfaceProg.eqToHom_comp_hom_series`, `InterfaceProg.pointTest`, `InterfaceProg.testPoint` (from
+`Lists/AtOne/Prog/InterfaceDuals.lean`); `InterfaceProg.elim_empty`, `InterfaceProg.pointAt`,
 `InterfaceProg.pointTest_hom_series`, `InterfaceProg.relabel_coevalLeft`,
 `InterfaceProg.relabel_coevalRight`, `InterfaceProg.relabel_evalLeft`,
 `InterfaceProg.relabel_evalRight`, `InterfaceProg.relabel_pointAt_testPoint`,
@@ -72,11 +72,11 @@ Package declarations used: `Logic.Prog.Hom.series`, `Logic.Prog.hom_ext` (from
 `Logic.SlackType.intervalTensor`, `Logic.SlackType.intervalUnit`, `Logic.SlackType.parUnit`,
 `Logic.SlackType.tensor`, `Logic.SlackType.tensorUnit`, `Logic.evalLeft`, `Logic.evalRight`,
 `Logic.sumOfPoints`, `Logic.sumOfTests`, `Logic.testSums` (from `Types/Tensor.lean`);
-`Logic.SlackType`, `Logic.SlackType.Hom.hom`, `Logic.SlackType.Hom.mk'`, `Logic.SlackType.hom_ext`,
-`Logic.SlackType.interface`, `Logic.SlackType.points`, `Logic.SlackType.tests` (from
-`Types/Types.lean`).
+`Logic.SlackType`, `Logic.SlackType.Hom.hom`, `Logic.SlackType.Hom.mk'`,
+`Logic.SlackType.compatible`, `Logic.SlackType.hom_ext`, `Logic.SlackType.interface`,
+`Logic.SlackType.points`, `Logic.SlackType.tests` (from `Types/Types.lean`).
 
-Core declarations used: `Sign`, `Sign.flip_flip`.
+Core declarations used: `Sign`, `Sign.flip`, `Sign.flip_flip`.
 
 The lists give the declarations that the code writes; the module's terms also contain others, which
 are not listed: instances, fields and constructors that Lean fills in, and declarations in the
@@ -146,7 +146,7 @@ theorem dual_tensorUnit :
 theorem eqToHom_dual_tensor_dual_comp_series (R S : InterfaceProg Sym) {Z : InterfaceProg Sym}
     (g : ((R.dual ⊗ S.dual).dual : InterfaceProg Sym) ⟶ Z) :
     (eqToHom (dual_tensor_dual R S).symm ≫ g).hom.series = g.hom.series :=
-  eqToHom_comp_hom_series' (T := (R ⊗ S).symbols) (s := (R ⊗ S).sign)
+  eqToHom_comp_hom_series (T := (R ⊗ S).symbols) (s := (R ⊗ S).sign)
     (s' := fun a => ((R.dual ⊗ S.dual).sign a).flip) (Interface.sign_dual_tensor_dual R S).symm
     (dual_tensor_dual R S).symm g
 
@@ -154,7 +154,7 @@ theorem eqToHom_dual_tensor_dual_comp_series (R S : InterfaceProg Sym) {Z : Inte
 theorem comp_eqToHom_dual_tensor_dual_series (R S : InterfaceProg Sym) {Z : InterfaceProg Sym}
     (g : Z ⟶ ((R.dual ⊗ S.dual).dual : InterfaceProg Sym)) :
     (g ≫ eqToHom (dual_tensor_dual R S)).hom.series = g.hom.series :=
-  comp_eqToHom_hom_series' (T := (R ⊗ S).symbols)
+  comp_eqToHom_hom_series (T := (R ⊗ S).symbols)
     (s := fun a => ((R.dual ⊗ S.dual).sign a).flip) (s' := (R ⊗ S).sign)
     (Interface.sign_dual_tensor_dual R S) (dual_tensor_dual R S) g
 
@@ -332,7 +332,7 @@ theorem testPoint_tensorUnit (s : 𝟙_ (InterfaceProg Sym) ⟶ 𝟙_ (Interface
   apply InducedCategory.hom_ext
   apply Prog.hom_ext
   exact (testPoint_hom_series _ s).trans ((relabel_sumComm_empty _).trans
-    (comp_eqToHom_hom_series' (T := ∅) (s := (Interface.empty : Interface Sym).sign)
+    (comp_eqToHom_hom_series (T := ∅) (s := (Interface.empty : Interface Sym).sign)
       (s' := fun a => ((Interface.empty : Interface Sym).sign a).flip)
       (funext fun a => elim_empty a) dual_tensorUnit.symm s).symm)
 
@@ -342,7 +342,7 @@ theorem pointTest_tensorUnit (s : 𝟙_ (InterfaceProg Sym) ⟶ 𝟙_ (Interface
   apply InducedCategory.hom_ext
   apply Prog.hom_ext
   exact (pointTest_hom_series _ s).trans ((relabel_sumComm_empty _).trans
-    (eqToHom_comp_hom_series' (T := ∅)
+    (eqToHom_comp_hom_series (T := ∅)
       (s := fun a => ((Interface.empty : Interface Sym).sign a).flip)
       (s' := (Interface.empty : Interface Sym).sign)
       (funext fun a => elim_empty a) dual_tensorUnit s).symm)
@@ -352,7 +352,7 @@ theorem testPoint_tensorUnit_comp (s : 𝟙_ (InterfaceProg Sym) ⟶ 𝟙_ (Inte
     testPoint (𝟙_ (InterfaceProg Sym)) s ≫ eqToHom dual_tensorUnit = s := by
   apply InducedCategory.hom_ext
   apply Prog.hom_ext
-  exact (comp_eqToHom_hom_series' (T := ∅)
+  exact (comp_eqToHom_hom_series (T := ∅)
       (s := fun a => ((Interface.empty : Interface Sym).sign a).flip)
       (s' := (Interface.empty : Interface Sym).sign)
       (funext fun a => elim_empty a) dual_tensorUnit (testPoint _ s)).trans
@@ -364,7 +364,7 @@ theorem eqToHom_comp_pointTest_tensorUnit
     eqToHom dual_tensorUnit.symm ≫ pointTest (𝟙_ (InterfaceProg Sym)) s = s := by
   apply InducedCategory.hom_ext
   apply Prog.hom_ext
-  exact (eqToHom_comp_hom_series' (T := ∅) (s := (Interface.empty : Interface Sym).sign)
+  exact (eqToHom_comp_hom_series (T := ∅) (s := (Interface.empty : Interface Sym).sign)
       (s' := fun a => ((Interface.empty : Interface Sym).sign a).flip)
       (funext fun a => elim_empty a) dual_tensorUnit.symm (pointTest _ s)).trans
     ((pointTest_hom_series _ s).trans (relabel_sumComm_empty _))

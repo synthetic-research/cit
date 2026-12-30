@@ -3539,12 +3539,12 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.transpose",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceDuals.lean",
-     "line": 495
+     "line": 497
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.toSym_transpose",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceDuals.lean",
-     "line": 503
+     "line": 505
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.pre_app_unit",
@@ -11107,12 +11107,12 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.transpose_eq_leftAdjointMate",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceDuals.lean",
-     "line": 677
+     "line": 683
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.toSym_transpose",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceDuals.lean",
-     "line": 503
+     "line": 505
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.toSym_tensorHom",

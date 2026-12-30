@@ -23,31 +23,27 @@ through the monoidal functor `InterfaceProg.toCalculus`:
   `InterfaceProg.relabel_comp_μIso`, `InterfaceProg.relabel_μIso_comp`).
 
 A test of `R` and the point of `R*` with the same series are read along the same placement
-(`InterfaceProg.relabel_pointAt_testPoint`, `InterfaceProg.relabel_testAt_pointTest`), and an
-identity between two interfaces with the same symbols keeps series
-(`InterfaceProg.eqToHom_comp_hom_series'`, `InterfaceProg.comp_eqToHom_hom_series'`).
+(`InterfaceProg.relabel_pointAt_testPoint`, `InterfaceProg.relabel_testAt_pointTest`).
 `Lists/AtOne/Logic/ProgPars.lean` uses them for the par of Definition 4.9, Proposition 4.10
 (LOG-037) and Theorem 4.11 (LOG-038).
 
 Package declarations used: `Logic.Prog`, `Logic.Prog.Hom.series`, `Logic.Prog.Relabelling.symm`,
-`Logic.Prog.comp_wires_series`, `Logic.Prog.ports`, `Logic.Prog.wires_comp_series` (from
-`ExecutionRules/Category.lean`); `Logic.Prog.wiresIso_hom`, `Logic.Prog.wiresIso_inv` (from
-`ExecutionRules/Monoidal.lean`); `Logic.ExecutionRules`, `Logic.ExecutionRules.execute`,
-`Logic.ExecutionRules.relabel`, `Logic.ExecutionRules.relabel_congr`,
-`Logic.ExecutionRules.relabel_injective`, `Logic.ExecutionRules.relabel_relabel`,
-`Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`); `CalculusProg`, `sortSeries` (from
-`Lists/AtOne/Prog/Calculus.lean`); `Logic.Prog.pointIn`, `Logic.Prog.relabel_coevalLeft`,
-`Logic.Prog.relabel_coevalRight`, `Logic.Prog.relabel_evalLeft`, `Logic.Prog.relabel_evalRight`,
-`Logic.Prog.relabel_sumOfPoints`, `Logic.Prog.relabel_sumOfTests`, `Logic.Prog.tensorIn`,
-`Logic.Prog.testIn` (from `Lists/AtOne/Prog/Evaluations.lean`); `InterfaceProg.pointTest`,
-`InterfaceProg.testPoint`, `InterfaceProg.toSym_pointTest`, `InterfaceProg.toSym_testPoint` (from
-`Lists/AtOne/Prog/InterfaceDuals.lean`); `Interface`, `Interface.disjoint_empty_left`,
-`Interface.disjoint_empty_right`, `Interface.empty`, `Interface.place`, `Interface.symbols`,
-`Interface.tensorRelabelling`, `InterfaceProg`, `InterfaceProg.dual`, `InterfaceProg.empty`,
-`InterfaceProg.toCalculus`, `InterfaceProg.εIso`, `InterfaceProg.μIso` (from
-`Lists/AtOne/Prog/Interfaces.lean`).
-
-Core declarations used: `Sign`.
+`Logic.Prog.Relabelling.toEquiv`, `Logic.Prog.comp_wires_series`, `Logic.Prog.ports`,
+`Logic.Prog.wires_comp_series` (from `ExecutionRules/Category.lean`); `Logic.Prog.wiresIso_hom`,
+`Logic.Prog.wiresIso_inv` (from `ExecutionRules/Monoidal.lean`); `Logic.ExecutionRules`,
+`Logic.ExecutionRules.execute`, `Logic.ExecutionRules.relabel`,
+`Logic.ExecutionRules.relabel_congr`, `Logic.ExecutionRules.relabel_injective`,
+`Logic.ExecutionRules.relabel_relabel`, `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`);
+`CalculusProg`, `sortSeries` (from `Lists/AtOne/Prog/Calculus.lean`); `Logic.Prog.pointIn`,
+`Logic.Prog.relabel_coevalLeft`, `Logic.Prog.relabel_coevalRight`, `Logic.Prog.relabel_evalLeft`,
+`Logic.Prog.relabel_evalRight`, `Logic.Prog.relabel_sumOfPoints`, `Logic.Prog.relabel_sumOfTests`,
+`Logic.Prog.tensorIn`, `Logic.Prog.testIn` (from `Lists/AtOne/Prog/Evaluations.lean`);
+`InterfaceProg.pointTest`, `InterfaceProg.testPoint`, `InterfaceProg.toSym_pointTest`,
+`InterfaceProg.toSym_testPoint` (from `Lists/AtOne/Prog/InterfaceDuals.lean`); `Interface`,
+`Interface.disjoint_empty_left`, `Interface.disjoint_empty_right`, `Interface.empty`,
+`Interface.place`, `Interface.symbols`, `Interface.tensorRelabelling`, `InterfaceProg`,
+`InterfaceProg.dual`, `InterfaceProg.empty`, `InterfaceProg.toCalculus`, `InterfaceProg.εIso`,
+`InterfaceProg.μIso` (from `Lists/AtOne/Prog/Interfaces.lean`).
 
 The lists give the declarations that the code writes; the module's terms also contain others, which
 are not listed: instances, fields and constructors that Lean fills in, and declarations in the
@@ -123,7 +119,6 @@ end Contraction.Logic
 namespace Contraction.AtOne
 
 open CategoryTheory MonoidalCategory Function Contraction.Logic
-open TranscendentalSyntax (Sign)
 
 universe u
 
@@ -199,28 +194,6 @@ theorem relabel_testAt_pointTest {R : InterfaceProg Sym} (j : R.symbols ↪ Ω) 
   (congrArg (fun σ => relabel (testAt j) σ) (pointTest_hom_series R u)).trans
     ((relabel_relabel _ _ _).trans
       (relabel_congr (fun w => by rcases w with a | b; exacts [elim_empty a, rfl]) _))
-
-/-! ## Identities between interfaces with the same symbols -/
-
-/-- The identity between two interfaces with the same symbols keeps the series of a
-morphism out of the second. -/
-theorem eqToHom_comp_hom_series' {T : Finset Sym} {s s' : T → Sign} (hs : s = s')
-    (h : @Eq (InterfaceProg Sym) (⟨T, s⟩ : Interface Sym) (⟨T, s'⟩ : Interface Sym))
-    {S : InterfaceProg Sym}
-    (g : @Quiver.Hom (InterfaceProg Sym) _ (⟨T, s'⟩ : Interface Sym) S) :
-    (eqToHom h ≫ g).hom.series = g.hom.series := by
-  subst hs
-  rw [eqToHom_refl, Category.id_comp]
-
-/-- The identity between two interfaces with the same symbols keeps the series of a
-morphism into the first. -/
-theorem comp_eqToHom_hom_series' {T : Finset Sym} {s s' : T → Sign} (hs : s = s')
-    (h : @Eq (InterfaceProg Sym) (⟨T, s⟩ : Interface Sym) (⟨T, s'⟩ : Interface Sym))
-    {R : InterfaceProg Sym}
-    (g : @Quiver.Hom (InterfaceProg Sym) _ R (⟨T, s⟩ : Interface Sym)) :
-    (g ≫ eqToHom h).hom.series = g.hom.series := by
-  subst hs
-  rw [eqToHom_refl, Category.comp_id]
 
 /-! ## Sums and partial evaluations through a monoidal functor -/
 
