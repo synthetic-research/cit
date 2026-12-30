@@ -55,7 +55,7 @@ TranscendentalSyntax/
   Audit/                 the statements of ES2022 and of Eng's thesis that fail, with their witnesses
 ```
 
-A module may import modules of its own folder and of the folders its folder reaches by the permitted edges, which `.github/scripts/check_import_boundary.py` lists and CI checks. So no theory imports `Examples/` or `Audit/`, and `Cycles/` does not depend on `Width/`. Each module's header states what it proves and under which hypotheses. `Terms/Unification/` holds the certified unifier: `TotalExecutableUnifier.solve` returns, with no fuel, either a principal unifier with its certificate or a proof that there is none. `Sources/` relates ES2022's terms, diagrams and execution to the library's, and states ES2022's proof-structures, vehicles and tests for multiplicative linear logic.
+A module may import modules of its own folder and of the folders its folder reaches by the permitted edges, which `.github/scripts/check_import_boundary.py` lists and CI checks. So no theory imports `Examples/` or `Audit/`, and `Cycles/` itself imports from `Width/` only `Width/Chains/`, where Paper IV's balanced flows live. Each module's header states what it proves and under which hypotheses. `Terms/Unification/` holds the certified unifier: `TotalExecutableUnifier.solve` returns, with no fuel, either a principal unifier with its certificate or a proof that there is none. `Sources/` relates ES2022's terms, diagrams and execution to the library's, and states ES2022's proof-structures, vehicles and tests for multiplicative linear logic.
 
 ## Earlier formalisation and result maps
 
