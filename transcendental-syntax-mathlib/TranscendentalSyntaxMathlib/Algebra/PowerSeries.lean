@@ -15,8 +15,16 @@ for power series over any commutative `ℚ`-algebra `B`.
   and series with constant term `1` (`seriesLog_seriesExp`, `seriesExp_seriesLog`), with
   `e^(F + G) = e^F e^G` (`seriesExp_add`), and they commute with every ring homomorphism applied
   coefficientwise (`map_seriesExp`, `map_seriesLog`).
+* `(e^F)' = e^F F'` (`derivative_seriesExp`), the derivative commutes with every ring
+  homomorphism applied coefficientwise (`derivative_map`), and a causal differential equation
+  `G' = L(G)`, in which the coefficient of degree `n` of `L(G)` depends only on those of `G` of
+  degree at most `n`, has at most one solution with a given constant coefficient
+  (`eq_of_derivative_eq_of_causal`). These two are tools for a Lean proof of Theorem 7.6 of Paper
+  II at main 34894defa (ALG-099) on the ground algebra, other than the paper's proof through
+  Lemma 7.7.
 
-The series of configurations of `Lists/ConfigurationAlgebra/Series.lean` are series over such an algebra.
+The series of configurations of `Lists/ConfigurationAlgebra/Series.lean` are series over such an
+algebra.
 -/
 
 namespace Contraction
@@ -180,5 +188,48 @@ theorem map_seriesLog {B' : Type*} [CommRing B'] [Algebra ℚ B'] (φ : B →+* 
   rfl
 
 end Exp
+
+/-! ## Differential equations -/
+
+section Derivative
+
+/-- The derivative commutes with ring homomorphisms applied coefficientwise. -/
+theorem derivative_map {R S : Type*} [CommSemiring R] [CommSemiring S] (φ : R →+* S)
+    (f : PowerSeries R) : d⁄dX (map φ f) = map φ (d⁄dX f) := by
+  ext n
+  simp only [coeff_derivative, coeff_map, map_mul, map_add, map_natCast, map_one]
+
+variable {B : Type*} [CommRing B] [Algebra ℚ B]
+
+/-- **Uniqueness for a causal differential equation.** Two series `G` and `H` with the same
+constant coefficient whose derivatives are their images under `L` are equal, when the coefficient
+of degree `n` of `L G` and `L H` agree as soon as those of `G` and `H` of degree at most `n` do. -/
+theorem eq_of_derivative_eq_of_causal {G H : PowerSeries B} {L : PowerSeries B → PowerSeries B}
+    (hL : ∀ n, (∀ m ≤ n, coeff m G = coeff m H) → coeff n (L G) = coeff n (L H))
+    (hG : d⁄dX G = L G) (hH : d⁄dX H = L H)
+    (h0 : constantCoeff G = constantCoeff H) : G = H := by
+  have key : ∀ n, ∀ m ≤ n, coeff m G = coeff m H := by
+    intro n
+    induction n with
+    | zero =>
+      intro m hm
+      rw [Nat.le_zero.1 hm, coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply,
+        h0]
+    | succ n ih =>
+      intro m hm
+      rcases Nat.lt_or_eq_of_le hm with hm | rfl
+      · exact ih m (Nat.lt_succ_iff.1 hm)
+      · have h1 : coeff n (d⁄dX G) = coeff n (d⁄dX H) := by
+          rw [hG, hH]
+          exact hL n ih
+        rw [coeff_derivative, coeff_derivative] at h1
+        have hu : IsUnit ((n : B) + 1) := by
+          simpa using (Nat.cast_add_one_ne_zero n : ((n : ℚ) + 1) ≠ 0).isUnit.map
+            (algebraMap ℚ B)
+        exact hu.mul_left_inj.1 h1
+  ext n
+  exact key n n le_rfl
+
+end Derivative
 
 end Contraction

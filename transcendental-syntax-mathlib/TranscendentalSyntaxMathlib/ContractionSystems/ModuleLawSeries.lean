@@ -48,7 +48,10 @@ The package declarations used are `LinearContractionSystem` with `TypesKept`, `N
 `exists_classOf_eq`, `classOf_rep`, `ClassAlgebra`, `toClassAlgebra` and `toClassAlgebra_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `algebraExpectation`,
 `algebraExpectation_toClassAlgebra` and `toClassAlgebra_mapDomain_mul`
-(`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`); and `seriesIn`,
+(`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`);
+`MultiplicityOperators.coefficientwise` with `coeff_coefficientwise` and `coefficientwise_one`,
+and `coefficientwise_C`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); and `seriesIn`,
 `C_mem_seriesIn`, `coefficientwise_eq_iff`, `coefficientwise_mul_eq_iff`, `supportedAlgebra`,
 `typedAlgebra`, `imageAlgebra`, `toAlgebraEnd`, `toAlgebraEnd_eq_iff`, `project_mem_supported_of`
 and their lemmas (`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`). No core
