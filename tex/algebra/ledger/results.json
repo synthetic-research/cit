@@ -8838,12 +8838,12 @@
     {
      "name": "Contraction.Words.PrimitiveCycle",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PrimitiveWords.lean",
-     "line": 741
+     "line": 814
     },
     {
      "name": "Contraction.Words.weight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PrimitiveWords.lean",
-     "line": 713
+     "line": 733
     },
     {
      "name": "Contraction.Words.mergingUnchanged_iff",
@@ -8906,7 +8906,7 @@
     {
      "name": "Contraction.Words.MergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
-     "line": 102
+     "line": 92
     },
     {
      "name": "Contraction.Words.generator",
@@ -9121,7 +9121,7 @@
     {
      "name": "Contraction.Words.MergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
-     "line": 102
+     "line": 92
     },
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
@@ -9227,7 +9227,7 @@
     {
      "name": "Contraction.Words.MergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
-     "line": 102
+     "line": 92
     },
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
@@ -9307,7 +9307,7 @@
     {
      "name": "Contraction.Words.MergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
-     "line": 102
+     "line": 92
     },
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
@@ -9345,7 +9345,7 @@
     {
      "name": "Contraction.Words.MergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
-     "line": 102
+     "line": 92
     },
     {
      "name": "Contraction.Words.MergingKeeps.logarithmic_law",
@@ -9412,7 +9412,7 @@
     {
      "name": "Contraction.Words.MergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
-     "line": 102
+     "line": 92
     },
     {
      "name": "Contraction.Words.MergingKeeps.regularity_tfae",
@@ -9474,7 +9474,7 @@
     {
      "name": "Contraction.Words.MergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
-     "line": 102
+     "line": 92
     },
     {
      "name": "Contraction.Words.MergingKeeps.measurements_any_sign_of_regularity",
@@ -9598,7 +9598,7 @@
     {
      "name": "Contraction.Words.MergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
-     "line": 102
+     "line": 92
     },
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
@@ -9636,7 +9636,7 @@
     {
      "name": "Contraction.Words.MergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
-     "line": 102
+     "line": 92
     },
     {
      "name": "Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator",
@@ -9772,27 +9772,27 @@
     {
      "name": "Contraction.Words.AdmissibleIn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
-     "line": 84
+     "line": 80
     },
     {
      "name": "Contraction.Words.generatorIn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
-     "line": 108
+     "line": 104
     },
     {
      "name": "Contraction.Words.MergingKeepsIn.summable_generatorIn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
-     "line": 190
+     "line": 186
     },
     {
      "name": "Contraction.Words.MergingKeepsIn.generatorIn_add",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
-     "line": 240
+     "line": 236
     },
     {
      "name": "Contraction.Words.exists_additive_of_add",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
-     "line": 260
+     "line": 256
     },
     {
      "name": "Contraction.Words.addMonoidHom_ext_Ioo",
@@ -9802,32 +9802,32 @@
     {
      "name": "Contraction.Words.ofGeneratorIn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
-     "line": 99
+     "line": 95
     },
     {
      "name": "Contraction.Words.MergingKeepsIn.eq_ofGeneratorIn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
-     "line": 289
+     "line": 285
     },
     {
      "name": "Contraction.Words.AdmissibleIn.summable_norm_pow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
-     "line": 119
+     "line": 115
     },
     {
      "name": "Contraction.Words.AdmissibleIn.mergingKeepsIn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
-     "line": 158
+     "line": 154
     },
     {
      "name": "Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
-     "line": 332
+     "line": 328
     },
     {
      "name": "Contraction.Words.mergingKeepsIn_iff_additive",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
-     "line": 309
+     "line": 305
     },
     {
      "name": "Contraction.Words.MergingKeepsIn.logarithmic_law",
@@ -9882,7 +9882,7 @@
     {
      "name": "Contraction.Words.MergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
-     "line": 102
+     "line": 92
     },
     {
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
@@ -11005,7 +11005,7 @@
     {
      "name": "Contraction.Words.MergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
-     "line": 102
+     "line": 92
     },
     {
      "name": "Contraction.Words.MergingKeeps.summable_generator_series",
