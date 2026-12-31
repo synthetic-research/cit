@@ -433,7 +433,7 @@
    "label": "flows:replace",
    "file": "sections/s2-flows.tex",
    "line": 550,
-   "end_line": 585,
+   "end_line": 586,
    "section": "2.4",
    "section_title": "Paths and cycles",
    "status_class": "by hand",
@@ -454,9 +454,9 @@
     "focus:replacement",
     "types:lem-weights"
    ],
-   "fingerprint": "507f5c1643a76226",
+   "fingerprint": "d922d17b85931928",
    "proof_fingerprint": "c05d6cd112232d39",
-   "statement": "Let $P$ and $P'$ be programmes, $R$ a set of symbols, $\\Gamma$ an\ninteraction of $P$ accepted on $R$ under completeness, and $\\theta$ a\nunifier of its equations. Give each instance $\\gamma$ of $\\Gamma$ an index $i'_\\gamma$ of\n$P'$, a bijection $s_\\gamma$ from the positions of the clause of $\\gamma$\nto those of the clause $P'(i'_\\gamma)$, and a substitution $\\rho_\\gamma$,\nsuch that for every position $r$\n\\begin{leftdisplay}\n&(\\text{the expression of } P'(i'_\\gamma) \\text{ at } s_\\gamma(r))\n  [\\rho_\\gamma] = (\\text{the expression of } \\gamma \\text{ at } r)\n  [\\theta].\n\\end{leftdisplay}\nLet $\\Gamma'$ have an instance $\\gamma'$ of $P'(i'_\\gamma)$ for each\ninstance $\\gamma$ of $\\Gamma$, and, for each link of $\\Gamma$ between the\noccurrences $(\\gamma_1, r_1)$ and $(\\gamma_2, r_2)$, a link between\n$(\\gamma'_1, s_{\\gamma_1}(r_1))$ and $(\\gamma'_2, s_{\\gamma_2}(r_2))$.\n\\begin{enumerate}\n\\item $\\Gamma'$ is an interaction of $P'$ accepted on $R$ under\n  completeness. If the clauses\n  of the instances of $\\Gamma$ are flows, so are those of $\\Gamma'$, and\n  $\\Gamma'$ is a path or a cycle exactly when $\\Gamma$ is, with its\n  instances in the same order.\n\n\\item For some substitution $\\sigma$ and every unlinked occurrence\n  $(\\gamma, r)$ of $\\Gamma$,\n  \\begin{leftdisplay}\n  &(\\text{the expression of } \\gamma \\text{ at } r)[\\theta] =\n    (\\text{the expression of } \\gamma' \\text{ at }\n    s_\\gamma(r))[\\theta_{\\Gamma'}\\sigma].\n  \\end{leftdisplay}\n  So the unlinked occurrences of $\\Gamma$ under $\\theta$ form an instance\n  of $\\res(\\Gamma')$; in particular $\\res(\\Gamma)$ is an instance of\n  $\\res(\\Gamma')$.\n\n\\end{enumerate}",
+   "statement": "Let $P$ and $P'$ be programmes, $R$ a set of symbols, $\\Gamma$ an\ninteraction of $P$ accepted on $R$ under completeness, and $\\theta$ a\nunifier of its equations. Give each instance $\\gamma$ of $\\Gamma$ an index $i'_\\gamma$ of\n$P'$, a bijection $s_\\gamma$ from the positions of the clause of $\\gamma$\nto those of the clause $P'(i'_\\gamma)$, and a substitution $\\rho_\\gamma$,\nsuch that for every position $r$\n\\begin{leftdisplay}\n&(\\text{the expression of } P'(i'_\\gamma) \\text{ at } s_\\gamma(r))\n  [\\rho_\\gamma] = (\\text{the expression of } \\gamma \\text{ at } r)\n  [\\theta].\n\\end{leftdisplay}\nLet $\\Gamma'$ have an instance $\\gamma'$ of $P'(i'_\\gamma)$ for each\ninstance $\\gamma$ of $\\Gamma$, and, for each link of $\\Gamma$ between the\noccurrences $(\\gamma_1, r_1)$ and $(\\gamma_2, r_2)$, a link between\n$(\\gamma'_1, s_{\\gamma_1}(r_1))$ and $(\\gamma'_2, s_{\\gamma_2}(r_2))$.\n\\begin{enumerate}\n\\item $\\Gamma'$ is an interaction of $P'$ accepted on $R$ under\n  completeness. If the clauses\n  of the instances of $\\Gamma$ are flows, so are those of $\\Gamma'$, and\n  $\\Gamma'$ is a path or a cycle exactly when $\\Gamma$ is, with its\n  instances in the same order.\n\n\\item For some substitution $\\sigma$ and every unlinked occurrence\n  $(\\gamma, r)$ of $\\Gamma$,\n  \\begin{leftdisplay}\n  &(\\text{the expression of } \\gamma \\text{ at } r)[\\theta] =\n    (\\text{the expression of } \\gamma' \\text{ at }\n    s_\\gamma(r))[\\theta_{\\Gamma'}\\sigma].\n  \\end{leftdisplay}\n  So the unlinked occurrences of $\\Gamma$ under $\\theta$ form an instance\n  of $\\res(\\Gamma')$. In particular, if the data $i'_\\gamma$, $s_\\gamma$\n  and $\\rho_\\gamma$ satisfy the first display for $\\theta = \\theta_\\Gamma$,\n  then $\\res(\\Gamma)$ is an instance of $\\res(\\Gamma')$.\n\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -3691,7 +3691,7 @@
    "section": "5.3",
    "section_title": "A finite set of ground terms",
    "status_class": "Lean",
-   "status": "Lean: for any finite K given as the terms e g for g in a finite type X (the paper's K: X the subtype of the elements of K, e the inclusion), over any set of symbols, Contraction.CyclicWord.bridge_word and Contraction.CyclicWord.bridge_trace_bounds, at c7c798d88; the display with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; that the set of Lemma lem:truncation is such a K, for balanced rules, is that lemma",
+   "status": "Lean: for any finite K given as the terms e g for g in a finite type X (the paper's K: X the subtype of the elements of K, e the inclusion), over any set of symbols, Contraction.CyclicWord.bridge_word and Contraction.CyclicWord.bridge_trace_bounds, at fcda48b26; the display with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at fcda48b26, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; that the set of Lemma lem:truncation is such a K, for balanced rules, is that lemma",
    "lean": [
     {
      "name": "Contraction.CyclicWord.bridge_word",
@@ -3747,7 +3747,7 @@
    "section": "5.4",
    "section_title": "When the scalar is finite",
    "status_class": "partly Lean",
-   "status": "partly Lean: the equivalence, with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at e623c4baa; by hand: the bounds and the test",
+   "status": "partly Lean: the equivalence, with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at 5b30ca2ba; by hand: the bounds and the test",
    "lean": [
     {
      "name": "Contraction.CyclicWord.bridge_finite_iff_spectralRadius",
@@ -4121,7 +4121,7 @@
    "section": "6.2",
    "section_title": "Walks and finite supports",
    "status_class": "Lean",
-   "status": "Lean: for any finite set K, given as a finite type X with the partial maps as relations E i, and with solvability read as local solvability, by TranscendentalSyntax.CyclicWord.solvable_iff_local, at main 603d9447, since the hypothesis on K is taken in that form: the display, Contraction.CyclicWord.trace_bounds_of_witness, with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; the criterion, with degree 1 and finitely many indices, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness, at e623c4baa",
+   "status": "Lean: for any finite set K, given as a finite type X with the partial maps as relations E i, and with solvability read as local solvability, by TranscendentalSyntax.CyclicWord.solvable_iff_local, at main 603d9447, since the hypothesis on K is taken in that form: the display, Contraction.CyclicWord.trace_bounds_of_witness, with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at fcda48b26, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; the criterion, with degree 1 and finitely many indices, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness, at 5b30ca2ba",
    "lean": [
     {
      "name": "CyclicWord.solvable_iff_local",
