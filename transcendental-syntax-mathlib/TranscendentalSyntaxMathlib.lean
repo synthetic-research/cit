@@ -314,6 +314,7 @@ import TranscendentalSyntaxMathlib.Lists.Families.StagedFamily
 import TranscendentalSyntaxMathlib.Lists.Families.StagingOnSets
 import TranscendentalSyntaxMathlib.Lists.Classical.DeterminantFormula
 import TranscendentalSyntaxMathlib.Lists.Classical.GradedGraphs
+import TranscendentalSyntaxMathlib.Lists.Classical.GraphAssociativity
 import TranscendentalSyntaxMathlib.Lists.Classical.GraphBoundary
 import TranscendentalSyntaxMathlib.Lists.Classical.GraphEncodings
 import TranscendentalSyntaxMathlib.Lists.Classical.GraphExecution
