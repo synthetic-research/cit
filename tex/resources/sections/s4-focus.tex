@@ -577,10 +577,27 @@ Let $u$ and $v$ be finite flat points.
 \end{enumerate}
 Parts~(2) to~(4) use that the set of symbols is infinite.
 \end{theorem}
-% status: partly Lean: indexed_normal_iff (parts (1) and (2), as one
-% equivalence, a flow packed as one term, with an explicit supply of new
-% symbols), at main 603d9447; by hand: parts (3) and (4), and the proof in
-% the paper
+% status: Lean: a finite flat point read as a finite family of flows packed
+% as terms, two of them the same when their coefficients agree on every
+% class up to variants, and the coefficient of the empty configuration not
+% modelled: Contraction.QuantitativeZeta.indexed_normal_iff (part (2)) and
+% Contraction.QuantitativeZeta.normalRank_minimal with
+% Contraction.QuantitativeZeta.indexed_normal_iff (the rank, of a
+% presentation) at main 603d9447; at 9f4256f5b,
+% Contraction.QuantitativeZeta.indexedZeta_normalSupport with
+% Contraction.QuantitativeZeta.aggregate_normalSupport (part (1), first
+% clause), Contraction.QuantitativeZeta.indexedZeta_eq_of_indexedNormal
+% (part (1), second clause),
+% Contraction.QuantitativeZeta.indexedZeta_normalSupport,
+% Contraction.QuantitativeZeta.aggregate_normalSupport and
+% Contraction.QuantitativeZeta.indexedNormal_normalSupport (part (3),
+% existence), Contraction.QuantitativeZeta.normal_unique (part (3),
+% uniqueness), Contraction.QuantitativeZeta.aggregate_eq_indexedNormal and
+% Contraction.QuantitativeZeta.normal_minimises (part (4), for the measures
+% of the coefficients that cannot grow when classes are deleted) and
+% Contraction.QuantitativeZeta.flowNumber_normal_le (the number of flows);
+% part (2), uniqueness in part (3) and part (4) with an explicit supply of
+% new symbols
 
 \begin{proof}
 Each part applies \compI, Theorem ``Masking'', in the monoid $[0,
@@ -3199,13 +3216,22 @@ and $U := \cl_\foc\eqto{u}$.
   \proofsitemlabel{focus:rank-4}
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: normalRank_minimal, normalRank_attained,
-% focusRank_minimal, focusRank_attained, supportRank_minimal and
-% supportRank_attained (for the largest value, over the flows, of a
-% function invariant under variants, at F_fin, F_GoI and F_1, with an
-% explicit supply of new symbols), at main 603d9447; by hand: the
-% transport to F_[ ] and F_set, the measures of sets of flows in (4), and
-% the proof in the paper
+% status: partly Lean: Contraction.QuantitativeZeta.normalRank_minimal,
+% Contraction.QuantitativeZeta.normalRank_attained,
+% Contraction.QuantitativeZeta.focusRank_minimal,
+% Contraction.QuantitativeZeta.focusRank_attained,
+% Contraction.QuantitativeZeta.supportRank_minimal and
+% Contraction.QuantitativeZeta.supportRank_attained (for the largest value,
+% over the flows, of a function invariant under variants, at F_fin, F_GoI
+% and F_1, with an explicit supply of new symbols), at main 603d9447; at
+% 5dfe22239, with the same supply,
+% Contraction.QuantitativeZeta.focusWeights_equivalent (the points named in
+% (1) to (3), with the weights of u on the maximal flows of u in (2), at the
+% same foci) and Contraction.QuantitativeZeta.focus_minimises (part (4), for
+% every measure of the set of the flows, counted up to variants, that does
+% not increase when flows are deleted, at the same foci); by hand: the
+% transport to the tests of [III], the foci F_[ ] and F_set, and the proof
+% in the paper
 
 \begin{proof}
 Let $v$ be a finite flat point with $\cl_\foc\eqto{v} = U$. By
