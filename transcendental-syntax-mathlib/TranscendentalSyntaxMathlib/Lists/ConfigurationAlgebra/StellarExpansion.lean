@@ -707,7 +707,7 @@ theorem collapseOver_keeps : (collapseOver X W hW B).Keeps :=
   GroupoidOver.collapseOver_keeps _ _ _ _ _ _ _ _ _ _
 
 /-- **`Expand ∘ Collapse` is isomorphic over `R_c` to the identity** (Theorem 4.24, STR-066), by
-the canonical renamings of instances, the counit of `GroupoidOver.expansionEquivalence`. -/
+the counit of `GroupoidOver.expansionEquivalence`, made of renamings of instances. -/
 theorem collapseOver_comp_expandOver_isoOver :
     ((collapseOver X W hW B).comp (expandOver X W hW B)).IsoOver (Contraction.MapOver.id _) :=
   ⟨_, GroupoidOver.collapseOver_comp_expandOver_isoOverBy _ _ _ _ _ _ _ _ _ _⟩

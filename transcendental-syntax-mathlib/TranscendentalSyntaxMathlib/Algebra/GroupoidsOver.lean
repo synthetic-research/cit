@@ -31,8 +31,8 @@ weights in `[0, ∞]`, Paper II in the field; here they lie in any type `W`.
   over `B` to the identities; `MapOver.isEquivalence_of_comp` is the converse. The map back
   keeps weights and degrees when `(G, a)` does (`MapOver.quasiInverse_keeps`).
 * `equivalenceOfPreimages`: a full and faithful functor `F`, with a chosen object `g d` and an
-  isomorphism `F (g d) ≅ d` for each object `d`, is an equivalence whose functor back sends `d` to
-  `g d` (`functorOfPreimages`) and whose counit is made of the chosen isomorphisms.
+  isomorphism `F (g d) ≅ d` for each `d`, is an equivalence with functor back `functorOfPreimages`
+  (`d ↦ g d`), counit `counitOfPreimages`, the chosen isomorphisms, and unit `unitOfPreimages`.
 
 No package or core declaration is used.
 -/

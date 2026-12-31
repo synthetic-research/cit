@@ -17,7 +17,10 @@ part (2) are in `MarkedMatchings.lean` and `Families.lean`.
   (`Contraction.MapOver.exists_quasiInverse`, `Contraction.MapOver.isEquivalence_of_comp`, in
   `TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`): an equivalence over `R_k` has a map
   over `R_k` back whose composites with it are isomorphic over `R_k` to the identities, and such a
-  map back makes a map over `R_k` an equivalence.
+  map back makes a map over `R_k` an equivalence. With a given functor back, the map back is
+  `Contraction.MapOver.quasiInverse`, whose composites with the map are isomorphic over `R_k` to
+  the identities (`Contraction.MapOver.quasiInverse_comp_isoOverBy` and
+  `Contraction.MapOver.comp_quasiInverse_isoOverBy`).
 * Identities and composites: `markedMap_id`, `markedMap_comp`, `famMap_id`, `famMap_comp`,
   `intMap_id`, `intMap_comp`, equalities of maps over `R_k`.
 * Isomorphisms: an isomorphism `β` over `R_k` between `(G, a)` and `(G', a')` induces the
