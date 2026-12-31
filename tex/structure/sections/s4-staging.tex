@@ -2397,7 +2397,7 @@ No covering condition is assumed. In stellar resolution,
 $\Int_{m',\selr}(\Int_{m,\selr}(X)) \simeq \Int_{m+m',\selr}(X)$ for every
 requirement $\selr$ and every groupoid $X$ over $\Rc$.
 \end{theorem}
-% status: partly Lean: (1) Contraction.ContractionSystem.expandMult, with
+% status: Lean: (1) Contraction.ContractionSystem.expandMult, with
 % Contraction.ContractionSystem.expandMult_obj and
 % Contraction.ContractionSystem.expandMult_c_map_val_of_isFree;
 % Contraction.ContractionSystem.expandMult_isEquivalence,
@@ -2443,7 +2443,15 @@ requirement $\selr$ and every groupoid $X$ over $\Rc$.
 % Contraction.ContractionSystem.expandMult_assocNatural,
 % Contraction.ContractionSystem.expandMult_unitLeftNatural and
 % Contraction.ContractionSystem.expandMult_unitRightNatural, at main
-% beffe2d4; by hand: the stellar form, proof in the paper. There
+% beffe2d4; and the stellar form, the last sentence, over R_c on finite
+% types of positions, R_c written for R_k as after Lemma
+% lem:stellar-system, Int_{m,R} being Int_{(m, R)} and ≃ the expansion of
+% (1), an equivalence over R_c that keeps weights and degrees,
+% Contraction.stellarSystem_expandMult_isEquivalence and
+% Contraction.stellarSystem_expandMult_keeps, with the laws
+% Contraction.stellarSystem_typesKept, Contraction.stellarSystem_natural,
+% Contraction.stellarSystem_local and Contraction.stellarSystem_staged, at
+% d5328fdb. There
 % (m, R) and (A, R) give no marks to the pairs of types that are not
 % complementary; Expand and Collapse are those of Theorem thm:marked-stage
 % for (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for
