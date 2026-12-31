@@ -7951,97 +7951,97 @@
     {
      "name": "Contraction.groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 143
+     "line": 144
     },
     {
      "name": "Contraction.groundAlgHom_X",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 277
+     "line": 283
     },
     {
      "name": "Contraction.groundAlgHom_injective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 157
+     "line": 158
     },
     {
      "name": "Contraction.groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 708
+     "line": 714
     },
     {
      "name": "Contraction.toSubmodule_groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 785
+     "line": 791
     },
     {
      "name": "Contraction.groundAlgEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 712
+     "line": 718
     },
     {
      "name": "Contraction.mk_eq_prod_of_ground",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 672
+     "line": 678
     },
     {
      "name": "Contraction.groundItemEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 685
+     "line": 691
     },
     {
      "name": "Contraction.groundPolynomialEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 718
+     "line": 724
     },
     {
      "name": "Contraction.closure_mem_groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 804
+     "line": 810
     },
     {
      "name": "Contraction.contraction_mem_groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 810
+     "line": 816
     },
     {
      "name": "Contraction.groundEval",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 326
+     "line": 332
     },
     {
      "name": "Contraction.closure_groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 337
+     "line": 343
     },
     {
      "name": "Contraction.free_mk_singleton",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 330
+     "line": 336
     },
     {
      "name": "Contraction.groundLaplacian",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 550
+     "line": 556
     },
     {
      "name": "Contraction.groundLaplacian_eq_laplacianOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 580
+     "line": 586
     },
     {
      "name": "Contraction.contraction_groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 587
+     "line": 593
     },
     {
      "name": "Contraction.isPair_solvable_iff_of_ground",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 213
+     "line": 219
     },
     {
      "name": "Contraction.residual_ground_pair",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 467
+     "line": 473
     },
     {
      "name": "Contraction.pderiv_prod_X",
@@ -8051,12 +8051,12 @@
     {
      "name": "Contraction.laplacianOn_prod_X",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 406
+     "line": 412
     },
     {
      "name": "Contraction.contraction_groundAlgHom_prod",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 488
+     "line": 494
     }
    ],
    "proofs": [
@@ -8100,7 +8100,7 @@
     {
      "name": "Contraction.groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 143
+     "line": 144
     },
     {
      "name": "Contraction.expectationMap_groundAlgHom",
@@ -8115,7 +8115,7 @@
     {
      "name": "Contraction.locallyNilpotent_groundLaplacian",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 598
+     "line": 604
     },
     {
      "name": "Contraction.locExp_intertwine",
@@ -8268,37 +8268,37 @@
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "Lean",
-   "status": "Lean, by another route: on the unlabelled algebra, Contraction.hide_seriesOfEdges, for the series of edges Contraction.seriesOfEdges of Definition def:goi-edges, with the edges Contraction.edge, on locations listed without repetition, and the second sentence, Omega = z omega, Contraction.hide_seriesOfEdges_X_smul, at 512e1b67; on the classes of stellar resolution with infinitely many positions, the same formula for Forget of the execution on A of iota S, relative to any R that contains every literal on A, as completeness does, which is S_A by Corollary cor:closure-forgets, Contraction.map_forgetLabelsAlg_algebraExecution_seriesOfEdges, at bfb8969c; proved on the ground algebra of Proposition prop:goi-ground, through Contraction.groundAlgHom, from the first display of Theorem thm:goi-wick, Contraction.expectation_powerSeriesMap_groundAlgHom: e^{Delta_A} e^S = det(1 - P_A Omega)^{-1} e^Q on the polynomials, with e^{Delta_A} the exponential of the Laplacian in that display, P_A the projection on the locations on A and Q the series of edges of Omega (1 - P_A Omega)^{-1}, as both sides solve one causal differential equation, Contraction.coefficientwise_locExp_seriesExp_groundEdges, and not by the paper's proof through Lemma lem:goi-cycles-paths; computed, check C7 of the computed checks (Appendix app:checks)",
+   "status": "Lean, by another route: on the unlabelled algebra, Contraction.hide_seriesOfEdges, for the series of edges Contraction.seriesOfEdges of Definition def:goi-edges, with the edges Contraction.edge, on locations listed without repetition, and the second sentence, Omega = z omega, Contraction.hide_seriesOfEdges_X_smul, at 66aa1863; on the classes of stellar resolution with infinitely many positions, the same formula for Forget of the execution on A of iota S, relative to any R that contains every literal on A, as completeness does, which is S_A by Corollary cor:closure-forgets, Contraction.map_forgetLabelsAlg_algebraExecution_seriesOfEdges, at 66aa1863; proved on the ground algebra of Proposition prop:goi-ground, through Contraction.groundAlgHom, from the first display of Theorem thm:goi-wick, Contraction.expectation_powerSeriesMap_groundAlgHom: e^{Delta_A} e^S = det(1 - P_A Omega)^{-1} e^Q on the polynomials, with e^{Delta_A} the exponential of the Laplacian in that display, P_A the projection on the locations on A and Q the series of edges of Omega (1 - P_A Omega)^{-1}, as both sides solve one causal differential equation, Contraction.coefficientwise_locExp_seriesExp_groundEdges, and not by the paper's proof through Lemma lem:goi-cycles-paths; computed, check C7 of the computed checks (Appendix app:checks)",
    "lean": [
     {
      "name": "Contraction.hide_seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 668
+     "line": 663
     },
     {
      "name": "Contraction.seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 632
+     "line": 627
     },
     {
      "name": "Contraction.edge",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 613
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
+     "line": 200
     },
     {
      "name": "Contraction.hide_seriesOfEdges_X_smul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 712
+     "line": 707
     },
     {
      "name": "Contraction.map_forgetLabelsAlg_algebraExecution_seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 760
+     "line": 755
     },
     {
      "name": "Contraction.groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 143
+     "line": 144
     },
     {
      "name": "Contraction.expectation_powerSeriesMap_groundAlgHom",
@@ -8524,47 +8524,47 @@
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "Lean",
-   "status": "Lean, for any fixed ground term in place of nil, a pair joining a positive and a negative literal with the same symbol: for the encodings Contraction.GradedGraph.Encoding of families without triple vertices, Contraction.GradedGraph.NoTripleVertices, (1), Contraction.GradedGraph.Encoding.headSym_eq_tailSym_iff and Contraction.GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym; (2), Contraction.GradedGraph.Encoding.tailSym_mem_cut_iff and Contraction.GradedGraph.Encoding.headSym_mem_cut_iff; (3), as the two symbols of an edge being distinct, Contraction.GradedGraph.Encoding.tailSym_ne_headSym; and the closing sentence, Contraction.GradedGraph.Encoding.pair_mem_cut, at d8cf96d9; departures, one line each: the family is indexed by any type, each graph with its own edges; the field is any commutative ring",
+   "status": "Lean, for any fixed ground term in place of nil, a pair joining a positive and a negative literal with the same symbol: for the encodings Contraction.GradedGraph.Encoding of families without triple vertices, Contraction.GradedGraph.NoTripleVertices, (1), Contraction.GradedGraph.Encoding.headSym_eq_tailSym_iff and Contraction.GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym; (2), Contraction.GradedGraph.Encoding.tailSym_mem_cut_iff and Contraction.GradedGraph.Encoding.headSym_mem_cut_iff; (3), as the two symbols of an edge being distinct, Contraction.GradedGraph.Encoding.tailSym_ne_headSym; and the closing sentence, Contraction.GradedGraph.Encoding.pair_mem_cut, at c2b15ee4; departures, one line each: the family is indexed by any type, each graph with its own edges; the field is any commutative ring",
    "lean": [
     {
      "name": "Contraction.GradedGraph.Encoding",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 95
+     "line": 94
     },
     {
      "name": "Contraction.GradedGraph.NoTripleVertices",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 75
+     "line": 74
     },
     {
      "name": "Contraction.GradedGraph.Encoding.headSym_eq_tailSym_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 296
+     "line": 295
     },
     {
      "name": "Contraction.GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 316
+     "line": 315
     },
     {
      "name": "Contraction.GradedGraph.Encoding.tailSym_mem_cut_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 342
+     "line": 341
     },
     {
      "name": "Contraction.GradedGraph.Encoding.headSym_mem_cut_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 368
+     "line": 367
     },
     {
      "name": "Contraction.GradedGraph.Encoding.tailSym_ne_headSym",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 394
+     "line": 393
     },
     {
      "name": "Contraction.GradedGraph.Encoding.pair_mem_cut",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 407
+     "line": 406
     }
    ],
    "proofs": [
@@ -8602,32 +8602,32 @@
     {
      "name": "Contraction.GradedGraph.Encoding",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 95
+     "line": 94
     },
     {
      "name": "Contraction.GradedGraph.NoTripleVertices",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 75
+     "line": 74
     },
     {
      "name": "Contraction.GradedGraph.Encoding.inherit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 431
+     "line": 430
     },
     {
      "name": "Contraction.GradedGraph.Encoding.hide_encode_add_encode",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphExecution.lean",
-     "line": 381
+     "line": 382
     },
     {
      "name": "Contraction.GradedGraph.Encoding.edgeConf_inherit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphExecution.lean",
-     "line": 317
+     "line": 318
     },
     {
      "name": "Contraction.GradedGraph.Encoding.neg_seriesLog_det_symbolMatrix",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphMeasurement.lean",
-     "line": 127
+     "line": 128
     },
     {
      "name": "Contraction.GradedGraph.Encoding.effectiveBoundary_symbolMatrix_apply",
@@ -8637,7 +8637,7 @@
     {
      "name": "Contraction.GradedGraph.Encoding.seriesOfEdges_effectiveBoundary_eq_encode",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphExecution.lean",
-     "line": 330
+     "line": 331
     }
    ],
    "proofs": [
@@ -10867,7 +10867,7 @@
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "partly Lean",
-   "status": "partly Lean: the first sentence, for graded graphs Contraction.GradedGraph: only finitely many alternating paths and 1-circuits have a weight of order at most n, Contraction.GradedGraph.finite_altPath_order_le and Contraction.GradedGraph.finite_circuit_order_le; so graph execution and merging give graded graphs, Contraction.GradedGraph.graphExecution and Contraction.GradedGraph.merged, and the graded measurement Contraction.GradedGraph.gradedMeasurement converges: in each degree only finitely many of its terms are nonzero, Contraction.GradedGraph.finite_support_coeff_negLogOneSub, and its coefficient is the sum over the finitely many circuits of order at most n, Contraction.GradedGraph.coeff_gradedMeasurement, at e39c5c35; departures, one line each: the field is any commutative ring, a Q-algebra for the measurement; the edges form any type, those of nonzero weight countably many; by hand: the rest, on nonnegative coefficients and values at 1, proof in the paper",
+   "status": "partly Lean: the first sentence, for graded graphs Contraction.GradedGraph: only finitely many alternating paths and 1-circuits have a weight of order at most n, Contraction.GradedGraph.finite_altPath_order_le and Contraction.GradedGraph.finite_circuit_order_le; so graph execution and merging give graded graphs, Contraction.GradedGraph.graphExecution and Contraction.GradedGraph.merged, and the graded measurement Contraction.GradedGraph.gradedMeasurement converges: in each degree only finitely many of its terms are nonzero, Contraction.GradedGraph.finite_support_coeff_negLogOneSub, and its coefficient is the sum over the finitely many circuits of order at most n, Contraction.GradedGraph.coeff_gradedMeasurement, at e5428a2d; departures, one line each: the field is any commutative ring, a Q-algebra for the measurement; the edges form any type, those of nonzero weight countably many; by hand: the rest, on nonnegative coefficients and values at 1, proof in the paper",
    "lean": [
     {
      "name": "Contraction.GradedGraph",
