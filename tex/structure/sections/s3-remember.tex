@@ -440,14 +440,23 @@ requirement $\selr$:
 % Contraction.StellarList.GroupoidOver.completeOn_occurrenceMap_iff; (2)
 % Contraction.StellarList.GroupoidOver.residualHom, with
 % Contraction.StellarList.GroupoidOver.residualHom_toEquiv_apply; at
-% af1adab2. There the morphisms of R_c are Contraction.StellarList.Hom; the
+% e351704d. There the morphisms of R_c are Contraction.StellarList.Hom; the
 % instances of an interaction, with their objects, are a family,
 % Contraction.ContractionSystem.Family, and its occurrences the positions
 % of the family; the variables of each instance are renamed apart
 % injectively, through the code of the instance; and the map of
 % occurrences carries the links of one interaction onto those of the
 % other when the image of the first set of links is the second; and R is
-% any set of labels, expressions up to renaming
+% any set of labels, expressions up to renaming. Also, for two programmes
+% on the same indices, the instances kept and at each index a renaming of
+% its labelled list that keeps the labels (Contraction.LabelledRenaming):
+% (1) Contraction.complementary_labels_movePositions_iff,
+% Contraction.connected_movePositions_iff,
+% Contraction.solvable_movePositions_iff,
+% Contraction.completeRelative_movePositions_iff; (2) read as residuals
+% that are variants, with a permutation of the unlinked occurrences,
+% Contraction.residualWith_movePositions_perm,
+% Contraction.residual_variant_movePositions, at main 6afc9a01
 
 The renamings of the instances combine into one renaming $\rho$ of the
 variables of $\Gamma$, which carries $E(\Gamma)$ onto $E(\Gamma')$; so the
@@ -491,7 +500,7 @@ Let $X$ be a programme, $A$ a set of symbols and $\selr$ a requirement.
 % Contraction.StellarList.GroupoidOver.interactionDegree_eq_of_hom,
 % Contraction.StellarList.GroupoidOver.nonempty_iso_residual and
 % Contraction.StellarList.GroupoidOver.exists_perm_plainResidual; at
-% af1adab2. There Int_{A,R}(X) is the category of elements of the accepted
+% e351704d. There Int_{A,R}(X) is the category of elements of the accepted
 % sets of links, Contraction.IndexedFamily.PairProperty.Elements, with the
 % readings of Transport, and the weight and the degree of an interaction
 % are those of its family of instances,
@@ -527,7 +536,15 @@ $X_A + Y$ is $(X_A) + Y$.
 $X_A$ is a programme, with $\Req(X_A) = \Req(X)$, and every label of $X_A$
 is a label of $X$.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: Lean, for every programme over Paper I's R_c on finite types of
+% positions, with X_A Contraction.StellarList.Programme.execution, a
+% programme by construction: Req(X_A) = Req(X),
+% Contraction.StellarList.Programme.requirement_execution, and every label
+% of X_A is a label of X,
+% Contraction.StellarList.Programme.labels_execution_subset; at 1327e8a9.
+% There Int_A(X) is the groupoid of interactions over R_c,
+% Contraction.StellarList.GroupoidOver.interactions A Req(X), with the
+% functor res and the weights and degrees of the interactions
 
 \begin{proof}
 Proposition~\ref{prop:groupoid} gives the groupoid with finite hom-sets,
@@ -624,7 +641,22 @@ $G_* \colon \Int_{A,\selr}(X) \to \Int_{A,\selr}(Y)$ over $\Rc$, through
 $\res$,
 that keeps weights and degrees. In particular $X_A \simeq Y_A$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean, for programmes over Paper I's R_c on finite types of
+% positions, and G_* for all groupoids over R_c, in one universe, with
+% (G, a) any map over R_c, Contraction.MapOver, and X ≃ Y
+% Contraction.StellarList.Programme.Equivalent: G_* is
+% Contraction.StellarList.GroupoidOver.mapInteractions, through res by
+% Contraction.StellarList.GroupoidOver.mapInteractionsRes; it is an
+% equivalence when G is one,
+% Contraction.StellarList.GroupoidOver.mapInteractions_isEquivalence, and
+% keeps weights and degrees when (G, a) does,
+% Contraction.StellarList.GroupoidOver.mapInteractions_keeps; and X_A ≃ Y_A,
+% Contraction.StellarList.Programme.Equivalent.execution; at 1327e8a9.
+% There an equivalence of groupoids is a functor that is an equivalence,
+% full, faithful and essentially surjective; and G_* is Int_{(A,R)} of the
+% base change of (G, a) to the R_k of stellar resolution through the
+% readings, Contraction.StellarList.GroupoidOver.reading_comp_mapInteractions
+% and Contraction.StellarList.GroupoidOver.readingOver_comp_mapInteractions
 
 The functor $G_*$ keeps the instances, applies $G$ to the object at each of
 them, and moves the links along the components of $a$, by

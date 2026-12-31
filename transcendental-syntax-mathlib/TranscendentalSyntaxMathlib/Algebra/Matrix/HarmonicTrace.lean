@@ -14,13 +14,17 @@ import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+import TranscendentalSyntaxMathlib.Algebra.Matrix.NilpotentDeterminant
 
 /-!
 # Analytic lemmas for harmonic trace convergence
 
 The scalar analytic problem is independent of the interaction calculus.
 The geometric mean detects repeated eigenvalues without assuming
-aperiodicity, and the geometric majorant handles convergence.
+aperiodicity, and the geometric majorant handles convergence. One
+finite family of eigenvalues, with multiplicities, gives the power
+traces, the spectrum and `det(1 - M)` of a complex square matrix
+(`exists_matrix_powerTrace_spectrum_family`).
 -/
 
 namespace Contraction
@@ -381,12 +385,14 @@ theorem spectrum_diagonal_eq_range {X : Type*} [Fintype X] [DecidableEq X]
 
 /-- Jordan–Chevalley reduction followed by extraction of a basis
 from the semisimple eigenspaces. The same finite indexed family
-gives every power trace and the spectrum of the original operator. -/
+gives every power trace and the spectrum of the original operator,
+and `det(1 - f)` as the product of the `1 - lam j`
+(`det_one_sub_eq_of_commute_nilpotent`). -/
 theorem exists_powerTrace_spectrum_family {V : Type*} [AddCommGroup V] [Module ℂ V]
     [FiniteDimensional ℂ V] (f : Module.End ℂ V) :
     ∃ (d : ℕ) (lam : Fin d → ℂ),
       (∀ n : ℕ, LinearMap.trace ℂ V (f ^ n) = ∑ j, lam j ^ n) ∧
-      spectrum ℂ f = Set.range lam := by
+      spectrum ℂ f = Set.range lam ∧ LinearMap.det (1 - f) = ∏ j, (1 - lam j) := by
   classical
   obtain ⟨N, hNmem, S, hSmem, hN, hS, he⟩ :=
     Module.End.exists_isNilpotent_isSemisimple (f := f)
@@ -405,7 +411,7 @@ theorem exists_powerTrace_spectrum_family {V : Type*} [AddCommGroup V] [Module �
     simp only [b', lam', Module.Basis.reindex_apply]
     exact hlam _
   have hdiag := toMatrix_eq_diagonal_of_eigenbasis S b' lam' hb'
-  refine ⟨Fintype.card s, lam', ?_, ?_⟩
+  refine ⟨Fintype.card s, lam', ?_, ?_, ?_⟩
   · intro n
     have htr := LinearMap.isNilpotent_trace_of_isNilpotent
       (nilpotent_pow_sub_of_commute f S hc hnil n)
@@ -424,19 +430,23 @@ theorem exists_powerTrace_spectrum_family {V : Type*} [AddCommGroup V] [Module �
     have hsp := AlgEquiv.spectrum_eq (LinearMap.toMatrixAlgEquiv b') S
     change spectrum ℂ (LinearMap.toMatrix b' b' S) = spectrum ℂ S at hsp
     rw [← hsp, hdiag, spectrum_diagonal_eq_range]
+  · rw [det_one_sub_eq_of_commute_nilpotent hc hnil, ← LinearMap.det_toMatrix b', map_sub,
+      LinearMap.toMatrix_one, hdiag, ← Matrix.diagonal_one, Matrix.diagonal_sub,
+      Matrix.det_diagonal]
 
 /-- Transfer the indexed trace-spectrum family from endomorphisms
-to arbitrary finite complex matrices through the coordinate basis. -/
+to arbitrary finite complex matrices through the coordinate basis,
+with `det(1 - M)` the product of the `1 - lam j`. -/
 theorem exists_matrix_powerTrace_spectrum_family {X : Type*}
     [Fintype X] [DecidableEq X] (M : Matrix X X ℂ) :
     ∃ (d : ℕ) (lam : Fin d → ℂ),
       (∀ n : ℕ, Matrix.trace (M ^ n) = ∑ j, lam j ^ n) ∧
-      spectrum ℂ M = Set.range lam := by
+      spectrum ℂ M = Set.range lam ∧ (1 - M).det = ∏ j, (1 - lam j) := by
   classical
   let b := Pi.basisFun ℂ X
   let f := Matrix.toLinAlgEquiv b M
-  obtain ⟨d, lam, htr, hsp⟩ := exists_powerTrace_spectrum_family f
-  refine ⟨d, lam, ?_, ?_⟩
+  obtain ⟨d, lam, htr, hsp, hdet⟩ := exists_powerTrace_spectrum_family f
+  refine ⟨d, lam, ?_, ?_, ?_⟩
   · intro n
     have hmat : LinearMap.toMatrix b b (f ^ n) = M ^ n := by
       change LinearMap.toMatrixAlgEquiv b (f ^ n) = M ^ n
@@ -448,6 +458,8 @@ theorem exists_matrix_powerTrace_spectrum_family {X : Type*}
       spectrum ℂ M = spectrum ℂ f :=
         (AlgEquiv.spectrum_eq (Matrix.toLinAlgEquiv b) M).symm
       _ = _ := hsp
+  · rw [← hdet, ← LinearMap.det_toLin b (1 - M), map_sub, Matrix.toLin_one]
+    rfl
 
 /-- The spectral radius is below one exactly when every member of
 a finite family enumerating the spectrum has norm below one.
@@ -488,7 +500,7 @@ theorem harmonic_trace_finite_iff_spectralRadius {X : Type*}
     [Fintype X] [DecidableEq X] (M : Matrix X X ℂ) :
     (∑' n : ℕ, ENNReal.ofReal (‖Matrix.trace (M ^ n)‖ / (n : ℝ))) < ⊤ ↔
       spectralRadius ℂ M < 1 := by
-  obtain ⟨d, lam, ht, hs⟩ := exists_matrix_powerTrace_spectrum_family M
+  obtain ⟨d, lam, ht, hs, -⟩ := exists_matrix_powerTrace_spectrum_family M
   simp_rw [ht]
   exact (harmonic_powerSum_finite_iff lam).trans
     (spectralRadius_lt_one_iff_of_range M lam hs).symm
