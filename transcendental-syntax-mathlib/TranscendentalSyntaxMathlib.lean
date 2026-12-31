@@ -183,6 +183,7 @@ import TranscendentalSyntaxMathlib.Types.Polars
 import TranscendentalSyntaxMathlib.Types.Scalars
 import TranscendentalSyntaxMathlib.Types.StarAutonomous
 import TranscendentalSyntaxMathlib.Types.Tensor
+import TranscendentalSyntaxMathlib.Types.TensorEnds
 import TranscendentalSyntaxMathlib.Types.Types
 import TranscendentalSyntaxMathlib.Connections.FiveFoci
 import TranscendentalSyntaxMathlib.Connections.NoBestClosing
@@ -286,6 +287,7 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Series
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Staging
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarGroupoids
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarInteractions
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarReading
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSums
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSystem
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSystemAxioms
@@ -427,6 +429,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgSlackTensor
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgStarAutonomy
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgTensorEnds
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Records
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordsCount
@@ -467,6 +470,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.TransformWeights
 import TranscendentalSyntaxMathlib.Lists.Observation.Focus
+import TranscendentalSyntaxMathlib.Lists.Observation.NormalFormUniqueness
 import TranscendentalSyntaxMathlib.Lists.Observation.NormalForms
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerCodes
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerObservation
