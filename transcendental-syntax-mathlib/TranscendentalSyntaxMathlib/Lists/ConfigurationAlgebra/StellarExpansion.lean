@@ -14,7 +14,8 @@ the stellar reading of `Int_{A ∪ B}(X + W)`; each is an equivalence with a cho
 the readings by Lemma 4.12 (STR-055), and `Θ` with collapse over `R_k`.
 
 * `StellarList.GroupoidOver.readingEquivalence`: the stellar reading as an equivalence, with the
-  functor back `ofInteraction`; `readingInvOver`, its map back over `R_k`.
+  functor back `ofInteraction`, on objects the inverse of the bijection `readingEquiv`
+  (`readingEquivalence_inverse_obj`); `readingInvOver`, its map back over `R_k`.
 * `StellarList.GroupoidOver.sumInteractionsEquivalence`: the inclusion with `ι_W` as an
   equivalence. Its functor back reads an interaction with an instance on `W` as that object of
   `W`, the interaction being that instance alone (`eq_of_isRight`, renamed by `loneIso`), and one
@@ -102,14 +103,14 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`:
 `StellarList.GroupoidOver.Solvable`, `StellarList.GroupoidOver.acceptedProperty` and
 `StellarList.GroupoidOver.label` (`StellarInteractions.lean`);
 `StellarList.GroupoidOver.executions`, `StellarList.GroupoidOver.ofInteraction`,
-`StellarList.GroupoidOver.reading` and `StellarList.GroupoidOver.readingFullyFaithful`
-(`StellarReading.lean`); `StellarList.GroupoidOver.allLabels`,
-`StellarList.GroupoidOver.overTypes_allLabels`, `StellarList.Programme.FreeOf`,
-`StellarList.Programme.FreeOf.typ_notMem_typesOn`, `StellarList.Programme.coveringOn_sum`,
-`StellarList.Programme.stagingConditionA_sum` and `StellarList.Programme.sum`
-(`StellarStaging.lean`); `StellarConfiguration` and `stellarSystem` (`StellarSystem.lean`); and
-`StellarList`, `StellarList.S`, `StellarList.instGroupoid`, `StellarList.list`,
-`StellarList.mem_positions`, `StellarList.toConfigurations`,
+`StellarList.GroupoidOver.reading`, `StellarList.GroupoidOver.readingEquiv` and
+`StellarList.GroupoidOver.readingFullyFaithful` (`StellarReading.lean`);
+`StellarList.GroupoidOver.allLabels`, `StellarList.GroupoidOver.overTypes_allLabels`,
+`StellarList.Programme.FreeOf`, `StellarList.Programme.FreeOf.typ_notMem_typesOn`,
+`StellarList.Programme.coveringOn_sum`, `StellarList.Programme.stagingConditionA_sum` and
+`StellarList.Programme.sum` (`StellarStaging.lean`); `StellarConfiguration` and `stellarSystem`
+(`StellarSystem.lean`); and `StellarList`, `StellarList.S`, `StellarList.instGroupoid`,
+`StellarList.list`, `StellarList.mem_positions`, `StellarList.toConfigurations`,
 `StellarList.toConfigurationsFullyFaithful`, `stellarSystem_local`, `stellarSystem_natural`,
 `stellarSystem_staged` and `stellarSystem_typesKept` (`StellarSystemAxioms.lean`). No core
 declaration is used.
@@ -135,6 +136,12 @@ reading, with the functor back that sends an accepted interaction to the executi
 family, its links and the marks `1` (`ofInteraction`), and the identities as its counit. -/
 noncomputable def readingEquivalence : (X.executions A R).Obj ≌ X.InteractionGroupoid A R :=
   equivalenceOfPreimages (X.readingFullyFaithful A R) (X.ofInteraction A R) fun a => Iso.refl a
+
+/-- On objects, the functor back of `readingEquivalence` is the inverse of the bijection
+`readingEquiv` of Lemma 4.12. -/
+theorem readingEquivalence_inverse_obj :
+    (X.readingEquivalence A R).inverse.obj = ⇑(X.readingEquiv A R).symm :=
+  rfl
 
 /-- The map back of the stellar reading over `R_k`, with the functor `ofInteraction`. -/
 noncomputable def readingInvOver :

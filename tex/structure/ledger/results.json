@@ -3750,62 +3750,62 @@
     {
      "name": "Contraction.StellarList.Programme.expandOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 627
+     "line": 634
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.expandOver_obj_member",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 466
+     "line": 473
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.expandOver_obj_pairs",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 477
+     "line": 484
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.expandOver_map_perm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 506
+     "line": 513
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.sumToExecutions_obj_inl_y",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 340
+     "line": 347
     },
     {
      "name": "Contraction.StellarList.GroupoidOver.sumToExecutions_obj_inr_y",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 355
+     "line": 362
     },
     {
      "name": "Contraction.StellarList.Programme.expandOver_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 639
+     "line": 646
     },
     {
      "name": "Contraction.StellarList.Programme.expandOver_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 635
+     "line": 642
     },
     {
      "name": "Contraction.StellarList.Programme.collapseOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 644
+     "line": 651
     },
     {
      "name": "Contraction.StellarList.Programme.collapseOver_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 653
+     "line": 660
     },
     {
      "name": "Contraction.StellarList.Programme.collapseOver_comp_expandOver_isoOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 658
+     "line": 665
     },
     {
      "name": "Contraction.StellarList.Programme.expandOver_comp_collapseOver_isoOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 664
+     "line": 671
     },
     {
      "name": "Contraction.ContractionSystem.collapseMarkedHom_renames",
@@ -3815,7 +3815,7 @@
     {
      "name": "Contraction.StellarList.GroupoidOver.loneIso_hom_perm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarExpansion.lean",
-     "line": 258
+     "line": 265
     }
    ],
    "proofs": [
