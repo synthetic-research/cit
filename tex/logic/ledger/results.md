@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 388 numbered environments: 37 Corollary, 28 Definition, 13 Example, 1 Fact, 104 Lemma, 89 Proposition, 34 Remark, 82 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 17 Lean, 280 by hand, 1 other, 15 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 18 Lean, 279 by hand, 1 other, 15 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Lemma 2.3](#log-003), [Corollary 7.51](#log-206).
 
@@ -384,10 +384,10 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-117](#log-117) | Lemma A.2 | Identities under a requirement rule | by hand |  | [sections/app-proofs-interfaces.tex:219](../sections/app-proofs-interfaces.tex#L219) |
 | [LOG-118](#log-118) | Lemma A.3 | Composites within the hom-sets | by hand |  | [sections/app-proofs-interfaces.tex:299](../sections/app-proofs-interfaces.tex#L299) |
 | [LOG-119](#log-119) | Lemma A.4 | Trees and cycles | by hand |  | [sections/app-proofs-decide.tex:70](../sections/app-proofs-decide.tex#L70) |
-| [LOG-120](#log-120) | Lemma A.5 | Nonnegative matrices | by hand |  | [sections/app-proofs-decide.tex:139](../sections/app-proofs-decide.tex#L139) |
-| [LOG-121](#log-121) | Lemma A.6 | `Below $1$` | by hand |  | [sections/app-proofs-decide.tex:222](../sections/app-proofs-decide.tex#L222) |
-| [LOG-122](#log-122) | Definition A.7 | Clocked encoding |  |  | [sections/app-proofs-decide.tex:510](../sections/app-proofs-decide.tex#L510) |
-| [LOG-123](#log-123) | Lemma A.8 | Determinism | by hand |  | [sections/app-proofs-decide.tex:551](../sections/app-proofs-decide.tex#L551) |
+| [LOG-120](#log-120) | Lemma A.5 | Nonnegative matrices | Lean | 1 | [sections/app-proofs-decide.tex:139](../sections/app-proofs-decide.tex#L139) |
+| [LOG-121](#log-121) | Lemma A.6 | `Below $1$` | by hand |  | [sections/app-proofs-decide.tex:224](../sections/app-proofs-decide.tex#L224) |
+| [LOG-122](#log-122) | Definition A.7 | Clocked encoding |  |  | [sections/app-proofs-decide.tex:512](../sections/app-proofs-decide.tex#L512) |
+| [LOG-123](#log-123) | Lemma A.8 | Determinism | by hand |  | [sections/app-proofs-decide.tex:553](../sections/app-proofs-decide.tex#L553) |
 | [LOG-124](#log-124) | Lemma A.9 | Bijective matrices | by hand |  | [sections/app-proofs-copying.tex:321](../sections/app-proofs-copying.tex#L321) |
 | [LOG-664](#log-664) | Lemma A.10 | Units and both mix rules | by hand |  | [sections/app-proofs-configurations.tex:2065](../sections/app-proofs-configurations.tex#L2065) |
 | [LOG-665](#log-665) | Lemma A.11 | Factorisations | by hand |  | [sections/app-proofs-configurations.tex:2381](../sections/app-proofs-configurations.tex#L2381) |
@@ -6156,7 +6156,7 @@ and let $\mathcal{N}$ be the set of the $(m, k) \ge 0$ with $\sum_j m_j =
 <a id="log-078"></a>
 
 - Label `prop:values`; [sections/s6-decide.tex:305–326](../sections/s6-decide.tex#L305); Section 6.1 (Values of the measurement).
-- Proofs: [sections/app-proofs-decide.tex:314–343](../sections/app-proofs-decide.tex#L314).
+- Proofs: [sections/app-proofs-decide.tex:316–345](../sections/app-proofs-decide.tex#L316).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.3](#log-077), [Lemma A.6](#log-121).
 - Cites sections: `sec:values`.
@@ -6233,7 +6233,7 @@ $w^m \, |\mathrm{Acc}(V_m)| / m!$. So
 <a id="log-081"></a>
 
 - Label `lem:upper-bound`; [sections/s6-decide.tex:488–494](../sections/s6-decide.tex#L488); Section 6.2 (Growth of the measurement).
-- Proofs: [sections/app-proofs-decide.tex:344–360](../sections/app-proofs-decide.tex#L344).
+- Proofs: [sections/app-proofs-decide.tex:346–362](../sections/app-proofs-decide.tex#L346).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.6](#log-080).
 - Cited by: [Theorem 6.9](#log-083).
@@ -6252,7 +6252,7 @@ If a class has $n$ instances, then
 <a id="log-082"></a>
 
 - Label `lem:covers`; [sections/s6-decide.tex:506–513](../sections/s6-decide.tex#L506); Section 6.2 (Growth of the measurement).
-- Proofs: [sections/app-proofs-decide.tex:362–401](../sections/app-proofs-decide.tex#L362).
+- Proofs: [sections/app-proofs-decide.tex:364–403](../sections/app-proofs-decide.tex#L364).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.6](#log-080).
 - Cited by: [Theorem 6.9](#log-083).
@@ -6272,7 +6272,7 @@ $m_j$ of each index $j$, and let $c_\Gamma := \prod_j m_j^{m_j}$, with $0^0
 <a id="log-083"></a>
 
 - Label `thm:growth`; [sections/s6-decide.tex:529–554](../sections/s6-decide.tex#L529); Section 6.2 (Growth of the measurement).
-- Proofs: [sections/s6-decide.tex:557–578](../sections/s6-decide.tex#L557), [sections/app-proofs-decide.tex:403–449](../sections/app-proofs-decide.tex#L403).
+- Proofs: [sections/s6-decide.tex:557–578](../sections/s6-decide.tex#L557), [sections/app-proofs-decide.tex:405–451](../sections/app-proofs-decide.tex#L405).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.7](#log-081), [Lemma 6.8](#log-082), [Lemma 6.3](#log-077).
 - Cites sections: `decide:app-growth`.
@@ -6334,7 +6334,7 @@ $\mathcal{B}\mval$ on the part of that disc where $|\zeta| < r$.
 <a id="log-084"></a>
 
 - Label `cor:decide`; [sections/s6-decide.tex:662–671](../sections/s6-decide.tex#L662); Section 6.3 (Deciding the tests).
-- Proofs: [sections/app-proofs-decide.tex:451–490](../sections/app-proofs-decide.tex#L451).
+- Proofs: [sections/app-proofs-decide.tex:453–492](../sections/app-proofs-decide.tex#L453).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.3](#log-016), [Lemma 6.3](#log-077), [Theorem 6.9](#log-083), [Proposition 6.4](#log-078), [Lemma A.6](#log-121), [Lemma A.5](#log-120).
 - Fingerprint `e7ddeff329385934`, proofs `a6dc3ece70f28147`.
@@ -6355,7 +6355,7 @@ decided by computing $\chi_*$ and listing the classes.
 <a id="log-085"></a>
 
 - Label `prop:runs`; [sections/s6-decide.tex:783–800](../sections/s6-decide.tex#L783); Section 6.4 (Undecidability without (H)).
-- Proofs: [sections/app-proofs-decide.tex:580–635](../sections/app-proofs-decide.tex#L580).
+- Proofs: [sections/app-proofs-decide.tex:582–637](../sections/app-proofs-decide.tex#L582).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.8](#log-123).
 - Cited by: [Proposition 6.13](#log-086).
@@ -6385,7 +6385,7 @@ together on $\{\sy a\}$.
 <a id="log-086"></a>
 
 - Label `prop:undecidable`; [sections/s6-decide.tex:814–834](../sections/s6-decide.tex#L814); Section 6.4 (Undecidability without (H)).
-- Proofs: [sections/s6-decide.tex:837–863](../sections/s6-decide.tex#L837), [sections/app-proofs-decide.tex:637–721](../sections/app-proofs-decide.tex#L637).
+- Proofs: [sections/s6-decide.tex:837–863](../sections/s6-decide.tex#L837), [sections/app-proofs-decide.tex:639–723](../sections/app-proofs-decide.tex#L639).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.9](#log-083), [Proposition 3.3](#log-016), [Proposition 6.12](#log-085), [Lemma A.8](#log-123).
 - Cites sections: `decide:app-undecidable`.
@@ -11258,8 +11258,9 @@ Assume \textup{(H)}.
 <a id="log-120"></a>
 
 - Label `lem:nonnegative-matrices`; [sections/app-proofs-decide.tex:139–146](../sections/app-proofs-decide.tex#L139); Section A.5 (Proofs for Section~\ref{sec:decide}).
-- Proofs: [sections/app-proofs-decide.tex:149–173](../sections/app-proofs-decide.tex#L149).
-- Status: by hand, proof in the paper
+- Proofs: [sections/app-proofs-decide.tex:151–175](../sections/app-proofs-decide.tex#L151).
+- Status: Lean: for a matrix indexed by a finite set, the eigenvalues read as the spectrum of Omega taken complex, Contraction.CyclicWord.Spectral.nonnegative_matrices, at a4681c5a0
+- Lean: [`Contraction.CyclicWord.Spectral.nonnegative_matrices`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Matrix/NonnegativeMatrices.lean#L212).
 - Cited by: [Lemma 5.25](#log-260), [Corollary 6.11](#log-084), [Lemma A.6](#log-121).
 - Fingerprint `51b51815bd99bf5c`, proofs `21d158b1ea0ec699`.
 
@@ -11276,8 +11277,8 @@ e^{-c(\Omega)}$.
 
 <a id="log-121"></a>
 
-- Label `lem:below-one`; [sections/app-proofs-decide.tex:222–234](../sections/app-proofs-decide.tex#L222); Section A.5 (Proofs for Section~\ref{sec:decide}).
-- Proofs: [sections/app-proofs-decide.tex:237–312](../sections/app-proofs-decide.tex#L237).
+- Label `lem:below-one`; [sections/app-proofs-decide.tex:224–236](../sections/app-proofs-decide.tex#L224); Section A.5 (Proofs for Section~\ref{sec:decide}).
+- Proofs: [sections/app-proofs-decide.tex:239–314](../sections/app-proofs-decide.tex#L239).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.4](#log-119), [Lemma A.5](#log-120).
 - Cited by: [Proposition 6.4](#log-078), [Corollary 6.11](#log-084).
@@ -11301,7 +11302,7 @@ Assume \textup{(H)}, and let $0 < \xi < 1$.
 
 <a id="log-122"></a>
 
-- Label `def:clocked`; [sections/app-proofs-decide.tex:510–540](../sections/app-proofs-decide.tex#L510); Section A.5 (Proofs for Section~\ref{sec:decide}).
+- Label `def:clocked`; [sections/app-proofs-decide.tex:512–542](../sections/app-proofs-decide.tex#L512); Section A.5 (Proofs for Section~\ref{sec:decide}).
 - Fingerprint `ee6e7b31d4de9ef2`.
 
 ```latex
@@ -11340,8 +11341,8 @@ every clause has degree and weight $1$.
 
 <a id="log-123"></a>
 
-- Label `lem:determinism`; [sections/app-proofs-decide.tex:551–561](../sections/app-proofs-decide.tex#L551); Section A.5 (Proofs for Section~\ref{sec:decide}).
-- Proofs: [sections/app-proofs-decide.tex:564–578](../sections/app-proofs-decide.tex#L564).
+- Label `lem:determinism`; [sections/app-proofs-decide.tex:553–563](../sections/app-proofs-decide.tex#L553); Section A.5 (Proofs for Section~\ref{sec:decide}).
+- Proofs: [sections/app-proofs-decide.tex:566–580](../sections/app-proofs-decide.tex#L566).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition 6.12](#log-085), [Proposition 6.13](#log-086).
 - Fingerprint `29eba9c0b185aea0`, proofs `dfde39f17ed6ac60`.
@@ -11715,10 +11716,10 @@ give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
 
 ### sections/s8-scope.tex:274
 
-- [sections/s8-scope.tex:274–326](../sections/s8-scope.tex#L274); Section 9.1 (Scope).
-- Status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d; and Prog at 1 as an instance, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2; and nine results of Section 5, with the Lean names that their own statuses give; and the abstract theorem behind Theorem Every formula (proofs:thm:every-formula), with the Lean names that its status gives; and the results of Sections 7 and 8 that it names and the identities on trees of the paragraph before Lemma 8.35 (cfg:lem-tensor-proofs), with the Lean names that their own statuses give
+- [sections/s8-scope.tex:274–327](../sections/s8-scope.tex#L274); Section 9.1 (Scope).
+- Status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d; and Prog at 1 as an instance, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2; and nine results of Section 5, with the Lean names that their own statuses give; and the abstract theorem behind Theorem Every formula (proofs:thm:every-formula), with the Lean names that its status gives; and the results of Sections 7 and 8 that it names and the identities on trees of the paragraph before Lemma 8.35 (cfg:lem-tensor-proofs), with the Lean names that their own statuses give; and Lemma Nonnegative matrices (lem:nonnegative-matrices), with the Lean name that its status gives
 - Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L196), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L277), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L186), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L193), [`Contraction.AtOne.CalculusProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L272), [`Contraction.AtOne.CalculusProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L283).
-- Fingerprint `8da91c39694a0bb7`.
+- Fingerprint `ed8e48e1b664a99c`.
 
 ```latex
 \paragraph{Proofs by hand and in Lean.}
@@ -11763,8 +11764,9 @@ puts in its place. The instance is not in Lean: that the interpretations
 of the model are the \tgt\ types of~$\Prog$, and the three hypotheses at
 the foci, which Lemmas~\ref{proofs:lem:registers}
 and~\ref{proofs:lem:shape} prove by hand; nor is part~(4). Lean also
-proves results of Sections~\ref{sec:copying} and~\ref{sec:configurations}:
-Lemmas~\ref{lem:cartesian} and~\ref{copying:lem-exp-formula} and
+proves results of Sections~\ref{sec:copying} and~\ref{sec:configurations}
+and of Appendix~\ref{app:proofs-decide}: Lemmas~\ref{lem:cartesian},
+\ref{copying:lem-exp-formula} and~\ref{lem:nonnegative-matrices} and
 Theorems~\ref{copying:thm-cfg} and~\ref{cfg:thm-mll} in full, and in part
 Lemmas~\ref{lem:karoubi}, \ref{lem:packing}, \ref{cfg:lem-closure-kinds}
 and~\ref{cfg:lem-merging}, Theorems~\ref{copying:thm-lafont}

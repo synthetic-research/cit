@@ -3747,19 +3747,39 @@
    "section": "5.4",
    "section_title": "When the scalar is finite",
    "status_class": "partly Lean",
-   "status": "partly Lean: the equivalence, with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at 5b30ca2ba; by hand: the bounds and the test",
+   "status": "partly Lean: with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, the equivalence, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at 5b30ca2ba, and the bounds, Contraction.CyclicWord.bridge_logDet_bounds, and the test, Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff, at a4681c5a0, and, with rational weights, that the computable test Contraction.CyclicWord.Spectral.finitenessTest, through the determinant and the adjugate over Q, decides the criterion, Contraction.CyclicWord.adjacency_finitenessTest_iff, at a4681c5a0; by hand: Gaussian elimination decides it, argued in the proof's last sentence",
    "lean": [
     {
      "name": "Contraction.CyclicWord.bridge_finite_iff_spectralRadius",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean",
      "line": 140
+    },
+    {
+     "name": "Contraction.CyclicWord.bridge_logDet_bounds",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean",
+     "line": 47
+    },
+    {
+     "name": "Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean",
+     "line": 96
+    },
+    {
+     "name": "Contraction.CyclicWord.Spectral.finitenessTest",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Matrix/NonnegativeMatrices.lean",
+     "line": 261
+    },
+    {
+     "name": "Contraction.CyclicWord.adjacency_finitenessTest_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean",
+     "line": 107
     }
    ],
    "proofs": [
     {
      "file": "sections/s5-automaton.tex",
-     "line": 383,
-     "end_line": 396
+     "line": 390,
+     "end_line": 406
     }
    ],
    "cites": [
@@ -3772,7 +3792,7 @@
     "dec:rank-zero"
    ],
    "fingerprint": "cc71032169147959",
-   "proof_fingerprint": "3192cbcaad247e06",
+   "proof_fingerprint": "73210461f8258c92",
    "statement": "Let $P$, $K$ and $\\Omega$ be as in Theorem~\\ref{thm:bridge}. Then $\\mval <\n\\infty$ exactly when $\\specrad(\\Omega) < 1$, and then\n\\begin{leftdisplay}\n\\mval \\le -\\log\\det(1 - \\Omega) \\le |K| \\, \\mval.\n\\end{leftdisplay}\nMoreover $\\specrad(\\Omega) < 1$ exactly when $1 - \\Omega$ is invertible and\nthe vector $(1 - \\Omega)^{-1} \\mathbf{1}$ has positive entries; with\nrational weights, Gaussian elimination decides it.",
    "checks": []
   },
@@ -3784,8 +3804,8 @@
    "title": null,
    "label": "auto:prop:ground",
    "file": "sections/s5-automaton.tex",
-   "line": 416,
-   "end_line": 422,
+   "line": 426,
+   "end_line": 432,
    "section": "5.4",
    "section_title": "When the scalar is finite",
    "status_class": "cited",
@@ -3810,8 +3830,8 @@
    "title": null,
    "label": "auto:lem:powers",
    "file": "sections/s5-automaton.tex",
-   "line": 493,
-   "end_line": 497,
+   "line": 503,
+   "end_line": 507,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -3845,8 +3865,8 @@
    "title": "Rational values",
    "label": "thm:rational",
    "file": "sections/s5-automaton.tex",
-   "line": 516,
-   "end_line": 555,
+   "line": 526,
+   "end_line": 565,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -3885,8 +3905,8 @@
    "title": "Signed weights",
    "label": "auto:rem:signed",
    "file": "sections/s5-automaton.tex",
-   "line": 578,
-   "end_line": 603,
+   "line": 588,
+   "end_line": 613,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "none",
@@ -3916,8 +3936,8 @@
    "title": "Comparing with one",
    "label": "thm:compare-one",
    "file": "sections/s5-automaton.tex",
-   "line": 609,
-   "end_line": 626,
+   "line": 619,
+   "end_line": 636,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -3952,8 +3972,8 @@
    "title": "One stack",
    "label": "auto:prop:one-stack",
    "file": "sections/s5-automaton.tex",
-   "line": 668,
-   "end_line": 681,
+   "line": 678,
+   "end_line": 691,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -3984,8 +4004,8 @@
    "title": null,
    "label": "auto:lem:reset",
    "file": "sections/s5-automaton.tex",
-   "line": 700,
-   "end_line": 710,
+   "line": 710,
+   "end_line": 720,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -4021,8 +4041,8 @@
    "title": "Outside the fragment",
    "label": "auto:thm:outside",
    "file": "sections/s5-automaton.tex",
-   "line": 732,
-   "end_line": 767,
+   "line": 742,
+   "end_line": 777,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
