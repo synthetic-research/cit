@@ -28,7 +28,8 @@ weights in `[0, ∞]`, Paper II in the field; here they lie in any type `W`.
   when a natural isomorphism `β : G ≅ G'` has `p'(β_y) a_y = a'_y` for every `y`.
 * `MapOver.quasiInverse`, `MapOver.exists_quasiInverse`: an equivalence over `B`, a map over `B`
   whose functor is an equivalence, has a map over `B` back whose composites with it are isomorphic
-  over `B` to the identities; `MapOver.isEquivalence_of_comp` is the converse.
+  over `B` to the identities; `MapOver.isEquivalence_of_comp` is the converse. The map back
+  keeps weights and degrees when `(G, a)` does (`MapOver.quasiInverse_keeps`).
 
 No package or core declaration is used.
 -/
@@ -245,6 +246,14 @@ theorem comp_quasiInverse_isoOver (η : F.functor ⋙ H ≅ 𝟭 _)
     (hη : ∀ x, F.functor.map (η.hom.app x) = ε.hom.app (F.functor.obj x)) :
     (F.comp (F.quasiInverse H ε)).IsoOver (MapOver.id _) :=
   ⟨η, F.comp_quasiInverse_isoOverBy H ε η hη⟩
+
+variable {F H ε} in
+/-- **The map back keeps weights and degrees** when `(G, a)` does: `ε_y : G H y ≅ y`, and weights
+and degrees are equal on isomorphic objects, so `w(H y) = w'(G H y) = w'(y)`, and likewise for
+degrees. -/
+theorem quasiInverse_keeps (h : F.Keeps) : (F.quasiInverse H ε).Keeps :=
+  ⟨fun y => (h.weight _).symm.trans (X'.weight_eq_of_hom (ε.hom.app y)).symm,
+    fun y => (h.degree _).symm.trans (X'.degree_eq_of_hom (ε.hom.app y)).symm⟩
 
 end QuasiInverse
 
