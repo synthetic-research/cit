@@ -616,22 +616,45 @@ matching. As $\der$ and $\weak$ are monoidal, $\der_I \circ m_I =
   \circ m_I = \pk_R(u)$.
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: (1), for every enumeration of the symbols of each
-% interface, an equivalence from an index type onto them, and Sym
-% infinite, with {b} the interface with the sign +, lst() := nil for any
-% symbol nil, Kc read as Contraction.AtOne.InterfaceProg.oneOutputHoms and
+% status: partly Lean: (1), and the formulas of (2), for every enumeration of
+% the symbols of each interface, an equivalence from an index type onto them,
+% and Sym infinite, with {b} the interface with the sign +, lst() := nil for
+% any symbol nil, Kc read as Contraction.AtOne.InterfaceProg.oneOutputHoms and
 % J as Contraction.KaroubiCartesian.karoubiInclusion. At 83120673: N,
-% Contraction.AtOne.CfgPacking.rightAdjoint, and the adjunction of J and
-% N, Contraction.AtOne.CfgPacking.adjunction, built from the bijection
-% f |-> pk_S(f), Contraction.AtOne.CfgPacking.homEquiv, natural by
-% Contraction.AtOne.CfgPacking.homEquiv_naturality; N(R, phi) = ({b},
-% pk_R(phi o dec(R))), Contraction.AtOne.CfgPacking.rightAdjoint_obj_X and
+% Contraction.AtOne.CfgPacking.rightAdjoint, and the adjunction of J and N,
+% Contraction.AtOne.CfgPacking.adjunction, built from the bijection f |->
+% pk_S(f), Contraction.AtOne.CfgPacking.homEquiv, natural by
+% Contraction.AtOne.CfgPacking.homEquiv_naturality; N(R, phi) = ({b}, pk_R(phi
+% o dec(R))), Contraction.AtOne.CfgPacking.rightAdjoint_obj_X and
 % Contraction.AtOne.CfgPacking.rightAdjoint_obj_p; N(g),
 % Contraction.AtOne.CfgPacking.rightAdjoint_map_f; der,
 % Contraction.AtOne.CfgPacking.adjunction_counit_app_f; eta,
-% Contraction.AtOne.CfgPacking.adjunction_unit_app_f; and the adjunction
-% sends f to pk_S(f), Contraction.AtOne.CfgPacking.adjunction_homEquiv_f.
-% By hand: (2).
+% Contraction.AtOne.CfgPacking.adjunction_unit_app_f; and the adjunction sends
+% f to pk_S(f), Contraction.AtOne.CfgPacking.adjunction_homEquiv_f.
+% At fd62a5ca: N is lax monoidal and the adjunction monoidal, by Mathlib's
+% doctrinal adjunction, as J is strict monoidal,
+% Contraction.AtOne.CfgPacking.rightAdjointLaxMonoidal and
+% Contraction.AtOne.CfgPacking.adjunction_isMonoidal; ! := JN,
+% Contraction.AtOne.CfgPacking.comonad, with the counit der,
+% Contraction.AtOne.CfgPacking.comonad_counit_app_f, and
+% dig = pk_{{b}}(phi^), phi^ := pk_R(phi o dec(R)),
+% Contraction.AtOne.CfgPacking.comonad_comul_app_f; ! is lax monoidal,
+% Contraction.AtOne.CfgPacking.comonadLaxMonoidal, with m_I = 0,
+% Contraction.AtOne.CfgPacking.comonad_mI_f, and m_{(R, phi), (S, psi)} =
+% pk_{R (x) S}(phi o dec(R) (x) psi o dec(S)), the tensor product of morphisms
+% being their sum, Contraction.AtOne.CfgPacking.comonad_m_f; !u o m_I =
+% pk_R(u) for a point u, Contraction.AtOne.CfgPacking.comonad_mI_comp_map_f;
+% and the commutative comonoid (!(R, phi), weak, dup), the image under J of
+% the cartesian comonoid of N(R, phi), Contraction.AtOne.CfgPacking.comonObj
+% and Contraction.AtOne.CfgPacking.isCommComonObj, with weak = 0,
+% Contraction.AtOne.CfgPacking.comonObj_counit_f, and dup = phi^' + phi^'',
+% the pairing of phi^ with itself, with b' read as b and b'' as the copy of
+% b in {b} (x) {b}, Contraction.AtOne.CfgPacking.comonObj_comul_f.
+% By hand: in (2), that ! is a linear exponential comonad (Hyland and Schalk's
+% Definition 2): that (!, der, dig, m) is a symmetric monoidal comonad, that
+% weak and dup are monoidal natural transformations and morphisms of
+% coalgebras, and that every morphism of coalgebras between free coalgebras is
+% a morphism of comonoids.
 
 Part~(1) is Lemma~\ref{lem:packing}(3) after splitting. For a morphism
 $f \colon J(R, \varphi) \to (S, \psi)$, the packing $\pk_S(f)$ is a
