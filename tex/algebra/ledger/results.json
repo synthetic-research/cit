@@ -7951,97 +7951,97 @@
     {
      "name": "Contraction.groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 143
+     "line": 144
     },
     {
      "name": "Contraction.groundAlgHom_X",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 277
+     "line": 283
     },
     {
      "name": "Contraction.groundAlgHom_injective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 157
+     "line": 158
     },
     {
      "name": "Contraction.groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 708
+     "line": 714
     },
     {
      "name": "Contraction.toSubmodule_groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 785
+     "line": 791
     },
     {
      "name": "Contraction.groundAlgEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 712
+     "line": 718
     },
     {
      "name": "Contraction.mk_eq_prod_of_ground",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 672
+     "line": 678
     },
     {
      "name": "Contraction.groundItemEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 685
+     "line": 691
     },
     {
      "name": "Contraction.groundPolynomialEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 718
+     "line": 724
     },
     {
      "name": "Contraction.closure_mem_groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 804
+     "line": 810
     },
     {
      "name": "Contraction.contraction_mem_groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 810
+     "line": 816
     },
     {
      "name": "Contraction.groundEval",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 326
+     "line": 332
     },
     {
      "name": "Contraction.closure_groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 337
+     "line": 343
     },
     {
      "name": "Contraction.free_mk_singleton",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 330
+     "line": 336
     },
     {
      "name": "Contraction.groundLaplacian",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 550
+     "line": 556
     },
     {
      "name": "Contraction.groundLaplacian_eq_laplacianOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 580
+     "line": 586
     },
     {
      "name": "Contraction.contraction_groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 587
+     "line": 593
     },
     {
      "name": "Contraction.isPair_solvable_iff_of_ground",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 213
+     "line": 219
     },
     {
      "name": "Contraction.residual_ground_pair",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 467
+     "line": 473
     },
     {
      "name": "Contraction.pderiv_prod_X",
@@ -8051,12 +8051,12 @@
     {
      "name": "Contraction.laplacianOn_prod_X",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 406
+     "line": 412
     },
     {
      "name": "Contraction.contraction_groundAlgHom_prod",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 488
+     "line": 494
     }
    ],
    "proofs": [
@@ -8100,7 +8100,7 @@
     {
      "name": "Contraction.groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 143
+     "line": 144
     },
     {
      "name": "Contraction.expectationMap_groundAlgHom",
@@ -8115,7 +8115,7 @@
     {
      "name": "Contraction.locallyNilpotent_groundLaplacian",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 598
+     "line": 604
     },
     {
      "name": "Contraction.locExp_intertwine",
@@ -8273,32 +8273,32 @@
     {
      "name": "Contraction.hide_seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 665
+     "line": 660
     },
     {
      "name": "Contraction.seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 629
+     "line": 624
     },
     {
      "name": "Contraction.edge",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 610
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
+     "line": 200
     },
     {
      "name": "Contraction.hide_seriesOfEdges_X_smul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 709
+     "line": 704
     },
     {
      "name": "Contraction.map_forgetLabelsAlg_algebraExecution_seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 739
+     "line": 734
     },
     {
      "name": "Contraction.groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 143
+     "line": 144
     },
     {
      "name": "Contraction.expectation_powerSeriesMap_groundAlgHom",
@@ -8529,42 +8529,42 @@
     {
      "name": "Contraction.GradedGraph.Encoding",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 95
+     "line": 94
     },
     {
      "name": "Contraction.GradedGraph.NoTripleVertices",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 75
+     "line": 74
     },
     {
      "name": "Contraction.GradedGraph.Encoding.headSym_eq_tailSym_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 296
+     "line": 295
     },
     {
      "name": "Contraction.GradedGraph.Encoding.mem_cut_iff_of_headSym_eq_tailSym",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 316
+     "line": 315
     },
     {
      "name": "Contraction.GradedGraph.Encoding.tailSym_mem_cut_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 342
+     "line": 341
     },
     {
      "name": "Contraction.GradedGraph.Encoding.headSym_mem_cut_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 368
+     "line": 367
     },
     {
      "name": "Contraction.GradedGraph.Encoding.tailSym_ne_headSym",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 394
+     "line": 393
     },
     {
      "name": "Contraction.GradedGraph.Encoding.pair_mem_cut",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/GraphEncodings.lean",
-     "line": 407
+     "line": 406
     }
    ],
    "proofs": [
