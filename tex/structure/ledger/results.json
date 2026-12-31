@@ -1588,7 +1588,7 @@
     {
      "name": "Contraction.MapOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean",
-     "line": 114
+     "line": 115
     },
     {
      "name": "Contraction.StellarList.Programme.Equivalent",
@@ -3570,7 +3570,7 @@
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: for programmes whose clauses carry no groups, for all A and B and W free of A: expansion is an equivalence of groupoids, Contraction.stagingEquivalence, with Contraction.expansionFunctor, Contraction.expansionFullyFaithful and Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids; collapse is its quasi-inverse, Contraction.collapse, with Contraction.collapseIso, Contraction.stagingEquivalence_unitIso and Contraction.stagingEquivalence_counitIso; both keep weights and degrees, Contraction.interactionWeight_expansionFunctor, Contraction.interactionDegree_expansionFunctor, Contraction.interactionWeight_collapse, Contraction.interactionDegree_collapse; expansion keeps residuals up to variants, Contraction.residual_expansionFunctor, and is a bijection on classes, Contraction.SymmetricClass.expansionEquivOr; at main 07c0a0c4; by hand: the equivalence over Rc on isomorphisms (Lean compares the residuals of objects), the composites isomorphic to the identities by renamings of instances alone (Lean reads X_A on a skeletal presentation, so collapse chooses an isomorphism onto the representative of each block), the consequences (X_A)_B ≃ X_{A ∪ B} and X_∅ ≃ X, the general case, with clauses with groups, and the general form (i) and (ii), proof in the paper",
+   "status": "partly Lean: for programmes whose clauses carry no groups, for all A and B and W free of A: expansion is an equivalence of groupoids, Contraction.stagingEquivalence, with Contraction.expansionFunctor, Contraction.expansionFullyFaithful and Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids; collapse is its quasi-inverse, Contraction.collapse, with Contraction.collapseIso, Contraction.stagingEquivalence_unitIso and Contraction.stagingEquivalence_counitIso; both keep weights and degrees, Contraction.interactionWeight_expansionFunctor, Contraction.interactionDegree_expansionFunctor, Contraction.interactionWeight_collapse, Contraction.interactionDegree_collapse; expansion keeps residuals up to variants, Contraction.residual_expansionFunctor, and is a bijection on classes, Contraction.SymmetricClass.expansionEquivOr; at main 07c0a0c4. Over Paper I's R_c on finite types of positions, for all programmes, whose clauses may carry groups, all A and B and W free of A, with X and W in universes that Int keeps: a map over R_c from Int_B(X_A + W) to Int_{A ∪ B}(X + W) that is an equivalence and keeps weights and degrees, Contraction.StellarList.Programme.stagingOver, Contraction.StellarList.Programme.stagingOver_isEquivalence and Contraction.StellarList.Programme.stagingOver_keeps, G_* of the inclusion with ι_W followed by Theta read over R_c, Contraction.StellarList.GroupoidOver.thetaOver, whose functor through the readings is that of Theta, Contraction.StellarList.GroupoidOver.thetaOverIso; and the consequences (X_A + W)_B ≃ (X + W)_{A ∪ B}, in these universes, Contraction.StellarList.Programme.equivalent_execution_sum, and, for every programme X, (X_A)_B ≃ X_{A ∪ B} and X_∅ ≃ X, Contraction.StellarList.Programme.equivalent_execution_execution and Contraction.StellarList.Programme.equivalent_execution_empty, with X + W Contraction.StellarList.Programme.sum and W free of A Contraction.StellarList.Programme.FreeOf; at f64a772e. For every contraction system with (C1)-(C4), sets of symbols A and B, sets of types R_1, R_2 and L, and every groupoid X over R_k^L: Theta, a map over R_k that keeps weights and degrees, Contraction.ContractionSystem.stagingTheta and Contraction.ContractionSystem.stagingTheta_keeps; (i), each conclusion under its own condition, Contraction.ContractionSystem.staging_of_conditionA and Contraction.ContractionSystem.staging_of_coveringOn, with the identification read as a map over R_k with the identity bijections on residuals that is bijective on objects, an equivalence and keeps weights and degrees, and both together, Theta followed by that identification an equivalence onto Int_{(A ∪ B, R_2)}(X), Contraction.ContractionSystem.stagingMap and Contraction.ContractionSystem.staging_of_conditionA_of_coveringOn, at main 9a2492b8; (ii), its sentence on (a) under (R0_L), Contraction.ContractionSystem.exists_not_isEquivalence_of_not_stagingConditionA, and its sentence on (b) under (R_L), with its last clause, Contraction.ContractionSystem.exists_not_keepsDegrees_of_not_coveringOn, at main 502f1644, which make its first sentence precise; its remark \"as in stellar resolution\", no type complementary to itself, Contraction.stellarSystem_not_compl_self, at 3f476b2c; and, beyond the statement, under (R_L) Theta is an equivalence at every groupoid over R_k^L in the universes of R_k^L exactly when (b) holds, Contraction.ContractionSystem.stagingTheta_isEquivalence_genericOver_iff at main 9a2492b8 and Contraction.ContractionSystem.stagingTheta_genericOver_tfae at main e645ce71; by hand: that the map over R_c above is expansion itself, on instances, links and morphisms, that collapse is its quasi-inverse, and that the composites are isomorphic to the identities by renamings of instances alone (Lean has expansion and collapse only for programmes whose clauses carry no groups, read on a skeletal presentation, so that collapse chooses an isomorphism onto the representative of each block, and over R_c it has the map only through the readings), proof in the paper",
    "lean": [
     {
      "name": "Contraction.stagingEquivalence",
@@ -3641,13 +3641,118 @@
      "name": "Contraction.SymmetricClass.expansionEquivOr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean",
      "line": 121
+    },
+    {
+     "name": "Contraction.StellarList.Programme.stagingOver",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
+     "line": 411
+    },
+    {
+     "name": "Contraction.StellarList.Programme.stagingOver_isEquivalence",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
+     "line": 420
+    },
+    {
+     "name": "Contraction.StellarList.Programme.stagingOver_keeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
+     "line": 431
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.thetaOver",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
+     "line": 232
+    },
+    {
+     "name": "Contraction.StellarList.GroupoidOver.thetaOverIso",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
+     "line": 270
+    },
+    {
+     "name": "Contraction.StellarList.Programme.equivalent_execution_sum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
+     "line": 436
+    },
+    {
+     "name": "Contraction.StellarList.Programme.equivalent_execution_execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
+     "line": 325
+    },
+    {
+     "name": "Contraction.StellarList.Programme.equivalent_execution_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
+     "line": 335
+    },
+    {
+     "name": "Contraction.StellarList.Programme.sum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
+     "line": 126
+    },
+    {
+     "name": "Contraction.StellarList.Programme.FreeOf",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarStaging.lean",
+     "line": 140
+    },
+    {
+     "name": "Contraction.ContractionSystem.stagingTheta",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 267
+    },
+    {
+     "name": "Contraction.ContractionSystem.stagingTheta_keeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 276
+    },
+    {
+     "name": "Contraction.ContractionSystem.staging_of_conditionA",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 395
+    },
+    {
+     "name": "Contraction.ContractionSystem.staging_of_coveringOn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 405
+    },
+    {
+     "name": "Contraction.ContractionSystem.stagingMap",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 369
+    },
+    {
+     "name": "Contraction.ContractionSystem.staging_of_conditionA_of_coveringOn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 423
+    },
+    {
+     "name": "Contraction.ContractionSystem.exists_not_isEquivalence_of_not_stagingConditionA",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SeparatingGroupoids.lean",
+     "line": 756
+    },
+    {
+     "name": "Contraction.ContractionSystem.exists_not_keepsDegrees_of_not_coveringOn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SeparatingGroupoids.lean",
+     "line": 868
+    },
+    {
+     "name": "Contraction.stellarSystem_not_compl_self",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/StellarSystemAxioms.lean",
+     "line": 357
+    },
+    {
+     "name": "Contraction.ContractionSystem.stagingTheta_isEquivalence_genericOver_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 360
+    },
+    {
+     "name": "Contraction.ContractionSystem.stagingTheta_genericOver_tfae",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Realisation.lean",
+     "line": 250
     }
    ],
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1548,
-     "end_line": 1614
+     "line": 1590,
+     "end_line": 1656
     }
    ],
    "cites": [
@@ -3688,8 +3793,8 @@
    "title": "Privacy",
    "label": "prop:privacy",
    "file": "sections/s4-staging.tex",
-   "line": 1637,
-   "end_line": 1674,
+   "line": 1679,
+   "end_line": 1716,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -3698,8 +3803,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1677,
-     "end_line": 1710
+     "line": 1719,
+     "end_line": 1752
     }
    ],
    "cites": [
@@ -3723,8 +3828,8 @@
    "title": "The laws",
    "label": "cor:laws",
    "file": "sections/s4-staging.tex",
-   "line": 1722,
-   "end_line": 1738,
+   "line": 1764,
+   "end_line": 1780,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -3733,8 +3838,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1741,
-     "end_line": 1754
+     "line": 1783,
+     "end_line": 1796
     }
    ],
    "cites": [
@@ -3767,8 +3872,8 @@
    "title": "Coherence",
    "label": "prop:coherence",
    "file": "sections/s4-staging.tex",
-   "line": 1762,
-   "end_line": 1790,
+   "line": 1804,
+   "end_line": 1832,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -4086,8 +4191,8 @@
    "title": "One execution, with the groups of its classes",
    "label": "cor:one-execution",
    "file": "sections/s4-staging.tex",
-   "line": 1898,
-   "end_line": 1916,
+   "line": 1940,
+   "end_line": 1958,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -4127,8 +4232,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1928,
-     "end_line": 1948
+     "line": 1970,
+     "end_line": 1990
     }
    ],
    "cites": [
@@ -4149,8 +4254,8 @@
    "title": "Executing twice",
    "label": "ex:executing-twice",
    "file": "sections/s4-staging.tex",
-   "line": 1957,
-   "end_line": 2001,
+   "line": 1999,
+   "end_line": 2043,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -4179,8 +4284,8 @@
    "title": "Staging on sets",
    "label": "cor:sets",
    "file": "sections/s4-staging.tex",
-   "line": 2079,
-   "end_line": 2094,
+   "line": 2121,
+   "end_line": 2136,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -4225,8 +4330,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2106,
-     "end_line": 2115
+     "line": 2148,
+     "end_line": 2157
     }
    ],
    "cites": [
@@ -4249,8 +4354,8 @@
    "title": "Contextual equivalence",
    "label": "def:ctx-equiv",
    "file": "sections/s4-staging.tex",
-   "line": 2125,
-   "end_line": 2142,
+   "line": 2167,
+   "end_line": 2184,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -4273,8 +4378,8 @@
    "title": "The same clauses",
    "label": "prop:same-clauses",
    "file": "sections/s4-staging.tex",
-   "line": 2152,
-   "end_line": 2160,
+   "line": 2194,
+   "end_line": 2202,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -4313,8 +4418,8 @@
    "title": "The algebra of execution",
    "label": "thm:algebra",
    "file": "sections/s4-staging.tex",
-   "line": 2197,
-   "end_line": 2221,
+   "line": 2239,
+   "end_line": 2263,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -4374,8 +4479,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2236,
-     "end_line": 2264
+     "line": 2278,
+     "end_line": 2306
     }
    ],
    "cites": [
@@ -4406,8 +4511,8 @@
    "title": "Staging adds multiplicities",
    "label": "thm:multiplicities",
    "file": "sections/s4-staging.tex",
-   "line": 2300,
-   "end_line": 2333,
+   "line": 2342,
+   "end_line": 2375,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "partly Lean",
@@ -4622,8 +4727,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2401,
-     "end_line": 2412
+     "line": 2443,
+     "end_line": 2454
     }
    ],
    "cites": [
@@ -4656,8 +4761,8 @@
    "title": "Forgetting stage marks",
    "label": "cor:forgetting-colours",
    "file": "sections/s4-staging.tex",
-   "line": 2427,
-   "end_line": 2452,
+   "line": 2469,
+   "end_line": 2494,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4666,8 +4771,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2455,
-     "end_line": 2467
+     "line": 2497,
+     "end_line": 2509
     }
    ],
    "cites": [
@@ -4699,8 +4804,8 @@
    "title": "Counting stages",
    "label": "cor:counting-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2485,
-   "end_line": 2513,
+   "line": 2527,
+   "end_line": 2555,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "partly Lean",
@@ -4767,8 +4872,8 @@
    "title": "Two stages",
    "label": "cor:two-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2538,
-   "end_line": 2557,
+   "line": 2580,
+   "end_line": 2599,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4777,8 +4882,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2560,
-     "end_line": 2568
+     "line": 2602,
+     "end_line": 2610
     }
    ],
    "cites": [
@@ -4802,8 +4907,8 @@
    "title": "Exactness",
    "label": "thm:exactness",
    "file": "sections/s4-staging.tex",
-   "line": 2574,
-   "end_line": 2588,
+   "line": 2616,
+   "end_line": 2630,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4812,8 +4917,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2591,
-     "end_line": 2600
+     "line": 2633,
+     "end_line": 2642
     }
    ],
    "cites": [
@@ -4839,8 +4944,8 @@
    "title": "Unique factorisation",
    "label": "cor:factorisation",
    "file": "sections/s4-staging.tex",
-   "line": 2613,
-   "end_line": 2636,
+   "line": 2655,
+   "end_line": 2678,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4874,8 +4979,8 @@
    "title": "Idempotence",
    "label": "thm:idempotence",
    "file": "sections/s4-staging.tex",
-   "line": 2659,
-   "end_line": 2691,
+   "line": 2701,
+   "end_line": 2733,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -4911,8 +5016,8 @@
    "title": "Where multiplicities matter",
    "label": "rem:multiplicity-scope",
    "file": "sections/s4-staging.tex",
-   "line": 2715,
-   "end_line": 2753,
+   "line": 2757,
+   "end_line": 2795,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "none",
@@ -4945,8 +5050,8 @@
    "title": "Each property is needed",
    "label": "prop:staging-witnesses",
    "file": "sections/s4-staging.tex",
-   "line": 2831,
-   "end_line": 2932,
+   "line": 2873,
+   "end_line": 2974,
    "section": "4.6",
    "section_title": "What staging uses",
    "status_class": "by hand",

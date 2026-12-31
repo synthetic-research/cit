@@ -13,7 +13,9 @@ full and faithful.
   does (`MapOver.baseChange_keeps`).
 * `MapOver.ofBaseChange`: when `F` is full and faithful, a map `(G, b)` over `B'` between the base
   changes gives the map `(G, a)` over `B` whose components `a_y` are the morphisms of `B` that `F`
-  carries to the `b_y`; its base change is `(G, b)` again (`MapOver.baseChange_ofBaseChange`).
+  carries to the `b_y`; its base change is `(G, b)` again (`MapOver.baseChange_ofBaseChange`), and
+  it keeps weights and degrees when `(G, b)` does and `φ` is injective
+  (`MapOver.ofBaseChange_keeps`).
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`: `GroupoidOver`,
 `GroupoidOver.baseChange`, `GroupoidOver.proj`, `GroupoidOver.weight`, `MapOver`, `MapOver.Keeps`,
@@ -66,6 +68,14 @@ theorem baseChange_ofBaseChange {F : B ⥤ B'} (hF : F.FullyFaithful) {φ : W �
   refine congrArg (MapOver.mk G₀) (Iso.ext (NatTrans.ext (funext fun y => ?_)))
   show F.map (hF.preimage (a.hom.app y ≫ 𝟙 _)) ≫ 𝟙 _ = a.hom.app y
   exact (Category.comp_id _).trans ((hF.map_preimage _).trans (Category.comp_id _))
+
+/-- **A map read back from the base changes keeps weights and degrees** when the map over `B'`
+keeps them and the map of weights `φ` is injective: the weights of the base changes are those of
+`X` and `X'` through `φ`, and their degrees are those of `X` and `X'`. -/
+theorem ofBaseChange_keeps {F : B ⥤ B'} (hF : F.FullyFaithful) {φ : W → W'}
+    {G : MapOver (X.baseChange F φ) (X'.baseChange F φ)} (hφ : Function.Injective φ)
+    (hG : G.Keeps) : (ofBaseChange hF G).Keeps :=
+  ⟨fun y => hφ (hG.weight y), fun y => hG.degree y⟩
 
 end MapOver
 
