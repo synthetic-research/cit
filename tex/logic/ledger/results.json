@@ -11657,62 +11657,62 @@
     {
      "name": "Contraction.AtOne.CfgPacking.packProg_comp_decProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingInterfaceMorphisms.lean",
-     "line": 534
+     "line": 635
     },
     {
      "name": "Contraction.AtOne.CfgPacking.packProg_comp_eq_comp_symmProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingInterfaceMorphisms.lean",
-     "line": 559
+     "line": 660
     },
     {
      "name": "Contraction.AtOne.CfgPacking.symmProg_comp_symmProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingInterfaceMorphisms.lean",
-     "line": 604
+     "line": 705
     },
     {
      "name": "Contraction.AtOne.CfgPacking.symmProg_comp_decProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingInterfaceMorphisms.lean",
-     "line": 591
+     "line": 692
     },
     {
      "name": "Contraction.AtOne.CfgPacking.packEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingInterfaceMorphisms.lean",
-     "line": 613
+     "line": 714
     },
     {
      "name": "Contraction.AtOne.CfgPacking.packEquiv_apply",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingInterfaceMorphisms.lean",
-     "line": 622
+     "line": 723
     },
     {
      "name": "Contraction.AtOne.CfgPacking.packEquiv_symm_apply",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingInterfaceMorphisms.lean",
-     "line": 629
+     "line": 730
     },
     {
      "name": "Contraction.AtOne.CfgPacking.packProg_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingInterfaceMorphisms.lean",
-     "line": 637
+     "line": 738
     },
     {
      "name": "Contraction.AtOne.CfgPacking.packProg_decProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingInterfaceMorphisms.lean",
-     "line": 515
+     "line": 616
     },
     {
      "name": "Contraction.AtOne.CfgPacking.execution_packSeries_add_decSeries",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingSizeLists.lean",
-     "line": 690
+     "line": 684
     },
     {
      "name": "Contraction.AtOne.CfgPacking.packSeries_execution_decSeries",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingSizeLists.lean",
-     "line": 915
+     "line": 909
     },
     {
      "name": "Contraction.AtOne.CfgPacking.packSeries_decSeries",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/PackingSizeLists.lean",
-     "line": 733
+     "line": 727
     }
    ],
    "proofs": [
@@ -14826,17 +14826,17 @@
     {
      "name": "Contraction.AtOne.CfgCodes.enc_comp_adec",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeEncoders.lean",
-     "line": 533
+     "line": 538
     },
     {
      "name": "Contraction.AtOne.CfgCodes.enc",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeEncoders.lean",
-     "line": 507
+     "line": 512
     },
     {
      "name": "Contraction.AtOne.CfgCodes.adec",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CodeEncoders.lean",
-     "line": 513
+     "line": 518
     },
     {
      "name": "Contraction.AtOne.CfgCodes.literalCount_encClause",

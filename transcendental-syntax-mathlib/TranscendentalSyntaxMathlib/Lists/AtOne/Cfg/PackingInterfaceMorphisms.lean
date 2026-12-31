@@ -1,6 +1,6 @@
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneOutput
-import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingMorphisms
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingSizeLists
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Placements
 
 /-!
 # The packing and the decoder of every interface, as morphisms of `Prog`
@@ -19,6 +19,14 @@ and `Sym` is infinite, as Paper III assumes (Definition 2.7, LOG-007), so that t
 a composite have copies on distinct symbols. Composition is in diagrammatic order: `f ≫ g` is
 `g ∘ f`.
 
+* **Counting literals, and relabelling**, moved here from the module of the one-symbol case,
+  which is removed. The literals on `A` of the fixed list of a configuration, of a relabelling and
+  of a list that starts with a literal (`CfgCodes.length_literalsOn_out`,
+  `CfgCodes.length_literalsOn_relabelClause`, `CfgCodes.length_literalsOn_relabel`,
+  `CfgCodes.literalsOn_eq_nil`, `CfgCodes.literalsOn_cons_literal`,
+  `CfgCodes.literalsOn_cons_of_not_mem`); the image of a series along a map of the symbols is its
+  relabelling (`Series.map_toSeries`), and the one symbol of `{b}` placed on `m` has the image
+  `{m}` (`CfgCodes.range_placeAt`).
 * **Placements.** Two placements of a finite type differ by a permutation of the symbols
   (`CfgPacking.exists_perm_comp_eq`). A head of a morphism read along placements is the head of a
   symbol of its domain, with its sign flipped, or of its codomain (`CfgPacking.heads_toSym`).
@@ -57,14 +65,14 @@ Package declarations used: `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.
 `Lists/AtOne/Cfg/Injectivity.lean`); `InterfaceCfg.OneOutput`, `InterfaceCfg.positive`,
 `InterfaceProg.of` (from `Lists/AtOne/Cfg/Interfaces.lean`); `InterfaceCfg.oneOutput_iff`,
 `InterfaceProg.oneOutputHoms`, `InterfaceProg.oneOutputHoms_iff` (from
-`Lists/AtOne/Cfg/OneOutput.lean`); `CfgCodes.length_literalsOn_out`,
-`CfgCodes.literalsOn_cons_literal`, `CfgCodes.literalsOn_eq_nil`, `Series.map_toSeries` (from
-`Lists/AtOne/Cfg/PackingMorphisms.lean`); `CfgPacking.decCap`, `CfgPacking.decRest`,
-`CfgPacking.decSeries`, `CfgPacking.execution_packSeries_add_decSeries`, `CfgPacking.litList`,
+`Lists/AtOne/Cfg/OneOutput.lean`); `CfgCodes.argsAt_eq_nil`, `CfgCodes.literalsOn_map_rename` (from
+`Lists/AtOne/Cfg/Packing.lean`); `CfgPacking.decCap`, `CfgPacking.decRest`, `CfgPacking.decSeries`,
+`CfgPacking.execution_packSeries_add_decSeries`, `CfgPacking.litList`,
 `CfgPacking.ofFamily_adecClause`, `CfgPacking.pack`, `CfgPacking.packItem`, `CfgPacking.packSeries`,
 `CfgPacking.packSeries_decSeries`, `CfgPacking.packSeries_execution_decSeries`,
-`CfgPacking.symmSeries` (from `Lists/AtOne/Cfg/PackingSizeLists.lean`); `CfgSeries`,
-`CfgSeries.exists_of_tsum_ne_zero`, `CfgSeries.pushforward_single`, `CfgSeries.pushforward_smul`,
+`CfgPacking.symmSeries` (from `Lists/AtOne/Cfg/PackingSizeLists.lean`); `Interface.placeAt` (from
+`Lists/AtOne/Cfg/Placements.lean`); `CfgSeries`, `CfgSeries.exists_of_tsum_ne_zero`,
+`CfgSeries.pushforward_apply`, `CfgSeries.pushforward_single`, `CfgSeries.pushforward_smul`,
 `CfgSeries.pushforward_tsum`, `CfgSeries.smul_apply`, `CfgSeries.sum_apply`, `CfgSeries.toSeries`
 (from `Lists/AtOne/Cfg/Product.lean`); `CfgSeries.relabel` (from
 `Lists/AtOne/Cfg/Relabelling.lean`); `Series.map`, `Series.single_apply_ne_zero_iff`, `literalsOn`
@@ -76,12 +84,14 @@ Package declarations used: `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.
 `InterfaceProg.toSym_comp_at`, `InterfaceProg.toSym_ofSym`, `InterfaceProg.toSym_trans` (from
 `Lists/AtOne/Prog/Placements.lean`); `Configuration.relabel`, `Configuration.relabel_mk` (from
 `Lists/AtOne/Relabelling.lean`); `Series`, `Series.LiesOn`, `Configuration.heads`,
-`Configuration.heads_mk`, `Configuration.out` (from `Lists/AtOne/Series.lean`); `Configuration`,
-`Configuration.mk` (from `Lists/ConfigurationAlgebra/Configuration.lean`); `Item.head` (from
+`Configuration.heads_mk`, `Configuration.mk_out`, `Configuration.out` (from
+`Lists/AtOne/Series.lean`); `Configuration`, `Configuration.mk`, `Configuration.mk_eq_mk` (from
+`Lists/ConfigurationAlgebra/Configuration.lean`); `Item.head` (from
 `Lists/ConfigurationAlgebra/Matching.lean`).
 
-Core declarations used: `GroundSemantics.relabelClause`, `GroundSemantics.relabelItem`, `Item`,
-`Item.literal`, `Item.term`, `Literal.sign`, `Sign`, `Sign.flip`, `Sign.neg`, `Sign.pos`, `Term`.
+Core declarations used: `Clause`, `GroundSemantics.relabelClause`, `GroundSemantics.relabelItem`,
+`Item`, `Item.literal`, `Item.rename`, `Item.term`, `Literal`, `Literal.arg`, `Literal.sign`,
+`Literal.symbol`, `Sign`, `Sign.flip`, `Sign.neg`, `Sign.pos`, `Term`, `Term.rename`.
 -/
 
 universe u
@@ -91,6 +101,97 @@ namespace Contraction.AtOne
 open TranscendentalSyntax FiniteUnification CategoryTheory Contraction.Logic
 open Function (Embedding)
 open scoped ENNReal
+
+namespace CfgCodes
+
+/-! ## Counting literals -/
+
+section Counting
+
+variable {Sym : Type u}
+
+/-- The fixed list of a configuration has as many literals on `A` as any list of it. -/
+theorem length_literalsOn_out (A : Set Sym) (K : Clause Sym) :
+    (literalsOn A (Configuration.mk K).out).length = (literalsOn A K).length := by
+  obtain ⟨σ, hσ⟩ := Configuration.mk_eq_mk.1 (Configuration.mk_out (Configuration.mk K))
+  have h : (literalsOn A ((Configuration.mk K).out.map (Item.rename σ))).length =
+      (literalsOn A K).length :=
+    (hσ.filterMap _).length_eq
+  rwa [literalsOn_map_rename, List.length_map] at h
+
+/-- Relabelling a list by an injection keeps its number of literals on `A`, now on the image
+of `A`. -/
+theorem length_literalsOn_relabelClause {e : Sym → Sym} (he : Function.Injective e)
+    (A : Set Sym) (K : Clause Sym) :
+    (literalsOn (e '' A) (GroundSemantics.relabelClause e K)).length =
+      (literalsOn A K).length := by
+  classical
+  induction K with
+  | nil => rfl
+  | cons x K ih =>
+    cases x with
+    | term t =>
+      simpa [GroundSemantics.relabelClause, GroundSemantics.relabelItem, literalsOn] using ih
+    | literal l =>
+      by_cases hl : l.symbol ∈ A
+      · have hl' : e l.symbol ∈ e '' A := Set.mem_image_of_mem e hl
+        simp only [GroundSemantics.relabelClause, GroundSemantics.relabelItem, literalsOn,
+          List.map_cons, List.filterMap_cons, hl, hl', ↓reduceDIte, List.length_cons] at ih ⊢
+        rw [ih]
+      · have hl' : e l.symbol ∉ e '' A := fun h => hl (he.mem_set_image.1 h)
+        simp only [GroundSemantics.relabelClause, GroundSemantics.relabelItem, literalsOn,
+          List.map_cons, List.filterMap_cons, hl, hl', ↓reduceDIte] at ih ⊢
+        exact ih
+
+/-- Relabelling a configuration by an injection keeps its number of literals on `A`, now on
+the image of `A`. -/
+theorem length_literalsOn_relabel {e : Sym → Sym} (he : Function.Injective e) (A : Set Sym)
+    (E : Configuration Sym) :
+    (literalsOn (e '' A) (E.relabel e).out).length = (literalsOn A E.out).length := by
+  conv_lhs => rw [← Configuration.mk_out E]
+  rw [Configuration.relabel_mk, length_literalsOn_out, length_literalsOn_relabelClause he]
+
+/-- A list whose literals are off `b` has no literal on `b`. -/
+theorem literalsOn_eq_nil {b : Sym} {K : Clause Sym}
+    (hK : ∀ l, Item.literal l ∈ K → l.symbol ≠ b) : literalsOn ({b} : Set Sym) K = [] :=
+  List.map_eq_nil_iff.1 (argsAt_eq_nil hK)
+
+/-- The literals of a list on `A`, when its first item is a literal on `A`. -/
+theorem literalsOn_cons_literal {A : Set Sym} (l : Literal Sym) (hl : l.symbol ∈ A)
+    (K : Clause Sym) :
+    literalsOn A (.literal l :: K) = (⟨l.symbol, hl⟩, l.arg) :: literalsOn A K := by
+  classical
+  simp only [literalsOn, List.filterMap_cons, hl, ↓reduceDIte]
+
+/-- The literals of a list on `A`, when its first item is a literal off `A`. -/
+theorem literalsOn_cons_of_not_mem {A : Set Sym} (l : Literal Sym) (hl : l.symbol ∉ A)
+    (K : Clause Sym) : literalsOn A (.literal l :: K) = literalsOn A K := by
+  classical
+  simp only [literalsOn, List.filterMap_cons, hl, ↓reduceDIte]
+
+end Counting
+
+/-! ## Relabelling -/
+
+section Relabel
+
+variable {Sym : Type u}
+
+/-- Along a map of the symbols, the image of a series is its relabelling under the product. -/
+theorem _root_.Contraction.AtOne.Series.map_toSeries (ρ : Sym → Sym) (σ : CfgSeries Sym) :
+    Series.map ρ (CfgSeries.toSeries σ) = CfgSeries.toSeries (CfgSeries.relabel ρ σ) := by
+  funext D
+  rw [CfgSeries.toSeries, CfgSeries.toSeries, CfgSeries.relabel, CfgSeries.pushforward_apply]
+  rfl
+
+/-- The one symbol of `{b}`, placed on `m`, has the image `{m}`. -/
+theorem range_placeAt (b m : Sym) :
+    Set.range ((InterfaceCfg.positive b).placeAt rfl m) = {m} :=
+  Set.ext fun _ => ⟨fun ⟨_, h⟩ => h.symm, fun h => ⟨⟨b, Finset.mem_singleton_self b⟩, h.symm⟩⟩
+
+end Relabel
+
+end CfgCodes
 
 namespace CfgPacking
 
