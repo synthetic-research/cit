@@ -9,8 +9,8 @@ family of graded graphs without triple vertices, the three iterated graph execut
 all vertices `v` and `v'`. The statement is the paper's, with the family read as an indexed
 family, as in `GraphEncodings.lean`; the paper's set `{F, G, H}` is the family indexed by itself.
 It takes no encoding: the proof encodes the family by the triples themselves. The weights lie in
-a field of characteristic zero, as in the paper; the proof needs it through the display. The
-theorem's last sentence, on the case `z = 1`, is not proved here.
+a field of characteristic zero, as in the paper; the proof needs it through the display. The last
+sentence of the theorem, on the case `z = 1`, is not proved here.
 
 The proof is the paper's. The first line of the display of Theorem 7.16 in two orders, the
 independence of `S_A` from the order and the trefoil identity (`GraphTrefoil.lean`) give
@@ -407,8 +407,8 @@ theorem totalWeight_graphExecution_rotate [CharZero k] (hG : NoTripleVertices G)
 
 /-- **Theorem 7.16**, total weights: for distinct graphs `F`, `G` and `H` of a family without
 triple vertices, the three iterated graph executions `(F ⋈ G) ⋈ H`, `(G ⋈ H) ⋈ F` and
-`(H ⋈ F) ⋈ G` have the same total weight from `v` to `v'`, for all vertices `v` and `v'`. The
-theorem takes no encoding. -/
+`(H ⋈ F) ⋈ G` have the same total weight from `v` to `v'`, for all vertices `v` and `v'`. It
+takes no encoding. -/
 theorem totalWeight_graphExecution_graphExecution [CharZero k] (hG : NoTripleVertices G)
     {d₀ d₁ d₂ : D} (h01 : d₀ ≠ d₁) (h12 : d₁ ≠ d₂) (h20 : d₂ ≠ d₀) (v v' : V) :
     (graphExecution (graphExecution (G d₀) (G d₁)) (G d₂)).totalWeight v v' =
