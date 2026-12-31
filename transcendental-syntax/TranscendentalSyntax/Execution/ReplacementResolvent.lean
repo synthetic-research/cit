@@ -6,11 +6,12 @@ import TranscendentalSyntax.Execution.Replacement
 Lemma 2.9 (RES-010), "Replacing instances", of Paper IV (Resources) at main 2edd31c7, part (2).
 Take the data of part (1) (`Replaces`, in `Execution/Replacement.lean`) for an admissible
 interaction `δ` of `P` and a unifier `θ` of its equations. The equations of `δ.replace i' s`
-then have a principal unifier `μ'`, the paper's `θ_Γ'`, and:
+then have a principal unifier, the paper's `θ_Γ'`, and:
 
-* `replace_factors`, the display of part (2): for some substitution `σ`, at every occurrence of
-  `δ` that holds an item, `θ` shows the item that `μ'` followed by `σ` shows at the moved
-  occurrence;
+* `replace_factors_of_principal`, the display of part (2): for every principal unifier `ν` of
+  these equations and some substitution `σ`, at every occurrence of `δ` that holds an item, `θ`
+  shows the item that `ν` followed by `σ` shows at the moved occurrence;
+* `replace_factors`: the same for the principal unifier `μ'` that `unifier` computes;
 * `unlinked_replace`: the unlinked occurrences of `δ.replace i' s` are, up to order, the moves of
   those of `δ`;
 * `instanceOf_resolvent_replace`: so the unlinked items of `δ` under `θ`, its resolvent with `θ`,
@@ -19,7 +20,7 @@ then have a principal unifier `μ'`, the paper's `θ_Γ'`, and:
   the equations of `δ`, the resolvent of `δ` is an instance of that of `δ.replace i' s`.
 
 The proof is the paper's. `replaceSubst ρ` unifies the equations of `δ.replace i' s`
-(`replace_solves`), so it factors through `μ'` by some `σ`, and the first display of the proof
+(`replace_solves`), so it factors through `ν` by some `σ`, and the first display of the proof
 (`itemWith_replace`) gives the display of part (2). The moves are injective on the occurrences
 of `δ`, onto those of `δ.replace i' s`, and send the endpoints of `δ` onto those of
 `δ.replace i' s`, so they send the unlinked occurrences of `δ` onto those of `δ.replace i' s`.
@@ -33,10 +34,10 @@ and `pos`; `Interaction` with `instances`, `item`, `itemWith`, `occurrences`, `u
 `Interaction.mem_occurrences_iff`, `Interaction.mem_unlinked`, `Interaction.mem_unlinked_iff`,
 `Interaction.unlinked_nodup`, `Interaction.unifier_principal`, `Interaction.solvable_iff_unifier`,
 `Interaction.resolventWith_subst`, `Interaction.perm_resolventWith_of_unlinked`;
-`FiniteUnification.Solves`; from `Execution/Replacement.lean`, `Interaction.moveOcc`,
-`Interaction.replace`, `Interaction.replaceSubst`, `Interaction.Replaces` with `item` and `surj`,
-`Interaction.getElem?_replace`, `Interaction.moveOcc_inj`, `Interaction.itemWith_replace`,
-`Interaction.endpoints_replace`, `Interaction.replace_solves`.
+`FiniteUnification.Solves`, `FiniteUnification.Principal`; from `Execution/Replacement.lean`,
+`Interaction.moveOcc`, `Interaction.replace`, `Interaction.replaceSubst`, `Interaction.Replaces`
+with `item` and `surj`, `Interaction.getElem?_replace`, `Interaction.moveOcc_inj`,
+`Interaction.itemWith_replace`, `Interaction.endpoints_replace`, `Interaction.replace_solves`.
 -/
 
 namespace TranscendentalSyntax
@@ -49,19 +50,31 @@ variable {ι : Type u} {ι' : Type u'} {Symbol : Type v}
 variable {P : ι → Clause Symbol} {P' : ι' → Clause Symbol} {δ : Interaction ι}
   {θ : Nat → Term Symbol} {i' : Nat → ι'} {s : Nat → Nat → Nat} {ρ : Nat → Nat → Term Symbol}
 
+/-- **Lemma 2.9(2) (RES-010)**, its display, for every principal unifier: for any principal
+unifier `ν` of the equations of `δ.replace i' s`, the paper's `θ_Γ'`, and some substitution `σ`,
+`ν` followed by `σ` shows at each moved occurrence the item that `θ` shows at the occurrence of
+`δ`. -/
+theorem replace_factors_of_principal (h : Replaces P P' δ θ i' s ρ) {A : Symbol → Prop}
+    (hδ : δ.Admissible P A) (hθ : Solves (δ.equations P) θ) {ν : Nat → Term Symbol}
+    (hν : Principal ((δ.replace i' s).equations P') ν) :
+    ∃ σ : Nat → Term Symbol, ∀ o x, δ.item P o = some x →
+      (δ.replace i' s).itemWith P' (fun v => (ν v).subst σ) (moveOcc s o) =
+        δ.itemWith P θ o := by
+  obtain ⟨σ, hσ⟩ := hν.2 _ (replace_solves h hδ hθ)
+  refine ⟨σ, fun o x ho => ?_⟩
+  have hf : (fun v => (ν v).subst σ) = replaceSubst ρ := funext fun v => (hσ v).symm
+  rw [hf, itemWith_replace h ho]
+
 /-- **Lemma 2.9(2) (RES-010)**, its display: for the principal unifier `μ'` of the equations of
-`δ.replace i' s` and some substitution `σ`, `μ'` followed by `σ` shows at each moved occurrence
-the item that `θ` shows at the occurrence of `δ`. -/
+`δ.replace i' s` that `unifier` computes and some substitution `σ`, `μ'` followed by `σ` shows at
+each moved occurrence the item that `θ` shows at the occurrence of `δ`. -/
 theorem replace_factors [DecidableEq Symbol] (h : Replaces P P' δ θ i' s ρ)
     {A : Symbol → Prop} (hδ : δ.Admissible P A) (hθ : Solves (δ.equations P) θ)
     {μ' : Nat → Term Symbol} (hμ : (δ.replace i' s).unifier P' = some μ') :
     ∃ σ : Nat → Term Symbol, ∀ o x, δ.item P o = some x →
       (δ.replace i' s).itemWith P' (fun v => (μ' v).subst σ) (moveOcc s o) =
-        δ.itemWith P θ o := by
-  obtain ⟨σ, hσ⟩ := (unifier_principal hμ).2 _ (replace_solves h hδ hθ)
-  refine ⟨σ, fun o x ho => ?_⟩
-  have hf : (fun v => (μ' v).subst σ) = replaceSubst ρ := funext fun v => (hσ v).symm
-  rw [hf, itemWith_replace h ho]
+        δ.itemWith P θ o :=
+  replace_factors_of_principal h hδ hθ (unifier_principal hμ)
 
 /-- The unlinked occurrences of `δ.replace i' s` are, up to order, the moves of those of `δ`:
 the moves are injective on the occurrences of `δ`, onto those of `δ.replace i' s`, and send the

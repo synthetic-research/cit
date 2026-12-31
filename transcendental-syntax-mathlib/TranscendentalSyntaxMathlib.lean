@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Algebra.AutomorphismCounts
+import TranscendentalSyntaxMathlib.Algebra.BaseChangeOfMaps
 import TranscendentalSyntaxMathlib.Algebra.BurnsideCounts
 import TranscendentalSyntaxMathlib.Algebra.CardinalityProducts
 import TranscendentalSyntaxMathlib.Algebra.CategoriesOfElements
@@ -43,6 +44,8 @@ import TranscendentalSyntaxMathlib.Algebra.Matrix.FormalLogDet
 import TranscendentalSyntaxMathlib.Algebra.Matrix.HarmonicTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.IndexedTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.LogLeadingCoefficient
+import TranscendentalSyntaxMathlib.Algebra.Matrix.NilpotentDeterminant
+import TranscendentalSyntaxMathlib.Algebra.Matrix.NonnegativeMatrices
 import TranscendentalSyntaxMathlib.Algebra.Matrix.PolynomialResponse
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ProductTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.RationalPrefix
@@ -183,6 +186,7 @@ import TranscendentalSyntaxMathlib.Types.Polars
 import TranscendentalSyntaxMathlib.Types.Scalars
 import TranscendentalSyntaxMathlib.Types.StarAutonomous
 import TranscendentalSyntaxMathlib.Types.Tensor
+import TranscendentalSyntaxMathlib.Types.TensorEnds
 import TranscendentalSyntaxMathlib.Types.Types
 import TranscendentalSyntaxMathlib.Connections.FiveFoci
 import TranscendentalSyntaxMathlib.Connections.NoBestClosing
@@ -284,8 +288,12 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ProgrammeStaging
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ProgrammeStagingCounts
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Series
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Staging
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarExecutionMaps
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarExecutionSums
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarGroupoids
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarInteractions
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarReading
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarStaging
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSums
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSystem
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.StellarSystemAxioms
@@ -385,9 +393,8 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneOutput
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneOutputCartesian
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneOutputExponentials
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Packing
-import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingEmpty
-import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingMorphisms
-import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingNaturality
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingInterfaceMorphisms
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingSizeLists
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Placements
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.RealElements
@@ -430,6 +437,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgSlackTensor
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgStarAutonomy
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgTensorEnds
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Records
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordsCount
@@ -470,6 +478,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.TransformWeights
 import TranscendentalSyntaxMathlib.Lists.Observation.Focus
+import TranscendentalSyntaxMathlib.Lists.Observation.NormalFormUniqueness
 import TranscendentalSyntaxMathlib.Lists.Observation.NormalForms
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerCodes
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerObservation
@@ -478,6 +487,7 @@ import TranscendentalSyntaxMathlib.Lists.Observation.ScannerTransport
 import TranscendentalSyntaxMathlib.Lists.Observation.Zeta
 import TranscendentalSyntaxMathlib.Lists.Cycles.Bridge
 import TranscendentalSyntaxMathlib.Lists.Cycles.Execution
+import TranscendentalSyntaxMathlib.Lists.Cycles.Finiteness
 import TranscendentalSyntaxMathlib.Lists.Cycles.Grading
 import TranscendentalSyntaxMathlib.Lists.Cycles.Trace
 import TranscendentalSyntaxMathlib.Lists.Cycles.Words
