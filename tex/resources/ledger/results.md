@@ -571,11 +571,11 @@ balanced flow, whose height is at most the largest height of these flows.
 
 <a id="res-010"></a>
 
-- Label `flows:replace`; [sections/s2-flows.tex:550–585](../sections/s2-flows.tex#L550); Section 2.4 (Paths and cycles).
+- Label `flows:replace`; [sections/s2-flows.tex:550–586](../sections/s2-flows.tex#L550); Section 2.4 (Paths and cycles).
 - Proofs: [sections/app-proofs-flows.tex:157–191](../sections/app-proofs-flows.tex#L157).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 4.9](#res-027), [Lemma 4.10](#res-028), [Lemma 4.15](#res-033), [Lemma A.43](#res-194).
-- Fingerprint `507f5c1643a76226`, proofs `c05d6cd112232d39`.
+- Fingerprint `d922d17b85931928`, proofs `c05d6cd112232d39`.
 
 ```latex
 Let $P$ and $P'$ be programmes, $R$ a set of symbols, $\Gamma$ an
@@ -608,8 +608,9 @@ $(\gamma'_1, s_{\gamma_1}(r_1))$ and $(\gamma'_2, s_{\gamma_2}(r_2))$.
     s_\gamma(r))[\theta_{\Gamma'}\sigma].
   \end{leftdisplay}
   So the unlinked occurrences of $\Gamma$ under $\theta$ form an instance
-  of $\res(\Gamma')$; in particular $\res(\Gamma)$ is an instance of
-  $\res(\Gamma')$.
+  of $\res(\Gamma')$. In particular, if the data $i'_\gamma$, $s_\gamma$
+  and $\rho_\gamma$ satisfy the first display for $\theta = \theta_\Gamma$,
+  then $\res(\Gamma)$ is an instance of $\res(\Gamma')$.
 
 \end{enumerate}
 ```
