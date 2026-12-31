@@ -33,6 +33,7 @@ import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
 import TranscendentalSyntaxMathlib.Algebra.KaroubiRigid
 import TranscendentalSyntaxMathlib.Algebra.LafontCategories
 import TranscendentalSyntaxMathlib.Algebra.MapsOfSums
+import TranscendentalSyntaxMathlib.Algebra.Matrix.ClosedWalks
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ControlTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.DegreeCharge
 import TranscendentalSyntaxMathlib.Algebra.Matrix.FirstVariation
@@ -70,6 +71,7 @@ import TranscendentalSyntaxMathlib.Algebra.TwistedInertia
 import TranscendentalSyntaxMathlib.Analysis.AlgebraicPoints
 import TranscendentalSyntaxMathlib.Analysis.BanachGeneralSolution
 import TranscendentalSyntaxMathlib.Analysis.BanachMeasurements
+import TranscendentalSyntaxMathlib.Analysis.ClosedChains
 import TranscendentalSyntaxMathlib.Analysis.DerivationExamples
 import TranscendentalSyntaxMathlib.Analysis.FibreSum
 import TranscendentalSyntaxMathlib.Analysis.ForcedDeterminant
@@ -466,6 +468,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.TransformWeights
 import TranscendentalSyntaxMathlib.Lists.Observation.Focus
+import TranscendentalSyntaxMathlib.Lists.Observation.NormalFormUniqueness
 import TranscendentalSyntaxMathlib.Lists.Observation.NormalForms
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerCodes
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerObservation

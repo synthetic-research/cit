@@ -133,8 +133,9 @@ section as follows.
 
 \paragraph{How the results are proved.} The status of each result is
 stated where it appears. Many results of Sections~\ref{sec:cost}
-to~\ref{sec:automaton}, and some of Section~\ref{sec:fragments}, are
-proved in Lean, at commit 603d9447 of the main branch of the Lean library
+to~\ref{sec:automaton}, and some of Sections~\ref{sec:deciding}
+and~\ref{sec:fragments}, are proved in Lean, at commit 603d9447 of the
+main branch of the Lean library
 of this series or at the later commits that their statuses give. The folder \texttt{record}
 that accompanies the source of this paper lists the declarations, with
 what each states and where its scope differs from the statement of the
@@ -144,17 +145,21 @@ coefficient of $\emptyconf$ after execution with an arbitrary context on
 an arbitrary set of symbols, at $\Ffin$, $\FGoI$ and $\Fone$; the erasure
 maps, the transport to all the tests of \compIII, and the foci $\Fe$ and
 $\Fset$ are proved by hand. The compact closure in
-Theorem~\ref{thm:caps}, the symbolic automaton, the rationality of the
-zeta function and the comparison with $1$ are proved by hand, and so are
-the order at a focus and the flow order of Section~\ref{sec:focus}.
-Sections~\ref{sec:deciding} and~\ref{sec:types} are proved by hand;
-Section~\ref{sec:deciding} uses the truncation of
-Lemma~\ref{lem:truncation} and the pruning of Lemma~\ref{lem:pruning},
-which are partly in Lean. The computed checks of Appendix~\ref{app:checks}
+Theorem~\ref{thm:caps} is proved in Lean for a category of programmes
+whose interfaces are finite types of ports; reading that category as
+$\Prog$, in the one set of symbols of \compIII, is by hand. The symbolic
+automaton, the rationality of the zeta function and the comparison
+with~$1$ are proved by hand, and so are the order at a focus and the flow
+order of Section~\ref{sec:focus}. Section~\ref{sec:types} is proved by
+hand. In Section~\ref{sec:deciding}, Lemma~\ref{dec:transfer} is proved
+in Lean, Theorem~\ref{thm:table} and Lemma~\ref{lem:support} are partly
+in Lean, through the truncation of Lemma~\ref{lem:truncation} and the
+pruning of Lemma~\ref{lem:pruning}, and the other results are proved by
+hand. The computed checks of Appendix~\ref{app:checks}
 run the constructions of Sections~\ref{sec:flows},
 \ref{sec:composition}, \ref{sec:focus}, \ref{sec:automaton},
-\ref{sec:deciding} and~\ref{sec:fragments} on finitely many cases. They
-support the proofs and replace none of them.
+\ref{sec:deciding}, \ref{sec:fragments} and~\ref{sec:types} on finitely
+many cases. They support the proofs and replace none of them.
 
 % ---------------------------------------------------------------------------
 \subsection{Related work}\label{rel:related}
