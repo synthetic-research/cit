@@ -432,13 +432,59 @@
    "title": "Replacing instances",
    "label": "flows:replace",
    "file": "sections/s2-flows.tex",
-   "line": 550,
-   "end_line": 585,
+   "line": 553,
+   "end_line": 589,
    "section": "2.4",
    "section_title": "Paths and cycles",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean, a path or a cycle being a numbering of the instances along the links from a positive literal to a negative one, with no other such link but the closing link of a cycle: TranscendentalSyntax.Interaction.replace_accepted (part (1), its first sentence), at main 8db0c6dc; TranscendentalSyntax.ResourceInteraction.flow_replace_perm (the clauses of the instances of Gamma' are flows, a configuration being a list up to the order of its items), TranscendentalSyntax.ResourceInteraction.signedEdge_replace and TranscendentalSyntax.ResourceInteraction.signedOrder_replace (Gamma' is a path or a cycle exactly when Gamma is, with its instances in the same order) and TranscendentalSyntax.Interaction.replace_factors_of_principal (the display of part (2), at every occurrence of Gamma, for every principal unifier theta_Gamma'), at 1acd28b12; TranscendentalSyntax.Interaction.instanceOf_resolvent_replace (the unlinked occurrences of Gamma under theta form an instance of res(Gamma'); for theta = theta_Gamma they form res(Gamma), which gives the last sentence, also stated as TranscendentalSyntax.Interaction.instanceOf_resolvent_replace_of_unifier), at main 8db0c6dc. On flows written with their negative literal first, these paths and cycles are those of TranscendentalSyntax.ResourceInteraction.order_replace, at main 8db0c6dc, by TranscendentalSyntax.ResourceInteraction.signedOrder_iff_order, at 1acd28b12",
+   "lean": [
+    {
+     "name": "Interaction.replace_accepted",
+     "path": "transcendental-syntax/TranscendentalSyntax/Execution/Replacement.lean",
+     "line": 149
+    },
+    {
+     "name": "ResourceInteraction.flow_replace_perm",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean",
+     "line": 262
+    },
+    {
+     "name": "ResourceInteraction.signedEdge_replace",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean",
+     "line": 129
+    },
+    {
+     "name": "ResourceInteraction.signedOrder_replace",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean",
+     "line": 180
+    },
+    {
+     "name": "Interaction.replace_factors_of_principal",
+     "path": "transcendental-syntax/TranscendentalSyntax/Execution/ReplacementResolvent.lean",
+     "line": 57
+    },
+    {
+     "name": "Interaction.instanceOf_resolvent_replace",
+     "path": "transcendental-syntax/TranscendentalSyntax/Execution/ReplacementResolvent.lean",
+     "line": 117
+    },
+    {
+     "name": "Interaction.instanceOf_resolvent_replace_of_unifier",
+     "path": "transcendental-syntax/TranscendentalSyntax/Execution/ReplacementResolvent.lean",
+     "line": 131
+    },
+    {
+     "name": "ResourceInteraction.order_replace",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Replacement.lean",
+     "line": 132
+    },
+    {
+     "name": "ResourceInteraction.signedOrder_iff_order",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean",
+     "line": 116
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-flows.tex",
@@ -454,9 +500,9 @@
     "focus:replacement",
     "types:lem-weights"
    ],
-   "fingerprint": "507f5c1643a76226",
+   "fingerprint": "d922d17b85931928",
    "proof_fingerprint": "c05d6cd112232d39",
-   "statement": "Let $P$ and $P'$ be programmes, $R$ a set of symbols, $\\Gamma$ an\ninteraction of $P$ accepted on $R$ under completeness, and $\\theta$ a\nunifier of its equations. Give each instance $\\gamma$ of $\\Gamma$ an index $i'_\\gamma$ of\n$P'$, a bijection $s_\\gamma$ from the positions of the clause of $\\gamma$\nto those of the clause $P'(i'_\\gamma)$, and a substitution $\\rho_\\gamma$,\nsuch that for every position $r$\n\\begin{leftdisplay}\n&(\\text{the expression of } P'(i'_\\gamma) \\text{ at } s_\\gamma(r))\n  [\\rho_\\gamma] = (\\text{the expression of } \\gamma \\text{ at } r)\n  [\\theta].\n\\end{leftdisplay}\nLet $\\Gamma'$ have an instance $\\gamma'$ of $P'(i'_\\gamma)$ for each\ninstance $\\gamma$ of $\\Gamma$, and, for each link of $\\Gamma$ between the\noccurrences $(\\gamma_1, r_1)$ and $(\\gamma_2, r_2)$, a link between\n$(\\gamma'_1, s_{\\gamma_1}(r_1))$ and $(\\gamma'_2, s_{\\gamma_2}(r_2))$.\n\\begin{enumerate}\n\\item $\\Gamma'$ is an interaction of $P'$ accepted on $R$ under\n  completeness. If the clauses\n  of the instances of $\\Gamma$ are flows, so are those of $\\Gamma'$, and\n  $\\Gamma'$ is a path or a cycle exactly when $\\Gamma$ is, with its\n  instances in the same order.\n\n\\item For some substitution $\\sigma$ and every unlinked occurrence\n  $(\\gamma, r)$ of $\\Gamma$,\n  \\begin{leftdisplay}\n  &(\\text{the expression of } \\gamma \\text{ at } r)[\\theta] =\n    (\\text{the expression of } \\gamma' \\text{ at }\n    s_\\gamma(r))[\\theta_{\\Gamma'}\\sigma].\n  \\end{leftdisplay}\n  So the unlinked occurrences of $\\Gamma$ under $\\theta$ form an instance\n  of $\\res(\\Gamma')$; in particular $\\res(\\Gamma)$ is an instance of\n  $\\res(\\Gamma')$.\n\n\\end{enumerate}",
+   "statement": "Let $P$ and $P'$ be programmes, $R$ a set of symbols, $\\Gamma$ an\ninteraction of $P$ accepted on $R$ under completeness, and $\\theta$ a\nunifier of its equations. Give each instance $\\gamma$ of $\\Gamma$ an index $i'_\\gamma$ of\n$P'$, a bijection $s_\\gamma$ from the positions of the clause of $\\gamma$\nto those of the clause $P'(i'_\\gamma)$, and a substitution $\\rho_\\gamma$,\nsuch that for every position $r$\n\\begin{leftdisplay}\n&(\\text{the expression of } P'(i'_\\gamma) \\text{ at } s_\\gamma(r))\n  [\\rho_\\gamma] = (\\text{the expression of } \\gamma \\text{ at } r)\n  [\\theta].\n\\end{leftdisplay}\nLet $\\Gamma'$ have an instance $\\gamma'$ of $P'(i'_\\gamma)$ for each\ninstance $\\gamma$ of $\\Gamma$, and, for each link of $\\Gamma$ between the\noccurrences $(\\gamma_1, r_1)$ and $(\\gamma_2, r_2)$, a link between\n$(\\gamma'_1, s_{\\gamma_1}(r_1))$ and $(\\gamma'_2, s_{\\gamma_2}(r_2))$.\n\\begin{enumerate}\n\\item $\\Gamma'$ is an interaction of $P'$ accepted on $R$ under\n  completeness. If the clauses\n  of the instances of $\\Gamma$ are flows, so are those of $\\Gamma'$, and\n  $\\Gamma'$ is a path or a cycle exactly when $\\Gamma$ is, with its\n  instances in the same order.\n\n\\item For some substitution $\\sigma$ and every unlinked occurrence\n  $(\\gamma, r)$ of $\\Gamma$,\n  \\begin{leftdisplay}\n  &(\\text{the expression of } \\gamma \\text{ at } r)[\\theta] =\n    (\\text{the expression of } \\gamma' \\text{ at }\n    s_\\gamma(r))[\\theta_{\\Gamma'}\\sigma].\n  \\end{leftdisplay}\n  So the unlinked occurrences of $\\Gamma$ under $\\theta$ form an instance\n  of $\\res(\\Gamma')$. In particular, if the data $i'_\\gamma$, $s_\\gamma$\n  and $\\rho_\\gamma$ satisfy the first display for $\\theta = \\theta_\\Gamma$,\n  then $\\res(\\Gamma)$ is an instance of $\\res(\\Gamma')$.\n\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -564,7 +610,7 @@
    "section": "3.2",
    "section_title": "Two compact closed subcategories",
    "status_class": "partly Lean",
-   "status": "partly Lean: for Prog at 1 of the calculus, Contraction.AtOne.CalculusProg, with its interfaces as finite types of ports and the symbols inside terms in any type, and for k = 1 or 2: the morphisms whose clauses are each [ ] or a balanced flow of rank at most k (Contraction.Configuration.Capped, through ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff) form a wide subcategory, Contraction.AtOne.CappedProg, closed under composition (Contraction.AtOne.Series.Capped.execution, by ResourceInteraction.accepted_cappedClause, where an instance of [ ] is alone and leaves [ ]), and containing the identities, the tensor products and the structure morphisms (Contraction.AtOne.cappedSeries and Contraction.Logic.ClosedSeries.homs); it is compact closed with the structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and Contraction.AtOne.CappedProg.rigidCategory, the units and counits being those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 27c46de4; by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A compact closed category, in its one set of symbols, as in the status of that theorem (Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the composites for interfaces placed in that set with disjoint images), and with it the condition on the clauses across that identification: that a morphism has each clause [ ] or a balanced flow of rank at most k exactly when its image under Contraction.AtOne.CalculusProg.homEquiv has",
+   "status": "partly Lean: for Prog at 1 of the calculus, Contraction.AtOne.CalculusProg, with its interfaces as finite types of ports and the symbols inside terms in any type, and for k = 1 or 2: the morphisms whose clauses are each [ ] or a balanced flow of rank at most k (Contraction.Configuration.Capped, through ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff) form a wide subcategory, Contraction.AtOne.CappedProg, closed under composition (Contraction.AtOne.Series.Capped.execution, by ResourceInteraction.accepted_cappedClause, where an instance of [ ] is alone and leaves [ ]), and containing the identities, the tensor products and the structure morphisms (Contraction.AtOne.cappedSeries and Contraction.Logic.ClosedSeries.homs); it is compact closed with the structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and Contraction.AtOne.CappedProg.rigidCategory, the units and counits being those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 27c46de4; by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A compact closed category, in its one set of symbols, as in the status of that theorem (Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the composites for interfaces placed in that set with disjoint images), and with it the condition on the clauses across that identification: that a morphism has each clause [ ] or a balanced flow of rank at most k exactly when its image under Contraction.AtOne.CalculusProg.homEquiv, the same series with its ports relabelled into that set, has each clause [ ] or a balanced flow of rank at most k",
    "lean": [
     {
      "name": "Contraction.AtOne.CalculusProg",
@@ -673,8 +719,8 @@
    "title": "The scanner",
    "label": "thm:scanner",
    "file": "sections/s3-composition.tex",
-   "line": 236,
-   "end_line": 258,
+   "line": 238,
+   "end_line": 260,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -764,8 +810,8 @@
    "title": "The ballast",
    "label": "comp:ballast",
    "file": "sections/s3-composition.tex",
-   "line": 325,
-   "end_line": 343,
+   "line": 327,
+   "end_line": 345,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "none",
@@ -792,8 +838,8 @@
    "title": "Ground codes",
    "label": "comp:codes",
    "file": "sections/s3-composition.tex",
-   "line": 360,
-   "end_line": 396,
+   "line": 362,
+   "end_line": 398,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -863,8 +909,8 @@
    "title": "Branching depths",
    "label": "comp:branching",
    "file": "sections/s3-composition.tex",
-   "line": 448,
-   "end_line": 469,
+   "line": 450,
+   "end_line": 471,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -934,8 +980,8 @@
    "title": "How fast the rank grows",
    "label": "comp:growth",
    "file": "sections/s3-composition.tex",
-   "line": 491,
-   "end_line": 498,
+   "line": 493,
+   "end_line": 500,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -968,8 +1014,8 @@
    "title": "The scanner as a composite",
    "label": "comp:split",
    "file": "sections/s3-composition.tex",
-   "line": 526,
-   "end_line": 537,
+   "line": 528,
+   "end_line": 539,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -1019,8 +1065,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 553,
-     "end_line": 572
+     "line": 555,
+     "end_line": 574
     }
    ],
    "cites": [
@@ -1044,8 +1090,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 611,
-   "end_line": 634,
+   "line": 613,
+   "end_line": 636,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -1077,8 +1123,8 @@
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 675,
-   "end_line": 687,
+   "line": 677,
+   "end_line": 689,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1087,8 +1133,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 690,
-     "end_line": 703
+     "line": 692,
+     "end_line": 705
     }
    ],
    "cites": [],
@@ -1109,8 +1155,8 @@
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 709,
-   "end_line": 718,
+   "line": 711,
+   "end_line": 720,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1140,8 +1186,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 731,
-     "end_line": 745
+     "line": 733,
+     "end_line": 747
     }
    ],
    "cites": [
@@ -1168,8 +1214,8 @@
    "title": "Largest residuals",
    "label": "comp:residual-size",
    "file": "sections/s3-composition.tex",
-   "line": 760,
-   "end_line": 772,
+   "line": 762,
+   "end_line": 774,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1230,8 +1276,8 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 832,
-   "end_line": 839,
+   "line": 834,
+   "end_line": 841,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1276,8 +1322,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 858,
-   "end_line": 870,
+   "line": 860,
+   "end_line": 872,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -3691,7 +3737,7 @@
    "section": "5.3",
    "section_title": "A finite set of ground terms",
    "status_class": "Lean",
-   "status": "Lean: for any finite K given as the terms e g for g in a finite type X (the paper's K: X the subtype of the elements of K, e the inclusion), over any set of symbols, Contraction.CyclicWord.bridge_word and Contraction.CyclicWord.bridge_trace_bounds, at c7c798d88; the display with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; that the set of Lemma lem:truncation is such a K, for balanced rules, is that lemma",
+   "status": "Lean: for any finite K given as the terms e g for g in a finite type X (the paper's K: X the subtype of the elements of K, e the inclusion), over any set of symbols, Contraction.CyclicWord.bridge_word and Contraction.CyclicWord.bridge_trace_bounds, at fcda48b26; the display with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at fcda48b26, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; that the set of Lemma lem:truncation is such a K, for balanced rules, is that lemma",
    "lean": [
     {
      "name": "Contraction.CyclicWord.bridge_word",
@@ -3747,19 +3793,39 @@
    "section": "5.4",
    "section_title": "When the scalar is finite",
    "status_class": "partly Lean",
-   "status": "partly Lean: the equivalence, with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at e623c4baa; by hand: the bounds and the test",
+   "status": "partly Lean: with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, the equivalence, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at 5b30ca2ba, and the bounds, Contraction.CyclicWord.bridge_logDet_bounds, and the test, Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff, at a4681c5a0, and, with rational weights, that the computable test Contraction.CyclicWord.Spectral.finitenessTest, through the determinant and the adjugate over Q, decides the criterion, Contraction.CyclicWord.adjacency_finitenessTest_iff, at a4681c5a0; by hand: Gaussian elimination decides it, argued in the proof's last sentence",
    "lean": [
     {
      "name": "Contraction.CyclicWord.bridge_finite_iff_spectralRadius",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean",
      "line": 140
+    },
+    {
+     "name": "Contraction.CyclicWord.bridge_logDet_bounds",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean",
+     "line": 47
+    },
+    {
+     "name": "Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean",
+     "line": 96
+    },
+    {
+     "name": "Contraction.CyclicWord.Spectral.finitenessTest",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Matrix/NonnegativeMatrices.lean",
+     "line": 261
+    },
+    {
+     "name": "Contraction.CyclicWord.adjacency_finitenessTest_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean",
+     "line": 107
     }
    ],
    "proofs": [
     {
      "file": "sections/s5-automaton.tex",
-     "line": 383,
-     "end_line": 396
+     "line": 390,
+     "end_line": 406
     }
    ],
    "cites": [
@@ -3772,7 +3838,7 @@
     "dec:rank-zero"
    ],
    "fingerprint": "cc71032169147959",
-   "proof_fingerprint": "3192cbcaad247e06",
+   "proof_fingerprint": "73210461f8258c92",
    "statement": "Let $P$, $K$ and $\\Omega$ be as in Theorem~\\ref{thm:bridge}. Then $\\mval <\n\\infty$ exactly when $\\specrad(\\Omega) < 1$, and then\n\\begin{leftdisplay}\n\\mval \\le -\\log\\det(1 - \\Omega) \\le |K| \\, \\mval.\n\\end{leftdisplay}\nMoreover $\\specrad(\\Omega) < 1$ exactly when $1 - \\Omega$ is invertible and\nthe vector $(1 - \\Omega)^{-1} \\mathbf{1}$ has positive entries; with\nrational weights, Gaussian elimination decides it.",
    "checks": []
   },
@@ -3784,8 +3850,8 @@
    "title": null,
    "label": "auto:prop:ground",
    "file": "sections/s5-automaton.tex",
-   "line": 416,
-   "end_line": 422,
+   "line": 426,
+   "end_line": 432,
    "section": "5.4",
    "section_title": "When the scalar is finite",
    "status_class": "cited",
@@ -3810,8 +3876,8 @@
    "title": null,
    "label": "auto:lem:powers",
    "file": "sections/s5-automaton.tex",
-   "line": 493,
-   "end_line": 497,
+   "line": 503,
+   "end_line": 507,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -3845,8 +3911,8 @@
    "title": "Rational values",
    "label": "thm:rational",
    "file": "sections/s5-automaton.tex",
-   "line": 516,
-   "end_line": 555,
+   "line": 526,
+   "end_line": 565,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -3885,8 +3951,8 @@
    "title": "Signed weights",
    "label": "auto:rem:signed",
    "file": "sections/s5-automaton.tex",
-   "line": 578,
-   "end_line": 603,
+   "line": 588,
+   "end_line": 613,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "none",
@@ -3916,8 +3982,8 @@
    "title": "Comparing with one",
    "label": "thm:compare-one",
    "file": "sections/s5-automaton.tex",
-   "line": 609,
-   "end_line": 626,
+   "line": 619,
+   "end_line": 636,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -3952,8 +4018,8 @@
    "title": "One stack",
    "label": "auto:prop:one-stack",
    "file": "sections/s5-automaton.tex",
-   "line": 668,
-   "end_line": 681,
+   "line": 678,
+   "end_line": 691,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -3984,8 +4050,8 @@
    "title": null,
    "label": "auto:lem:reset",
    "file": "sections/s5-automaton.tex",
-   "line": 700,
-   "end_line": 710,
+   "line": 710,
+   "end_line": 720,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -4021,8 +4087,8 @@
    "title": "Outside the fragment",
    "label": "auto:thm:outside",
    "file": "sections/s5-automaton.tex",
-   "line": 732,
-   "end_line": 767,
+   "line": 742,
+   "end_line": 777,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -4121,7 +4187,7 @@
    "section": "6.2",
    "section_title": "Walks and finite supports",
    "status_class": "Lean",
-   "status": "Lean: for any finite set K, given as a finite type X with the partial maps as relations E i, and with solvability read as local solvability, by TranscendentalSyntax.CyclicWord.solvable_iff_local, at main 603d9447, since the hypothesis on K is taken in that form: the display, Contraction.CyclicWord.trace_bounds_of_witness, with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; the criterion, with degree 1 and finitely many indices, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness, at e623c4baa",
+   "status": "Lean: for any finite set K, given as a finite type X with the partial maps as relations E i, and with solvability read as local solvability, by TranscendentalSyntax.CyclicWord.solvable_iff_local, at main 603d9447, since the hypothesis on K is taken in that form: the display, Contraction.CyclicWord.trace_bounds_of_witness, with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at fcda48b26, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; the criterion, with degree 1 and finitely many indices, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness, at 5b30ca2ba",
    "lean": [
     {
      "name": "CyclicWord.solvable_iff_local",

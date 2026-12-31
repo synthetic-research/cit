@@ -1,5 +1,5 @@
-import TranscendentalSyntaxMathlib.Lists.Classical.DeterminantFormula
 import TranscendentalSyntaxMathlib.Lists.Classical.GradedGraphs
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.GroundConfigurations
 
 /-!
 # Encodings of graded graphs
@@ -51,11 +51,10 @@ graphs to the tail of an edge of the other, at a vertex that they share
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Classical/`:
 `GradedGraph`, `GradedGraph.vertices`, `GradedGraph.src_mem`, `GradedGraph.tgt_mem`,
 `GradedGraph.finite_order_le`, `GradedGraph.ExecEdge` and `GradedGraph.graphExecution`
-(`GradedGraphs.lean`), and `edge` (`DeterminantFormula.lean`); from
-`TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean`: `Words.WeightedGraph.src`,
-`Words.WeightedGraph.tgt` and `Words.WeightedGraph.weight`; and from
-`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`: `ConfigurationAlgebra` (`Algebra.lean`)
-and `GroundTerm` (`GroundConfigurations.lean`). No core declaration is used.
+(`GradedGraphs.lean`); from `TranscendentalSyntaxMathlib/Analysis/InteractionGraphs.lean`:
+`Words.WeightedGraph.src`, `Words.WeightedGraph.tgt` and `Words.WeightedGraph.weight`; and from
+`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`: `ConfigurationAlgebra` (`Algebra.lean`),
+and `GroundTerm` and `edge` (`GroundConfigurations.lean`). No core declaration is used.
 -/
 
 namespace Contraction
