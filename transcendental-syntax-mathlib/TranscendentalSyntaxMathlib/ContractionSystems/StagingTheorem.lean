@@ -28,7 +28,8 @@ and `L`, and every groupoid `X` over `R_k^L`.
   `Int_{(A ∪ B, Q'')}(X) = Int_{(A ∪ B, R₂)}(X)`, every mark of an expansion is `1`
   (`expand_c_eq_one`), and `Θ` is an equivalence onto `Int_{(A ∪ B, R₂)}(X)`
   (`stagingMap_isEquivalence`); `stagingMapEquivalence` is that equivalence with collapse
-  (`collapseObj`, `collapseIso`) in its functor back.
+  (`collapseObj`, `collapseIso`) in its functor back (`stagingMapEquivalence_inverse_obj`,
+  `functorOfPreimages_expand_eq_collapseFunctor`).
 * Each conclusion of (i) needs one condition only: `staging_of_conditionA`, the identification
   under (a) alone (`intAgree`); and `staging_of_coveringOn`, under (b) alone, every mark of an
   expansion is `1`, and `Θ` is an equivalence onto `Int_{(A ∪ B, Q'')}(X)` (`expand_c_eq_one`,
@@ -68,15 +69,17 @@ isomorphism, and `Θ` is an equivalence by Theorem 4.18.
 The package declarations used are `Selection` with its fields `marks` and `required`, the product
 of selections, `IsFree` and `Selection.freeMarks`
 (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `GroupoidOver.Bundled` with its field
-`Obj`, `MapOver.comp`, `MapOver.Keeps`, `MapOver.Keeps.comp` and `equivalenceOfPreimages`
+`Obj`, `MapOver.comp`, `MapOver.Keeps`, `MapOver.Keeps.comp`, `functorOfPreimages` and
+`equivalenceOfPreimages`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `ContractionSystem` with its fields
 `Compl`, `sym`, `isSome_sym` and `sym_eq`, `TypesKept`, `Natural`, `Local`, `Staged`,
 `ContractionSystem.GroupoidOver` and `ContractionSystem.MapOver`
 (`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`); `Marked` with its fields
 `N`, `c` and `one_le` (`TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean`);
 `Family.Pos` and `int` (`TranscendentalSyntaxMathlib/ContractionSystems/Families.lean`); `expand`,
-`expand_keeps`, `expand_isEquivalence`, `expand_full`, `expand_faithful`, `collapseObj` and
-`collapseIso` (`TranscendentalSyntaxMathlib/ContractionSystems/TwoStages.lean`); `typesOn`,
+`expand_keeps`, `expand_isEquivalence`, `expand_full`, `expand_faithful`, `collapseObj`,
+`collapseIso` and `collapseFunctor`
+(`TranscendentalSyntaxMathlib/ContractionSystems/TwoStages.lean`); `typesOn`,
 `typesOn_union`, `pairSym`, `pairSym_mk_of_compl`, `sym_of_mem_of_pairSym`, `symbolSelection`,
 `intRelabel`, `intRelabel_keeps`, `intRelabel_isEquivalence` and `Execution.relabel`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean`); and `Selection.support`,
@@ -465,6 +468,28 @@ noncomputable def stagingMapEquivalence (hX : OverTypes L X)
     (equivalenceOfPreimages
       (.ofFullyFaithful (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).functor)
       (Execution.agree hX (K.agreeOn_stagedRequired_iff.2 ha).symm) fun Δ => Iso.refl Δ)
+
+/-- **The functor back of `stagingMapEquivalence` is collapse** (Paper I, Definition 4.17(2)), on
+objects: an execution `Δ` of `(A ∪ B, R₂)` is read in `Int_{(A ∪ B, Q'')}(X)`
+(`Execution.agree`) and in `Int_σ(X)` (`Execution.relabel`), with the marks `1`
+(`Execution.unmark`), and then collapsed by `collapseObj`: the family of the executions of its
+first-stage components, with the pairs of the second stage. -/
+theorem stagingMapEquivalence_inverse_obj (hX : OverTypes L X)
+    (ha : K.StagingConditionA L R₁ R₂ A B) (hb : K.CoveringOn L (A ∩ B) R₁)
+    (Δ : (int h2 (K.symbolSelection R₂ (A ∪ B)) X).Obj) :
+    (K.stagingMapEquivalence h1 h2 h3 h4 hX ha hb).inverse.obj Δ =
+      collapseObj h1 h2 h3 h4 (σ := K.symbolSelection R₁ A) (σ' := K.symbolSelection R₂ B)
+        (Execution.unmark (Execution.relabel (K.support_symbolSelection_mul R₁ R₂ A B).symm
+          (Execution.agree hX (K.agreeOn_stagedRequired_iff.2 ha).symm Δ))) :=
+  rfl
+
+/-- **On morphisms, the first functor back of `stagingMapEquivalence` is collapse as a functor**
+(Paper I, Theorem 4.18(3)): the functor back from the preimages `collapseObj` with the renamings
+`collapseIso` is `collapseFunctor`. -/
+theorem functorOfPreimages_expand_eq_collapseFunctor {σ σ' : Selection ℕ Ty} :
+    functorOfPreimages (.ofFullyFaithful (expand h1 h2 h3 h4 (σ := σ) (σ' := σ') (X := X)).functor)
+      (collapseObj h1 h2 h3 h4) (collapseIso h1 h2 h3 h4) = collapseFunctor h1 h2 h3 h4 :=
+  rfl
 
 end Theta
 

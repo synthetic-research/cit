@@ -32,7 +32,10 @@ the readings by Lemma 4.12 (STR-055), and `Θ` with collapse over `R_k`.
   it is an equivalence (`expansionEquivalence`, `expandOver_isEquivalence`); its quasi-inverse
   `collapseOver` keeps weights and degrees (`collapseOver_keeps`), and both composites are
   isomorphic over `R_c` to the identities (`collapseOver_comp_expandOver_isoOverBy` and
-  `expandOver_comp_collapseOver_isoOverBy`).
+  `expandOver_comp_collapseOver_isoOverBy`). Through the readings, `collapseOver` is collapse
+  over `R_k` (`expansionComposite_inverse`, `collapseOver_functor`, `collapseOver_obj` and
+  `ContractionSystem.stagingMapEquivalence_inverse_obj`): an interaction goes to the family of
+  the executions of its first-stage components, with the pairs of the second stage.
 * `StellarList.Programme.expandOver` and `StellarList.Programme.collapseOver`: the programme form,
   for `W` free of `A`, with `R₁ = Req(X)`, `R₂ = Req(X) ∪ Req(W)` and `L` the labels of `X` and
   `W` (`expandOver_isEquivalence`, `expandOver_keeps`, `collapseOver_keeps`,
@@ -559,8 +562,26 @@ theorem expansionComposite_functor :
       (expandOver X W A B R₁ R₂ hW hY ha).functor :=
   rfl
 
-/- The composite is used through `expansionComposite_functor` and its own unit and counit only:
-unfolding its functor back makes the elaborator compare large terms. -/
+/-- **The functor back of the composite is collapse, read through the readings**: the functor
+back of the stellar reading of `Int_{A ∪ B,R₂}(X + W)` (`ofInteraction`), then that of `Θ`,
+collapse over `R_k` (`ContractionSystem.stagingMapEquivalence_inverse_obj`), then
+`Int_{(B,R₂)}` of the map back of `sumToExecutions`, then the stellar reading of
+`Int_{B,R₂}(Int_{A,R₁}(X) + W)`. -/
+theorem expansionComposite_inverse :
+    (expansionComposite X W A B R₁ R₂ hW hY ha hb).inverse =
+      ((((X.sum W).readingEquivalence (A ∪ B) R₂).inverse ⋙
+        ((stellarSystem.{u, v} Symbol).stagingMapEquivalence stellarSystem_typesKept
+          stellarSystem_natural stellarSystem_local stellarSystem_staged hY ha hb).inverse) ⋙
+        (ContractionSystem.intMap ((sumToExecutions X W A R₁ hW).quasiInverse
+            (sumToExecutionsEquivalence X W A R₁ hW).inverse
+            (sumToExecutionsEquivalence X W A R₁ hW).counitIso) stellarSystem_natural
+          ((stellarSystem.{u, v} Symbol).symbolSelection R₂ B)).functor) ⋙
+        ((X.interactions A R₁).sum W).reading B R₂ :=
+  rfl
+
+/- The composite is used through `expansionComposite_functor`, `expansionComposite_inverse` and
+its own unit and counit only: unfolding its functor back makes the elaborator compare large
+terms. -/
 attribute [irreducible] expansionComposite
 
 /-- **Expansion over `R_c` as an equivalence with collapse as its functor back** (Paper I at main
@@ -580,7 +601,7 @@ theorem expandOver_isEquivalence : (expandOver X W A B R₁ R₂ hW hY ha).funct
 /-- **Collapse over `R_c`** (Paper I at main e351704d, Theorem 4.24, STR-066), under (a) and (b):
 the map back of expansion over `R_c` whose functor is the functor back of
 `expansionEquivalence`; it sends an interaction to its collapse, the interaction of its
-first-stage components read in `Int_{A,R₁}(X) + W`. -/
+first-stage components read in `Int_{A,R₁}(X) + W` (`collapseOver_obj`). -/
 noncomputable def collapseOver :
     Contraction.MapOver ((X.sum W).interactions (A ∪ B) R₂).over
       (((X.interactions A R₁).sum W).interactions B R₂).over :=
@@ -591,6 +612,31 @@ noncomputable def collapseOver :
 /-- Collapse over `R_c` keeps weights and degrees, as expansion over `R_c` does. -/
 theorem collapseOver_keeps : (collapseOver X W A B R₁ R₂ hW hY ha hb).Keeps :=
   MapOver.quasiInverse_keeps (expandOver_keeps X W A B R₁ R₂ hW hY ha)
+
+/-- **The functor of collapse over `R_c` is the functor back of the composite**, which
+`expansionComposite_inverse` spells out. -/
+theorem collapseOver_functor :
+    (collapseOver X W A B R₁ R₂ hW hY ha hb).functor =
+      (expansionComposite X W A B R₁ R₂ hW hY ha hb).inverse :=
+  rfl
+
+/-- **Collapse over `R_c` on objects** (Paper I at main e351704d, Theorem 4.24 and Definition
+4.17(2), STR-066): an interaction `a` of `X + W` is read as the execution with the marks `1`,
+collapsed over `R_k` (`ContractionSystem.stagingMapEquivalence_inverse_obj`, the family of the
+executions of its first-stage components, with the pairs of the second stage), carried to
+`Int_{A,R₁}(X) + W` instance by instance by the map back of `sumToExecutions`, and read. -/
+theorem collapseOver_obj (a : ((X.sum W).interactions (A ∪ B) R₂).Obj) :
+    (collapseOver X W A B R₁ R₂ hW hY ha hb).functor.obj a =
+      (((X.interactions A R₁).sum W).reading B R₂).obj
+        ((ContractionSystem.intMap ((sumToExecutions X W A R₁ hW).quasiInverse
+            (sumToExecutionsEquivalence X W A R₁ hW).inverse
+            (sumToExecutionsEquivalence X W A R₁ hW).counitIso) stellarSystem_natural
+          ((stellarSystem.{u, v} Symbol).symbolSelection R₂ B)).functor.obj
+          (((stellarSystem.{u, v} Symbol).stagingMapEquivalence stellarSystem_typesKept
+            stellarSystem_natural stellarSystem_local stellarSystem_staged hY ha hb).inverse.obj
+            ((X.sum W).ofInteraction (A ∪ B) R₂ a))) := by
+  rw [collapseOver_functor, expansionComposite_inverse]
+  rfl
 
 /-- **`Expand ∘ Collapse` is isomorphic over `R_c` to the identity** (Theorem 4.24, STR-066), by
 the counit of `expansionEquivalence`, made of the renamings of collapse
