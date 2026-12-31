@@ -32,6 +32,7 @@ import TranscendentalSyntaxMathlib.Algebra.KaroubiCofree
 import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
 import TranscendentalSyntaxMathlib.Algebra.KaroubiRigid
 import TranscendentalSyntaxMathlib.Algebra.LafontCategories
+import TranscendentalSyntaxMathlib.Algebra.LinearExponentialComonad
 import TranscendentalSyntaxMathlib.Algebra.MapsOfSums
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ControlTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.DegreeCharge
