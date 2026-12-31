@@ -11,9 +11,10 @@ has no variable, and `Alg_gr` is the span of the ground configurations.
 
 * **Ground expressions and locations.** `GroundItem Symbol`: the ground expressions.
   `GroundLocation Symbol`: the locations `λ = (f, t)`, of a symbol and a ground term, with the
-  ground literals `λ⁺ = f⁺(t)` and `λ⁻ = f⁻(t)` (`GroundLocation.literal`). `Configuration.Ground`:
-  the ground configurations, which are those of the multisets of ground expressions
-  (`ground_iff_exists`).
+  ground literals `λ⁺ = f⁺(t)` and `λ⁻ = f⁻(t)` (`GroundLocation.literal`). `edge k λ λ'`: the
+  edge `[λ⁻, λ'⁺]` from `λ` to `λ'`, of Definition 7.5 (ALG-098), *Edges*, in Paper II at main
+  e351704d4. `Configuration.Ground`: the ground configurations, which are those of the multisets
+  of ground expressions (`ground_iff_exists`).
 * **The identification of (1), which the paper leaves implicit: the algebra map that sends `X e`
   to `[e]`.** `groundConfiguration m`: the configuration of a multiset of ground expressions. It
   sends sums to products (`groundConfiguration_add`), since ground expressions are apart, and it
@@ -194,6 +195,11 @@ theorem GroundLocation.literal_ne_literal {s s' : Sign} (h : s ≠ s')
   have h'' := congrArg (fun g : GroundItem Symbol => Item.head g.1) h'
   simp only [GroundLocation.head_literal, Option.some.injEq, Prod.mk.injEq] at h''
   exact h h''.1
+
+/-- The edge `[λ⁻, λ'⁺]` from `λ` to `λ'` (Definition 7.5). -/
+noncomputable def edge (k : Type*) [Field k] (l l' : GroundLocation Symbol) :
+    ConfigurationAlgebra k Symbol :=
+  MonoidAlgebra.single (Configuration.mk [(l.literal .neg).1, (l'.literal .pos).1]) 1
 
 theorem Item.arg_subst_of_vars_eq_nil {e : Item Symbol} (h : e.vars = []) (θ : ℕ → Term Symbol) :
     (Item.arg e).subst θ = Item.arg e := by
