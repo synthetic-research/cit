@@ -23,15 +23,15 @@ keep their symbols.
   `GradedGraph.Encoding.headSym_inherit_some`), so `enc H` is the same in both encodings
   (`GradedGraph.Encoding.encode_inherit_some`).
 
-The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Classical/`: `edge`
-(`DeterminantFormula.lean`), `GradedGraph`, `GradedGraph.vertices`, `GradedGraph.src_mem` and
+The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Classical/`:
+`GradedGraph`, `GradedGraph.vertices`, `GradedGraph.src_mem` and
 `GradedGraph.tgt_mem` (`GradedGraphs.lean`), and `GradedGraph.NoTripleVertices`,
 `GradedGraph.otherSide`, `GradedGraph.otherSide_eq_some_iff`, `GradedGraph.execFamily`,
 `GradedGraph.noTripleVertices_execFamily`, `GradedGraph.execHome`, `GradedGraph.liftSide`,
 `GradedGraph.Encoding`, `GradedGraph.Encoding.sym`, `GradedGraph.Encoding.tailSym`,
 `GradedGraph.Encoding.headSym`, `GradedGraph.Encoding.cut`, `GradedGraph.Encoding.inherit`,
 `GradedGraph.Encoding.edgeConf` and `GradedGraph.Encoding.encode` (`GraphEncodings.lean`); from
-`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`: `GroundTerm`
+`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`: `GroundTerm` and `edge`
 (`GroundConfigurations.lean`); and from `TranscendentalSyntaxMathlib/Analysis/`:
 `Words.WeightedGraph.src`, `Words.WeightedGraph.tgt` and `Words.WeightedGraph.weight`
 (`InteractionGraphs.lean`). No core declaration is used.
