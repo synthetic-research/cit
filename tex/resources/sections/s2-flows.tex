@@ -578,8 +578,9 @@ $(\gamma'_1, s_{\gamma_1}(r_1))$ and $(\gamma'_2, s_{\gamma_2}(r_2))$.
     s_\gamma(r))[\theta_{\Gamma'}\sigma].
   \end{leftdisplay}
   So the unlinked occurrences of $\Gamma$ under $\theta$ form an instance
-  of $\res(\Gamma')$; in particular $\res(\Gamma)$ is an instance of
-  $\res(\Gamma')$.
+  of $\res(\Gamma')$. In particular, if the data $i'_\gamma$, $s_\gamma$
+  and $\rho_\gamma$ satisfy the first display for $\theta = \theta_\Gamma$,
+  then $\res(\Gamma)$ is an instance of $\res(\Gamma')$.
   \proofsitemlabel{flows:replace-2}
 \end{enumerate}
 \end{lemma}
@@ -588,8 +589,9 @@ $(\gamma'_1, s_{\gamma_1}(r_1))$ and $(\gamma'_2, s_{\gamma_2}(r_2))$.
 The proof (Appendix~\ref{app:proofs-flows}) lets a substitution act on
 each new instance $\gamma'$ as $\rho_\gamma$ acts on its clause. It unifies
 the equations of $\Gamma'$, since under it the two ends of each link of
-$\Gamma'$ become the two ends of a link of $\Gamma$ under $\theta$; and
-the principal unifier of $\Gamma'$ factors through it, which gives~(2).
+$\Gamma'$ become the two ends of a link of $\Gamma$ under $\theta$; so it
+factors through the principal unifier of $\Gamma'$, as
+$\theta_{\Gamma'}\sigma$, which gives~(2).
 
 The lemma moves an interaction from one programme to another: each
 instance is replaced by an instance of a clause of which it is an

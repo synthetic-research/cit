@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.Classical.GraphEncodings
+import TranscendentalSyntaxMathlib.Lists.Classical.DeterminantFormula
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ClosedWalks
 import TranscendentalSyntaxMathlib.Analysis.ClosedChains
 
