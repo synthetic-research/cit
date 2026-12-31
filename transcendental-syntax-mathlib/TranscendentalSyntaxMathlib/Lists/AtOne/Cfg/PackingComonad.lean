@@ -253,7 +253,7 @@ theorem comonad_mI_comp_map_f {Y : Karoubi (InterfaceProg Sym)}
 
 /-- **`!(R, φ)` carries a comonoid** (Paper III at main e351704d, Theorem 7.11 (2)): the image
 under `J`, which is strong monoidal, of the cartesian comonoid of `N(R, φ)` in `Kar(Kc)`, with
-`weak = J(ω)` and `dup = J(δ)`. -/
+`weak = J(ω)` and `dup = J(Δ)`. -/
 noncomputable instance comonObj (Y : Karoubi (InterfaceProg Sym)) :
     ComonObj ((comonad nil b e).obj Y) :=
   letI := CartesianCopyDiscard.instComonObjOfCartesian ((rightAdjoint nil b e).obj Y)
@@ -284,7 +284,7 @@ theorem comonObj_comul_f (Y : Karoubi (InterfaceProg Sym)) :
   exact congrArg InducedWideCategory.Hom.hom
     (Karoubi.comp_p (CartesianMonoidalCategory.lift (𝟙 ((rightAdjoint nil b e).obj Y)) (𝟙 _)))
 
-/-- `J` commutes with the braiding: `δ ∘ β = J(β) ∘ δ`. -/
+/-- `J` commutes with the braiding: `β ∘ δ = δ ∘ J(β)`. -/
 theorem δ_karoubiInclusion_braiding (X Y : Karoubi (OneOutputProg Sym)) :
     δ (KaroubiCartesian.karoubiInclusion (InterfaceProg.oneOutputHoms (Sym := Sym))) X Y ≫
         (β_ _ _).hom =
