@@ -639,24 +639,35 @@ degrees agree. So
 X_A = \Int_{(A, \Req(X))}(X).
 \end{leftdisplay}
 \end{lemma}
-% status: partly Lean: for Paper II's programmes over R_cat, with weights
-% in a field and positions in one infinite type, read over R_k of stellar
-% resolution (Contraction.LabelledProgramme.toProgramme), with
-% Int_{(A,R)}(X) Contraction.LinearContractionSystem.GroupoidOver.Accepted
-% A R: an interaction is accepted on A relative to R exactly when its links
-% are a connected interaction matching of (A, R) whose contraction is not
-% 0, Contraction.LabelledProgramme.acceptedOn_iff, and E carries its
-% residual to the residual of the contraction,
-% Contraction.LabelledProgramme.famResidual_eq, at main 27cd76cd; with
-% Int_{A,R}(X) Contraction.LabelledProgramme.InteractionGroupoid A R, the
-% reading is a functor, Contraction.LabelledProgramme.toAccepted, full and
-% faithful, Contraction.LabelledProgramme.toAcceptedFullyFaithful, and a
-% bijection of the objects, Contraction.LabelledProgramme.acceptedEquiv,
-% with the weights and degrees equal by definition, and the second display
-% is the reading with R = Req(X), X_A being
-% Contraction.LabelledProgramme.execution, at main 27a6d138; by hand: the
-% lemma for Paper I's R_c on finite types of positions and every groupoid
-% over R_c, proof in the paper
+% status: Lean, for every groupoid over Paper I's R_c on finite types of
+% positions, a programme being one, read over R_k of stellar resolution, with
+% Int_{(A,R)}(X) Contraction.StellarList.GroupoidOver.executions A R and
+% Int_{A,R}(X) Contraction.StellarList.GroupoidOver.InteractionGroupoid A R:
+% the reading is a functor, Contraction.StellarList.GroupoidOver.reading, full
+% and faithful, Contraction.StellarList.GroupoidOver.readingFullyFaithful, and
+% a bijection of the objects,
+% Contraction.StellarList.GroupoidOver.readingEquiv; E carries the residual to
+% the residual of the execution,
+% Contraction.StellarList.GroupoidOver.res_execution,
+% Contraction.StellarList.GroupoidOver.proj_obj_executions and
+% Contraction.StellarList.GroupoidOver.resEquiv_eq; the weights and degrees
+% agree, Contraction.StellarList.GroupoidOver.weight_executions and
+% Contraction.StellarList.GroupoidOver.degree_executions; and the second
+% display is the reading with R = Req(X), onto Int_A(X), the groupoid of X_A,
+% Contraction.StellarList.Programme.reading. There R is any set of labels,
+% expressions up to renaming; the product of a family is the class of its
+% occurrence list, Contraction.StellarList.GroupoidOver.conf_eq; and an
+% execution is an interaction accepted on A relative to R with the marks 1 on
+% its links, Contraction.StellarList.GroupoidOver.isMarked_of_acceptedOn,
+% Contraction.StellarList.GroupoidOver.acceptedOn_of_isMarked and
+% Contraction.StellarList.GroupoidOver.marks_eq_of_isMarked; at a4449a95. Also,
+% for Paper II's programmes, with weights in a field and positions in one
+% infinite type, read over the R_k of its linear contraction system:
+% Contraction.LabelledProgramme.acceptedOn_iff and
+% Contraction.LabelledProgramme.famResidual_eq, at main 27cd76cd;
+% Contraction.LabelledProgramme.toAccepted,
+% Contraction.LabelledProgramme.toAcceptedFullyFaithful and
+% Contraction.LabelledProgramme.acceptedEquiv, at main 27a6d138
 
 \begin{proof}
 The selection $(A, \selr)$ gives a pair of complementary labels one mark
