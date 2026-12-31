@@ -5,9 +5,9 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Staging
 /-!
 # Trefoil and associativity
 
-Paper II, Theorem 7.16 (ALG-108), its display and its trefoil identity: for distinct graphs `F`,
-`G` and `H` of a family of graded graphs without triple vertices, an encoding of the family,
-`S := enc F + enc G + enc H` and `A := A_{FG} ∪ A_{GH} ∪ A_{HF}`,
+Paper II, Theorem 7.16 (ALG-108), its display and its trefoil identity: for the graphs `F`, `G`
+and `H` at three distinct indices of a family of graded graphs without triple vertices, an
+encoding of the family, `S := enc F + enc G + enc H` and `A := A_{FG} ∪ A_{GH} ∪ A_{HF}`,
 `S_A = (⟦F, G⟧_z + ⟦F ⋈ G, H⟧_z) [] + enc((F ⋈ G) ⋈ H)` with the inherited symbols, and likewise
 in the other two orders; hence the trefoil identity
 `⟦F, G⟧_z + ⟦F ⋈ G, H⟧_z = ⟦G, H⟧_z + ⟦G ⋈ H, F⟧_z = ⟦H, F⟧_z + ⟦H ⋈ F, G⟧_z`. The statement is
@@ -233,8 +233,8 @@ variable {k V D : Type*} [Field k] [DecidableEq V] {E : D → Type w}
   {G : (d : D) → GradedGraph k V (E d)} {Symbol : Type u} (enc : Encoding G Symbol)
   (t : GroundTerm Symbol)
 
-/-- **Theorem 7.16**, the first line: for distinct graphs `F`, `G` and `H` of a family without
-triple vertices, `S := enc F + enc G + enc H` and `A := A_{FG} ∪ A_{GH} ∪ A_{HF}`,
+/-- **Theorem 7.16**, the first line: for the graphs `F`, `G` and `H` at three distinct indices of
+a family without triple vertices, `S := enc F + enc G + enc H` and `A := A_{FG} ∪ A_{GH} ∪ A_{HF}`,
 `S_A = (⟦F, G⟧_z + ⟦F ⋈ G, H⟧_z) [] + enc((F ⋈ G) ⋈ H)`, with `(F ⋈ G) ⋈ H` encoded by the
 symbols that `𝔇_{FG}` inherits and then those that `(𝔇_{FG})_{(F ⋈ G) H}` inherits. -/
 theorem hide_encode_add_encode_add_encode [CharZero k] (hG : NoTripleVertices G)
@@ -285,8 +285,8 @@ section Identity
 variable {k V D : Type*} [Field k] [DecidableEq V] {E : D → Type w}
   {G : (d : D) → GradedGraph k V (E d)}
 
-/-- **Theorem 7.16**, the trefoil identity: for distinct graphs `F`, `G` and `H` of a family
-without triple vertices,
+/-- **Theorem 7.16**, the trefoil identity: for the graphs `F`, `G` and `H` at three distinct
+indices of a family without triple vertices,
 `⟦F, G⟧_z + ⟦F ⋈ G, H⟧_z = ⟦G, H⟧_z + ⟦G ⋈ H, F⟧_z = ⟦H, F⟧_z + ⟦H ⋈ F, G⟧_z`. No encoding is
 needed: the proof encodes the family by the triples themselves. -/
 theorem trefoil [CharZero k] (hG : NoTripleVertices G) {d₀ d₁ d₂ : D} (h01 : d₀ ≠ d₁)
