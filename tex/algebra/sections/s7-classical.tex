@@ -1089,8 +1089,24 @@ and the three iterated graph executions have the same total weights. For
 graphs in Seiller's sense the identity holds at $z = 1$, in
 $[0, \infty]$.
 \end{theorem}
-% status: by hand, proof in the paper; computed, check C7 of the computed
-% checks (Appendix app:checks)
+% status: partly Lean: the display and the trefoil identity, at 5158c74e:
+% for the encodings Contraction.GradedGraph.Encoding of families without
+% triple vertices, Contraction.GradedGraph.NoTripleVertices, their graphs
+% at three distinct indices, the inherited encodings
+% Contraction.GradedGraph.Encoding.inherit and any fixed ground term in
+% place of nil, the first line of the display,
+% Contraction.GradedGraph.Encoding.hide_encode_add_encode_add_encode, and
+% the other two, the first in the other orders, since S_A does not depend
+% on the order,
+% Contraction.GradedGraph.Encoding.hide_encode_add_encode_add_encode_rotate;
+% the trefoil identity, Contraction.GradedGraph.trefoil; computed, check
+% C7 of the computed checks (Appendix app:checks); departures, one line
+% each:
+% the family is indexed by any type, each graph with its own edges;
+% the inherited families give each graph execution a new index;
+% the trefoil identity takes no encoding, since its proof builds one;
+% by hand: the last two sentences (equal total weights, z = 1), proof in
+% the paper
 
 \begin{proof}
 No vertex of $H$ is in $V(F) \cap V(G)$, so $\enc H$ has no literal on
