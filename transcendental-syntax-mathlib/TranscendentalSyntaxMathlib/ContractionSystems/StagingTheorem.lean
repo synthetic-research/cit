@@ -27,7 +27,8 @@ and `L`, and every groupoid `X` over `R_k^L`.
 * `staging_of_conditionA_of_coveringOn`: **Theorem 4.24(i)**: under (a) and (b),
   `Int_{(A ∪ B, Q'')}(X) = Int_{(A ∪ B, R₂)}(X)`, every mark of an expansion is `1`
   (`expand_c_eq_one`), and `Θ` is an equivalence onto `Int_{(A ∪ B, R₂)}(X)`
-  (`stagingMap_isEquivalence`).
+  (`stagingMap_isEquivalence`); `stagingMapEquivalence` is that equivalence with collapse
+  (`collapseObj`, `collapseIso`) in its functor back.
 * Each conclusion of (i) needs one condition only: `staging_of_conditionA`, the identification
   under (a) alone (`intAgree`); and `staging_of_coveringOn`, under (b) alone, every mark of an
   expansion is `1`, and `Θ` is an equivalence onto `Int_{(A ∪ B, Q'')}(X)` (`expand_c_eq_one`,
@@ -67,21 +68,23 @@ isomorphism, and `Θ` is an equivalence by Theorem 4.18.
 The package declarations used are `Selection` with its fields `marks` and `required`, the product
 of selections, `IsFree` and `Selection.freeMarks`
 (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `GroupoidOver.Bundled` with its field
-`Obj`, `MapOver.comp`, `MapOver.Keeps` and `MapOver.Keeps.comp`
+`Obj`, `MapOver.comp`, `MapOver.Keeps`, `MapOver.Keeps.comp` and `equivalenceOfPreimages`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `ContractionSystem` with its fields
 `Compl`, `sym`, `isSome_sym` and `sym_eq`, `TypesKept`, `Natural`, `Local`, `Staged`,
 `ContractionSystem.GroupoidOver` and `ContractionSystem.MapOver`
 (`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`); `Marked` with its fields
 `N`, `c` and `one_le` (`TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean`);
 `Family.Pos` and `int` (`TranscendentalSyntaxMathlib/ContractionSystems/Families.lean`); `expand`,
-`expand_keeps` and `expand_isEquivalence`
-(`TranscendentalSyntaxMathlib/ContractionSystems/TwoStages.lean`); `typesOn`, `typesOn_union`,
-`pairSym`, `pairSym_mk_of_compl`, `sym_of_mem_of_pairSym`, `symbolSelection`, `intRelabel`,
-`intRelabel_keeps` and `intRelabel_isEquivalence`
+`expand_keeps`, `expand_isEquivalence`, `expand_full`, `expand_faithful`, `collapseObj` and
+`collapseIso` (`TranscendentalSyntaxMathlib/ContractionSystems/TwoStages.lean`); `typesOn`,
+`typesOn_union`, `pairSym`, `pairSym_mk_of_compl`, `sym_of_mem_of_pairSym`, `symbolSelection`,
+`intRelabel`, `intRelabel_keeps`, `intRelabel_isEquivalence` and `Execution.relabel`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean`); and `Selection.support`,
-`AgreeOn`, `SimpleOn`, `simpleOn_iff`, `OverTypes`, `intAgree`, `intAgree_pos`, `intAgree_keeps`,
-`intAgree_bijective`, `intAgree_isEquivalence`, `forgetMarks`, `forgetMarks_keeps`,
-`forgetMarks_isEquivalence`, `MarksAtMostOne`, `Execution.c_le_one_of_marksAtMostOne`,
+`AgreeOn`, `AgreeOn.symm`, `SimpleOn`, `simpleOn_iff`, `OverTypes`, `intAgree`, `intAgree_pos`,
+`intAgree_keeps`, `intAgree_bijective`, `intAgree_isEquivalence`, `intAgree_full`,
+`intAgree_faithful`, `Execution.agree`, `forgetMarks`, `forgetMarks_keeps`,
+`forgetMarks_isEquivalence`, `forgetMarks_faithful`, `Execution.unmark`,
+`Execution.forgetMarks_unmark`, `MarksAtMostOne`, `Execution.c_le_one_of_marksAtMostOne`,
 `marksAtMostOne_of_full`, `marksAtMostOne_of_simpleOn`, `genericOver`, `overTypes_genericOver`
 and `marksAtMostOne_of_genericOver`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean`).

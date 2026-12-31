@@ -26,7 +26,9 @@ part (2) are in `MarkedMatchings.lean` and `Families.lean`.
   executions (`famMapIso`, `famMapIso_hom_app`, `famMap_isoOverBy`, `intMapIso`,
   `intMapIso_hom_app_base`, `intMap_isoOverBy`); on families every natural isomorphism `β`
   induces a natural isomorphism, and it is over `R_k` when `β` is.
-* Equivalences: `markedMap_isEquivalence`, `famMap_isEquivalence`, `intMap_isEquivalence`.
+* Equivalences: `markedMap_isEquivalence`, `famMap_isEquivalence`, `intMap_isEquivalence`; and
+  `intMapEquivalence`, `Int_σ(F)` as an equivalence with the functor back `Int_σ` of a given map
+  back of `F`.
 * Full and faithful maps, for Paper I (Structure) at main 2d3b8b5d, Corollary 4.23 (STR-065),
   *Sums*: `markedMap_faithful`, `markedMap_full`, `famMap_faithful`, `famMap_full`,
   `intMap_faithful`, `intMap_full`; the induced maps are faithful, or full, when `G` is.
@@ -317,9 +319,9 @@ theorem intMap_isEquivalence (F : MapOver X Y) [F.functor.IsEquivalence] :
 
 /-- **`Int_σ` of an equivalence with a given functor back** (Paper I, Lemma 4.11(3)): for a map
 `F` over `R_k`, a functor `H` back, `ε : H F ≅ 𝟭` and `η : F H ≅ 𝟭` with `F(η_x) = ε_{F x}`, the
-equivalence of `Int_σ(F)` with the functor back `Int_σ(F')`, for the map back
-`F' := MapOver.quasiInverse F H ε`; its counit has the components `(id, (ε_{x_v})_v)`
-(`intMapIso`). -/
+equivalence with the functor `Int_σ(F)` and the functor back `Int_σ(F')`, for the map back
+`F' := MapOver.quasiInverse F H ε`. Up to the equalities `intMap_comp` and `intMap_id`, its counit
+is `intMapIso` of `ε`, with the components `(id, (ε_{x_v})_v)`. -/
 noncomputable def intMapEquivalence (F : MapOver X Y) (H : Y.Obj ⥤ X.Obj)
     (ε : H ⋙ F.functor ≅ 𝟭 Y.Obj) (η : F.functor ⋙ H ≅ 𝟭 X.Obj)
     (hη : ∀ x, F.functor.map (η.hom.app x) = ε.hom.app (F.functor.obj x)) :
