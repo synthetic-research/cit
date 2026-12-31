@@ -4196,8 +4196,18 @@
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
-   "status": "partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, (1) without its last sentence, Contraction.Logic.SlackType.low_intervalTensor, Contraction.Logic.SlackType.up_intervalPar, Contraction.Logic.SlackType.low_intervalUnit, Contraction.Logic.SlackType.up_intervalUnit, Contraction.Logic.SlackType.low_parUnit, Contraction.Logic.SlackType.up_parUnit, Contraction.Logic.SlackType.isMap_up_intervalTensor and Contraction.Logic.SlackType.isMap_low_intervalPar, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: (2) and the last sentence of (1), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog",
+   "status": "partly Lean: for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, by the theorems below, those for the paper's own Prog collected in Contraction.AtOne.InterfaceProg.endsTensor at b289a585: for a monoidal category with a focus in place of Prog, with the par defined without duals, (1) without its last sentence, Contraction.Logic.SlackType.low_intervalTensor, Contraction.Logic.SlackType.up_intervalPar, Contraction.Logic.SlackType.low_intervalUnit, Contraction.Logic.SlackType.up_intervalUnit, Contraction.Logic.SlackType.low_parUnit, Contraction.Logic.SlackType.up_parUnit, Contraction.Logic.SlackType.isMap_up_intervalTensor and Contraction.Logic.SlackType.isMap_low_intervalPar, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2, and with the paper's own Prog as an instance, Contraction.AtOne.InterfaceProg.monoidalCategory, at main a5799d73, whose par and its unit are the paper's, (A* tensor B*)* and 1*, Contraction.AtOne.InterfaceProg.intervalPar_eq_dualType_intervalTensor and Contraction.AtOne.InterfaceProg.parUnit_eq_dualType_intervalUnit, at main 4df17d59; the tensor half of the last sentence of (1), low strict monoidal and up oplax monoidal for the tensor, with identities as comparison maps, Contraction.Logic.IntervalType.lowMonoidal and Contraction.Logic.IntervalType.upOplaxMonoidal, and (2), for every bracketing, read as a tree whose leaves are interval types or the unit, Contraction.Logic.IntervalType.Bracketing.ends, with the empty tensor 1, whose points and upper end are pol(q), Contraction.Logic.IntervalType.Bracketing.points_unit and Contraction.Logic.IntervalType.Bracketing.testPolar_unit_tests, at b289a585; by hand: the par half of the last sentence of (1), low lax monoidal and up strict monoidal for the par, which needs a monoidal structure for the par on interval and tight types, proof in the paper",
    "lean": [
+    {
+     "name": "Contraction.AtOne.InterfaceProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 217
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.endsTensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgTensorEnds.lean",
+     "line": 77
+    },
     {
      "name": "Contraction.Logic.SlackType.low_intervalTensor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
@@ -4252,6 +4262,46 @@
      "name": "Contraction.AtOne.CalculusProg.symmetricCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
      "line": 186
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.monoidalCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 512
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.intervalPar_eq_dualType_intervalTensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
+     "line": 189
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.parUnit_eq_dualType_intervalUnit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgSlackTensor.lean",
+     "line": 195
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.lowMonoidal",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/TensorEnds.lean",
+     "line": 384
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.upOplaxMonoidal",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/TensorEnds.lean",
+     "line": 415
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.Bracketing.ends",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/TensorEnds.lean",
+     "line": 338
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.Bracketing.points_unit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/TensorEnds.lean",
+     "line": 327
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.Bracketing.testPolar_unit_tests",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/TensorEnds.lean",
+     "line": 330
     }
    ],
    "proofs": [
@@ -4283,8 +4333,8 @@
    "title": "The comparisons need not be invertible",
    "label": "ex:comparisons",
    "file": "sections/s4-types.tex",
-   "line": 1117,
-   "end_line": 1144,
+   "line": 1136,
+   "end_line": 1163,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -4307,8 +4357,8 @@
    "title": "The slack tensor does not descend",
    "label": "ex:no-descent",
    "file": "sections/s4-types.tex",
-   "line": 1149,
-   "end_line": 1164,
+   "line": 1168,
+   "end_line": 1183,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -4333,8 +4383,8 @@
    "title": "Units",
    "label": "prop:units",
    "file": "sections/s4-types.tex",
-   "line": 1189,
-   "end_line": 1239,
+   "line": 1208,
+   "end_line": 1258,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "partly Lean",
@@ -4425,8 +4475,8 @@
    "title": "Not compact closed",
    "label": "prop:not-compact",
    "file": "sections/s4-types.tex",
-   "line": 1273,
-   "end_line": 1289,
+   "line": 1292,
+   "end_line": 1308,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
@@ -4464,8 +4514,8 @@
    "title": "Partitions",
    "label": "prop:partitions",
    "file": "sections/s4-types.tex",
-   "line": 1316,
-   "end_line": 1333,
+   "line": 1335,
+   "end_line": 1352,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
