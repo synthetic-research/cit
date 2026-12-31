@@ -28,7 +28,11 @@ weights in `[0, ∞]`, Paper II in the field; here they lie in any type `W`.
   when a natural isomorphism `β : G ≅ G'` has `p'(β_y) a_y = a'_y` for every `y`.
 * `MapOver.quasiInverse`, `MapOver.exists_quasiInverse`: an equivalence over `B`, a map over `B`
   whose functor is an equivalence, has a map over `B` back whose composites with it are isomorphic
-  over `B` to the identities; `MapOver.isEquivalence_of_comp` is the converse.
+  over `B` to the identities; `MapOver.isEquivalence_of_comp` is the converse. The map back
+  keeps weights and degrees when `(G, a)` does (`MapOver.quasiInverse_keeps`).
+* `equivalenceOfPreimages`: a full and faithful functor `F`, with a chosen object `g d` and an
+  isomorphism `F (g d) ≅ d` for each `d`, is an equivalence with functor back `functorOfPreimages`
+  (`d ↦ g d`), counit `counitOfPreimages`, the chosen isomorphisms, and unit `unitOfPreimages`.
 
 No package or core declaration is used.
 -/
@@ -246,6 +250,14 @@ theorem comp_quasiInverse_isoOver (η : F.functor ⋙ H ≅ 𝟭 _)
     (F.comp (F.quasiInverse H ε)).IsoOver (MapOver.id _) :=
   ⟨η, F.comp_quasiInverse_isoOverBy H ε η hη⟩
 
+variable {F H ε} in
+/-- **The map back keeps weights and degrees** when `(G, a)` does: `ε_y : G H y ≅ y`, and weights
+and degrees are equal on isomorphic objects, so `w(H y) = w'(G H y) = w'(y)`, and likewise for
+degrees. -/
+theorem quasiInverse_keeps (h : F.Keeps) : (F.quasiInverse H ε).Keeps :=
+  ⟨fun y => (h.weight _).symm.trans (X'.weight_eq_of_hom (ε.hom.app y)).symm,
+    fun y => (h.degree _).symm.trans (X'.degree_eq_of_hom (ε.hom.app y)).symm⟩
+
 end QuasiInverse
 
 /-- **An equivalence over `B` has a quasi-inverse map over `B`**: a map `(H, b)` whose composites
@@ -268,5 +280,42 @@ theorem isEquivalence_of_comp {F : MapOver X X'} {F' : MapOver X' X}
   (CategoryTheory.Equivalence.mk F.functor F'.functor β.symm γ).isEquivalence_functor
 
 end MapOver
+
+section Preimages
+
+variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] {F : C ⥤ D}
+  (hF : F.FullyFaithful) (g : D → C) (e : ∀ d, F.obj (g d) ≅ d)
+
+/-- **The functor back from chosen preimages** of a full and faithful functor `F`: an object `d`
+goes to a chosen object `g d` with `e_d : F (g d) ≅ d`, and a morphism `f : d → d'` to the
+morphism that `F` carries to `e_d f e_{d'}⁻¹`. -/
+def functorOfPreimages : D ⥤ C where
+  obj := g
+  map f := hF.preimage ((e _).hom ≫ f ≫ (e _).inv)
+  map_id d := hF.map_injective (by simp)
+  map_comp f f' := hF.map_injective (by simp)
+
+/-- The chosen isomorphisms `e_d : F (g d) ≅ d`, natural in `d`. -/
+def counitOfPreimages : functorOfPreimages hF g e ⋙ F ≅ 𝟭 D :=
+  NatIso.ofComponents e fun f => by simp [functorOfPreimages]
+
+/-- The isomorphisms `g (F c) ≅ c` that `F` carries to the `e_{F c}`, natural in `c`. -/
+def unitOfPreimages : F ⋙ functorOfPreimages hF g e ≅ 𝟭 C :=
+  NatIso.ofComponents (fun c => hF.preimageIso (e (F.obj c))) fun f =>
+    hF.map_injective (by simp [functorOfPreimages])
+
+/-- **The equivalence of a full and faithful functor with chosen preimages**: `F`, with the
+functor back `functorOfPreimages` and the chosen isomorphisms `e_d` as its counit; its unit is
+made of the isomorphisms that `F` carries to the `e_{F c}⁻¹`. -/
+def equivalenceOfPreimages : C ≌ D where
+  functor := F
+  inverse := functorOfPreimages hF g e
+  unitIso := (unitOfPreimages hF g e).symm
+  counitIso := counitOfPreimages hF g e
+  functor_unitIso_comp c := by
+    change F.map (hF.preimage (e (F.obj c)).inv) ≫ (e (F.obj c)).hom = 𝟙 _
+    rw [hF.map_preimage, Iso.inv_hom_id]
+
+end Preimages
 
 end Contraction

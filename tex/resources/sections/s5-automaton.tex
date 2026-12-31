@@ -295,9 +295,9 @@ n \, a_n \le \trace(\Omega^n) \le |K| \, n \, a_n.
 % type X (the paper's K: X the subtype of the elements of K, e the
 % inclusion), over any set of symbols,
 % Contraction.CyclicWord.bridge_word and
-% Contraction.CyclicWord.bridge_trace_bounds, at c7c798d88; the display
+% Contraction.CyclicWord.bridge_trace_bounds, at fcda48b26; the display
 % with n a_n read as tupleMass R w (n - 1), by
-% Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and
+% Contraction.CyclicWord.tupleMass_eq_wordSum, at fcda48b26, and
 % Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; that
 % the set of Lemma lem:truncation is such a K, for balanced rules, is
 % that lemma
@@ -375,10 +375,17 @@ Moreover $\specrad(\Omega) < 1$ exactly when $1 - \Omega$ is invertible and
 the vector $(1 - \Omega)^{-1} \mathbf{1}$ has positive entries; with
 rational weights, Gaussian elimination decides it.
 \end{theorem}
-% status: partly Lean: the equivalence, with degree 1 and finitely many
-% indices, over any set of symbols, for any finite K given as in the
-% bridge, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at
-% e623c4baa; by hand: the bounds and the test
+% status: partly Lean: with degree 1 and finitely many indices, over any
+% set of symbols, for any finite K given as in the bridge, the
+% equivalence, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at
+% 5b30ca2ba, and the bounds, Contraction.CyclicWord.bridge_logDet_bounds,
+% and the test, Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff,
+% at a4681c5a0, and, with rational weights, that the computable test
+% Contraction.CyclicWord.Spectral.finitenessTest, through the determinant
+% and the adjugate over Q, decides the criterion,
+% Contraction.CyclicWord.adjacency_finitenessTest_iff, at a4681c5a0; by
+% hand: Gaussian elimination decides it, argued in the proof's last
+% sentence
 
 \begin{proof}
 Dividing the bridge by $n$ and summing gives $\mval \le c(\Omega) \le |K|
@@ -393,6 +400,9 @@ is not an eigenvalue, and $\psi := \sum_{k \ge 0} \Omega^k \mathbf{1} \ge
 positive entries, then $\Omega\psi = \psi - \mathbf{1} < \psi$, and the
 same lemma gives $\specrad(\Omega) < 1$; and if $(1 - \Omega)^{-1}$ has no
 negative entry, then $\psi = \mathbf{1} + \Omega\psi \ge \mathbf{1}$.
+With rational weights, Gaussian elimination over the rationals decides
+whether $1 - \Omega$ is invertible and, if it is, computes
+$(1 - \Omega)^{-1}\mathbf{1}$ exactly, so it decides the test.
 \end{proof}
 
 So the test says that $1 - \Omega$ is a nonsingular M-matrix. It has no

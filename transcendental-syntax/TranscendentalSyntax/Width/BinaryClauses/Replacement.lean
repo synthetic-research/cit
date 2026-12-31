@@ -9,11 +9,9 @@ its second sentence. Take the data of part (1) (`Interaction.Replaces`, in
 `Execution/Replacement.lean`) for an interaction `δ` of a programme `P`. A substitution keeps the
 sign and the symbol of a literal (`Item.literal_of_subst`), so:
 
-* `flow_replace`: for any programme `P'`, when the clause of an instance of `δ` is a flow, the
-  clause of the new instance is a flow, up to the order of its two literals;
-* `positions_replace`: when, moreover, the clause of the new instance is a flow written with its
-  negative literal first, the position map fixes the negative position `0` and the positive
-  position `1`;
+* `positions_replace`: when the clauses of an instance of `δ` and of the new instance are flows
+  written with their negative literal first, the position map fixes the negative position `0`
+  and the positive position `1`;
 * `links_replace` and `edge_replace`: so, when `δ` is admissible, its clauses are flows and the
   clauses of `δ.replace i' s` are flows written in that way, `δ.replace i' s` has the links and
   the edges of `δ`;
@@ -27,14 +25,13 @@ as `Flow.clause` does. The paths and cycles of the library (`Order`) read the li
 positions, so `positions_replace` and the theorems after it take the new clauses in that form.
 
 Uses, from the core: `Term`; `Item` with `literal` and `literal.injEq`, `Item.literal_of_subst`;
-`Literal` with `sign`, `symbol` and `arg`; `Sign.neg`, `Sign.pos`; `Clause`; `Occurrence` with
-`inst` and `pos`; `Interaction` with `instances`, `links`, `occurrences` and `Linked`;
-`Interaction.Admissible`, `Interaction.Admissible.exists_item`, `Interaction.mem_occurrences`,
+`Literal` with `sign`; `Sign.neg`, `Sign.pos`; `Clause`; `Occurrence` with `inst` and `pos`;
+`Interaction` with `instances`, `links`, `occurrences` and `Linked`; `Interaction.Admissible`,
+`Interaction.Admissible.exists_item`, `Interaction.mem_occurrences`,
 `Interaction.mem_occurrences_iff`, `Interaction.mem_endpoints`; `ResourceInteraction.Flow` with
-`mk`, `input`, `output`, `left`, `right` and `clause`, `ResourceInteraction.Edge`,
+`input`, `output`, `left`, `right` and `clause`, `ResourceInteraction.Edge`,
 `ResourceInteraction.Order`; from `Execution/Replacement.lean`, `Interaction.moveOcc`,
-`Interaction.replace`, `Interaction.Replaces` with `item`, `inj` and `surj`,
-`Interaction.getElem?_replace`.
+`Interaction.replace`, `Interaction.Replaces` with `item`, `Interaction.getElem?_replace`.
 -/
 
 namespace TranscendentalSyntax
@@ -58,66 +55,6 @@ theorem Flow.literal_shape {f : Flow Symbol} {r : Nat} {a : Literal Symbol}
     subst h
     exact .inr ⟨rfl, rfl⟩
   · simp [Flow.clause] at h
-
-/-- **Lemma 2.9(1) (RES-010)**: when the clause of the instance `n` of `δ` is a flow, so is the
-clause of the new instance `n`, up to the order of its two literals, for any programme `P'`. -/
-theorem flow_replace (h : Interaction.Replaces P P' δ θ i' s ρ) {n : Nat} {i : ι}
-    (hi : δ.instances[n]? = some i) {f : Flow Symbol} (hf : P i = f.clause) :
-    ∃ f' : Flow Symbol, (P' (i' n)).Perm f'.clause := by
-  have hc₀ : (P i)[0]? = some (.literal ⟨.neg, f.input, f.left⟩) := by rw [hf]; rfl
-  have hc₁ : (P i)[1]? = some (.literal ⟨.pos, f.output, f.right⟩) := by rw [hf]; rfl
-  have hlen₂ : (P i).length = 2 := by rw [hf]; rfl
-  obtain ⟨x₀, hx₀, he₀⟩ := h.item n i 0 _ hi hc₀
-  obtain ⟨x₁, hx₁, he₁⟩ := h.item n i 1 _ hi hc₁
-  obtain ⟨a₀, rfl, hs₀, -⟩ := Item.literal_of_subst he₀
-  obtain ⟨a₁, rfl, hs₁, -⟩ := Item.literal_of_subst he₁
-  have hs₀' : a₀.sign = .neg := hs₀
-  have hs₁' : a₁.sign = .pos := hs₁
-  have hne : s n 0 ≠ s n 1 := fun he =>
-    absurd (h.inj n i 0 1 hi (by omega) (by omega) he) (by decide)
-  have h₀ := (List.getElem?_eq_some_iff.1 hx₀).1
-  have h₁ := (List.getElem?_eq_some_iff.1 hx₁).1
-  have hs : ∀ r', r' < (P' (i' n)).length → r' = s n 0 ∨ r' = s n 1 := fun r' hr' => by
-    obtain ⟨r, hr, rfl⟩ := h.surj n i r' hi hr'
-    rcases r with _ | _ | r
-    · exact .inl rfl
-    · exact .inr rfl
-    · omega
-  have hlen : (P' (i' n)).length = 2 := by
-    have hle : (P' (i' n)).length ≤ 2 := Nat.le_of_not_lt fun h3 => by
-      rcases hs 0 (by omega) with e0 | e0 <;> rcases hs 1 (by omega) with e1 | e1 <;>
-        rcases hs 2 h3 with e2 | e2 <;> omega
-    omega
-  obtain ⟨y₀, y₁, hL⟩ : ∃ y₀ y₁, P' (i' n) = [y₀, y₁] := by
-    rcases hc : P' (i' n) with _ | ⟨y₀, _ | ⟨y₁, _ | ⟨y₂, l⟩⟩⟩
-    · simp only [hc, List.length_nil] at hlen
-      omega
-    · simp only [hc, List.length_cons, List.length_nil] at hlen
-      omega
-    · exact ⟨y₀, y₁, rfl⟩
-    · simp only [hc, List.length_cons] at hlen
-      omega
-  rw [hL] at hx₀ hx₁ ⊢
-  have hf : ∀ b : Literal Symbol, b.sign = .neg → ∀ c : Literal Symbol, c.sign = .pos →
-      [Item.literal b, Item.literal c] = (Flow.mk b.symbol c.symbol b.arg c.arg).clause := by
-    rintro ⟨_, _, _⟩ hb ⟨_, _, _⟩ hc
-    cases hb
-    cases hc
-    rfl
-  refine ⟨⟨a₀.symbol, a₁.symbol, a₀.arg, a₁.arg⟩, ?_⟩
-  rw [← hf a₀ hs₀' a₁ hs₁']
-  have hab : (s n 0 = 0 ∧ s n 1 = 1) ∨ (s n 0 = 1 ∧ s n 1 = 0) := by omega
-  rcases hab with ⟨e₀, e₁⟩ | ⟨e₀, e₁⟩
-  · rw [e₀] at hx₀
-    rw [e₁] at hx₁
-    simp only [List.getElem?_cons_zero, List.getElem?_cons_succ, Option.some.injEq] at hx₀ hx₁
-    subst hx₀ hx₁
-    exact List.Perm.refl _
-  · rw [e₀] at hx₀
-    rw [e₁] at hx₁
-    simp only [List.getElem?_cons_zero, List.getElem?_cons_succ, Option.some.injEq] at hx₀ hx₁
-    subst hx₀ hx₁
-    exact List.Perm.swap _ _ []
 
 /-- **Lemma 2.9(1) (RES-010)**: when the clauses of the instance `n` of `δ` and of the instance
 `n` of `δ.replace i' s` are flows written with the negative literal first, the position map

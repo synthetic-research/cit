@@ -44,15 +44,18 @@ by itself, relative to any `R` that contains every literal on `A`, as completene
   `seriesLog_inv`); for a derivation `D`, the cases of the Leibniz rule and the chain rule
   (`coefficientwise_derivation_mul`, `coefficientwise_derivation_seriesExp`); these come from the
   modules listed below.
+* For the determinant step of Theorem 7.14 (ALG-106), in `GraphMeasurement.lean`, the two formal
+  logarithms agree: `-seriesLog h = negLogOneSub (1 - h)` for a series `h` with constant
+  coefficient `1` (`neg_seriesLog_eq_negLogOneSub`).
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `ConfigurationAlgebra` (`Algebra.lean`); `hide_eq_map_forgetLabelsAlg_algebraExecution`
-(`CompletenessForgetsLabels.lean`); `Configuration.mk` (`Configuration.lean`); `hide`
-(`Expectation.lean`); `labelledAlgEquiv` (`ForgetLabelledPositions.lean`); `GroundItem`,
-`GroundLocation`, `GroundLocation.literal`, `GroundLocation.literal_injective`,
-`GroundLocation.literal_ne_literal`, `ListGround`, `groundAlgHom`, `groundAlgHom_X`, `groundEval`,
-`groundEval_X_literal`, `groundLaplacian`, `groundLaplacian_eq_laplacianOn`,
-`isLiteralOn_literal`, `laplacianOn_apply`, `locallyNilpotent_groundLaplacian` and
+(`CompletenessForgetsLabels.lean`); `hide` (`Expectation.lean`); `labelledAlgEquiv`
+(`ForgetLabelledPositions.lean`); `GroundItem`, `GroundLocation`, `GroundLocation.literal`,
+`GroundLocation.literal_injective`, `GroundLocation.literal_ne_literal`, `ListGround`, `edge`,
+`groundAlgHom`, `groundAlgHom_X`, `groundEval`, `groundEval_X_literal`, `groundLaplacian`,
+`groundLaplacian_eq_laplacianOn`, `isLiteralOn_literal`, `laplacianOn_apply`,
+`locallyNilpotent_groundLaplacian` and
 `mk_eq_prod_of_ground` (`GroundConfigurations.lean`); `LabelledConfigurationAlgebra`,
 `forgetLabelsAlg` and `labelSelfAlg` (`LabelledConfiguration.lean`); `labelledSystem`
 (`LabelledContractionSystem.lean`); `locExp_groundLaplacian_mul_mulLeft_neg` and
@@ -61,17 +64,17 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 (`Wick.lean`); `LinearContractionSystem.algebraExecution`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`); from
 `TranscendentalSyntaxMathlib/Algebra/`: `locExp` and `locExp_apply_of_apply_eq_zero`
-(`Exponential.lean`); and `seriesExp`, `seriesLog`, `constantCoeff_seriesExp`, `derivative_map`,
-`derivative_seriesExp`, `eq_of_derivative_eq_of_causal`, `map_seriesExp`,
+(`Exponential.lean`); and `seriesExp`, `seriesLog`, `coeff_seriesLog`, `constantCoeff_seriesExp`,
+`derivative_map`, `derivative_seriesExp`, `eq_of_derivative_eq_of_causal`, `map_seriesExp`,
 `map_toRingHom_map_algebraMap`, `seriesLog_inv` and `seriesLog_map_mul_seriesExp`
 (`PowerSeries.lean`); from `TranscendentalSyntaxMathlib/Algebra/Matrix/`, in the namespace
 `MatrixSeries`: `effectiveBoundary`, `constantCoeff_effectiveBoundary`, `effectiveBoundary_X_smul`
 and `submatrix_eq_effectiveBoundary_of` (`Boundary/Elimination.lean`),
-`map_derivative_mul_geometric` (`FormalHarmonic.lean`), `constantCoeff_det_one_sub` and
-`derivative_inv_det_one_sub` (`FormalLogDet.lean`), and `geometric`, `constantCoeff_mul_eq_zero`
-and `geometric_eq_one_add_mul` (`SeriesGeometric.lean`); `MatrixVariation.map_derivation_mul` and
-`MatrixVariation.mul_mul_eq_sum_smul_vecMulVec` (`TraceDerivative.lean`); and
-`FormalSeries.coeff_mul_congr` (`FormalGeometric.lean`); and from
+`map_derivative_mul_geometric` (`FormalHarmonic.lean`), `negLogOneSub`, `coeff_negLogOneSub`,
+`constantCoeff_det_one_sub` and `derivative_inv_det_one_sub` (`FormalLogDet.lean`), and
+`geometric`, `constantCoeff_mul_eq_zero` and `geometric_eq_one_add_mul` (`SeriesGeometric.lean`);
+`MatrixVariation.map_derivation_mul` and `MatrixVariation.mul_mul_eq_sum_smul_vecMulVec`
+(`TraceDerivative.lean`); and `FormalSeries.coeff_mul_congr` (`FormalGeometric.lean`); and from
 `TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`: in the namespace
 `MultiplicityOperators`, `coefficientwise`, `coeff_coefficientwise`, `coefficientwise_add_left`,
 `coefficientwise_map_mul`, `coefficientwise_mul`, `coefficientwise_mulLeft`,
@@ -605,11 +608,6 @@ local notation "Pol" => MvPolynomial (GroundItem Symbol) k
 
 local notation "Alg" => ConfigurationAlgebra k Symbol
 
-variable (k) in
-/-- The edge `[λ⁻, λ'⁺]` from `λ` to `λ'` (Definition 7.5). -/
-noncomputable def edge (l l' : GroundLocation Symbol) : Alg :=
-  MonoidAlgebra.single (Configuration.mk [(l.literal .neg).1, (l'.literal .pos).1]) 1
-
 /-- `[λ⁻, λ'⁺] = φ̄_λ φ_λ'` through the identification of Proposition 7.1. -/
 theorem groundAlgHom_X_mul_X (l l' : GroundLocation Symbol) :
     groundAlgHom k Symbol
@@ -730,6 +728,24 @@ theorem hide_seriesOfEdges_X_smul [CharZero k] (A : Set Symbol) {loc : ι → Gr
   rw [hide_seriesOfEdges A hloc hΩ]
   simp only [submatrix_X_smul_map]
   rw [effectiveBoundary_X_smul]
+
+/-- The two formal logarithms agree: for a series `H` with constant coefficient `1`,
+`-seriesLog H` is `negLogOneSub (1 - H)`, the series `-log(1 - a)` at `a = 1 - H`. It reads the
+term `-seriesLog det(1 - Ω_AA)` of `hide_seriesOfEdges` through `negLogOneSub`, the logarithm of
+`MatrixSeries.harmonic_eq_negLogDet`, as the determinant step of Theorem 7.14 (ALG-106) does. -/
+theorem neg_seriesLog_eq_negLogOneSub {B : Type*} [CommRing B] [Algebra ℚ B] {H : PowerSeries B}
+    (hH : constantCoeff H = 1) : -seriesLog H = MatrixSeries.negLogOneSub (1 - H) := by
+  ext n
+  rw [map_neg, coeff_seriesLog hH, MatrixSeries.coeff_negLogOneSub, ← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  by_cases hj : j = 0
+  · simp [hj]
+  · rw [ite_eq_right hj, ite_eq_right hj, show H - 1 = -(1 - H) by ring, neg_pow (1 - H) j,
+      show ((-1 : PowerSeries B) ^ j) = C (algebraMap ℚ B ((-1) ^ j)) by simp, coeff_C_mul,
+      ← mul_assoc, ← map_mul, ← neg_mul, ← map_neg]
+    congr 2
+    rw [div_mul_eq_mul_div, ← pow_add, show j + 1 + j = 2 * j + 1 by ring, pow_succ, pow_mul,
+      neg_one_sq, one_pow, one_mul, neg_div, neg_neg, one_div]
 
 open Classical in
 /-- **Theorem 7.6 on the classes** of stellar resolution with infinitely many positions, through
