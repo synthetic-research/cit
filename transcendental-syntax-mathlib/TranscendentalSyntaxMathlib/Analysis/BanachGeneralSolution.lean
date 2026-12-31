@@ -36,16 +36,12 @@ Uses `Words.MergingKeepsIn`, `Words.MergingKeepsIn.comp` of `BanachMeasurements`
 and `Words.AdditiveBelowOne.additiveExtension_eq_self` of `MeasurementClassification`;
 `Words.generator`, `Words.AdditiveBelowOne`, `Words.MergingKeeps.generator_add`,
 `Words.MergingKeeps.hasSum_generator`, `Words.div_nat_le_self` and
-`Words.eq_of_power_eq_power_same` of `MeasurementGenerator`; `Words.MergingKeeps`,
-`Words.wordWeight`, `Words.weight_mem_Ioo`, `Words.wordWeight_pos`, `Words.wordWeight_lt_one`,
-`Words.lt_one_of_sum_lt_one`, `Words.primitiveCycleEquiv`, `Words.weight_map_equiv`,
-`Words.summable_primitiveWords_of_summable`, `Words.hasSum_cycles_of_hasSum_words`,
-`Words.natCard_fibre_primitive_length`, `Words.le_cycleCount_two`, `Words.Block`, `Words.glue`,
-`Words.exists_glue`, `Words.wordWeight_glue`, `Words.sum_vector_wordWeight`,
-`Words.wordWeight_power` and `Words.IsPrimitive.of_map` of `MeasurementWords`;
-`Words.PrimitiveCycle`, `Words.IsPrimitive`, `Words.weight`, `Words.power`, `Words.length_power`,
-`Words.cycleCount` and `Words.cycleCount_zero` of `PrimitiveWords`; and
-`Words.tsum_const_of_finite` of `ForcedLogarithm`. No declaration of the core is used.
+`Words.CycleSummable.summable_tsum_words` of `MeasurementGenerator`; `Words.MergingKeeps`,
+`Words.CycleSummable`, `Words.CycleSummable.summable_pow`, `Words.wordWeight`,
+`Words.weight_mem_Ioo`, `Words.wordWeight_pos`, `Words.wordWeight_lt_one`,
+`Words.lt_one_of_sum_lt_one` and `Words.hasSum_cycles_of_hasSum_words` of `MeasurementWords`;
+and `Words.PrimitiveCycle` and `Words.weight` of `PrimitiveWords`. No declaration of the core is
+used.
 -/
 
 namespace Contraction
