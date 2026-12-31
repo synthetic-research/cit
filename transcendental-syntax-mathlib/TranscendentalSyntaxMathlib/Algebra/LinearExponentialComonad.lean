@@ -33,15 +33,18 @@ category. Composition is in diagrammatic order: `f ≫ g` is `g ∘ f`.
   monoidal structure of Kelly's doctrinal adjunction, is lax braided (`rightAdjoint_braided`,
   `rightAdjointLaxBraided`).
 * **Benton's construction.** For a symmetric monoidal adjunction `F ⊣ G` from a cartesian
-  monoidal category `D` to a symmetric monoidal category `C`, with `F` braided strong monoidal,
-  the comonad `GF`, with `weak := η ∘ F(ω_G)` and `dup := δ ∘ F(Δ_G)`, the images of the
-  morphisms to the terminal object and of the diagonals, is a linear exponential comonad
+  monoidal category `D`, with its braiding, which is necessarily the swap
+  (`CartesianMonoidalCategory.braiding_hom_fst`, `CartesianMonoidalCategory.braiding_hom_snd`),
+  to a symmetric monoidal category `C`, with `F` braided strong monoidal, the comonad `FG`
+  (Mathlib's `G ⋙ F`), with `weak := η_F ∘ F(ω_G)` and `dup := δ_F ∘ F(Δ_G)`, the images of the
+  morphisms to the terminal object and of the diagonals followed by the structure maps
+  `η_F : F(I) → I` and `δ_F : F(A ⊗ B) → FA ⊗ FB` of `F`, is a linear exponential comonad
   (`LinearExponentialComonad.ofAdjunction`). The proof follows the appendix proof of Theorem 7.11
   (2), which uses only that the category has finite products: `der` and `dig = F η G` are monoidal
-  as the unit and the counit are (`LinearExponentialComonad.dig_unit`,
+  as the counit and the unit are (`LinearExponentialComonad.dig_unit`,
   `LinearExponentialComonad.dig_tensor`); `weak` and `dup` are monoidal by the facts about `ω` and
   `Δ` in a cartesian category (`LinearExponentialComonad.isMonoidal_adjWeak`,
-  `LinearExponentialComonad.isMonoidal_adjDup`); each `(GFΨ, weak, dup)` is the image under `F` of
+  `LinearExponentialComonad.isMonoidal_adjDup`); each `(FGΨ, weak, dup)` is the image under `F` of
   the cartesian comonoid of `GΨ`, commutative as `F` is braided; `weak` and `dup` are morphisms of
   coalgebras by the naturality and the monoidality of the unit
   (`LinearExponentialComonad.weak_coalgebra_of`, `LinearExponentialComonad.dup_coalgebra_of`);
@@ -366,7 +369,7 @@ instance isMonoidal_adjDup [BraidedCategory D] [BraidedCategory C] (F : D ⥤ C)
     rw [map_comp_map_lift_comp_δ, ← Category.assoc, μ_comp_map_lift_comp_δ]
     simp only [Category.assoc, tensorHom_comp_tensorHom]
 
-/-- **The comonoid `(GFΨ, weak, dup)` is commutative**, for a braided strong monoidal `F`: it is the
+/-- **The comonoid `(FGΨ, weak, dup)` is commutative**, for a braided strong monoidal `F`: it is the
 image under `F` of the cartesian comonoid of `GΨ`, which is commutative. -/
 theorem comul_comm_of [BraidedCategory D] [BraidedCategory C] (F : D ⥤ C) [F.Braided]
     (G : C ⥤ D) (X : C) :
@@ -378,8 +381,8 @@ theorem comul_comm_of [BraidedCategory D] [BraidedCategory C] (F : D ⥤ C) [F.B
     IsCommComonObj.comul_comm]
 
 /-- **A morphism of coalgebras between free coalgebras is a morphism of comonoids**: if
-`h : FGX → FGY` has `F(η_{GY}) ∘ h = FG(h) ∘ F(η_{GX})`, then `h = F(G(ε ∘ h) ∘ η)` is the image of
-a morphism of `D`, and so commutes with `weak` and `dup`. -/
+`h : FGX → FGY` has `F(η_{GY}) ∘ h = FG(h) ∘ F(η_{GX})`, then `h = F(G(der ∘ h) ∘ η)` is the
+image of a morphism of `D`, and so commutes with `weak` and `dup`. -/
 theorem free_of {F : D ⥤ C} [F.OplaxMonoidal] {G : C ⥤ D} (adj : F ⊣ G) {X Y : C}
     (h : F.obj (G.obj X) ⟶ F.obj (G.obj Y))
     (hh : F.map (adj.unit.app (G.obj X)) ≫ F.map (G.map h) = h ≫ F.map (adj.unit.app (G.obj Y))) :
@@ -468,9 +471,10 @@ theorem dup_coalgebra_of (X : C) :
 
 /-- **Benton's construction**, by the route of the appendix proof of Theorem 7.11 (2) of Paper III
 at main e351704d, which uses only that the category `D` has finite products: for a symmetric
-monoidal adjunction `F ⊣ G` from a cartesian monoidal category `D` to a symmetric monoidal category
-`C`, with `F` braided strong monoidal, the comonad `GF` of the adjunction, with
-`weak := η ∘ F(ω_G)` and `dup := δ ∘ F(Δ_G)`, is a linear exponential comonad. -/
+monoidal adjunction `F ⊣ G` from a cartesian monoidal category `D`, with its braiding, which is
+necessarily the swap, to a symmetric monoidal category `C`, with `F` braided strong monoidal, the
+comonad `FG` (Mathlib's `G ⋙ F`) of the adjunction, with `weak := η_F ∘ F(ω_G)` and
+`dup := δ_F ∘ F(Δ_G)`, is a linear exponential comonad. -/
 def ofAdjunction : LinearExponentialComonad C where
   toComonad := adj.toComonad
   laxBraided := inferInstanceAs (G ⋙ F).LaxBraided
