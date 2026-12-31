@@ -542,9 +542,12 @@ In Example~\ref{flows:ex-four}, put an instance of the wire $[\sy b^-(y),
 \sy c^+(y)]$ in place of the instance of $g$: the link now asks $t \eqd
 y$, and the residual $[\sy a^-(t), \sy c^+(t)]$ has the residual of the
 example as an instance. The same holds in every programme, for clauses
-with plain terms and any number of literals, and for any unifier in place
-of the principal one. For an instance $\gamma$ and a position $r$ of its
-clause, the \emph{expression of $\gamma$ at $r$} is the expression of the
+with plain terms and any number of literals. The replacement may also
+match the instances under any unifier $\theta$ of the equations in place
+of the principal one; then the unlinked occurrences under $\theta$, rather
+than the residual, form an instance of the new residual. For an instance
+$\gamma$ and a position $r$ of its clause, the \emph{expression of
+$\gamma$ at $r$} is the expression of the
 clause at $r$, with the variables renamed as in $\gamma$.
 
 \begin{lemma}[Replacing instances]\label{flows:replace}
