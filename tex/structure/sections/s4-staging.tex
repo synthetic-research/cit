@@ -1578,14 +1578,38 @@ that keeps weights and degrees.
 % in the universes of R_k^L exactly when (b) holds,
 % Contraction.ContractionSystem.stagingTheta_isEquivalence_genericOver_iff at
 % main 9a2492b8 and Contraction.ContractionSystem.stagingTheta_genericOver_tfae
-% at main e645ce71; by hand: that the map over R_c above is expansion
-% itself, on instances, links and morphisms, that collapse is its
-% quasi-inverse, and that the composites are isomorphic to the identities by
-% renamings of instances alone (Lean has expansion and collapse only for
-% programmes whose clauses carry no groups, read on a skeletal presentation,
-% so that collapse chooses an isomorphism onto the representative of each
-% block, and over R_c it has the map only through the readings), proof in
-% the paper
+% at main e645ce71. Over R_c on finite types of positions, for all
+% programmes and W free of A, in the universes above: expansion itself, a
+% map over R_c from Int_B(X_A + W) to Int_{A ∪ B}(X + W),
+% Contraction.StellarList.Programme.expandOver, that through the readings
+% is the expansion of the two stages on instances, links and morphisms,
+% Contraction.StellarList.GroupoidOver.expandOver_obj_member,
+% Contraction.StellarList.GroupoidOver.expandOver_obj_pairs and
+% Contraction.StellarList.GroupoidOver.expandOver_map_perm: an instance
+% that carries an interaction of X_A becomes its instances, and one that
+% carries an object of W stays, as the lone instance of that object,
+% Contraction.StellarList.GroupoidOver.sumToExecutions_obj_inl_y and
+% Contraction.StellarList.GroupoidOver.sumToExecutions_obj_inr_y; an
+% equivalence that keeps weights and degrees,
+% Contraction.StellarList.Programme.expandOver_isEquivalence and
+% Contraction.StellarList.Programme.expandOver_keeps; collapse, its
+% quasi-inverse, Contraction.StellarList.Programme.collapseOver, which
+% keeps weights and degrees,
+% Contraction.StellarList.Programme.collapseOver_keeps, and is read as the
+% contraction system's collapse through the readings at 6049fd40,
+% Contraction.StellarList.GroupoidOver.collapseOver_obj and
+% Contraction.ContractionSystem.stagingMapEquivalence_inverse_obj, and on
+% morphisms
+% Contraction.ContractionSystem.functorOfPreimages_expand_eq_collapseFunctor;
+% and both composites isomorphic over R_c to the identities,
+% Contraction.StellarList.Programme.collapseOver_comp_expandOver_isoOver and
+% Contraction.StellarList.Programme.expandOver_comp_collapseOver_isoOver; at
+% 603ed114; by hand: that these isomorphisms are the canonical renamings of
+% instances (Lean has the renamings that they are made of, (D, u) ↦ u for
+% collapse, Contraction.ContractionSystem.collapseMarkedHom_renames, and the
+% lone instance of an object of W to the instance that carries it,
+% Contraction.StellarList.GroupoidOver.loneIso_hom_perm, but not the
+% bijections of the composites), proof in the paper
 
 \begin{proof}
 \emph{The general form.} Let $\sel := (A, \selr_1) \cdot (B, \selr_2)$

@@ -17,7 +17,10 @@ part (2) are in `MarkedMatchings.lean` and `Families.lean`.
   (`Contraction.MapOver.exists_quasiInverse`, `Contraction.MapOver.isEquivalence_of_comp`, in
   `TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`): an equivalence over `R_k` has a map
   over `R_k` back whose composites with it are isomorphic over `R_k` to the identities, and such a
-  map back makes a map over `R_k` an equivalence.
+  map back makes a map over `R_k` an equivalence. With a given functor back, the map back is
+  `Contraction.MapOver.quasiInverse`, whose composites with the map are isomorphic over `R_k` to
+  the identities (`Contraction.MapOver.quasiInverse_comp_isoOverBy` and
+  `Contraction.MapOver.comp_quasiInverse_isoOverBy`).
 * Identities and composites: `markedMap_id`, `markedMap_comp`, `famMap_id`, `famMap_comp`,
   `intMap_id`, `intMap_comp`, equalities of maps over `R_k`.
 * Isomorphisms: an isomorphism `β` over `R_k` between `(G, a)` and `(G', a')` induces the
@@ -26,7 +29,9 @@ part (2) are in `MarkedMatchings.lean` and `Families.lean`.
   executions (`famMapIso`, `famMapIso_hom_app`, `famMap_isoOverBy`, `intMapIso`,
   `intMapIso_hom_app_base`, `intMap_isoOverBy`); on families every natural isomorphism `β`
   induces a natural isomorphism, and it is over `R_k` when `β` is.
-* Equivalences: `markedMap_isEquivalence`, `famMap_isEquivalence`, `intMap_isEquivalence`.
+* Equivalences: `markedMap_isEquivalence`, `famMap_isEquivalence`, `intMap_isEquivalence`; and
+  `intMapEquivalence`, `Int_σ(F)` as an equivalence with the functor back `Int_σ` of a given map
+  back of `F`.
 * Full and faithful maps, for Paper I (Structure) at main 2d3b8b5d, Corollary 4.23 (STR-065),
   *Sums*: `markedMap_faithful`, `markedMap_full`, `famMap_faithful`, `famMap_full`,
   `intMap_faithful`, `intMap_full`; the induced maps are faithful, or full, when `G` is.
@@ -313,6 +318,23 @@ theorem intMap_isEquivalence (F : MapOver X Y) [F.functor.IsEquivalence] :
     (eqToIso (congrArg MapOver.functor (intMap_comp h2 σ F F')).symm ≪≫ intMapIso h2 σ hβ ≪≫
       eqToIso (congrArg MapOver.functor (intMap_id h2 σ)))
     (eqToIso (congrArg MapOver.functor (intMap_comp h2 σ F' F)).symm ≪≫ intMapIso h2 σ hγ ≪≫
+      eqToIso (congrArg MapOver.functor (intMap_id h2 σ)))
+
+/-- **`Int_σ` of an equivalence with a given functor back** (Paper I, Lemma 4.11(3)): for a map
+`F` over `R_k`, a functor `H` back, `ε : H F ≅ 𝟭` and `η : F H ≅ 𝟭` with `F(η_x) = ε_{F x}`, the
+equivalence with the functor `Int_σ(F)` and the functor back `Int_σ(F')`, for the map back
+`F' := MapOver.quasiInverse F H ε`. Up to the equalities `intMap_comp` and `intMap_id`, its counit
+is `intMapIso` of `ε`, with the components `(id, (ε_{x_v})_v)`. -/
+noncomputable def intMapEquivalence (F : MapOver X Y) (H : Y.Obj ⥤ X.Obj)
+    (ε : H ⋙ F.functor ≅ 𝟭 Y.Obj) (η : F.functor ⋙ H ≅ 𝟭 X.Obj)
+    (hη : ∀ x, F.functor.map (η.hom.app x) = ε.hom.app (F.functor.obj x)) :
+    Execution σ X ≌ Execution σ Y :=
+  CategoryTheory.Equivalence.mk (intMap F h2 σ).functor (intMap (F.quasiInverse H ε) h2 σ).functor
+    (eqToIso (congrArg MapOver.functor (intMap_comp h2 σ F (F.quasiInverse H ε))).symm ≪≫
+      intMapIso h2 σ (F.comp_quasiInverse_isoOverBy H ε η hη) ≪≫
+      eqToIso (congrArg MapOver.functor (intMap_id h2 σ))).symm
+    (eqToIso (congrArg MapOver.functor (intMap_comp h2 σ (F.quasiInverse H ε) F)).symm ≪≫
+      intMapIso h2 σ (F.quasiInverse_comp_isoOverBy H ε) ≪≫
       eqToIso (congrArg MapOver.functor (intMap_id h2 σ)))
 
 /-! ### Full and faithful maps -/
