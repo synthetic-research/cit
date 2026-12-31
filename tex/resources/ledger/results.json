@@ -432,13 +432,59 @@
    "title": "Replacing instances",
    "label": "flows:replace",
    "file": "sections/s2-flows.tex",
-   "line": 550,
-   "end_line": 586,
+   "line": 553,
+   "end_line": 589,
    "section": "2.4",
    "section_title": "Paths and cycles",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean, a path or a cycle being a numbering of the instances along the links from a positive literal to a negative one, with no other such link but the closing link of a cycle: TranscendentalSyntax.Interaction.replace_accepted (part (1), its first sentence), at main 8db0c6dc; TranscendentalSyntax.ResourceInteraction.flow_replace_perm (the clauses of the instances of Gamma' are flows, a configuration being a list up to the order of its items), TranscendentalSyntax.ResourceInteraction.signedEdge_replace and TranscendentalSyntax.ResourceInteraction.signedOrder_replace (Gamma' is a path or a cycle exactly when Gamma is, with its instances in the same order) and TranscendentalSyntax.Interaction.replace_factors_of_principal (the display of part (2), at every occurrence of Gamma, for every principal unifier theta_Gamma'), at 1acd28b12; TranscendentalSyntax.Interaction.instanceOf_resolvent_replace (the unlinked occurrences of Gamma under theta form an instance of res(Gamma'); for theta = theta_Gamma they form res(Gamma), which gives the last sentence, also stated as TranscendentalSyntax.Interaction.instanceOf_resolvent_replace_of_unifier), at main 8db0c6dc. On flows written with their negative literal first, these paths and cycles are those of TranscendentalSyntax.ResourceInteraction.order_replace, at main 8db0c6dc, by TranscendentalSyntax.ResourceInteraction.signedOrder_iff_order, at 1acd28b12",
+   "lean": [
+    {
+     "name": "Interaction.replace_accepted",
+     "path": "transcendental-syntax/TranscendentalSyntax/Execution/Replacement.lean",
+     "line": 149
+    },
+    {
+     "name": "ResourceInteraction.flow_replace_perm",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean",
+     "line": 262
+    },
+    {
+     "name": "ResourceInteraction.signedEdge_replace",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean",
+     "line": 129
+    },
+    {
+     "name": "ResourceInteraction.signedOrder_replace",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean",
+     "line": 180
+    },
+    {
+     "name": "Interaction.replace_factors_of_principal",
+     "path": "transcendental-syntax/TranscendentalSyntax/Execution/ReplacementResolvent.lean",
+     "line": 57
+    },
+    {
+     "name": "Interaction.instanceOf_resolvent_replace",
+     "path": "transcendental-syntax/TranscendentalSyntax/Execution/ReplacementResolvent.lean",
+     "line": 117
+    },
+    {
+     "name": "Interaction.instanceOf_resolvent_replace_of_unifier",
+     "path": "transcendental-syntax/TranscendentalSyntax/Execution/ReplacementResolvent.lean",
+     "line": 131
+    },
+    {
+     "name": "ResourceInteraction.order_replace",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Replacement.lean",
+     "line": 132
+    },
+    {
+     "name": "ResourceInteraction.signedOrder_iff_order",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean",
+     "line": 116
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-flows.tex",
@@ -564,7 +610,7 @@
    "section": "3.2",
    "section_title": "Two compact closed subcategories",
    "status_class": "partly Lean",
-   "status": "partly Lean: for Prog at 1 of the calculus, Contraction.AtOne.CalculusProg, with its interfaces as finite types of ports and the symbols inside terms in any type, and for k = 1 or 2: the morphisms whose clauses are each [ ] or a balanced flow of rank at most k (Contraction.Configuration.Capped, through ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff) form a wide subcategory, Contraction.AtOne.CappedProg, closed under composition (Contraction.AtOne.Series.Capped.execution, by ResourceInteraction.accepted_cappedClause, where an instance of [ ] is alone and leaves [ ]), and containing the identities, the tensor products and the structure morphisms (Contraction.AtOne.cappedSeries and Contraction.Logic.ClosedSeries.homs); it is compact closed with the structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and Contraction.AtOne.CappedProg.rigidCategory, the units and counits being those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 27c46de4; by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A compact closed category, in its one set of symbols, as in the status of that theorem (Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the composites for interfaces placed in that set with disjoint images), and with it the condition on the clauses across that identification: that a morphism has each clause [ ] or a balanced flow of rank at most k exactly when its image under Contraction.AtOne.CalculusProg.homEquiv has",
+   "status": "partly Lean: for Prog at 1 of the calculus, Contraction.AtOne.CalculusProg, with its interfaces as finite types of ports and the symbols inside terms in any type, and for k = 1 or 2: the morphisms whose clauses are each [ ] or a balanced flow of rank at most k (Contraction.Configuration.Capped, through ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff) form a wide subcategory, Contraction.AtOne.CappedProg, closed under composition (Contraction.AtOne.Series.Capped.execution, by ResourceInteraction.accepted_cappedClause, where an instance of [ ] is alone and leaves [ ]), and containing the identities, the tensor products and the structure morphisms (Contraction.AtOne.cappedSeries and Contraction.Logic.ClosedSeries.homs); it is compact closed with the structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and Contraction.AtOne.CappedProg.rigidCategory, the units and counits being those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 27c46de4; by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A compact closed category, in its one set of symbols, as in the status of that theorem (Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the composites for interfaces placed in that set with disjoint images), and with it the condition on the clauses across that identification: that a morphism has each clause [ ] or a balanced flow of rank at most k exactly when its image under Contraction.AtOne.CalculusProg.homEquiv, the same series with its ports relabelled into that set, has each clause [ ] or a balanced flow of rank at most k",
    "lean": [
     {
      "name": "Contraction.AtOne.CalculusProg",
@@ -673,8 +719,8 @@
    "title": "The scanner",
    "label": "thm:scanner",
    "file": "sections/s3-composition.tex",
-   "line": 236,
-   "end_line": 258,
+   "line": 238,
+   "end_line": 260,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -764,8 +810,8 @@
    "title": "The ballast",
    "label": "comp:ballast",
    "file": "sections/s3-composition.tex",
-   "line": 325,
-   "end_line": 343,
+   "line": 327,
+   "end_line": 345,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "none",
@@ -792,8 +838,8 @@
    "title": "Ground codes",
    "label": "comp:codes",
    "file": "sections/s3-composition.tex",
-   "line": 360,
-   "end_line": 396,
+   "line": 362,
+   "end_line": 398,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -863,8 +909,8 @@
    "title": "Branching depths",
    "label": "comp:branching",
    "file": "sections/s3-composition.tex",
-   "line": 448,
-   "end_line": 469,
+   "line": 450,
+   "end_line": 471,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -934,8 +980,8 @@
    "title": "How fast the rank grows",
    "label": "comp:growth",
    "file": "sections/s3-composition.tex",
-   "line": 491,
-   "end_line": 498,
+   "line": 493,
+   "end_line": 500,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -968,8 +1014,8 @@
    "title": "The scanner as a composite",
    "label": "comp:split",
    "file": "sections/s3-composition.tex",
-   "line": 526,
-   "end_line": 537,
+   "line": 528,
+   "end_line": 539,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -1019,8 +1065,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 553,
-     "end_line": 572
+     "line": 555,
+     "end_line": 574
     }
    ],
    "cites": [
@@ -1044,8 +1090,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 611,
-   "end_line": 634,
+   "line": 613,
+   "end_line": 636,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -1077,8 +1123,8 @@
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 675,
-   "end_line": 687,
+   "line": 677,
+   "end_line": 689,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1087,8 +1133,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 690,
-     "end_line": 703
+     "line": 692,
+     "end_line": 705
     }
    ],
    "cites": [],
@@ -1109,8 +1155,8 @@
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 709,
-   "end_line": 718,
+   "line": 711,
+   "end_line": 720,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1140,8 +1186,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 731,
-     "end_line": 745
+     "line": 733,
+     "end_line": 747
     }
    ],
    "cites": [
@@ -1168,8 +1214,8 @@
    "title": "Largest residuals",
    "label": "comp:residual-size",
    "file": "sections/s3-composition.tex",
-   "line": 760,
-   "end_line": 772,
+   "line": 762,
+   "end_line": 774,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1230,8 +1276,8 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 832,
-   "end_line": 839,
+   "line": 834,
+   "end_line": 841,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1276,8 +1322,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 858,
-   "end_line": 870,
+   "line": 860,
+   "end_line": 872,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
