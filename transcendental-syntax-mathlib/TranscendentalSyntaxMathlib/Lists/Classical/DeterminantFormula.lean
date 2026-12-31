@@ -50,12 +50,12 @@ by itself, relative to any `R` that contains every literal on `A`, as completene
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `ConfigurationAlgebra` (`Algebra.lean`); `hide_eq_map_forgetLabelsAlg_algebraExecution`
-(`CompletenessForgetsLabels.lean`); `Configuration.mk` (`Configuration.lean`); `hide`
-(`Expectation.lean`); `labelledAlgEquiv` (`ForgetLabelledPositions.lean`); `GroundItem`,
-`GroundLocation`, `GroundLocation.literal`, `GroundLocation.literal_injective`,
-`GroundLocation.literal_ne_literal`, `ListGround`, `groundAlgHom`, `groundAlgHom_X`, `groundEval`,
-`groundEval_X_literal`, `groundLaplacian`, `groundLaplacian_eq_laplacianOn`,
-`isLiteralOn_literal`, `laplacianOn_apply`, `locallyNilpotent_groundLaplacian` and
+(`CompletenessForgetsLabels.lean`); `hide` (`Expectation.lean`); `labelledAlgEquiv`
+(`ForgetLabelledPositions.lean`); `GroundItem`, `GroundLocation`, `GroundLocation.literal`,
+`GroundLocation.literal_injective`, `GroundLocation.literal_ne_literal`, `ListGround`, `edge`,
+`groundAlgHom`, `groundAlgHom_X`, `groundEval`, `groundEval_X_literal`, `groundLaplacian`,
+`groundLaplacian_eq_laplacianOn`, `isLiteralOn_literal`, `laplacianOn_apply`,
+`locallyNilpotent_groundLaplacian` and
 `mk_eq_prod_of_ground` (`GroundConfigurations.lean`); `LabelledConfigurationAlgebra`,
 `forgetLabelsAlg` and `labelSelfAlg` (`LabelledConfiguration.lean`); `labelledSystem`
 (`LabelledContractionSystem.lean`); `locExp_groundLaplacian_mul_mulLeft_neg` and
@@ -607,11 +607,6 @@ variable {Symbol : Type u} {k : Type*} [Field k] {ι : Type*} [Fintype ι]
 local notation "Pol" => MvPolynomial (GroundItem Symbol) k
 
 local notation "Alg" => ConfigurationAlgebra k Symbol
-
-variable (k) in
-/-- The edge `[λ⁻, λ'⁺]` from `λ` to `λ'` (Definition 7.5). -/
-noncomputable def edge (l l' : GroundLocation Symbol) : Alg :=
-  MonoidAlgebra.single (Configuration.mk [(l.literal .neg).1, (l'.literal .pos).1]) 1
 
 /-- `[λ⁻, λ'⁺] = φ̄_λ φ_λ'` through the identification of Proposition 7.1. -/
 theorem groundAlgHom_X_mul_X (l l' : GroundLocation Symbol) :

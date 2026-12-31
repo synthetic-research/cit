@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 271 numbered environments: 17 Corollary, 14 Definition, 18 Example, 2 Fact, 89 Lemma, 69 Proposition, 5 Remark, 57 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 28 Lean, 168 by hand, 1 cited, 37 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 30 Lean, 167 by hand, 1 cited, 36 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Proposition 5.7](#res-050), [Proposition 7.62](#res-150), [Lemma 8.2](#res-087), [Lemma 8.3](#res-088), [Proposition 8.5](#res-090), [Lemma 8.6](#res-302), [Theorem 8.18](#res-183), [Proposition 8.19](#res-184), [Proposition 8.20](#res-185), [Lemma 8.21](#res-186), [Theorem 8.22](#res-187), [Theorem 8.23](#res-196), [Corollary 8.24](#res-197), [Proposition 8.25](#res-198), [Proposition 8.26](#res-199), [Theorem 8.27](#res-260), [Proposition 8.28](#res-261), [Theorem 8.29](#res-207), [Lemma 8.30](#res-266), [Proposition 8.31](#res-200), [Proposition 8.32](#res-201), [Theorem 8.33](#res-188), [Proposition 8.35](#res-190).
 
@@ -23,21 +23,21 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-007](#res-007) | Lemma 2.6 | Products in stages | Lean | 5 | [sections/s2-flows.tex:311](../sections/s2-flows.tex#L311) |
 | [RES-008](#res-008) | Lemma 2.7 | Balanced products | Lean | 7 | [sections/s2-flows.tex:342](../sections/s2-flows.tex#L342) |
 | [RES-009](#res-009) | Proposition 2.8 | Paths and cycles | partly Lean | 6 | [sections/s2-flows.tex:407](../sections/s2-flows.tex#L407) |
-| [RES-010](#res-010) | Lemma 2.9 | Replacing instances | by hand |  | [sections/s2-flows.tex:550](../sections/s2-flows.tex#L550) |
+| [RES-010](#res-010) | Lemma 2.9 | Replacing instances | Lean | 9 | [sections/s2-flows.tex:553](../sections/s2-flows.tex#L553) |
 | [RES-011](#res-011) | Theorem 3.1 | Composition bound | Lean | 10 | [sections/s3-composition.tex:31](../sections/s3-composition.tex#L31) |
 | [RES-012](#res-012) | Theorem 3.2 | Two compact closed subcategories | partly Lean | 16 | [sections/s3-composition.tex:108](../sections/s3-composition.tex#L108) |
-| [RES-013](#res-013) | Theorem 3.3 | The scanner | Lean | 10 | [sections/s3-composition.tex:236](../sections/s3-composition.tex#L236) |
-| [RES-014](#res-014) | Remark 3.4 | The ballast |  |  | [sections/s3-composition.tex:325](../sections/s3-composition.tex#L325) |
-| [RES-210](#res-210) | Theorem 3.5 | Ground codes | Lean | 7 | [sections/s3-composition.tex:360](../sections/s3-composition.tex#L360) |
-| [RES-211](#res-211) | Theorem 3.6 | Branching depths | Lean | 7 | [sections/s3-composition.tex:448](../sections/s3-composition.tex#L448) |
-| [RES-212](#res-212) | Corollary 3.7 | How fast the rank grows | by hand |  | [sections/s3-composition.tex:491](../sections/s3-composition.tex#L491) |
-| [RES-015](#res-015) | Proposition 3.8 | The scanner as a composite | Lean | 8 | [sections/s3-composition.tex:526](../sections/s3-composition.tex#L526) |
-| [RES-016](#res-016) | Lemma 3.9 | Pruning | partly Lean |  | [sections/s3-composition.tex:611](../sections/s3-composition.tex#L611) |
-| [RES-017](#res-017) | Lemma 3.10 | Maps that commute with the steps | Lean |  | [sections/s3-composition.tex:675](../sections/s3-composition.tex#L675) |
-| [RES-018](#res-018) | Theorem 3.11 | Polynomial residuals | Lean | 4 | [sections/s3-composition.tex:709](../sections/s3-composition.tex#L709) |
-| [RES-213](#res-213) | Theorem 3.12 | Largest residuals | Lean | 5 | [sections/s3-composition.tex:760](../sections/s3-composition.tex#L760) |
-| [RES-214](#res-214) | Corollary 3.13 | Two closed forms | Lean | 3 | [sections/s3-composition.tex:832](../sections/s3-composition.tex#L832) |
-| [RES-215](#res-215) | Corollary 3.14 | How tight the polynomial bound is | by hand |  | [sections/s3-composition.tex:858](../sections/s3-composition.tex#L858) |
+| [RES-013](#res-013) | Theorem 3.3 | The scanner | Lean | 10 | [sections/s3-composition.tex:238](../sections/s3-composition.tex#L238) |
+| [RES-014](#res-014) | Remark 3.4 | The ballast |  |  | [sections/s3-composition.tex:327](../sections/s3-composition.tex#L327) |
+| [RES-210](#res-210) | Theorem 3.5 | Ground codes | Lean | 7 | [sections/s3-composition.tex:362](../sections/s3-composition.tex#L362) |
+| [RES-211](#res-211) | Theorem 3.6 | Branching depths | Lean | 7 | [sections/s3-composition.tex:450](../sections/s3-composition.tex#L450) |
+| [RES-212](#res-212) | Corollary 3.7 | How fast the rank grows | by hand |  | [sections/s3-composition.tex:493](../sections/s3-composition.tex#L493) |
+| [RES-015](#res-015) | Proposition 3.8 | The scanner as a composite | Lean | 8 | [sections/s3-composition.tex:528](../sections/s3-composition.tex#L528) |
+| [RES-016](#res-016) | Lemma 3.9 | Pruning | partly Lean |  | [sections/s3-composition.tex:613](../sections/s3-composition.tex#L613) |
+| [RES-017](#res-017) | Lemma 3.10 | Maps that commute with the steps | Lean |  | [sections/s3-composition.tex:677](../sections/s3-composition.tex#L677) |
+| [RES-018](#res-018) | Theorem 3.11 | Polynomial residuals | Lean | 4 | [sections/s3-composition.tex:711](../sections/s3-composition.tex#L711) |
+| [RES-213](#res-213) | Theorem 3.12 | Largest residuals | Lean | 5 | [sections/s3-composition.tex:762](../sections/s3-composition.tex#L762) |
+| [RES-214](#res-214) | Corollary 3.13 | Two closed forms | Lean | 3 | [sections/s3-composition.tex:834](../sections/s3-composition.tex#L834) |
+| [RES-215](#res-215) | Corollary 3.14 | How tight the polynomial bound is | by hand |  | [sections/s3-composition.tex:860](../sections/s3-composition.tex#L860) |
 | [RES-019](#res-019) | Lemma 4.1 | Erasure | by hand |  | [sections/s4-focus.tex:72](../sections/s4-focus.tex#L72) |
 | [RES-020](#res-020) | Definition 4.2 | Finite flat points |  |  | [sections/s4-focus.tex:153](../sections/s4-focus.tex#L153) |
 | [RES-021](#res-021) | Lemma 4.3 | New symbols | partly Lean |  | [sections/s4-focus.tex:199](../sections/s4-focus.tex#L199) |
@@ -45,68 +45,68 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-023](#res-023) | Proposition 4.5 | The ground relation | partly Lean |  | [sections/s4-focus.tex:381](../sections/s4-focus.tex#L381) |
 | [RES-024](#res-024) | Proposition 4.6 | Composition amplifies rank | partly Lean | 6 | [sections/s4-focus.tex:489](../sections/s4-focus.tex#L489) |
 | [RES-025](#res-025) | Definition 4.7 | Normal form |  |  | [sections/s4-focus.tex:555](../sections/s4-focus.tex#L555) |
-| [RES-026](#res-026) | Theorem 4.8 | Normal form | partly Lean |  | [sections/s4-focus.tex:561](../sections/s4-focus.tex#L561) |
-| [RES-027](#res-027) | Lemma 4.9 | Rerouting for tests | partly Lean |  | [sections/s4-focus.tex:646](../sections/s4-focus.tex#L646) |
-| [RES-028](#res-028) | Lemma 4.10 | Marked support | by hand |  | [sections/s4-focus.tex:702](../sections/s4-focus.tex#L702) |
-| [RES-029](#res-029) | Definition 4.11 | Normal form at a focus |  |  | [sections/s4-focus.tex:771](../sections/s4-focus.tex#L771) |
-| [RES-030](#res-030) | Theorem 4.12 | Transport | partly Lean |  | [sections/s4-focus.tex:826](../sections/s4-focus.tex#L826) |
-| [RES-031](#res-031) | Proposition 4.13 | Supports | by hand |  | [sections/s4-focus.tex:886](../sections/s4-focus.tex#L886) |
-| [RES-032](#res-032) | Definition 4.14 | The flow order |  |  | [sections/s4-focus.tex:975](../sections/s4-focus.tex#L975) |
-| [RES-033](#res-033) | Lemma 4.15 | Replacement | by hand |  | [sections/s4-focus.tex:986](../sections/s4-focus.tex#L986) |
-| [RES-034](#res-034) | Lemma 4.16 | Padding | by hand |  | [sections/s4-focus.tex:1007](../sections/s4-focus.tex#L1007) |
-| [RES-035](#res-035) | Theorem 4.17 | Order at a focus | by hand |  | [sections/s4-focus.tex:1024](../sections/s4-focus.tex#L1024) |
-| [RES-036](#res-036) | Proposition 4.18 | Rectangle probes | by hand |  | [sections/s4-focus.tex:1149](../sections/s4-focus.tex#L1149) |
-| [RES-160](#res-160) | Proposition 4.19 | Pattern probes | by hand |  | [sections/s4-focus.tex:1174](../sections/s4-focus.tex#L1174) |
-| [RES-037](#res-037) | Theorem 4.20 | The flow order | by hand |  | [sections/s4-focus.tex:1201](../sections/s4-focus.tex#L1201) |
-| [RES-161](#res-161) | Theorem 4.21 | Patterns | by hand |  | [sections/s4-focus.tex:1267](../sections/s4-focus.tex#L1267) |
-| [RES-038](#res-038) | Proposition 4.22 | A constant factor | by hand |  | [sections/s4-focus.tex:1303](../sections/s4-focus.tex#L1303) |
-| [RES-122](#res-122) | Theorem 4.23 | Rectangular anchors | by hand |  | [sections/s4-focus.tex:1355](../sections/s4-focus.tex#L1355) |
-| [RES-123](#res-123) | Corollary 4.24 | Rectangular cases | by hand |  | [sections/s4-focus.tex:1413](../sections/s4-focus.tex#L1413) |
-| [RES-170](#res-170) | Proposition 4.25 | Two flows above | by hand |  | [sections/s4-focus.tex:1437](../sections/s4-focus.tex#L1437) |
-| [RES-174](#res-174) | Corollary 4.26 | One unanchored flow | by hand |  | [sections/s4-focus.tex:1488](../sections/s4-focus.tex#L1488) |
-| [RES-175](#res-175) | Example 4.27 | A half-ground pair | by hand |  | [sections/s4-focus.tex:1507](../sections/s4-focus.tex#L1507) |
-| [RES-176](#res-176) | Proposition 4.28 | A linear bound | by hand |  | [sections/s4-focus.tex:1536](../sections/s4-focus.tex#L1536) |
-| [RES-162](#res-162) | Theorem 4.29 | The least constant | by hand |  | [sections/s4-focus.tex:1580](../sections/s4-focus.tex#L1580) |
-| [RES-178](#res-178) | Theorem 4.30 | Overloaded pairs | by hand |  | [sections/s4-focus.tex:1638](../sections/s4-focus.tex#L1638) |
-| [RES-163](#res-163) | Proposition 4.31 | Scaled tests | by hand |  | [sections/s4-focus.tex:1741](../sections/s4-focus.tex#L1741) |
-| [RES-171](#res-171) | Proposition 4.32 | Rational tests | by hand |  | [sections/s4-focus.tex:1777](../sections/s4-focus.tex#L1777) |
-| [RES-039](#res-039) | Proposition 4.33 | Special cases | by hand |  | [sections/s4-focus.tex:1816](../sections/s4-focus.tex#L1816) |
-| [RES-124](#res-124) | Proposition 4.34 | A tape test | by hand |  | [sections/s4-focus.tex:1865](../sections/s4-focus.tex#L1865) |
-| [RES-293](#res-293) | Theorem 4.35 | Segments | by hand |  | [sections/s4-focus.tex:1985](../sections/s4-focus.tex#L1985) |
-| [RES-294](#res-294) | Example 4.36 | Two sides | by hand |  | [sections/s4-focus.tex:2047](../sections/s4-focus.tex#L2047) |
-| [RES-295](#res-295) | Lemma 4.37 | Transport on both sides | by hand |  | [sections/s4-focus.tex:2072](../sections/s4-focus.tex#L2072) |
-| [RES-296](#res-296) | Proposition 4.38 | Pairs through other flows | by hand |  | [sections/s4-focus.tex:2090](../sections/s4-focus.tex#L2090) |
-| [RES-164](#res-164) | Theorem 4.39 | Bulk tests | by hand |  | [sections/s4-focus.tex:2187](../sections/s4-focus.tex#L2187) |
-| [RES-165](#res-165) | Corollary 4.40 | Few slots | by hand |  | [sections/s4-focus.tex:2255](../sections/s4-focus.tex#L2255) |
-| [RES-166](#res-166) | Proposition 4.41 | One clause | by hand |  | [sections/s4-focus.tex:2350](../sections/s4-focus.tex#L2350) |
-| [RES-179](#res-179) | Theorem 4.42 | Two diagonal flows | by hand |  | [sections/s4-focus.tex:2409](../sections/s4-focus.tex#L2409) |
-| [RES-290](#res-290) | Proposition 4.43 | Counting the clashes | by hand |  | [sections/s4-focus.tex:2652](../sections/s4-focus.tex#L2652) |
-| [RES-291](#res-291) | Theorem 4.44 | `Reaching $K_<$` | by hand |  | [sections/s4-focus.tex:2777](../sections/s4-focus.tex#L2777) |
-| [RES-292](#res-292) | Corollary 4.45 | `The least constant below $g$` | by hand |  | [sections/s4-focus.tex:2805](../sections/s4-focus.tex#L2805) |
-| [RES-298](#res-298) | Proposition 4.46 | Permuted symbols | by hand |  | [sections/s4-focus.tex:2833](../sections/s4-focus.tex#L2833) |
-| [RES-167](#res-167) | Proposition 4.47 | Separation problems | by hand |  | [sections/s4-focus.tex:2898](../sections/s4-focus.tex#L2898) |
-| [RES-168](#res-168) | Theorem 4.48 | Deciding the flow order | by hand |  | [sections/s4-focus.tex:2923](../sections/s4-focus.tex#L2923) |
-| [RES-172](#res-172) | Theorem 4.49 | Linear terms to meet | by hand |  | [sections/s4-focus.tex:2995](../sections/s4-focus.tex#L2995) |
-| [RES-177](#res-177) | Proposition 4.50 | Heights with fixed variables | by hand |  | [sections/s4-focus.tex:3073](../sections/s4-focus.tex#L3073) |
-| [RES-173](#res-173) | Proposition 4.51 | Avoiding together | by hand |  | [sections/s4-focus.tex:3134](../sections/s4-focus.tex#L3134) |
-| [RES-040](#res-040) | Definition 4.52 | Rank at a focus |  |  | [sections/s4-focus.tex:3163](../sections/s4-focus.tex#L3163) |
-| [RES-041](#res-041) | Theorem 4.53 | Rank at a focus | partly Lean |  | [sections/s4-focus.tex:3179](../sections/s4-focus.tex#L3179) |
-| [RES-042](#res-042) | Corollary 4.54 | Hidden rank two | partly Lean |  | [sections/s4-focus.tex:3227](../sections/s4-focus.tex#L3227) |
-| [RES-043](#res-043) | Theorem 4.55 | The scanner at the five foci | partly Lean | 7 | [sections/s4-focus.tex:3267](../sections/s4-focus.tex#L3267) |
+| [RES-026](#res-026) | Theorem 4.8 | Normal form | Lean | 10 | [sections/s4-focus.tex:561](../sections/s4-focus.tex#L561) |
+| [RES-027](#res-027) | Lemma 4.9 | Rerouting for tests | partly Lean |  | [sections/s4-focus.tex:663](../sections/s4-focus.tex#L663) |
+| [RES-028](#res-028) | Lemma 4.10 | Marked support | by hand |  | [sections/s4-focus.tex:719](../sections/s4-focus.tex#L719) |
+| [RES-029](#res-029) | Definition 4.11 | Normal form at a focus |  |  | [sections/s4-focus.tex:788](../sections/s4-focus.tex#L788) |
+| [RES-030](#res-030) | Theorem 4.12 | Transport | partly Lean |  | [sections/s4-focus.tex:843](../sections/s4-focus.tex#L843) |
+| [RES-031](#res-031) | Proposition 4.13 | Supports | by hand |  | [sections/s4-focus.tex:903](../sections/s4-focus.tex#L903) |
+| [RES-032](#res-032) | Definition 4.14 | The flow order |  |  | [sections/s4-focus.tex:992](../sections/s4-focus.tex#L992) |
+| [RES-033](#res-033) | Lemma 4.15 | Replacement | by hand |  | [sections/s4-focus.tex:1003](../sections/s4-focus.tex#L1003) |
+| [RES-034](#res-034) | Lemma 4.16 | Padding | by hand |  | [sections/s4-focus.tex:1024](../sections/s4-focus.tex#L1024) |
+| [RES-035](#res-035) | Theorem 4.17 | Order at a focus | by hand |  | [sections/s4-focus.tex:1041](../sections/s4-focus.tex#L1041) |
+| [RES-036](#res-036) | Proposition 4.18 | Rectangle probes | by hand |  | [sections/s4-focus.tex:1166](../sections/s4-focus.tex#L1166) |
+| [RES-160](#res-160) | Proposition 4.19 | Pattern probes | by hand |  | [sections/s4-focus.tex:1191](../sections/s4-focus.tex#L1191) |
+| [RES-037](#res-037) | Theorem 4.20 | The flow order | by hand |  | [sections/s4-focus.tex:1218](../sections/s4-focus.tex#L1218) |
+| [RES-161](#res-161) | Theorem 4.21 | Patterns | by hand |  | [sections/s4-focus.tex:1284](../sections/s4-focus.tex#L1284) |
+| [RES-038](#res-038) | Proposition 4.22 | A constant factor | by hand |  | [sections/s4-focus.tex:1320](../sections/s4-focus.tex#L1320) |
+| [RES-122](#res-122) | Theorem 4.23 | Rectangular anchors | by hand |  | [sections/s4-focus.tex:1372](../sections/s4-focus.tex#L1372) |
+| [RES-123](#res-123) | Corollary 4.24 | Rectangular cases | by hand |  | [sections/s4-focus.tex:1430](../sections/s4-focus.tex#L1430) |
+| [RES-170](#res-170) | Proposition 4.25 | Two flows above | by hand |  | [sections/s4-focus.tex:1454](../sections/s4-focus.tex#L1454) |
+| [RES-174](#res-174) | Corollary 4.26 | One unanchored flow | by hand |  | [sections/s4-focus.tex:1505](../sections/s4-focus.tex#L1505) |
+| [RES-175](#res-175) | Example 4.27 | A half-ground pair | by hand |  | [sections/s4-focus.tex:1524](../sections/s4-focus.tex#L1524) |
+| [RES-176](#res-176) | Proposition 4.28 | A linear bound | by hand |  | [sections/s4-focus.tex:1553](../sections/s4-focus.tex#L1553) |
+| [RES-162](#res-162) | Theorem 4.29 | The least constant | by hand |  | [sections/s4-focus.tex:1597](../sections/s4-focus.tex#L1597) |
+| [RES-178](#res-178) | Theorem 4.30 | Overloaded pairs | by hand |  | [sections/s4-focus.tex:1655](../sections/s4-focus.tex#L1655) |
+| [RES-163](#res-163) | Proposition 4.31 | Scaled tests | by hand |  | [sections/s4-focus.tex:1758](../sections/s4-focus.tex#L1758) |
+| [RES-171](#res-171) | Proposition 4.32 | Rational tests | by hand |  | [sections/s4-focus.tex:1794](../sections/s4-focus.tex#L1794) |
+| [RES-039](#res-039) | Proposition 4.33 | Special cases | by hand |  | [sections/s4-focus.tex:1833](../sections/s4-focus.tex#L1833) |
+| [RES-124](#res-124) | Proposition 4.34 | A tape test | by hand |  | [sections/s4-focus.tex:1882](../sections/s4-focus.tex#L1882) |
+| [RES-293](#res-293) | Theorem 4.35 | Segments | by hand |  | [sections/s4-focus.tex:2002](../sections/s4-focus.tex#L2002) |
+| [RES-294](#res-294) | Example 4.36 | Two sides | by hand |  | [sections/s4-focus.tex:2064](../sections/s4-focus.tex#L2064) |
+| [RES-295](#res-295) | Lemma 4.37 | Transport on both sides | by hand |  | [sections/s4-focus.tex:2089](../sections/s4-focus.tex#L2089) |
+| [RES-296](#res-296) | Proposition 4.38 | Pairs through other flows | by hand |  | [sections/s4-focus.tex:2107](../sections/s4-focus.tex#L2107) |
+| [RES-164](#res-164) | Theorem 4.39 | Bulk tests | by hand |  | [sections/s4-focus.tex:2204](../sections/s4-focus.tex#L2204) |
+| [RES-165](#res-165) | Corollary 4.40 | Few slots | by hand |  | [sections/s4-focus.tex:2272](../sections/s4-focus.tex#L2272) |
+| [RES-166](#res-166) | Proposition 4.41 | One clause | by hand |  | [sections/s4-focus.tex:2367](../sections/s4-focus.tex#L2367) |
+| [RES-179](#res-179) | Theorem 4.42 | Two diagonal flows | by hand |  | [sections/s4-focus.tex:2426](../sections/s4-focus.tex#L2426) |
+| [RES-290](#res-290) | Proposition 4.43 | Counting the clashes | by hand |  | [sections/s4-focus.tex:2669](../sections/s4-focus.tex#L2669) |
+| [RES-291](#res-291) | Theorem 4.44 | `Reaching $K_<$` | by hand |  | [sections/s4-focus.tex:2794](../sections/s4-focus.tex#L2794) |
+| [RES-292](#res-292) | Corollary 4.45 | `The least constant below $g$` | by hand |  | [sections/s4-focus.tex:2822](../sections/s4-focus.tex#L2822) |
+| [RES-298](#res-298) | Proposition 4.46 | Permuted symbols | by hand |  | [sections/s4-focus.tex:2850](../sections/s4-focus.tex#L2850) |
+| [RES-167](#res-167) | Proposition 4.47 | Separation problems | by hand |  | [sections/s4-focus.tex:2915](../sections/s4-focus.tex#L2915) |
+| [RES-168](#res-168) | Theorem 4.48 | Deciding the flow order | by hand |  | [sections/s4-focus.tex:2940](../sections/s4-focus.tex#L2940) |
+| [RES-172](#res-172) | Theorem 4.49 | Linear terms to meet | by hand |  | [sections/s4-focus.tex:3012](../sections/s4-focus.tex#L3012) |
+| [RES-177](#res-177) | Proposition 4.50 | Heights with fixed variables | by hand |  | [sections/s4-focus.tex:3090](../sections/s4-focus.tex#L3090) |
+| [RES-173](#res-173) | Proposition 4.51 | Avoiding together | by hand |  | [sections/s4-focus.tex:3151](../sections/s4-focus.tex#L3151) |
+| [RES-040](#res-040) | Definition 4.52 | Rank at a focus |  |  | [sections/s4-focus.tex:3180](../sections/s4-focus.tex#L3180) |
+| [RES-041](#res-041) | Theorem 4.53 | Rank at a focus | partly Lean | 8 | [sections/s4-focus.tex:3196](../sections/s4-focus.tex#L3196) |
+| [RES-042](#res-042) | Corollary 4.54 | Hidden rank two | partly Lean |  | [sections/s4-focus.tex:3253](../sections/s4-focus.tex#L3253) |
+| [RES-043](#res-043) | Theorem 4.55 | The scanner at the five foci | partly Lean | 7 | [sections/s4-focus.tex:3293](../sections/s4-focus.tex#L3293) |
 | [RES-044](#res-044) | Definition 5.1 | Rules and words |  |  | [sections/s5-automaton.tex:51](../sections/s5-automaton.tex#L51) |
 | [RES-045](#res-045) | Proposition 5.2 | Cycles and words | partly Lean | 8 | [sections/s5-automaton.tex:95](../sections/s5-automaton.tex#L95) |
 | [RES-046](#res-046) | Theorem 5.3 | The symbolic automaton | by hand |  | [sections/s5-automaton.tex:157](../sections/s5-automaton.tex#L157) |
 | [RES-047](#res-047) | Lemma 5.4 | A finite set of ground terms | partly Lean | 6 | [sections/s5-automaton.tex:220](../sections/s5-automaton.tex#L220) |
 | [RES-048](#res-048) | Theorem 5.5 | The bridge | Lean | 4 | [sections/s5-automaton.tex:282](../sections/s5-automaton.tex#L282) |
-| [RES-049](#res-049) | Theorem 5.6 | Finiteness | partly Lean | 1 | [sections/s5-automaton.tex:368](../sections/s5-automaton.tex#L368) |
-| [RES-050](#res-050) | Proposition 5.7 |  | cited |  | [sections/s5-automaton.tex:416](../sections/s5-automaton.tex#L416) |
-| [RES-051](#res-051) | Lemma 5.8 |  | by hand |  | [sections/s5-automaton.tex:493](../sections/s5-automaton.tex#L493) |
-| [RES-052](#res-052) | Theorem 5.9 | Rational values | by hand |  | [sections/s5-automaton.tex:516](../sections/s5-automaton.tex#L516) |
-| [RES-222](#res-222) | Remark 5.10 | Signed weights |  |  | [sections/s5-automaton.tex:578](../sections/s5-automaton.tex#L578) |
-| [RES-053](#res-053) | Theorem 5.11 | Comparing with one | by hand |  | [sections/s5-automaton.tex:609](../sections/s5-automaton.tex#L609) |
-| [RES-054](#res-054) | Proposition 5.12 | One stack | by hand |  | [sections/s5-automaton.tex:668](../sections/s5-automaton.tex#L668) |
-| [RES-055](#res-055) | Lemma 5.13 |  | by hand |  | [sections/s5-automaton.tex:700](../sections/s5-automaton.tex#L700) |
-| [RES-056](#res-056) | Theorem 5.14 | Outside the fragment | by hand |  | [sections/s5-automaton.tex:732](../sections/s5-automaton.tex#L732) |
+| [RES-049](#res-049) | Theorem 5.6 | Finiteness | partly Lean | 5 | [sections/s5-automaton.tex:368](../sections/s5-automaton.tex#L368) |
+| [RES-050](#res-050) | Proposition 5.7 |  | cited |  | [sections/s5-automaton.tex:426](../sections/s5-automaton.tex#L426) |
+| [RES-051](#res-051) | Lemma 5.8 |  | by hand |  | [sections/s5-automaton.tex:503](../sections/s5-automaton.tex#L503) |
+| [RES-052](#res-052) | Theorem 5.9 | Rational values | by hand |  | [sections/s5-automaton.tex:526](../sections/s5-automaton.tex#L526) |
+| [RES-222](#res-222) | Remark 5.10 | Signed weights |  |  | [sections/s5-automaton.tex:588](../sections/s5-automaton.tex#L588) |
+| [RES-053](#res-053) | Theorem 5.11 | Comparing with one | by hand |  | [sections/s5-automaton.tex:619](../sections/s5-automaton.tex#L619) |
+| [RES-054](#res-054) | Proposition 5.12 | One stack | by hand |  | [sections/s5-automaton.tex:678](../sections/s5-automaton.tex#L678) |
+| [RES-055](#res-055) | Lemma 5.13 |  | by hand |  | [sections/s5-automaton.tex:710](../sections/s5-automaton.tex#L710) |
+| [RES-056](#res-056) | Theorem 5.14 | Outside the fragment | by hand |  | [sections/s5-automaton.tex:742](../sections/s5-automaton.tex#L742) |
 | [RES-057](#res-057) | Example 6.1 | `A cycle of $2^d$ instances` |  |  | [sections/s6-deciding.tex:19](../sections/s6-deciding.tex#L19) |
 | [RES-058](#res-058) | Definition 6.2 | The problems |  |  | [sections/s6-deciding.tex:125](../sections/s6-deciding.tex#L125) |
 | [RES-059](#res-059) | Lemma 6.3 | Supports | Lean | 5 | [sections/s6-deciding.tex:226](../sections/s6-deciding.tex#L226) |
@@ -571,11 +571,12 @@ balanced flow, whose height is at most the largest height of these flows.
 
 <a id="res-010"></a>
 
-- Label `flows:replace`; [sections/s2-flows.tex:550–585](../sections/s2-flows.tex#L550); Section 2.4 (Paths and cycles).
+- Label `flows:replace`; [sections/s2-flows.tex:553–589](../sections/s2-flows.tex#L553); Section 2.4 (Paths and cycles).
 - Proofs: [sections/app-proofs-flows.tex:157–191](../sections/app-proofs-flows.tex#L157).
-- Status: by hand, proof in the paper
+- Status: Lean, a path or a cycle being a numbering of the instances along the links from a positive literal to a negative one, with no other such link but the closing link of a cycle: TranscendentalSyntax.Interaction.replace_accepted (part (1), its first sentence), at main 8db0c6dc; TranscendentalSyntax.ResourceInteraction.flow_replace_perm (the clauses of the instances of Gamma' are flows, a configuration being a list up to the order of its items), TranscendentalSyntax.ResourceInteraction.signedEdge_replace and TranscendentalSyntax.ResourceInteraction.signedOrder_replace (Gamma' is a path or a cycle exactly when Gamma is, with its instances in the same order) and TranscendentalSyntax.Interaction.replace_factors_of_principal (the display of part (2), at every occurrence of Gamma, for every principal unifier theta_Gamma'), at 1acd28b12; TranscendentalSyntax.Interaction.instanceOf_resolvent_replace (the unlinked occurrences of Gamma under theta form an instance of res(Gamma'); for theta = theta_Gamma they form res(Gamma), which gives the last sentence, also stated as TranscendentalSyntax.Interaction.instanceOf_resolvent_replace_of_unifier), at main 8db0c6dc. On flows written with their negative literal first, these paths and cycles are those of TranscendentalSyntax.ResourceInteraction.order_replace, at main 8db0c6dc, by TranscendentalSyntax.ResourceInteraction.signedOrder_iff_order, at 1acd28b12
+- Lean: [`Interaction.replace_accepted`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Replacement.lean#L149), [`ResourceInteraction.flow_replace_perm`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean#L262), [`ResourceInteraction.signedEdge_replace`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean#L129), [`ResourceInteraction.signedOrder_replace`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean#L180), [`Interaction.replace_factors_of_principal`](../../../transcendental-syntax/TranscendentalSyntax/Execution/ReplacementResolvent.lean#L57), [`Interaction.instanceOf_resolvent_replace`](../../../transcendental-syntax/TranscendentalSyntax/Execution/ReplacementResolvent.lean#L117), [`Interaction.instanceOf_resolvent_replace_of_unifier`](../../../transcendental-syntax/TranscendentalSyntax/Execution/ReplacementResolvent.lean#L131), [`ResourceInteraction.order_replace`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Replacement.lean#L132), [`ResourceInteraction.signedOrder_iff_order`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/SignedReplacement.lean#L116).
 - Cited by: [Lemma 4.9](#res-027), [Lemma 4.10](#res-028), [Lemma 4.15](#res-033), [Lemma A.43](#res-194).
-- Fingerprint `507f5c1643a76226`, proofs `c05d6cd112232d39`.
+- Fingerprint `d922d17b85931928`, proofs `c05d6cd112232d39`.
 
 ```latex
 Let $P$ and $P'$ be programmes, $R$ a set of symbols, $\Gamma$ an
@@ -608,8 +609,9 @@ $(\gamma'_1, s_{\gamma_1}(r_1))$ and $(\gamma'_2, s_{\gamma_2}(r_2))$.
     s_\gamma(r))[\theta_{\Gamma'}\sigma].
   \end{leftdisplay}
   So the unlinked occurrences of $\Gamma$ under $\theta$ form an instance
-  of $\res(\Gamma')$; in particular $\res(\Gamma)$ is an instance of
-  $\res(\Gamma')$.
+  of $\res(\Gamma')$. In particular, if the data $i'_\gamma$, $s_\gamma$
+  and $\rho_\gamma$ satisfy the first display for $\theta = \theta_\Gamma$,
+  then $\res(\Gamma)$ is an instance of $\res(\Gamma')$.
 
 \end{enumerate}
 ```
@@ -668,7 +670,7 @@ of $t_1' \eqd t_2$. Their principal product is $E := [\sy a^-(t_1[\theta]),
 
 - Label `thm:caps`; [sections/s3-composition.tex:108–116](../sections/s3-composition.tex#L108); Section 3.2 (Two compact closed subcategories).
 - Proofs: [sections/app-proofs-composition.tex:64–101](../sections/app-proofs-composition.tex#L64).
-- Status: partly Lean: for Prog at 1 of the calculus, Contraction.AtOne.CalculusProg, with its interfaces as finite types of ports and the symbols inside terms in any type, and for k = 1 or 2: the morphisms whose clauses are each [ ] or a balanced flow of rank at most k (Contraction.Configuration.Capped, through ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff) form a wide subcategory, Contraction.AtOne.CappedProg, closed under composition (Contraction.AtOne.Series.Capped.execution, by ResourceInteraction.accepted_cappedClause, where an instance of [ ] is alone and leaves [ ]), and containing the identities, the tensor products and the structure morphisms (Contraction.AtOne.cappedSeries and Contraction.Logic.ClosedSeries.homs); it is compact closed with the structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and Contraction.AtOne.CappedProg.rigidCategory, the units and counits being those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 27c46de4; by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A compact closed category, in its one set of symbols, as in the status of that theorem (Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the composites for interfaces placed in that set with disjoint images), and with it the condition on the clauses across that identification: that a morphism has each clause [ ] or a balanced flow of rank at most k exactly when its image under Contraction.AtOne.CalculusProg.homEquiv has
+- Status: partly Lean: for Prog at 1 of the calculus, Contraction.AtOne.CalculusProg, with its interfaces as finite types of ports and the symbols inside terms in any type, and for k = 1 or 2: the morphisms whose clauses are each [ ] or a balanced flow of rank at most k (Contraction.Configuration.Capped, through ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff) form a wide subcategory, Contraction.AtOne.CappedProg, closed under composition (Contraction.AtOne.Series.Capped.execution, by ResourceInteraction.accepted_cappedClause, where an instance of [ ] is alone and leaves [ ]), and containing the identities, the tensor products and the structure morphisms (Contraction.AtOne.cappedSeries and Contraction.Logic.ClosedSeries.homs); it is compact closed with the structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and Contraction.AtOne.CappedProg.rigidCategory, the units and counits being those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 27c46de4; by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A compact closed category, in its one set of symbols, as in the status of that theorem (Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the composites for interfaces placed in that set with disjoint images), and with it the condition on the clauses across that identification: that a morphism has each clause [ ] or a balanced flow of rank at most k exactly when its image under Contraction.AtOne.CalculusProg.homEquiv, the same series with its ports relabelled into that set, has each clause [ ] or a balanced flow of rank at most k
 - Lean: [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.Configuration.Capped`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L165), [`ResourceInteraction.CappedClause`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean#L62), [`ResourceClosure.cappedRule_iff`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L122), [`Contraction.AtOne.CappedProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L282), [`Contraction.AtOne.Series.Capped.execution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L204), [`ResourceInteraction.accepted_cappedClause`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/CappedProgrammes.lean#L164), [`Contraction.AtOne.cappedSeries`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L264), [`Contraction.Logic.ClosedSeries.homs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean#L122), [`Contraction.AtOne.CappedProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L291), [`Contraction.AtOne.CappedProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L298), [`Contraction.Logic.ClosedSeries.coevaluation_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean#L185), [`Contraction.Logic.ClosedSeries.evaluation_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean#L189), [`Contraction.AtOne.CappedProg.scalarEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L359), [`Contraction.AtOne.CalculusProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L272), [`Contraction.AtOne.CalculusProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L283).
 - Cites: [Proposition 2.8](#res-009), [Theorem 3.1](#res-011).
 - Fingerprint `492f9957f169f37e`, proofs `40cbd18a2cf5af2c`.
@@ -687,7 +689,7 @@ series $\lambda \emptyconf$, for $\lambda \in [0, \infty]$.
 
 <a id="res-013"></a>
 
-- Label `thm:scanner`; [sections/s3-composition.tex:236–258](../sections/s3-composition.tex#L236); Section 3.3 (The scanner).
+- Label `thm:scanner`; [sections/s3-composition.tex:238–260](../sections/s3-composition.tex#L238); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:103–319](../sections/app-proofs-composition.tex#L103).
 - Status: Lean: (1) ResourceScanner.scanner_flows, the rank being the number of distinct variables (ResourceScanner.flowRank), and ResourceScanner.argument_bound_attained (the bound is reached); (2) ResourceScanner.scanner_execution: one class under completeness, a path through 5 * 2^D - 2 instances from the entry to the exit with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow), balanced and of rank 2^D, and Contraction.QuantitativeZeta.scanner_groupoidWeight_one, the weight 1; (3) ResourceScanner.scanner_size, with the exact counts ResourceScanner.scannerNodes_eq and ResourceScanner.bits_eq, and Contraction.ScannerSize.scanner_rank_bounds, with the bits counted as in Definition def:problems and an identifier of the least width that names the 3D + 9 symbols for each symbol and variable of an argument and for the symbol of each literal; the hidden symbol e is written p; at main 27c46de4 checked by computation: checks/composition/check.py (Appendix app:checks)
 - Lean: [`ResourceScanner.scanner_flows`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L343), [`ResourceScanner.flowRank`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L182), [`ResourceScanner.argument_bound_attained`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L166), [`ResourceScanner.scanner_execution`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Classes.lean#L350), [`ResourceScanner.fineFlow`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L59), [`Contraction.QuantitativeZeta.scanner_groupoidWeight_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L200), [`ResourceScanner.scanner_size`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L778), [`ResourceScanner.scannerNodes_eq`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L123), [`ResourceScanner.bits_eq`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L551), [`Contraction.ScannerSize.scanner_rank_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerSize.lean#L125).
@@ -724,7 +726,7 @@ For every $D \ge 0$, the scanner $\sigma_D$ has the following properties.
 
 <a id="res-014"></a>
 
-- Label `comp:ballast`; [sections/s3-composition.tex:325–343](../sections/s3-composition.tex#L325); Section 3.3 (The scanner).
+- Label `comp:ballast`; [sections/s3-composition.tex:327–345](../sections/s3-composition.tex#L327); Section 3.3 (The scanner).
 - Cites: [Theorem 3.3](#res-013).
 - Cites sections: `sec:deciding`.
 - Fingerprint `8cd8c6fb794e2597`.
@@ -753,7 +755,7 @@ the ballast.
 
 <a id="res-210"></a>
 
-- Label `comp:codes`; [sections/s3-composition.tex:360–396](../sections/s3-composition.tex#L360); Section 3.3 (The scanner).
+- Label `comp:codes`; [sections/s3-composition.tex:362–398](../sections/s3-composition.tex#L362); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:422–493](../sections/app-proofs-composition.tex#L422).
 - Status: Lean: (1) ResourceScanner.codes_flows, for three new symbols, distinct and none of a, b, e, pad, left, right and stop, and for ground ballasts written with pad, of which (a) and (b) are instances (ResourceScanner.codes_instances), the rank being the number of distinct variables (ResourceScanner.flowRank), with the size preservation of case (b) in ResourceScanner.codes_size; (2) ResourceScanner.codes_execution, for three distinct new symbols and ground ballasts: one class under completeness, a path through 5 * 2^D - 2 instances from the entry to the exit with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow) with the same replacements, balanced and of rank 2^D, and Contraction.QuantitativeZeta.codes_groupoidWeight_one, the weight 1; (3) ResourceScanner.codes_size, with the bits counted as in Definition def:problems and an identifier of four bits for each symbol and variable of an argument and for the symbol of each literal, the sizes being equalities for this count; the hidden symbol e is written p; at main dbe261d1 for (1) and (3), and at main 34894def for (2)
 - Lean: [`ResourceScanner.codes_flows`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Codes.lean#L217), [`ResourceScanner.codes_instances`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Codes.lean#L111), [`ResourceScanner.flowRank`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L182), [`ResourceScanner.codes_size`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/CodeSizes.lean#L218), [`ResourceScanner.codes_execution`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/CodeExecution.lean#L365), [`ResourceScanner.fineFlow`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L59), [`Contraction.QuantitativeZeta.codes_groupoidWeight_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerCodes.lean#L39).
@@ -803,7 +805,7 @@ where either
 
 <a id="res-211"></a>
 
-- Label `comp:branching`; [sections/s3-composition.tex:448–469](../sections/s3-composition.tex#L448); Section 3.3 (The scanner).
+- Label `comp:branching`; [sections/s3-composition.tex:450–471](../sections/s3-composition.tex#L450); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:495–539](../sections/app-proofs-composition.tex#L495).
 - Status: Lean: with br as Contraction.Residuals.br, for flows renamed apart along a path and every principal unifier, (1) Contraction.Residuals.branching_depths, for balanced flows of any rank, one flow at a time (Contraction.Residuals.mem_br_step) instead of through the regions; (2) Contraction.Residuals.holes_le_two_pow_card_br; (3) Contraction.Residuals.branching_rank_bound, the rank being the number of distinct variables, with L and L' the nodes of the left and of the right arguments of a list of flows of the path of which every flow of the path is a renaming (one flow for each class, as in the paper), Contraction.Residuals.branching_rank_bound_real (the closed form) and Contraction.Residuals.branching_rank_bound_three (k = 3); at main 27c46de4
 - Lean: [`Contraction.Residuals.br`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L142), [`Contraction.Residuals.branching_depths`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L396), [`Contraction.Residuals.mem_br_step`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L289), [`Contraction.Residuals.holes_le_two_pow_card_br`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L451), [`Contraction.Residuals.branching_rank_bound`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L591), [`Contraction.Residuals.branching_rank_bound_real`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L644), [`Contraction.Residuals.branching_rank_bound_three`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L667).
@@ -838,7 +840,7 @@ a_{n+1}^+(t')]$ is defined.
 
 <a id="res-212"></a>
 
-- Label `comp:growth`; [sections/s3-composition.tex:491–498](../sections/s3-composition.tex#L491); Section 3.3 (The scanner).
+- Label `comp:growth`; [sections/s3-composition.tex:493–500](../sections/s3-composition.tex#L493); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:541–565](../sections/app-proofs-composition.tex#L541).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.6](#res-211), [Theorem 3.5](#res-210), [Proposition 2.8](#res-009).
@@ -857,8 +859,8 @@ a_{n+1}^+(t')]$ is defined.
 
 <a id="res-015"></a>
 
-- Label `comp:split`; [sections/s3-composition.tex:526–537](../sections/s3-composition.tex#L526); Section 3.3 (The scanner).
-- Proofs: [sections/s3-composition.tex:553–572](../sections/s3-composition.tex#L553).
+- Label `comp:split`; [sections/s3-composition.tex:528–539](../sections/s3-composition.tex#L528); Section 3.3 (The scanner).
+- Proofs: [sections/s3-composition.tex:555–574](../sections/s3-composition.tex#L555).
 - Status: Lean: ResourceScanner.Split.split_composite, where e' is a new symbol (ResourceScanner.Split.q), none of the symbols of the scanner (ResourceScanner.source_symbols): rk f_D = 3 and rk g_D = 1 (ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks, the rank being the number of distinct variables), exactly one class on S under completeness (ResourceScanner.Split.split_one_class), a path from the entry to the exit through 5 * 2^D - 2 instances other than the wire and 5 * 2^D - 4 instances of the wire, with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow); Contraction.QuantitativeZeta.split_scanner_coefficient: with weights in (0, infinity), the coefficient of the class is the product of the weights of the instances of the path, in (0, infinity), and 1 when every weight is 1; at main 27c46de4
 - Lean: [`ResourceScanner.Split.split_composite`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L390), [`ResourceScanner.Split.q`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Scanner.lean#L21), [`ResourceScanner.source_symbols`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L437), [`ResourceScanner.Split.F_ranks`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L60), [`ResourceScanner.Split.G_ranks`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L81), [`ResourceScanner.Split.split_one_class`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L280), [`ResourceScanner.fineFlow`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L59), [`Contraction.QuantitativeZeta.split_scanner_coefficient`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L796).
 - Cites: [Theorem 3.3](#res-013).
@@ -882,7 +884,7 @@ product of the weights of the instances of that path, again in $(0,
 
 <a id="res-016"></a>
 
-- Label `lem:pruning`; [sections/s3-composition.tex:611–634](../sections/s3-composition.tex#L611); Section 3.4 (Pruning and polynomial residuals).
+- Label `lem:pruning`; [sections/s3-composition.tex:613–636](../sections/s3-composition.tex#L613); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:567–628](../sections/app-proofs-composition.tex#L567).
 - Status: partly Lean: prune_step (pruning defined with a flag that records a fork outside the current subtree; the flow may be nonlinear, with at most two occurrences of variables on each side and the same occurrences on both), prune_no_fork, prune_no_incomparable, at main 603d9447; by hand: proof in the paper, and part (3), with the bound (1 + m)h(h + 1)/2 + m
 - Cited by: [Theorem 3.11](#res-018), [Lemma 6.13](#res-069).
@@ -917,8 +919,8 @@ linearity and the equal sets of variables on the two sides.)
 
 <a id="res-017"></a>
 
-- Label `comp:transfer`; [sections/s3-composition.tex:675–687](../sections/s3-composition.tex#L675); Section 3.4 (Pruning and polynomial residuals).
-- Proofs: [sections/s3-composition.tex:690–703](../sections/s3-composition.tex#L690).
+- Label `comp:transfer`; [sections/s3-composition.tex:677–689](../sections/s3-composition.tex#L677); Section 3.4 (Pruning and polynomial residuals).
+- Proofs: [sections/s3-composition.tex:692–705](../sections/s3-composition.tex#L692).
 - Status: Lean principal_map, at main 603d9447
 - Cited by: [Theorem 3.11](#res-018).
 - Fingerprint `13acebb0ea853b4c`, proofs `255507a1889bf134`.
@@ -941,8 +943,8 @@ substitution $\theta'$,
 
 <a id="res-018"></a>
 
-- Label `thm:polynomial-residuals`; [sections/s3-composition.tex:709–718](../sections/s3-composition.tex#L709); Section 3.4 (Pruning and polynomial residuals).
-- Proofs: [sections/s3-composition.tex:731–745](../sections/s3-composition.tex#L731).
+- Label `thm:polynomial-residuals`; [sections/s3-composition.tex:711–720](../sections/s3-composition.tex#L711); Section 3.4 (Pruning and polynomial residuals).
+- Proofs: [sections/s3-composition.tex:733–747](../sections/s3-composition.tex#L733).
 - Status: Lean: Contraction.Residuals.polynomial_residuals, for flows renamed apart along a path and every principal unifier: the residual is balanced, of rank at most 2 as the number of distinct variables (ResourceClosure.principal_path_rank_cap), with heights at most h (Contraction.GradedFlows.balanced_products) and sizes at most (1 + m)h(h + 1)/2 + m (Contraction.Residuals.residual_nodes_le_polynomial, through the largest residual M(m, h) of Theorem "Largest residuals", not through pruning), at main 27c46de4; also, by pruning, the weaker size bound (1 + 2m)(h + 1)^2 + m for flows that need not be linear: principal_height, execution_size, principal_size, endpoint_bound and nodes_le_polynomial, at main 603d9447
 - Lean: [`Contraction.Residuals.polynomial_residuals`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PolynomialResiduals.lean#L52), [`ResourceClosure.principal_path_rank_cap`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L353), [`Contraction.GradedFlows.balanced_products`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean#L128), [`Contraction.Residuals.residual_nodes_le_polynomial`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/LargestResiduals.lean#L162).
 - Cites: [Theorem 3.1](#res-011), [Lemma 2.7](#res-008), [Lemma 3.10](#res-017), [Lemma 3.9](#res-016).
@@ -964,7 +966,7 @@ a_{n+1}^+(t')]$ is a balanced flow of rank at most $2$, and
 
 <a id="res-213"></a>
 
-- Label `comp:residual-size`; [sections/s3-composition.tex:760–772](../sections/s3-composition.tex#L760); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:residual-size`; [sections/s3-composition.tex:762–774](../sections/s3-composition.tex#L762); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:748–841](../sections/app-proofs-composition.tex#L748).
 - Status: Lean: Contraction.Residuals.largest_residuals (for h >= 1 and m >= 2h + 1, both arguments of the residual of every such path, renamed apart, have at most M(m, h) nodes, for every principal unifier, and some path reaches M(m, h) in its left argument) and Contraction.Residuals.residual_witness (the path of the paper, of h(h + 1)/2 flows with the one symbol c besides their variables, has a principal unifier, and every principal unifier gives it a residual whose left argument has M(m, h) nodes), at main 1bf154c4; Contraction.Residuals.residual_witness_reversed (the reversed path has a principal unifier too, and every principal unifier gives it a residual whose right argument has M(m, h) nodes), at main 27c46de4; Contraction.Residuals.witness_flows_distinct (the flows of the witness are distinct: no one of them is a renaming of another, even for a substitution that sends variables to variables without being one-to-one, Contraction.Residuals.IsRenaming, and the same for the reversed path), at main 27c46de4 checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
 - Lean: [`Contraction.Residuals.largest_residuals`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L634), [`Contraction.Residuals.residual_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L597), [`Contraction.Residuals.residual_witness_reversed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L616), [`Contraction.Residuals.witness_flows_distinct`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WitnessFlows.lean#L193), [`Contraction.Residuals.IsRenaming`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L575).
@@ -989,7 +991,7 @@ argument.
 
 <a id="res-214"></a>
 
-- Label `comp:closed-forms`; [sections/s3-composition.tex:832–839](../sections/s3-composition.tex#L832); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:closed-forms`; [sections/s3-composition.tex:834–841](../sections/s3-composition.tex#L834); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:843–858](../sections/app-proofs-composition.tex#L843).
 - Status: Lean: Contraction.Residuals.largestResidual_two_mul_add_one (3 M(2h + 1, h) = h^3 + 5h + 3, for every h) and Contraction.Residuals.largestResidual_eq_pow_iff (for h >= 2 and m >= 2h + 1, M(m, h) = 2^(h+1) - 1 exactly when m >= 2^(h-1) + 3), with M(m, h) as in Theorem "Largest residuals" (Contraction.Residuals.largestResidual), at main 1bf154c4
 - Lean: [`Contraction.Residuals.largestResidual_two_mul_add_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosedForms.lean#L65), [`Contraction.Residuals.largestResidual_eq_pow_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosedForms.lean#L137), [`Contraction.Residuals.largestResidual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualCounts.lean#L66).
@@ -1008,7 +1010,7 @@ argument.
 
 <a id="res-215"></a>
 
-- Label `comp:tightness`; [sections/s3-composition.tex:858–870](../sections/s3-composition.tex#L858); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:tightness`; [sections/s3-composition.tex:860–872](../sections/s3-composition.tex#L860); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:860–897](../sections/app-proofs-composition.tex#L860).
 - Status: by hand, proof in the paper
 - Fingerprint `551f7b4d762c4eeb`, proofs `ccb5da04bd9d5039`.
@@ -1248,8 +1250,9 @@ $N(u)$ of $u$ is its flow part $u_{\fl}$ with the masked flows removed.
 <a id="res-026"></a>
 
 - Label `thm:normal-form`; [sections/s4-focus.tex:561–579](../sections/s4-focus.tex#L561); Section 4.5 (The normal form).
-- Proofs: [sections/s4-focus.tex:585–611](../sections/s4-focus.tex#L585).
-- Status: partly Lean: indexed_normal_iff (parts (1) and (2), as one equivalence, a flow packed as one term, with an explicit supply of new symbols), at main 603d9447; by hand: parts (3) and (4), and the proof in the paper
+- Proofs: [sections/s4-focus.tex:602–628](../sections/s4-focus.tex#L602).
+- Status: Lean: a finite flat point read as a finite family of flows packed as terms, two of them the same when their coefficients agree on every class up to variants, and the coefficient of the empty configuration not modelled: Contraction.QuantitativeZeta.indexed_normal_iff (part (2)) and Contraction.QuantitativeZeta.normalRank_minimal with Contraction.QuantitativeZeta.indexed_normal_iff (the rank, of a presentation) at main 603d9447; at 9f4256f5b, Contraction.QuantitativeZeta.indexedZeta_normalSupport with Contraction.QuantitativeZeta.aggregate_normalSupport (part (1), first clause), Contraction.QuantitativeZeta.indexedZeta_eq_of_indexedNormal (part (1), second clause), Contraction.QuantitativeZeta.indexedZeta_normalSupport, Contraction.QuantitativeZeta.aggregate_normalSupport and Contraction.QuantitativeZeta.indexedNormal_normalSupport (part (3), existence), Contraction.QuantitativeZeta.normal_unique (part (3), uniqueness), Contraction.QuantitativeZeta.aggregate_eq_indexedNormal and Contraction.QuantitativeZeta.normal_minimises (part (4), for the measures of the coefficients that cannot grow when classes are deleted) and Contraction.QuantitativeZeta.flowNumber_normal_le (the number of flows); part (2), uniqueness in part (3) and part (4) with an explicit supply of new symbols
+- Lean: [`Contraction.QuantitativeZeta.indexed_normal_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/NormalForms.lean#L655), [`Contraction.QuantitativeZeta.normalRank_minimal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L746), [`Contraction.QuantitativeZeta.indexedZeta_normalSupport`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L781), [`Contraction.QuantitativeZeta.aggregate_normalSupport`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L844), [`Contraction.QuantitativeZeta.indexedZeta_eq_of_indexedNormal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/NormalFormUniqueness.lean#L58), [`Contraction.QuantitativeZeta.indexedNormal_normalSupport`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L870), [`Contraction.QuantitativeZeta.normal_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/NormalFormUniqueness.lean#L83), [`Contraction.QuantitativeZeta.aggregate_eq_indexedNormal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/NormalFormUniqueness.lean#L107), [`Contraction.QuantitativeZeta.normal_minimises`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/NormalFormUniqueness.lean#L119), [`Contraction.QuantitativeZeta.flowNumber_normal_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/NormalFormUniqueness.lean#L135).
 - Cited by: [Theorem 4.12](#res-030), [Theorem 4.17](#res-035), [Proposition 4.28](#res-176), [Proposition 4.33](#res-039), [Remark 6.7](#res-063), [Lemma A.11](#res-129).
 - Fingerprint `1670c6cd7137fbee`, proofs `019e1f691760cba7`.
 
@@ -1277,7 +1280,7 @@ Parts~(2) to~(4) use that the set of symbols is infinite.
 
 <a id="res-027"></a>
 
-- Label `focus:rerouting`; [sections/s4-focus.tex:646–652](../sections/s4-focus.tex#L646); Section 4.5 (The normal form).
+- Label `focus:rerouting`; [sections/s4-focus.tex:663–669](../sections/s4-focus.tex#L663); Section 4.5 (The normal form).
 - Proofs: [sections/app-proofs-focus.tex:71–107](../sections/app-proofs-focus.tex#L71).
 - Status: partly Lean: contextual_normal_adequacy (families of flows with equal normal forms have equal coefficients of [ ] in every clause context and on every set of symbols; here applied to u_fl and N(u)), at main 603d9447; by hand: proof in the paper
 - Cites: [Lemma 2.9](#res-010).
@@ -1296,8 +1299,8 @@ Let $u$ be a finite flat point and $x$ any test of $R$. Then $\Phi_x(u) =
 
 <a id="res-028"></a>
 
-- Label `focus:marked-support`; [sections/s4-focus.tex:702–718](../sections/s4-focus.tex#L702); Section 4.6 (The transport theorem).
-- Proofs: [sections/s4-focus.tex:721–740](../sections/s4-focus.tex#L721).
+- Label `focus:marked-support`; [sections/s4-focus.tex:719–735](../sections/s4-focus.tex#L719); Section 4.6 (The transport theorem).
+- Proofs: [sections/s4-focus.tex:738–757](../sections/s4-focus.tex#L738).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.9](#res-010).
 - Cited by: [Lemma 4.15](#res-033), [Theorem 4.17](#res-035).
@@ -1325,7 +1328,7 @@ Let $u$ and $v$ be finite flat points and $x$ a test of $R$.
 
 <a id="res-029"></a>
 
-- Label `def:normal-at-focus`; [sections/s4-focus.tex:771–786](../sections/s4-focus.tex#L771); Section 4.6 (The transport theorem).
+- Label `def:normal-at-focus`; [sections/s4-focus.tex:788–803](../sections/s4-focus.tex#L788); Section 4.6 (The transport theorem).
 - Cites: [Proposition 4.5](#res-023).
 - Fingerprint `b44fe11b8e20c668`.
 
@@ -1350,8 +1353,8 @@ the same regime and have the same datum.
 
 <a id="res-030"></a>
 
-- Label `thm:transport`; [sections/s4-focus.tex:826–841](../sections/s4-focus.tex#L826); Section 4.6 (The transport theorem).
-- Proofs: [sections/s4-focus.tex:849–866](../sections/s4-focus.tex#L849), [sections/s4-focus.tex:1068–1093](../sections/s4-focus.tex#L1068).
+- Label `thm:transport`; [sections/s4-focus.tex:843–858](../sections/s4-focus.tex#L843); Section 4.6 (The transport theorem).
+- Proofs: [sections/s4-focus.tex:866–883](../sections/s4-focus.tex#L866), [sections/s4-focus.tex:1085–1110](../sections/s4-focus.tex#L1085).
 - Status: partly Lean: finite_focus_all_iff, goi_focus_iff and unit_focus_all_iff (F_fin, F_GoI and F_1, for the coefficient of [ ] against every clause context and on every set of symbols, with an explicit supply of new symbols), at main 603d9447; by hand: the transport to the tests of [III], the foci F_[ ] and F_set, the regime rule, and the proof in the paper
 - Cites: [Theorem 4.17](#res-035), [Lemma 4.9](#res-027), [Proposition 4.4](#res-022), [Theorem 4.8](#res-026).
 - Cites sections: `focus:order-sec`.
@@ -1379,8 +1382,8 @@ $\Fe$.
 
 <a id="res-031"></a>
 
-- Label `focus:support`; [sections/s4-focus.tex:886–904](../sections/s4-focus.tex#L886); Section 4.6 (The transport theorem).
-- Proofs: [sections/s4-focus.tex:907–924](../sections/s4-focus.tex#L907).
+- Label `focus:support`; [sections/s4-focus.tex:903–921](../sections/s4-focus.tex#L903); Section 4.6 (The transport theorem).
+- Proofs: [sections/s4-focus.tex:924–941](../sections/s4-focus.tex#L924).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.4](#res-022).
 - Fingerprint `c0daac84b30154bb`, proofs `a9231d88f4f2ebc4`.
@@ -1409,7 +1412,7 @@ Let the weights lie in $[0, \infty]$.
 
 <a id="res-032"></a>
 
-- Label `focus:def-flow-order`; [sections/s4-focus.tex:975–979](../sections/s4-focus.tex#L975); Section 4.7 (The order at a focus).
+- Label `focus:def-flow-order`; [sections/s4-focus.tex:992–996](../sections/s4-focus.tex#L992); Section 4.7 (The order at a focus).
 - Fingerprint `6ba6846ed47fcf50`.
 
 ```latex
@@ -1422,8 +1425,8 @@ of $R$ without plain terms with $\Phi_x(v) < \infty$ has $\Phi_x(u) <
 
 <a id="res-033"></a>
 
-- Label `focus:replacement`; [sections/s4-focus.tex:986–992](../sections/s4-focus.tex#L986); Section 4.7 (The order at a focus).
-- Proofs: [sections/s4-focus.tex:995–1005](../sections/s4-focus.tex#L995).
+- Label `focus:replacement`; [sections/s4-focus.tex:1003–1009](../sections/s4-focus.tex#L1003); Section 4.7 (The order at a focus).
+- Proofs: [sections/s4-focus.tex:1012–1022](../sections/s4-focus.tex#L1012).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.10](#res-028), [Lemma 2.9](#res-010).
 - Cited by: [Theorem 4.17](#res-035).
@@ -1441,8 +1444,8 @@ a ground pair $(t, t')$ with $\gw{w}(t, t') = \infty$, then $\Phi_x(w) =
 
 <a id="res-034"></a>
 
-- Label `focus:padding`; [sections/s4-focus.tex:1007–1014](../sections/s4-focus.tex#L1007); Section 4.7 (The order at a focus).
-- Proofs: [sections/s4-focus.tex:1017–1022](../sections/s4-focus.tex#L1017).
+- Label `focus:padding`; [sections/s4-focus.tex:1024–1031](../sections/s4-focus.tex#L1024); Section 4.7 (The order at a focus).
+- Proofs: [sections/s4-focus.tex:1034–1039](../sections/s4-focus.tex#L1034).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 4.17](#res-035).
 - Fingerprint `0c60cfb5cb3799f3`, proofs `e1c7fb70997b366e`.
@@ -1460,7 +1463,7 @@ them, the flows of $w_2$.
 
 <a id="res-035"></a>
 
-- Label `thm:order`; [sections/s4-focus.tex:1024–1050](../sections/s4-focus.tex#L1024); Section 4.7 (The order at a focus).
+- Label `thm:order`; [sections/s4-focus.tex:1041–1067](../sections/s4-focus.tex#L1041); Section 4.7 (The order at a focus).
 - Proofs: [sections/app-proofs-focus.tex:109–219](../sections/app-proofs-focus.tex#L109).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.4](#res-022), [Lemma 4.15](#res-033), [Lemma 4.10](#res-028), [Theorem 4.8](#res-026), [Lemma 4.9](#res-027), [Lemma 4.16](#res-034).
@@ -1500,8 +1503,8 @@ and the infinite set of symbols of \compIII.
 
 <a id="res-036"></a>
 
-- Label `focus:rectangle-probe`; [sections/s4-focus.tex:1149–1159](../sections/s4-focus.tex#L1149); Section 4.8 (The flow order).
-- Proofs: [sections/s4-focus.tex:1162–1172](../sections/s4-focus.tex#L1162).
+- Label `focus:rectangle-probe`; [sections/s4-focus.tex:1166–1176](../sections/s4-focus.tex#L1166); Section 4.8 (The flow order).
+- Proofs: [sections/s4-focus.tex:1179–1189](../sections/s4-focus.tex#L1179).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.4](#res-022).
 - Cited by: [Theorem 4.20](#res-037), [Lemma A.8](#res-126).
@@ -1523,8 +1526,8 @@ Let $w$ be a finite flat point, $(t, t')$ a rectangle and $\lambda \in (0,
 
 <a id="res-160"></a>
 
-- Label `focus:pattern-probe`; [sections/s4-focus.tex:1174–1182](../sections/s4-focus.tex#L1174); Section 4.8 (The flow order).
-- Proofs: [sections/s4-focus.tex:1185–1199](../sections/s4-focus.tex#L1185).
+- Label `focus:pattern-probe`; [sections/s4-focus.tex:1191–1199](../sections/s4-focus.tex#L1191); Section 4.8 (The flow order).
+- Proofs: [sections/s4-focus.tex:1202–1216](../sections/s4-focus.tex#L1202).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.9](#res-027), [Proposition 4.4](#res-022).
 - Cited by: [Theorem 4.21](#res-161), [Theorem 4.29](#res-162), [Corollary 4.40](#res-165).
@@ -1544,7 +1547,7 @@ with the sum $W$, and $\lambda W < 1$, then
 
 <a id="res-037"></a>
 
-- Label `focus:flow-chain`; [sections/s4-focus.tex:1201–1219](../sections/s4-focus.tex#L1201); Section 4.8 (The flow order).
+- Label `focus:flow-chain`; [sections/s4-focus.tex:1218–1236](../sections/s4-focus.tex#L1218); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:261–348](../sections/app-proofs-focus.tex#L261).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.9](#res-027), [Proposition 4.18](#res-036), [Proposition 4.22](#res-038), [Proposition 4.34](#res-124).
@@ -1575,7 +1578,7 @@ fails for (iii).
 
 <a id="res-161"></a>
 
-- Label `focus:patterns`; [sections/s4-focus.tex:1267–1280](../sections/s4-focus.tex#L1267); Section 4.8 (The flow order).
+- Label `focus:patterns`; [sections/s4-focus.tex:1284–1297](../sections/s4-focus.tex#L1284); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:616–634](../sections/app-proofs-focus.tex#L616).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Lemma A.8](#res-126), [Proposition 4.19](#res-160).
@@ -1601,7 +1604,7 @@ Let $u$ and $v$ be finite flat points of $R$.
 
 <a id="res-038"></a>
 
-- Label `focus:constant-factor`; [sections/s4-focus.tex:1303–1315](../sections/s4-focus.tex#L1303); Section 4.8 (The flow order).
+- Label `focus:constant-factor`; [sections/s4-focus.tex:1320–1332](../sections/s4-focus.tex#L1320); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:350–422](../sections/app-proofs-focus.tex#L350).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.4](#res-022).
@@ -1626,7 +1629,7 @@ so $u \sqsubseteq v$. Yet for $0 < \lambda < \frac12$ the test $x_\lambda
 
 <a id="res-122"></a>
 
-- Label `focus:anchors`; [sections/s4-focus.tex:1355–1383](../sections/s4-focus.tex#L1355); Section 4.8 (The flow order).
+- Label `focus:anchors`; [sections/s4-focus.tex:1372–1400](../sections/s4-focus.tex#L1372); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:636–741](../sections/app-proofs-focus.tex#L636).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Lemma A.11](#res-129), [Lemma A.9](#res-127), [Lemma A.10](#res-128), [Lemma A.8](#res-126).
@@ -1667,8 +1670,8 @@ plan into $V$.
 
 <a id="res-123"></a>
 
-- Label `focus:rectangular-cases`; [sections/s4-focus.tex:1413–1419](../sections/s4-focus.tex#L1413); Section 4.8 (The flow order).
-- Proofs: [sections/s4-focus.tex:1422–1431](../sections/s4-focus.tex#L1422).
+- Label `focus:rectangular-cases`; [sections/s4-focus.tex:1430–1436](../sections/s4-focus.tex#L1430); Section 4.8 (The flow order).
+- Proofs: [sections/s4-focus.tex:1439–1448](../sections/s4-focus.tex#L1439).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.23](#res-122), [Lemma A.11](#res-129).
 - Cited by: [Example 4.27](#res-175), [Corollary 4.40](#res-165), [Theorem 4.48](#res-168).
@@ -1686,7 +1689,7 @@ is a flow of $N(v)$, with any weight.
 
 <a id="res-170"></a>
 
-- Label `focus:two-flows`; [sections/s4-focus.tex:1437–1446](../sections/s4-focus.tex#L1437); Section 4.8 (The flow order).
+- Label `focus:two-flows`; [sections/s4-focus.tex:1454–1463](../sections/s4-focus.tex#L1454); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:743–762](../sections/app-proofs-focus.tex#L743).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Lemma A.11](#res-129).
@@ -1707,7 +1710,7 @@ $N(u)(U_2) \le w_2$.
 
 <a id="res-174"></a>
 
-- Label `focus:one-unanchored`; [sections/s4-focus.tex:1488–1497](../sections/s4-focus.tex#L1488); Section 4.8 (The flow order).
+- Label `focus:one-unanchored`; [sections/s4-focus.tex:1505–1514](../sections/s4-focus.tex#L1505); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:764–789](../sections/app-proofs-focus.tex#L764).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.23](#res-122), [Lemma A.10](#res-128).
@@ -1729,7 +1732,7 @@ $\max(1, f_1/(w_A - f_2))$, and $u \sqsubseteq v$.
 
 <a id="res-175"></a>
 
-- Label `focus:half-ground`; [sections/s4-focus.tex:1507–1525](../sections/s4-focus.tex#L1507); Section 4.8 (The flow order).
+- Label `focus:half-ground`; [sections/s4-focus.tex:1524–1542](../sections/s4-focus.tex#L1524); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:791–840](../sections/app-proofs-focus.tex#L791).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Corollary 4.26](#res-174), [Theorem 4.30](#res-178), [Corollary 4.24](#res-123), [Proposition 4.33](#res-039), [Theorem 4.21](#res-161), [Theorem 4.29](#res-162).
@@ -1759,7 +1762,7 @@ Proposition~\ref{focus:flow-special} applies.
 
 <a id="res-176"></a>
 
-- Label `focus:linear-bound`; [sections/s4-focus.tex:1536–1558](../sections/s4-focus.tex#L1536); Section 4.8 (The flow order).
+- Label `focus:linear-bound`; [sections/s4-focus.tex:1553–1575](../sections/s4-focus.tex#L1553); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:842–898](../sections/app-proofs-focus.tex#L842).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.26](#res-174), [Theorem 4.23](#res-122), [Theorem 4.8](#res-026), [Lemma 4.3](#res-021), [Lemma A.11](#res-129), [Lemma A.9](#res-127), [Proposition 4.31](#res-163), [Lemma A.7](#res-125).
@@ -1794,7 +1797,7 @@ the assumption $f_2 < w_A$.
 
 <a id="res-162"></a>
 
-- Label `focus:least-constant`; [sections/s4-focus.tex:1580–1598](../sections/s4-focus.tex#L1580); Section 4.8 (The flow order).
+- Label `focus:least-constant`; [sections/s4-focus.tex:1597–1615](../sections/s4-focus.tex#L1597); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:900–939](../sections/app-proofs-focus.tex#L900).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.21](#res-161), [Proposition 4.19](#res-160), [Lemma A.11](#res-129), [Lemma A.8](#res-126).
@@ -1825,7 +1828,7 @@ and let $\rho$ be their pattern ratio.
 
 <a id="res-178"></a>
 
-- Label `focus:overloaded`; [sections/s4-focus.tex:1638–1687](../sections/s4-focus.tex#L1638); Section 4.8 (The flow order).
+- Label `focus:overloaded`; [sections/s4-focus.tex:1655–1704](../sections/s4-focus.tex#L1655); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:941–954](../sections/app-proofs-focus.tex#L941), [sections/app-proofs-focus.tex:956–1029](../sections/app-proofs-focus.tex#L956), [sections/app-proofs-focus.tex:1031–1100](../sections/app-proofs-focus.tex#L1031), [sections/app-proofs-focus.tex:1102–1331](../sections/app-proofs-focus.tex#L1102), [sections/app-proofs-focus.tex:1550–1617](../sections/app-proofs-focus.tex#L1550), [sections/app-proofs-focus.tex:2172–2215](../sections/app-proofs-focus.tex#L2172).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.21](#res-161), [Theorem 4.29](#res-162), [Theorem 4.42](#res-179), [Lemma A.11](#res-129), [Lemma A.9](#res-127), [Lemma A.8](#res-126), [Lemma A.10](#res-128), [Lemma A.7](#res-125), [Lemma A.13](#res-169), [Lemma 4.3](#res-021).
@@ -1887,7 +1890,7 @@ symbols of \compIII.
 
 <a id="res-163"></a>
 
-- Label `focus:scaled`; [sections/s4-focus.tex:1741–1755](../sections/s4-focus.tex#L1741); Section 4.8 (The flow order).
+- Label `focus:scaled`; [sections/s4-focus.tex:1758–1772](../sections/s4-focus.tex#L1758); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2217–2252](../sections/app-proofs-focus.tex#L2217).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.11](#res-129), [Lemma A.10](#res-128).
@@ -1914,7 +1917,7 @@ f_v(\lambda)$ for all $\lambda \in (0, \Lambda]$. If $0 < \lambda_v <
 
 <a id="res-171"></a>
 
-- Label `focus:rational-tests`; [sections/s4-focus.tex:1777–1791](../sections/s4-focus.tex#L1777); Section 4.8 (The flow order).
+- Label `focus:rational-tests`; [sections/s4-focus.tex:1794–1808](../sections/s4-focus.tex#L1794); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2254–2280](../sections/app-proofs-focus.tex#L2254).
 - Status: by hand, proof in the paper
 - Fingerprint `74a8d753815907e8`, proofs `276ba992f5f792dc`.
@@ -1939,7 +1942,7 @@ terms with $\Phi_x(v) < \infty$ and $\Phi_x(u) = \infty$. Then
 
 <a id="res-039"></a>
 
-- Label `focus:flow-special`; [sections/s4-focus.tex:1816–1836](../sections/s4-focus.tex#L1816); Section 4.8 (The flow order).
+- Label `focus:flow-special`; [sections/s4-focus.tex:1833–1853](../sections/s4-focus.tex#L1833); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2282–2325](../sections/app-proofs-focus.tex#L2282).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.8](#res-026), [Lemma 4.3](#res-021), [Theorem 4.21](#res-161).
@@ -1972,7 +1975,7 @@ symbols of \compIII.
 
 <a id="res-124"></a>
 
-- Label `focus:tape`; [sections/s4-focus.tex:1865–1889](../sections/s4-focus.tex#L1865); Section 4.8 (The flow order).
+- Label `focus:tape`; [sections/s4-focus.tex:1882–1906](../sections/s4-focus.tex#L1882); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2327–2515](../sections/app-proofs-focus.tex#L2327).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Proposition 4.4](#res-022), [Theorem 4.39](#res-164), [Proposition 4.41](#res-166).
@@ -2009,7 +2012,7 @@ shows that $u \not\sqsubseteq v$: condition (4) holds, and (3) fails.
 
 <a id="res-293"></a>
 
-- Label `focus:segments`; [sections/s4-focus.tex:1985–2014](../sections/s4-focus.tex#L1985); Section 4.8 (The flow order).
+- Label `focus:segments`; [sections/s4-focus.tex:2002–2031](../sections/s4-focus.tex#L2002); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:1861–1967](../sections/app-proofs-focus.tex#L1861).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.30](#res-178), [Lemma A.13](#res-169).
@@ -2051,7 +2054,7 @@ Theorem~\ref{focus:overloaded}(6), now with $r \le 1$.
 
 <a id="res-294"></a>
 
-- Label `focus:two-sided`; [sections/s4-focus.tex:2047–2059](../sections/s4-focus.tex#L2047); Section 4.8 (The flow order).
+- Label `focus:two-sided`; [sections/s4-focus.tex:2064–2076](../sections/s4-focus.tex#L2064); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:1969–2032](../sections/app-proofs-focus.tex#L1969).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.21](#res-161).
@@ -2075,8 +2078,8 @@ skeletons whose cycle passes all its slots in one direction.
 
 <a id="res-295"></a>
 
-- Label `focus:sandwich`; [sections/s4-focus.tex:2072–2077](../sections/s4-focus.tex#L2072); Section 4.8 (The flow order).
-- Proofs: [sections/s4-focus.tex:2080–2088](../sections/s4-focus.tex#L2080), [sections/app-proofs-focus.tex:2034–2170](../sections/app-proofs-focus.tex#L2034).
+- Label `focus:sandwich`; [sections/s4-focus.tex:2089–2094](../sections/s4-focus.tex#L2089); Section 4.8 (The flow order).
+- Proofs: [sections/s4-focus.tex:2097–2105](../sections/s4-focus.tex#L2097), [sections/app-proofs-focus.tex:2034–2170](../sections/app-proofs-focus.tex#L2034).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.35](#res-293), [Theorem 4.23](#res-122), [Theorem 4.30](#res-178).
 - Cited by: [Proposition 4.38](#res-296).
@@ -2093,7 +2096,7 @@ constant $K$; and likewise skeleton by skeleton.
 
 <a id="res-296"></a>
 
-- Label `focus:other-flows`; [sections/s4-focus.tex:2090–2146](../sections/s4-focus.tex#L2090); Section 4.8 (The flow order).
+- Label `focus:other-flows`; [sections/s4-focus.tex:2107–2163](../sections/s4-focus.tex#L2107); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2034–2170](../sections/app-proofs-focus.tex#L2034).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.35](#res-293), [Lemma 4.37](#res-295), [Theorem 4.23](#res-122), [Theorem 4.30](#res-178).
@@ -2161,7 +2164,7 @@ constant given, so that $u \sqsubseteq v$.
 
 <a id="res-164"></a>
 
-- Label `focus:bulk`; [sections/s4-focus.tex:2187–2223](../sections/s4-focus.tex#L2187); Section 4.8 (The flow order).
+- Label `focus:bulk`; [sections/s4-focus.tex:2204–2240](../sections/s4-focus.tex#L2204); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2517–2617](../sections/app-proofs-focus.tex#L2517).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.34](#res-124), [Theorem 4.20](#res-037), [Lemma A.10](#res-128), [Proposition 4.4](#res-022).
@@ -2210,8 +2213,8 @@ Proposition~\ref{focus:tape}.
 
 <a id="res-165"></a>
 
-- Label `focus:few-slots`; [sections/s4-focus.tex:2255–2279](../sections/s4-focus.tex#L2255); Section 4.8 (The flow order).
-- Proofs: [sections/s4-focus.tex:2282–2318](../sections/s4-focus.tex#L2282).
+- Label `focus:few-slots`; [sections/s4-focus.tex:2272–2296](../sections/s4-focus.tex#L2272); Section 4.8 (The flow order).
+- Proofs: [sections/s4-focus.tex:2299–2335](../sections/s4-focus.tex#L2299).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.39](#res-164), [Proposition 4.22](#res-038), [Theorem 4.20](#res-037), [Lemma A.10](#res-128), [Proposition 4.19](#res-160), [Theorem 4.21](#res-161), [Corollary 4.24](#res-123).
 - Fingerprint `e7488f05e0024756`, proofs `759535f58ea29dd3`.
@@ -2246,7 +2249,7 @@ weights.
 
 <a id="res-166"></a>
 
-- Label `focus:one-clause`; [sections/s4-focus.tex:2350–2366](../sections/s4-focus.tex#L2350); Section 4.8 (The flow order).
+- Label `focus:one-clause`; [sections/s4-focus.tex:2367–2383](../sections/s4-focus.tex#L2367); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2619–2681](../sections/app-proofs-focus.tex#L2619).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Proposition 4.4](#res-022), [Proposition 4.34](#res-124).
@@ -2275,7 +2278,7 @@ shows that $u \not\sqsubseteq v$.
 
 <a id="res-179"></a>
 
-- Label `focus:diagonal`; [sections/s4-focus.tex:2409–2525](../sections/s4-focus.tex#L2409); Section 4.8 (The flow order).
+- Label `focus:diagonal`; [sections/s4-focus.tex:2426–2542](../sections/s4-focus.tex#L2426); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2683–2776](../sections/app-proofs-focus.tex#L2683), [sections/app-proofs-focus.tex:2778–2906](../sections/app-proofs-focus.tex#L2778), [sections/app-proofs-focus.tex:2908–2957](../sections/app-proofs-focus.tex#L2908), [sections/app-proofs-focus.tex:2959–3055](../sections/app-proofs-focus.tex#L2959), [sections/app-proofs-focus.tex:3057–3111](../sections/app-proofs-focus.tex#L3057), [sections/app-proofs-focus.tex:3113–3126](../sections/app-proofs-focus.tex#L3113), [sections/app-proofs-focus.tex:3128–3215](../sections/app-proofs-focus.tex#L3128), [sections/app-proofs-focus.tex:3217–3279](../sections/app-proofs-focus.tex#L3217), [sections/app-proofs-focus.tex:3281–3498](../sections/app-proofs-focus.tex#L3281), [sections/app-proofs-focus.tex:3500–3693](../sections/app-proofs-focus.tex#L3500), [sections/app-proofs-focus.tex:3695–3758](../sections/app-proofs-focus.tex#L3695), [sections/app-proofs-focus.tex:3878–3962](../sections/app-proofs-focus.tex#L3878), [sections/app-proofs-focus.tex:3964–4170](../sections/app-proofs-focus.tex#L3964), [sections/app-proofs-focus.tex:4275–4358](../sections/app-proofs-focus.tex#L4275).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Proposition 4.28](#res-176), [Lemma A.13](#res-169), [Theorem 4.21](#res-161), [Theorem 4.30](#res-178), [Lemma 4.9](#res-027), [Proposition 4.4](#res-022), [Proposition 4.43](#res-290).
@@ -2404,7 +2407,7 @@ e\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.
 
 <a id="res-290"></a>
 
-- Label `focus:clash-count`; [sections/s4-focus.tex:2652–2661](../sections/s4-focus.tex#L2652); Section 4.8 (The flow order).
+- Label `focus:clash-count`; [sections/s4-focus.tex:2669–2678](../sections/s4-focus.tex#L2669); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:4257–4273](../sections/app-proofs-focus.tex#L4257).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.42](#res-179).
@@ -2426,7 +2429,7 @@ M(s_2, s_2)$ and
 
 <a id="res-291"></a>
 
-- Label `focus:reach-below`; [sections/s4-focus.tex:2777–2802](../sections/s4-focus.tex#L2777); Section 4.8 (The flow order).
+- Label `focus:reach-below`; [sections/s4-focus.tex:2794–2819](../sections/s4-focus.tex#L2794); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:4360–4438](../sections/app-proofs-focus.tex#L4360).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.42](#res-179), [Theorem 4.20](#res-037), [Lemma A.12](#res-297), [Lemma A.13](#res-169).
@@ -2464,7 +2467,7 @@ $F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := (q, q')$.
 
 <a id="res-292"></a>
 
-- Label `focus:least-below`; [sections/s4-focus.tex:2805–2816](../sections/s4-focus.tex#L2805); Section 4.8 (The flow order).
+- Label `focus:least-below`; [sections/s4-focus.tex:2822–2833](../sections/s4-focus.tex#L2822); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:4360–4438](../sections/app-proofs-focus.tex#L4360).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.42](#res-179), [Theorem 4.44](#res-291), [Lemma A.12](#res-297), [Lemma A.13](#res-169).
@@ -2487,7 +2490,7 @@ exchanged if $a < b$, has the skeleton constant $K_<$. At $(a, b, g) =
 
 <a id="res-298"></a>
 
-- Label `focus:permuted`; [sections/s4-focus.tex:2833–2863](../sections/s4-focus.tex#L2833); Section 4.8 (The flow order).
+- Label `focus:permuted`; [sections/s4-focus.tex:2850–2880](../sections/s4-focus.tex#L2850); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:4440–4511](../sections/app-proofs-focus.tex#L4440).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.42](#res-179), [Theorem 4.20](#res-037), [Proposition 4.43](#res-290), [Theorem 4.44](#res-291), [Lemma A.13](#res-169).
@@ -2529,7 +2532,7 @@ $F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := (q, q')$.
 
 <a id="res-167"></a>
 
-- Label `focus:separation`; [sections/s4-focus.tex:2898–2920](../sections/s4-focus.tex#L2898); Section 4.9 (Deciding the flow order).
+- Label `focus:separation`; [sections/s4-focus.tex:2915–2937](../sections/s4-focus.tex#L2915); Section 4.9 (Deciding the flow order).
 - Proofs: [sections/app-proofs-focus.tex:4565–4613](../sections/app-proofs-focus.tex#L4565).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.3](#res-021), [Lemma A.13](#res-169).
@@ -2564,7 +2567,7 @@ $r_j$ is linear.
 
 <a id="res-168"></a>
 
-- Label `focus:deciding`; [sections/s4-focus.tex:2923–2962](../sections/s4-focus.tex#L2923); Section 4.9 (Deciding the flow order).
+- Label `focus:deciding`; [sections/s4-focus.tex:2940–2979](../sections/s4-focus.tex#L2940); Section 4.9 (Deciding the flow order).
 - Proofs: [sections/app-proofs-focus.tex:4689–4744](../sections/app-proofs-focus.tex#L4689).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Corollary 4.24](#res-123), [Theorem 4.21](#res-161), [Proposition 4.47](#res-167).
@@ -2615,7 +2618,7 @@ $\infty$.
 
 <a id="res-172"></a>
 
-- Label `focus:linear-positives`; [sections/s4-focus.tex:2995–3046](../sections/s4-focus.tex#L2995); Section 4.9 (Deciding the flow order).
+- Label `focus:linear-positives`; [sections/s4-focus.tex:3012–3063](../sections/s4-focus.tex#L3012); Section 4.9 (Deciding the flow order).
 - Proofs: [sections/app-proofs-focus.tex:4746–4931](../sections/app-proofs-focus.tex#L4746).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.13](#res-169), [Proposition 4.47](#res-167).
@@ -2679,7 +2682,7 @@ Let $t_1, \dots, t_k$ be linear terms of height at most $D$, with $k \ge
 
 <a id="res-177"></a>
 
-- Label `focus:sep-heights`; [sections/s4-focus.tex:3073–3095](../sections/s4-focus.tex#L3073); Section 4.9 (Deciding the flow order).
+- Label `focus:sep-heights`; [sections/s4-focus.tex:3090–3112](../sections/s4-focus.tex#L3090); Section 4.9 (Deciding the flow order).
 - Proofs: [sections/app-proofs-focus.tex:4964–5040](../sections/app-proofs-focus.tex#L4964).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.49](#res-172), [Lemma A.13](#res-169).
@@ -2713,7 +2716,7 @@ of the $B_j$, nor where $N$ is the largest height of the terms $(A_j,
 
 <a id="res-173"></a>
 
-- Label `focus:avoid-together`; [sections/s4-focus.tex:3134–3144](../sections/s4-focus.tex#L3134); Section 4.9 (Deciding the flow order).
+- Label `focus:avoid-together`; [sections/s4-focus.tex:3151–3161](../sections/s4-focus.tex#L3151); Section 4.9 (Deciding the flow order).
 - Proofs: [sections/app-proofs-focus.tex:5042–5063](../sections/app-proofs-focus.tex#L5042).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.13](#res-169).
@@ -2735,7 +2738,7 @@ $t_2$ and none with $r_1$ and $r_2$.
 
 <a id="res-040"></a>
 
-- Label `def:rank-focus`; [sections/s4-focus.tex:3163–3172](../sections/s4-focus.tex#L3163); Section 4.10 (Rank at a focus).
+- Label `def:rank-focus`; [sections/s4-focus.tex:3180–3189](../sections/s4-focus.tex#L3180); Section 4.10 (Rank at a focus).
 - Fingerprint `b19238d2834552b6`.
 
 ```latex
@@ -2753,9 +2756,10 @@ Nothing is claimed about presentations of $U$ by other points.
 
 <a id="res-041"></a>
 
-- Label `thm:rank-focus`; [sections/s4-focus.tex:3179–3201](../sections/s4-focus.tex#L3179); Section 4.10 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:3210–3223](../sections/s4-focus.tex#L3210).
-- Status: partly Lean: normalRank_minimal, normalRank_attained, focusRank_minimal, focusRank_attained, supportRank_minimal and supportRank_attained (for the largest value, over the flows, of a function invariant under variants, at F_fin, F_GoI and F_1, with an explicit supply of new symbols), at main 603d9447; by hand: the transport to F_[ ] and F_set, the measures of sets of flows in (4), and the proof in the paper
+- Label `thm:rank-focus`; [sections/s4-focus.tex:3196–3218](../sections/s4-focus.tex#L3196); Section 4.10 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:3236–3249](../sections/s4-focus.tex#L3236).
+- Status: partly Lean: Contraction.QuantitativeZeta.normalRank_minimal, Contraction.QuantitativeZeta.normalRank_attained, Contraction.QuantitativeZeta.focusRank_minimal, Contraction.QuantitativeZeta.focusRank_attained, Contraction.QuantitativeZeta.supportRank_minimal and Contraction.QuantitativeZeta.supportRank_attained (for the largest value, over the flows, of a function invariant under variants, at F_fin, F_GoI and F_1, with an explicit supply of new symbols), at main 603d9447; at 5dfe22239, with the same supply, Contraction.QuantitativeZeta.focusWeights_equivalent (the points named in (1) to (3), with the weights of u on the maximal flows of u in (2), at the same foci) and Contraction.QuantitativeZeta.focus_minimises (part (4), for every measure of the set of the flows, counted up to variants, that does not increase when flows are deleted, at the same foci); by hand: the transport to the tests of [III], the foci F_[ ] and F_set, and the proof in the paper
+- Lean: [`Contraction.QuantitativeZeta.normalRank_minimal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L746), [`Contraction.QuantitativeZeta.normalRank_attained`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L900), [`Contraction.QuantitativeZeta.focusRank_minimal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L1082), [`Contraction.QuantitativeZeta.focusRank_attained`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L1112), [`Contraction.QuantitativeZeta.supportRank_minimal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L946), [`Contraction.QuantitativeZeta.supportRank_attained`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L959), [`Contraction.QuantitativeZeta.focusWeights_equivalent`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/FocusMinimisation.lean#L194), [`Contraction.QuantitativeZeta.focus_minimises`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/FocusMinimisation.lean#L302).
 - Cites: [Theorem 4.12](#res-030), [Proposition 4.5](#res-023).
 - Cited by: [Theorem 4.55](#res-043), [Theorem 6.14](#res-070), [Lemma A.27](#res-112).
 - Fingerprint `22bf4c409ef54627`, proofs `6faa369736ac4a51`.
@@ -2788,8 +2792,8 @@ and $U := \cl_\foc\eqto{u}$.
 
 <a id="res-042"></a>
 
-- Label `focus:rank-two`; [sections/s4-focus.tex:3227–3235](../sections/s4-focus.tex#L3227); Section 4.10 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:3241–3254](../sections/s4-focus.tex#L3241).
+- Label `focus:rank-two`; [sections/s4-focus.tex:3253–3261](../sections/s4-focus.tex#L3253); Section 4.10 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:3267–3280](../sections/s4-focus.tex#L3267).
 - Status: partly Lean: finite_capped_support (a finite list of residuals with the same ground instances as all the residuals, at rank at most 2 with bounds on size and height), at main 603d9447; by hand: proof in the paper
 - Cites: [Proposition 2.8](#res-009), [Theorem 3.1](#res-011), [Theorem 3.11](#res-018).
 - Fingerprint `943ef32e80addf43`, proofs `bac410a8b3740e30`.
@@ -2808,8 +2812,8 @@ foci.
 
 <a id="res-043"></a>
 
-- Label `thm:scanner-closures`; [sections/s4-focus.tex:3267–3289](../sections/s4-focus.tex#L3267); Section 4.10 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:3305–3316](../sections/s4-focus.tex#L3305).
+- Label `thm:scanner-closures`; [sections/s4-focus.tex:3293–3315](../sections/s4-focus.tex#L3293); Section 4.10 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:3331–3342](../sections/s4-focus.tex#L3331).
 - Status: partly Lean: Contraction.QuantitativeZeta.scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), Contraction.QuantitativeZeta.scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), Contraction.QuantitativeZeta.split_scanner_weighted_unique, Contraction.QuantitativeZeta.split_scanner_programme_principal_values and Contraction.QuantitativeZeta.split_scanner_coefficient (the hidden split scanner, with e' a new symbol, has one class, whose residual is E_fine up to renaming and whose coefficient is the product of the weights along its path, in (0, infinity)), ResourceScanner.template_linear and ResourceScanner.template_holes (E_fine has 2^D distinct variables), at main 27c46de4; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables
 - Lean: [`Contraction.QuantitativeZeta.scanner_hidden_rank_gap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerObservation.lean#L69), [`Contraction.QuantitativeZeta.scanner_hidden_presentation_rank_lower_bound`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerObservation.lean#L85), [`Contraction.QuantitativeZeta.split_scanner_weighted_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L559), [`Contraction.QuantitativeZeta.split_scanner_programme_principal_values`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L612), [`Contraction.QuantitativeZeta.split_scanner_coefficient`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L796), [`ResourceScanner.template_linear`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L67), [`ResourceScanner.template_holes`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L62).
 - Cites: [Proposition 3.8](#res-015), [Theorem 3.3](#res-013), [Theorem 4.53](#res-041).
@@ -2987,7 +2991,7 @@ symbols lie in $\Sym_P \cup \{\nil\}$.
 
 - Label `thm:bridge`; [sections/s5-automaton.tex:282–293](../sections/s5-automaton.tex#L282); Section 5.3 (A finite set of ground terms).
 - Proofs: [sections/s5-automaton.tex:305–315](../sections/s5-automaton.tex#L305).
-- Status: Lean: for any finite K given as the terms e g for g in a finite type X (the paper's K: X the subtype of the elements of K, e the inclusion), over any set of symbols, Contraction.CyclicWord.bridge_word and Contraction.CyclicWord.bridge_trace_bounds, at c7c798d88; the display with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; that the set of Lemma lem:truncation is such a K, for balanced rules, is that lemma
+- Status: Lean: for any finite K given as the terms e g for g in a finite type X (the paper's K: X the subtype of the elements of K, e the inclusion), over any set of symbols, Contraction.CyclicWord.bridge_word and Contraction.CyclicWord.bridge_trace_bounds, at fcda48b26; the display with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at fcda48b26, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; that the set of Lemma lem:truncation is such a K, for balanced rules, is that lemma
 - Lean: [`Contraction.CyclicWord.bridge_word`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L100), [`Contraction.CyclicWord.bridge_trace_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L121), [`Contraction.CyclicWord.tupleMass_eq_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L84), [`Contraction.CyclicWord.coeff_augmented_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean#L298).
 - Cites: [Lemma 5.4](#res-047), [Proposition 5.2](#res-045).
 - Cited by: [Theorem 5.6](#res-049).
@@ -3011,12 +3015,12 @@ n \, a_n \le \trace(\Omega^n) \le |K| \, n \, a_n.
 <a id="res-049"></a>
 
 - Label `thm:spectral`; [sections/s5-automaton.tex:368–377](../sections/s5-automaton.tex#L368); Section 5.4 (When the scalar is finite).
-- Proofs: [sections/s5-automaton.tex:383–396](../sections/s5-automaton.tex#L383).
-- Status: partly Lean: the equivalence, with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at e623c4baa; by hand: the bounds and the test
-- Lean: [`Contraction.CyclicWord.bridge_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L140).
+- Proofs: [sections/s5-automaton.tex:390–406](../sections/s5-automaton.tex#L390).
+- Status: partly Lean: with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, the equivalence, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at 5b30ca2ba, and the bounds, Contraction.CyclicWord.bridge_logDet_bounds, and the test, Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff, at a4681c5a0, and, with rational weights, that the computable test Contraction.CyclicWord.Spectral.finitenessTest, through the determinant and the adjugate over Q, decides the criterion, Contraction.CyclicWord.adjacency_finitenessTest_iff, at a4681c5a0; by hand: Gaussian elimination decides it, argued in the proof's last sentence
+- Lean: [`Contraction.CyclicWord.bridge_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L140), [`Contraction.CyclicWord.bridge_logDet_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean#L47), [`Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean#L96), [`Contraction.CyclicWord.Spectral.finitenessTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Matrix/NonnegativeMatrices.lean#L261), [`Contraction.CyclicWord.adjacency_finitenessTest_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean#L107).
 - Cites: [Theorem 5.5](#res-048).
 - Cited by: [Remark 5.10](#res-222), [Theorem 5.11](#res-053), [Proposition A.17](#res-102).
-- Fingerprint `cc71032169147959`, proofs `3192cbcaad247e06`.
+- Fingerprint `cc71032169147959`, proofs `73210461f8258c92`.
 
 ```latex
 Let $P$, $K$ and $\Omega$ be as in Theorem~\ref{thm:bridge}. Then $\mval <
@@ -3033,7 +3037,7 @@ rational weights, Gaussian elimination decides it.
 
 <a id="res-050"></a>
 
-- Label `auto:prop:ground`; [sections/s5-automaton.tex:416–422](../sections/s5-automaton.tex#L416); Section 5.4 (When the scalar is finite).
+- Label `auto:prop:ground`; [sections/s5-automaton.tex:426–432](../sections/s5-automaton.tex#L426); Section 5.4 (When the scalar is finite).
 - Status: cited, [II] Theorem "Determinant and execution formula" (the coefficient of the empty configuration); on weighted graphs, Bowen and Lanford, and Seiller 2024, Proposition 1.13; the short proof in the paper is by hand
 - Cited by: [Proposition A.17](#res-102).
 - Fingerprint `beb4e8f94943d594`.
@@ -3050,7 +3054,7 @@ $\mval = -\log\det(1 - \Omega)$ when $\specrad(\Omega) < 1$, and $\mval =
 
 <a id="res-051"></a>
 
-- Label `auto:lem:powers`; [sections/s5-automaton.tex:493–497](../sections/s5-automaton.tex#L493); Section 5.5 (The values).
+- Label `auto:lem:powers`; [sections/s5-automaton.tex:503–507](../sections/s5-automaton.tex#L503); Section 5.5 (The values).
 - Proofs: [sections/app-proofs-automaton.tex:210–249](../sections/app-proofs-automaton.tex#L210).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#res-045).
@@ -3067,7 +3071,7 @@ and every $d \ge 1$, $\omega$ is solvable exactly when $\omega^d$ is.
 
 <a id="res-052"></a>
 
-- Label `thm:rational`; [sections/s5-automaton.tex:516–555](../sections/s5-automaton.tex#L516); Section 5.5 (The values).
+- Label `thm:rational`; [sections/s5-automaton.tex:526–565](../sections/s5-automaton.tex#L526); Section 5.5 (The values).
 - Proofs: [sections/app-proofs-automaton.tex:252–387](../sections/app-proofs-automaton.tex#L252).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.4](#res-047), [Lemma 5.8](#res-051), [Proposition 5.2](#res-045), [Lemma A.14](#res-099), [Proposition 2.8](#res-009), [Theorem 5.3](#res-046).
@@ -3119,7 +3123,7 @@ $1 \le k \le |K|$.
 
 <a id="res-222"></a>
 
-- Label `auto:rem:signed`; [sections/s5-automaton.tex:578–603](../sections/s5-automaton.tex#L578); Section 5.5 (The values).
+- Label `auto:rem:signed`; [sections/s5-automaton.tex:588–613](../sections/s5-automaton.tex#L588); Section 5.5 (The values).
 - Cites: [Definition 5.1](#res-044), [Theorem 5.9](#res-052), [Proposition 5.2](#res-045), [Lemma 5.4](#res-047), [Lemma 5.8](#res-051), [Theorem 5.6](#res-049).
 - Fingerprint `4979400f8865ed7f`.
 
@@ -3154,7 +3158,7 @@ with the real logarithm $\log|\zeta(x)|$ and $i^2 = -1$.
 
 <a id="res-053"></a>
 
-- Label `thm:compare-one`; [sections/s5-automaton.tex:609–626](../sections/s5-automaton.tex#L609); Section 5.5 (The values).
+- Label `thm:compare-one`; [sections/s5-automaton.tex:619–636](../sections/s5-automaton.tex#L619); Section 5.5 (The values).
 - Proofs: [sections/app-proofs-automaton.tex:390–492](../sections/app-proofs-automaton.tex#L390).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.9](#res-052), [Proposition 5.2](#res-045), [Theorem 5.6](#res-049), [Lemma A.14](#res-099), [Theorem 5.3](#res-046).
@@ -3183,7 +3187,7 @@ No bound on the complexity of these procedures is claimed.
 
 <a id="res-054"></a>
 
-- Label `auto:prop:one-stack`; [sections/s5-automaton.tex:668–681](../sections/s5-automaton.tex#L668); Section 5.6 (Beyond balance).
+- Label `auto:prop:one-stack`; [sections/s5-automaton.tex:678–691](../sections/s5-automaton.tex#L678); Section 5.6 (Beyond balance).
 - Proofs: [sections/app-proofs-automaton.tex:495–609](../sections/app-proofs-automaton.tex#L495).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#res-045).
@@ -3208,7 +3212,7 @@ convergence $1$.
 
 <a id="res-055"></a>
 
-- Label `auto:lem:reset`; [sections/s5-automaton.tex:700–710](../sections/s5-automaton.tex#L700); Section 5.6 (Beyond balance).
+- Label `auto:lem:reset`; [sections/s5-automaton.tex:710–720](../sections/s5-automaton.tex#L710); Section 5.6 (Beyond balance).
 - Proofs: [sections/app-proofs-automaton.tex:612–644](../sections/app-proofs-automaton.tex#L612).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 5.14](#res-056), [Example 6.1](#res-057), [Proposition A.17](#res-102), [Lemma A.21](#res-106), [Proposition A.22](#res-107), [Proposition A.23](#res-108).
@@ -3230,7 +3234,7 @@ $\Xi(1) \ge 1$.
 
 <a id="res-056"></a>
 
-- Label `auto:thm:outside`; [sections/s5-automaton.tex:732–767](../sections/s5-automaton.tex#L732); Section 5.6 (Beyond balance).
+- Label `auto:thm:outside`; [sections/s5-automaton.tex:742–777](../sections/s5-automaton.tex#L742); Section 5.6 (Beyond balance).
 - Proofs: [sections/app-proofs-automaton.tex:647–845](../sections/app-proofs-automaton.tex#L647).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.13](#res-055).
@@ -3382,7 +3386,7 @@ Without the bound on the rank, the problems are written with $k =
 
 - Label `dec:transfer`; [sections/s6-deciding.tex:226–242](../sections/s6-deciding.tex#L226); Section 6.2 (Walks and finite supports).
 - Proofs: [sections/s6-deciding.tex:255–272](../sections/s6-deciding.tex#L255).
-- Status: Lean: for any finite set K, given as a finite type X with the partial maps as relations E i, and with solvability read as local solvability, by TranscendentalSyntax.CyclicWord.solvable_iff_local, at main 603d9447, since the hypothesis on K is taken in that form: the display, Contraction.CyclicWord.trace_bounds_of_witness, with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; the criterion, with degree 1 and finitely many indices, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness, at e623c4baa
+- Status: Lean: for any finite set K, given as a finite type X with the partial maps as relations E i, and with solvability read as local solvability, by TranscendentalSyntax.CyclicWord.solvable_iff_local, at main 603d9447, since the hypothesis on K is taken in that form: the display, Contraction.CyclicWord.trace_bounds_of_witness, with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at fcda48b26, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; the criterion, with degree 1 and finitely many indices, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness, at 5b30ca2ba
 - Lean: [`CyclicWord.solvable_iff_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L115), [`Contraction.CyclicWord.trace_bounds_of_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L40), [`Contraction.CyclicWord.tupleMass_eq_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L84), [`Contraction.CyclicWord.coeff_augmented_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean#L298), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L200).
 - Cites: [Definition 5.1](#res-044), [Proposition 5.2](#res-045).
 - Cited by: [Theorem 6.6](#res-062), [Lemma 6.8](#res-064), [Lemma A.19](#res-104).

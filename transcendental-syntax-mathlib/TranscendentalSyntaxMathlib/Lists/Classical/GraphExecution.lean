@@ -36,7 +36,7 @@ step "The inherited symbols" makes it `enc(G ⋈ H)`.
   (`GradedGraph.Encoding.seriesOfEdges_effectiveBoundary_eq_encode`), and Theorem 7.14 follows
   (`GradedGraph.Encoding.hide_encode_add_encode`).
 
-The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Classical/`: `edge`,
+The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Classical/`:
 `seriesOfEdges` and `hide_seriesOfEdges` (`DeterminantFormula.lean`), `GradedGraph`,
 `GradedGraph.vertices`, `GradedGraph.src_mem`, `GradedGraph.tgt_mem`, `GradedGraph.AltPath.weight`,
 `GradedGraph.ExecEdge`, `GradedGraph.finite_order_le`, `GradedGraph.finite_sum_order_le` and
@@ -54,7 +54,8 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Class
 `GradedGraph.Encoding.symbolMatrix`, `GradedGraph.Encoding.constantCoeff_symbolMatrix` and
 `GradedGraph.Encoding.neg_seriesLog_det_symbolMatrix` (`GraphMeasurement.lean`); from
 `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`: `ConfigurationAlgebra` (`Algebra.lean`),
-`hide` (`Expectation.lean`), and `GroundTerm` and `GroundLocation` (`GroundConfigurations.lean`);
+`hide` (`Expectation.lean`), and `GroundTerm`, `GroundLocation` and `edge`
+(`GroundConfigurations.lean`);
 from `TranscendentalSyntaxMathlib/Analysis/`: `Words.WeightedGraph.src`, `Words.WeightedGraph.tgt`
 and `Words.WeightedGraph.weight` (`InteractionGraphs.lean`); and from
 `TranscendentalSyntaxMathlib/Algebra/`: `MatrixSeries.effectiveBoundary`
