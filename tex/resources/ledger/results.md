@@ -571,11 +571,11 @@ balanced flow, whose height is at most the largest height of these flows.
 
 <a id="res-010"></a>
 
-- Label `flows:replace`; [sections/s2-flows.tex:550–585](../sections/s2-flows.tex#L550); Section 2.4 (Paths and cycles).
+- Label `flows:replace`; [sections/s2-flows.tex:550–586](../sections/s2-flows.tex#L550); Section 2.4 (Paths and cycles).
 - Proofs: [sections/app-proofs-flows.tex:157–191](../sections/app-proofs-flows.tex#L157).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 4.9](#res-027), [Lemma 4.10](#res-028), [Lemma 4.15](#res-033), [Lemma A.43](#res-194).
-- Fingerprint `507f5c1643a76226`, proofs `c05d6cd112232d39`.
+- Fingerprint `d922d17b85931928`, proofs `c05d6cd112232d39`.
 
 ```latex
 Let $P$ and $P'$ be programmes, $R$ a set of symbols, $\Gamma$ an
@@ -608,8 +608,9 @@ $(\gamma'_1, s_{\gamma_1}(r_1))$ and $(\gamma'_2, s_{\gamma_2}(r_2))$.
     s_\gamma(r))[\theta_{\Gamma'}\sigma].
   \end{leftdisplay}
   So the unlinked occurrences of $\Gamma$ under $\theta$ form an instance
-  of $\res(\Gamma')$; in particular $\res(\Gamma)$ is an instance of
-  $\res(\Gamma')$.
+  of $\res(\Gamma')$. In particular, if the data $i'_\gamma$, $s_\gamma$
+  and $\rho_\gamma$ satisfy the first display for $\theta = \theta_\Gamma$,
+  then $\res(\Gamma)$ is an instance of $\res(\Gamma')$.
 
 \end{enumerate}
 ```
@@ -2987,7 +2988,7 @@ symbols lie in $\Sym_P \cup \{\nil\}$.
 
 - Label `thm:bridge`; [sections/s5-automaton.tex:282–293](../sections/s5-automaton.tex#L282); Section 5.3 (A finite set of ground terms).
 - Proofs: [sections/s5-automaton.tex:305–315](../sections/s5-automaton.tex#L305).
-- Status: Lean: for any finite K given as the terms e g for g in a finite type X (the paper's K: X the subtype of the elements of K, e the inclusion), over any set of symbols, Contraction.CyclicWord.bridge_word and Contraction.CyclicWord.bridge_trace_bounds, at c7c798d88; the display with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; that the set of Lemma lem:truncation is such a K, for balanced rules, is that lemma
+- Status: Lean: for any finite K given as the terms e g for g in a finite type X (the paper's K: X the subtype of the elements of K, e the inclusion), over any set of symbols, Contraction.CyclicWord.bridge_word and Contraction.CyclicWord.bridge_trace_bounds, at fcda48b26; the display with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at fcda48b26, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; that the set of Lemma lem:truncation is such a K, for balanced rules, is that lemma
 - Lean: [`Contraction.CyclicWord.bridge_word`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L100), [`Contraction.CyclicWord.bridge_trace_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L121), [`Contraction.CyclicWord.tupleMass_eq_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L84), [`Contraction.CyclicWord.coeff_augmented_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean#L298).
 - Cites: [Lemma 5.4](#res-047), [Proposition 5.2](#res-045).
 - Cited by: [Theorem 5.6](#res-049).
@@ -3012,7 +3013,7 @@ n \, a_n \le \trace(\Omega^n) \le |K| \, n \, a_n.
 
 - Label `thm:spectral`; [sections/s5-automaton.tex:368–377](../sections/s5-automaton.tex#L368); Section 5.4 (When the scalar is finite).
 - Proofs: [sections/s5-automaton.tex:390–406](../sections/s5-automaton.tex#L390).
-- Status: partly Lean: with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, the equivalence, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at e623c4baa, and the bounds, Contraction.CyclicWord.bridge_logDet_bounds, and the test, Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff, at a4681c5a0, and, with rational weights, that the computable test Contraction.CyclicWord.Spectral.finitenessTest, through the determinant and the adjugate over Q, decides the criterion, Contraction.CyclicWord.adjacency_finitenessTest_iff, at a4681c5a0; by hand: Gaussian elimination decides it, argued in the proof's last sentence
+- Status: partly Lean: with degree 1 and finitely many indices, over any set of symbols, for any finite K given as in the bridge, the equivalence, Contraction.CyclicWord.bridge_finite_iff_spectralRadius, at 5b30ca2ba, and the bounds, Contraction.CyclicWord.bridge_logDet_bounds, and the test, Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff, at a4681c5a0, and, with rational weights, that the computable test Contraction.CyclicWord.Spectral.finitenessTest, through the determinant and the adjugate over Q, decides the criterion, Contraction.CyclicWord.adjacency_finitenessTest_iff, at a4681c5a0; by hand: Gaussian elimination decides it, argued in the proof's last sentence
 - Lean: [`Contraction.CyclicWord.bridge_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Bridge.lean#L140), [`Contraction.CyclicWord.bridge_logDet_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean#L47), [`Contraction.CyclicWord.adjacency_spectralRadius_lt_one_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean#L96), [`Contraction.CyclicWord.Spectral.finitenessTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Matrix/NonnegativeMatrices.lean#L261), [`Contraction.CyclicWord.adjacency_finitenessTest_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Finiteness.lean#L107).
 - Cites: [Theorem 5.5](#res-048).
 - Cited by: [Remark 5.10](#res-222), [Theorem 5.11](#res-053), [Proposition A.17](#res-102).
@@ -3382,7 +3383,7 @@ Without the bound on the rank, the problems are written with $k =
 
 - Label `dec:transfer`; [sections/s6-deciding.tex:226–242](../sections/s6-deciding.tex#L226); Section 6.2 (Walks and finite supports).
 - Proofs: [sections/s6-deciding.tex:255–272](../sections/s6-deciding.tex#L255).
-- Status: Lean: for any finite set K, given as a finite type X with the partial maps as relations E i, and with solvability read as local solvability, by TranscendentalSyntax.CyclicWord.solvable_iff_local, at main 603d9447, since the hypothesis on K is taken in that form: the display, Contraction.CyclicWord.trace_bounds_of_witness, with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at c7c798d88, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; the criterion, with degree 1 and finitely many indices, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness, at e623c4baa
+- Status: Lean: for any finite set K, given as a finite type X with the partial maps as relations E i, and with solvability read as local solvability, by TranscendentalSyntax.CyclicWord.solvable_iff_local, at main 603d9447, since the hypothesis on K is taken in that form: the display, Contraction.CyclicWord.trace_bounds_of_witness, with n a_n read as tupleMass R w (n - 1), by Contraction.CyclicWord.tupleMass_eq_wordSum, at fcda48b26, and Contraction.CyclicWord.coeff_augmented_wordSum, at main 603d9447; the criterion, with degree 1 and finitely many indices, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness, at 5b30ca2ba
 - Lean: [`CyclicWord.solvable_iff_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L115), [`Contraction.CyclicWord.trace_bounds_of_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L40), [`Contraction.CyclicWord.tupleMass_eq_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L84), [`Contraction.CyclicWord.coeff_augmented_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean#L298), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius_of_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L200).
 - Cites: [Definition 5.1](#res-044), [Proposition 5.2](#res-045).
 - Cited by: [Theorem 6.6](#res-062), [Lemma 6.8](#res-064), [Lemma A.19](#res-104).
