@@ -8273,12 +8273,12 @@
     {
      "name": "Contraction.hide_seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 660
+     "line": 663
     },
     {
      "name": "Contraction.seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 624
+     "line": 627
     },
     {
      "name": "Contraction.edge",
@@ -8288,12 +8288,12 @@
     {
      "name": "Contraction.hide_seriesOfEdges_X_smul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 704
+     "line": 707
     },
     {
      "name": "Contraction.map_forgetLabelsAlg_algebraExecution_seriesOfEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 734
+     "line": 755
     },
     {
      "name": "Contraction.groundAlgHom",
@@ -8308,7 +8308,7 @@
     {
      "name": "Contraction.coefficientwise_locExp_seriesExp_groundEdges",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Classical/DeterminantFormula.lean",
-     "line": 465
+     "line": 468
     }
    ],
    "proofs": [
