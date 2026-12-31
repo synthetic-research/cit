@@ -1580,13 +1580,13 @@
    "section": "4.5",
    "section_title": "The normal form",
    "status_class": "Lean",
-   "status": "Lean: a finite flat point read as a finite family of flows packed as terms, two of them the same when their coefficients agree on every class up to variants, and the coefficient of the empty configuration not modelled: indexed_normal_iff (part (2)) at main 603d9447; at 9f4256f5b, indexedZeta_normalSupport with aggregate_normalSupport (part (1), first clause), indexedZeta_eq_of_indexedNormal (part (1), second clause), aggregate_normalSupport and indexedNormal_normalSupport (part (3), existence), normal_unique (part (3), uniqueness), aggregate_eq_indexedNormal and normal_minimises (part (4), for the measures of the coefficients that cannot grow when classes are deleted), flowNumber_normal_le (the number of flows) and normalRank_minimal with indexed_normal_iff (the rank, of a presentation); part (2), uniqueness in part (3) and part (4) with an explicit supply of new symbols",
+   "status": "Lean: a finite flat point read as a finite family of flows packed as terms, two of them the same when their coefficients agree on every class up to variants, and the coefficient of the empty configuration not modelled: indexed_normal_iff (part (2)) and normalRank_minimal with indexed_normal_iff (the rank, of a presentation) at main 603d9447; at 9f4256f5b, indexedZeta_normalSupport with aggregate_normalSupport (part (1), first clause), indexedZeta_eq_of_indexedNormal (part (1), second clause), indexedZeta_normalSupport, aggregate_normalSupport and indexedNormal_normalSupport (part (3), existence), normal_unique (part (3), uniqueness), aggregate_eq_indexedNormal and normal_minimises (part (4), for the measures of the coefficients that cannot grow when classes are deleted) and flowNumber_normal_le (the number of flows); part (2), uniqueness in part (3) and part (4) with an explicit supply of new symbols",
    "lean": [],
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 595,
-     "end_line": 621
+     "line": 596,
+     "end_line": 622
     }
    ],
    "cites": [],
@@ -1612,8 +1612,8 @@
    "title": "Rerouting for tests",
    "label": "focus:rerouting",
    "file": "sections/s4-focus.tex",
-   "line": 656,
-   "end_line": 662,
+   "line": 657,
+   "end_line": 663,
    "section": "4.5",
    "section_title": "The normal form",
    "status_class": "partly Lean",
@@ -1650,8 +1650,8 @@
    "title": "Marked support",
    "label": "focus:marked-support",
    "file": "sections/s4-focus.tex",
-   "line": 712,
-   "end_line": 728,
+   "line": 713,
+   "end_line": 729,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "by hand",
@@ -1660,8 +1660,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 731,
-     "end_line": 750
+     "line": 732,
+     "end_line": 751
     }
    ],
    "cites": [
@@ -1685,8 +1685,8 @@
    "title": "Normal form at a focus",
    "label": "def:normal-at-focus",
    "file": "sections/s4-focus.tex",
-   "line": 781,
-   "end_line": 796,
+   "line": 782,
+   "end_line": 797,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "none",
@@ -1711,8 +1711,8 @@
    "title": "Transport",
    "label": "thm:transport",
    "file": "sections/s4-focus.tex",
-   "line": 836,
-   "end_line": 851,
+   "line": 837,
+   "end_line": 852,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "partly Lean",
@@ -1721,13 +1721,13 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 859,
-     "end_line": 876
+     "line": 860,
+     "end_line": 877
     },
     {
      "file": "sections/s4-focus.tex",
-     "line": 1078,
-     "end_line": 1103
+     "line": 1079,
+     "end_line": 1104
     }
    ],
    "cites": [
@@ -1756,8 +1756,8 @@
    "title": "Supports",
    "label": "focus:support",
    "file": "sections/s4-focus.tex",
-   "line": 896,
-   "end_line": 914,
+   "line": 897,
+   "end_line": 915,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "by hand",
@@ -1766,8 +1766,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 917,
-     "end_line": 934
+     "line": 918,
+     "end_line": 935
     }
    ],
    "cites": [
@@ -1788,8 +1788,8 @@
    "title": "The flow order",
    "label": "focus:def-flow-order",
    "file": "sections/s4-focus.tex",
-   "line": 985,
-   "end_line": 989,
+   "line": 986,
+   "end_line": 990,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "none",
@@ -1812,8 +1812,8 @@
    "title": "Replacement",
    "label": "focus:replacement",
    "file": "sections/s4-focus.tex",
-   "line": 996,
-   "end_line": 1002,
+   "line": 997,
+   "end_line": 1003,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "by hand",
@@ -1822,8 +1822,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1005,
-     "end_line": 1015
+     "line": 1006,
+     "end_line": 1016
     }
    ],
    "cites": [
@@ -1847,8 +1847,8 @@
    "title": "Padding",
    "label": "focus:padding",
    "file": "sections/s4-focus.tex",
-   "line": 1017,
-   "end_line": 1024,
+   "line": 1018,
+   "end_line": 1025,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "by hand",
@@ -1857,8 +1857,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1027,
-     "end_line": 1032
+     "line": 1028,
+     "end_line": 1033
     }
    ],
    "cites": [],
@@ -1879,8 +1879,8 @@
    "title": "Order at a focus",
    "label": "thm:order",
    "file": "sections/s4-focus.tex",
-   "line": 1034,
-   "end_line": 1060,
+   "line": 1035,
+   "end_line": 1061,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "by hand",
@@ -1921,8 +1921,8 @@
    "title": "Rectangle probes",
    "label": "focus:rectangle-probe",
    "file": "sections/s4-focus.tex",
-   "line": 1159,
-   "end_line": 1169,
+   "line": 1160,
+   "end_line": 1170,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1931,8 +1931,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1172,
-     "end_line": 1182
+     "line": 1173,
+     "end_line": 1183
     }
    ],
    "cites": [
@@ -1956,8 +1956,8 @@
    "title": "Pattern probes",
    "label": "focus:pattern-probe",
    "file": "sections/s4-focus.tex",
-   "line": 1184,
-   "end_line": 1192,
+   "line": 1185,
+   "end_line": 1193,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1966,8 +1966,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1195,
-     "end_line": 1209
+     "line": 1196,
+     "end_line": 1210
     }
    ],
    "cites": [
@@ -1993,8 +1993,8 @@
    "title": "The flow order",
    "label": "focus:flow-chain",
    "file": "sections/s4-focus.tex",
-   "line": 1211,
-   "end_line": 1229,
+   "line": 1212,
+   "end_line": 1230,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2051,8 +2051,8 @@
    "title": "Patterns",
    "label": "focus:patterns",
    "file": "sections/s4-focus.tex",
-   "line": 1277,
-   "end_line": 1290,
+   "line": 1278,
+   "end_line": 1291,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2094,8 +2094,8 @@
    "title": "A constant factor",
    "label": "focus:constant-factor",
    "file": "sections/s4-focus.tex",
-   "line": 1313,
-   "end_line": 1325,
+   "line": 1314,
+   "end_line": 1326,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2130,8 +2130,8 @@
    "title": "Rectangular anchors",
    "label": "focus:anchors",
    "file": "sections/s4-focus.tex",
-   "line": 1365,
-   "end_line": 1393,
+   "line": 1366,
+   "end_line": 1394,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2172,8 +2172,8 @@
    "title": "Rectangular cases",
    "label": "focus:rectangular-cases",
    "file": "sections/s4-focus.tex",
-   "line": 1423,
-   "end_line": 1429,
+   "line": 1424,
+   "end_line": 1430,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2182,8 +2182,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1432,
-     "end_line": 1441
+     "line": 1433,
+     "end_line": 1442
     }
    ],
    "cites": [
@@ -2210,8 +2210,8 @@
    "title": "Two flows above",
    "label": "focus:two-flows",
    "file": "sections/s4-focus.tex",
-   "line": 1447,
-   "end_line": 1456,
+   "line": 1448,
+   "end_line": 1457,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2243,8 +2243,8 @@
    "title": "One unanchored flow",
    "label": "focus:one-unanchored",
    "file": "sections/s4-focus.tex",
-   "line": 1498,
-   "end_line": 1507,
+   "line": 1499,
+   "end_line": 1508,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2280,8 +2280,8 @@
    "title": "A half-ground pair",
    "label": "focus:half-ground",
    "file": "sections/s4-focus.tex",
-   "line": 1517,
-   "end_line": 1535,
+   "line": 1518,
+   "end_line": 1536,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2318,8 +2318,8 @@
    "title": "A linear bound",
    "label": "focus:linear-bound",
    "file": "sections/s4-focus.tex",
-   "line": 1546,
-   "end_line": 1568,
+   "line": 1547,
+   "end_line": 1569,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2359,8 +2359,8 @@
    "title": "The least constant",
    "label": "focus:least-constant",
    "file": "sections/s4-focus.tex",
-   "line": 1590,
-   "end_line": 1608,
+   "line": 1591,
+   "end_line": 1609,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2398,8 +2398,8 @@
    "title": "Overloaded pairs",
    "label": "focus:overloaded",
    "file": "sections/s4-focus.tex",
-   "line": 1648,
-   "end_line": 1697,
+   "line": 1649,
+   "end_line": 1698,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2471,8 +2471,8 @@
    "title": "Scaled tests",
    "label": "focus:scaled",
    "file": "sections/s4-focus.tex",
-   "line": 1751,
-   "end_line": 1765,
+   "line": 1752,
+   "end_line": 1766,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2506,8 +2506,8 @@
    "title": "Rational tests",
    "label": "focus:rational-tests",
    "file": "sections/s4-focus.tex",
-   "line": 1787,
-   "end_line": 1801,
+   "line": 1788,
+   "end_line": 1802,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2536,8 +2536,8 @@
    "title": "Special cases",
    "label": "focus:flow-special",
    "file": "sections/s4-focus.tex",
-   "line": 1826,
-   "end_line": 1846,
+   "line": 1827,
+   "end_line": 1847,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2573,8 +2573,8 @@
    "title": "A tape test",
    "label": "focus:tape",
    "file": "sections/s4-focus.tex",
-   "line": 1875,
-   "end_line": 1899,
+   "line": 1876,
+   "end_line": 1900,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2612,8 +2612,8 @@
    "title": "Segments",
    "label": "focus:segments",
    "file": "sections/s4-focus.tex",
-   "line": 1995,
-   "end_line": 2024,
+   "line": 1996,
+   "end_line": 2025,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2648,8 +2648,8 @@
    "title": "Two sides",
    "label": "focus:two-sided",
    "file": "sections/s4-focus.tex",
-   "line": 2057,
-   "end_line": 2069,
+   "line": 2058,
+   "end_line": 2070,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2680,8 +2680,8 @@
    "title": "Transport on both sides",
    "label": "focus:sandwich",
    "file": "sections/s4-focus.tex",
-   "line": 2082,
-   "end_line": 2087,
+   "line": 2083,
+   "end_line": 2088,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2690,8 +2690,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2090,
-     "end_line": 2098
+     "line": 2091,
+     "end_line": 2099
     },
     {
      "file": "sections/app-proofs-focus.tex",
@@ -2722,8 +2722,8 @@
    "title": "Pairs through other flows",
    "label": "focus:other-flows",
    "file": "sections/s4-focus.tex",
-   "line": 2100,
-   "end_line": 2156,
+   "line": 2101,
+   "end_line": 2157,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2757,8 +2757,8 @@
    "title": "Bulk tests",
    "label": "focus:bulk",
    "file": "sections/s4-focus.tex",
-   "line": 2197,
-   "end_line": 2233,
+   "line": 2198,
+   "end_line": 2234,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2795,8 +2795,8 @@
    "title": "Few slots",
    "label": "focus:few-slots",
    "file": "sections/s4-focus.tex",
-   "line": 2265,
-   "end_line": 2289,
+   "line": 2266,
+   "end_line": 2290,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2805,8 +2805,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2292,
-     "end_line": 2328
+     "line": 2293,
+     "end_line": 2329
     }
    ],
    "cites": [
@@ -2833,8 +2833,8 @@
    "title": "One clause",
    "label": "focus:one-clause",
    "file": "sections/s4-focus.tex",
-   "line": 2360,
-   "end_line": 2376,
+   "line": 2361,
+   "end_line": 2377,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2869,8 +2869,8 @@
    "title": "Two diagonal flows",
    "label": "focus:diagonal",
    "file": "sections/s4-focus.tex",
-   "line": 2419,
-   "end_line": 2535,
+   "line": 2420,
+   "end_line": 2536,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2979,8 +2979,8 @@
    "title": "Counting the clashes",
    "label": "focus:clash-count",
    "file": "sections/s4-focus.tex",
-   "line": 2662,
-   "end_line": 2671,
+   "line": 2663,
+   "end_line": 2672,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -3014,8 +3014,8 @@
    "title": "Reaching $K_<$",
    "label": "focus:reach-below",
    "file": "sections/s4-focus.tex",
-   "line": 2787,
-   "end_line": 2812,
+   "line": 2788,
+   "end_line": 2813,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -3052,8 +3052,8 @@
    "title": "The least constant below $g$",
    "label": "focus:least-below",
    "file": "sections/s4-focus.tex",
-   "line": 2815,
-   "end_line": 2826,
+   "line": 2816,
+   "end_line": 2827,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -3087,8 +3087,8 @@
    "title": "Permuted symbols",
    "label": "focus:permuted",
    "file": "sections/s4-focus.tex",
-   "line": 2843,
-   "end_line": 2873,
+   "line": 2844,
+   "end_line": 2874,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -3123,8 +3123,8 @@
    "title": "Separation problems",
    "label": "focus:separation",
    "file": "sections/s4-focus.tex",
-   "line": 2908,
-   "end_line": 2930,
+   "line": 2909,
+   "end_line": 2931,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -3159,8 +3159,8 @@
    "title": "Deciding the flow order",
    "label": "focus:deciding",
    "file": "sections/s4-focus.tex",
-   "line": 2933,
-   "end_line": 2972,
+   "line": 2934,
+   "end_line": 2973,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -3194,8 +3194,8 @@
    "title": "Linear terms to meet",
    "label": "focus:linear-positives",
    "file": "sections/s4-focus.tex",
-   "line": 3005,
-   "end_line": 3056,
+   "line": 3006,
+   "end_line": 3057,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -3229,8 +3229,8 @@
    "title": "Heights with fixed variables",
    "label": "focus:sep-heights",
    "file": "sections/s4-focus.tex",
-   "line": 3083,
-   "end_line": 3105,
+   "line": 3084,
+   "end_line": 3106,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -3262,8 +3262,8 @@
    "title": "Avoiding together",
    "label": "focus:avoid-together",
    "file": "sections/s4-focus.tex",
-   "line": 3144,
-   "end_line": 3154,
+   "line": 3145,
+   "end_line": 3155,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -3294,8 +3294,8 @@
    "title": "Rank at a focus",
    "label": "def:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 3173,
-   "end_line": 3182,
+   "line": 3174,
+   "end_line": 3183,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "none",
@@ -3318,18 +3318,18 @@
    "title": "Rank at a focus",
    "label": "thm:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 3189,
-   "end_line": 3211,
+   "line": 3190,
+   "end_line": 3212,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
-   "status": "partly Lean: normalRank_minimal, normalRank_attained, focusRank_minimal, focusRank_attained, supportRank_minimal and supportRank_attained (for the largest value, over the flows, of a function invariant under variants, at F_fin, F_GoI and F_1, with an explicit supply of new symbols), at main 603d9447; at 5dfe22239, focusWeights_equivalent (the points named in (1) to (3), with the weights of u on the maximal flows of u in (2), at the same foci) and focus_minimises (part (4), for every measure of the set of the flows, counted up to variants, that does not increase when flows are deleted, at the same foci, with the same supply); by hand: the transport to F_[ ] and F_set, and the proof in the paper",
+   "status": "partly Lean: normalRank_minimal, normalRank_attained, focusRank_minimal, focusRank_attained, supportRank_minimal and supportRank_attained (for the largest value, over the flows, of a function invariant under variants, at F_fin, F_GoI and F_1, with an explicit supply of new symbols), at main 603d9447; at 5dfe22239, with the same supply, focusWeights_equivalent (the points named in (1) to (3), with the weights of u on the maximal flows of u in (2), at the same foci) and focus_minimises (part (4), for every measure of the set of the flows, counted up to variants, that does not increase when flows are deleted, at the same foci); by hand: the transport to the tests of [III], the foci F_[ ] and F_set, and the proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3224,
-     "end_line": 3237
+     "line": 3225,
+     "end_line": 3238
     }
    ],
    "cites": [
@@ -3355,8 +3355,8 @@
    "title": "Hidden rank two",
    "label": "focus:rank-two",
    "file": "sections/s4-focus.tex",
-   "line": 3241,
-   "end_line": 3249,
+   "line": 3242,
+   "end_line": 3250,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -3365,8 +3365,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3255,
-     "end_line": 3268
+     "line": 3256,
+     "end_line": 3269
     }
    ],
    "cites": [
@@ -3389,8 +3389,8 @@
    "title": "The scanner at the five foci",
    "label": "thm:scanner-closures",
    "file": "sections/s4-focus.tex",
-   "line": 3281,
-   "end_line": 3303,
+   "line": 3282,
+   "end_line": 3304,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -3435,8 +3435,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3319,
-     "end_line": 3330
+     "line": 3320,
+     "end_line": 3331
     }
    ],
    "cites": [

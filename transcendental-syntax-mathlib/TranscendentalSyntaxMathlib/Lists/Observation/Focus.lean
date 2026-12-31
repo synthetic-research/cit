@@ -697,7 +697,8 @@ theorem unit_focus_all_iff [Fintype I] [Fintype J]
 end Focus
 
 
-/-! ## Least rank of a finite flat point (Theorem 4.53(1)–(2), RES-041; Theorem 4.8(4), RES-026)
+/-! ## Least rank of a finite flat point
+(Theorem 4.53(1)–(2), RES-041; Theorem 4.8(1), (3) and (4), RES-026)
 
 Rank uses the maximum of a variant-invariant resource measure.
 The nonzero canonical representatives are necessary in every
