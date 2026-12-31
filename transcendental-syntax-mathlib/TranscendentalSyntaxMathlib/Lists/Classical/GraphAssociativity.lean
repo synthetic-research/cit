@@ -1,7 +1,7 @@
 import TranscendentalSyntaxMathlib.Lists.Classical.GraphTrefoil
 
 /-!
-# Associativity of graph execution
+# Associativity of graph execution, up to total weights
 
 Paper II, Theorem 7.16 (ALG-108), its total weights: for the graphs `F`, `G` and `H` at three
 distinct indices of a family of graded graphs without triple vertices, the three iterated graph
