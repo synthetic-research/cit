@@ -29,15 +29,26 @@ and at commit \texttt{9fe74891} for Theorem~\ref{thm:representation} and
 Corollary~\ref{cor:executions}, and at commit \texttt{95884f02} for
 Theorem~\ref{thm:substitution}, and at commit \texttt{55304f30} for
 Lemma~\ref{lem:rerouting} and Theorem~\ref{thm:masking},
-and at commit \texttt{af1adab2} for all of Lemma~\ref{lem:transport} and
+and at commit \texttt{e351704d} for all of Lemma~\ref{lem:transport} and
 Proposition~\ref{prop:groupoid}, over groupoids over $\Rc$ on finite types
 of positions,
-and at commit \texttt{3f476b2c} for all of Lemma~\ref{lem:stellar-system},
+and at commit \texttt{82ee9093} for all of Lemma~\ref{lem:stellar-system},
 on finite types of positions,
-and at commit \texttt{e49353fa} for the last sentence of
+and at commit \texttt{a00f3c0f} for the last sentence of
 Corollary~\ref{cor:sums}, on finite types of positions,
-and at commits \texttt{27cd76cd} and \texttt{27a6d138} for part of
-Lemma~\ref{staging:lem:stellar-reading},
+and at commit \texttt{a4449a95} for all of
+Lemma~\ref{staging:lem:stellar-reading}, over groupoids over $\Rc$ on
+finite types of positions,
+and at commits \texttt{27cd76cd} and \texttt{27a6d138} for the programmes of
+Paper~II in Lemma~\ref{staging:lem:stellar-reading},
+and at commit \texttt{1327e8a9} for Proposition~\ref{prop:execution-programme}
+and Lemma~\ref{lem:A2}, over groupoids over $\Rc$ on finite types of
+positions, and for the last sentence of Corollary~\ref{cor:sums} read over
+$\Rc$,
+and at commit \texttt{f64a772e} for Theorem~\ref{thm:staging} over groupoids
+over $\Rc$ on finite types of positions, but for expansion and collapse
+themselves, and at commits \texttt{9a2492b8}, \texttt{e645ce71} and
+\texttt{502f1644} for its general form, (i) and (ii),
 and at commit \texttt{6afc9a01} for Lemmas~\ref{lem:transport},
 \ref{context:lem-required-labels}, \ref{context:lem-merging}
 and~\ref{context:lem-labels}, and at commit \texttt{3db005e6} for the
@@ -141,6 +152,10 @@ Proposition~\ref{prop:groupoid} & package, F7 &
   elements of the accepted sets of links; also, by F7, for plain
   programmes, the plain residuals of isomorphic interactions are
   variants \\
+Proposition~\ref{prop:execution-programme}; Lemma~\ref{lem:A2} & package &
+  for every programme over $\Rc$ on finite types of positions; the lemma,
+  with $G_*$ for every map $(G, a)$ over $\Rc$ between groupoids over
+  $\Rc$ in one universe, an equivalence when $G$ is one \\
 Proposition~\ref{prop:private-execution} & F45 &
   the labelled lists; the requirement and its pruning are by hand \\
 \midrule
@@ -155,12 +170,14 @@ Lemma~\ref{lem:stellar-system} & package &
   of the linear contraction system of labelled configurations of
   Paper~II \compII{} \\
 Lemma~\ref{staging:lem:stellar-reading} & package &
-  for the programmes of Paper~II \compII{}, with weights in a field and
-  positions in one infinite type, read over the $\Rk$ of its linear
-  contraction system of labelled configurations: the bijection of the
-  objects, the same morphisms and the residuals, the weights and degrees
-  equal by definition; the lemma for $\Rc$ on finite types of positions
-  and every groupoid over $\Rc$ is by hand \\
+  for every groupoid over $\Rc$, a programme being one, with $\Rc$ on
+  finite types of positions, read over $\Rk$ of stellar resolution, and
+  the two displays read as the reading, a functor that is full and
+  faithful and a bijection of the objects; also, at commits
+  \texttt{27cd76cd} and \texttt{27a6d138}, for the
+  programmes of Paper~II \compII{}, with weights in a field and positions
+  in one infinite type, read over the $\Rk$ of its linear contraction
+  system of labelled configurations \\
 Theorem~\ref{thm:one-configuration}; Lemma~\ref{lem:selection-monoid}(1);
   Lemma~\ref{staging:lem:maps}(1) and part of~(2), for $\Econf_\sel$ & package &
   the theorem as stated, for every contraction system with \textup{(C1)},
@@ -223,7 +240,9 @@ Lemma~\ref{lem:inert}; Corollary~\ref{cor:sums} & package &
   resolution, for programmes whose clauses carry no groups and requirements
   that contain what their labels require, that the label of a survivor of a
   class representative is not in the requirement; the rest of that
-  sentence is by hand \\
+  sentence is by hand; also, at commit \texttt{1327e8a9}, the last sentence
+  read over $\Rc$, for groupoids over $\Rc$ on finite types of positions,
+  with $\iota_W$ over $\Rc$ the one over $\Rk$ through the reading \\
 Theorem~\ref{thm:multiplicities}(1), (2) and~(4) & package &
   as stated, for every contraction system with \textup{(C1)}--\textup{(C4)}
   and every groupoid over $\Rk$; with $\Expand$ and $\Collapse$ those of
@@ -268,7 +287,14 @@ Theorem~\ref{thm:staging} & package &
   for $X$ whose groups are trivial and $W$ free of $A$: expansion is an
   equivalence of groupoids from $\Int_B(X_A + W)$ onto
   $\Int_{A \cup B}(X + W)$, with collapse as its quasi-inverse, that keeps
-  weights and degrees, and residuals up to variants \\
+  weights and degrees, and residuals up to variants; for programmes over
+  $\Rc$ on finite types of positions, with groups, and $W$ free of $A$, a
+  map over $\Rc$ from $\Int_B(X_A + W)$ to $\Int_{A \cup B}(X + W)$, built
+  from $\Theta$ through the readings, that is an equivalence and keeps
+  weights and degrees, and the three equivalences that follow; the general
+  form, (i) and (ii), for every contraction system with
+  \textup{(C1)}--\textup{(C4)}, with the remark of (ii) on stellar
+  resolution from Lemma~\ref{lem:stellar-system} \\
 Corollary~\ref{cor:one-execution} & package &
   for programmes whose groups are trivial and whose requirements are
   presented, with (2) and~(3) for $A \subseteq B$; the rest is by hand \\

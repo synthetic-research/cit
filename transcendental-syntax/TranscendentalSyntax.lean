@@ -78,6 +78,7 @@ import TranscendentalSyntax.Width.Chains.OverlayAddresses
 import TranscendentalSyntax.Width.Chains.PathClosure
 import TranscendentalSyntax.Width.BinaryClauses.CappedProgrammes
 import TranscendentalSyntax.Width.BinaryClauses.Replacement
+import TranscendentalSyntax.Width.BinaryClauses.SignedReplacement
 import TranscendentalSyntax.Width.BinaryClauses.Size
 import TranscendentalSyntax.Width.Patterns.FiniteSupport
 import TranscendentalSyntax.Width.Patterns.ProbeShape

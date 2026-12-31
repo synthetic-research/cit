@@ -9,9 +9,9 @@ section by section; the status line of each result, where it appears, is
 the authority. Two folders accompany the source of this paper. The folder
 \texttt{record} lists the Lean declarations that the status lines name,
 at commit \texttt{603d9447} of the main branch of the Lean library of
-this series or at the later commit that the status line gives: $274$ of
+this series or at the later commit that the status line gives: $284$ of
 them with what each states in the terms of this paper and where its
-scope differs from the statement of the paper, and the $84$ others with
+scope differs from the statement of the paper, and the $88$ others with
 their places; it also describes each computed
 check, with its counts and the time of one run. The folder
 \texttt{checks} holds the $51$ scripts of the checks and their recorded
@@ -71,7 +71,7 @@ Lean & Computed & By hand\\
   Balanced flows of rank at most $1$, and at most $2$, are closed
   under paths and execution; depths along paths; products in stages;
   products of balanced flows of any rank are balanced, with their height
-  and, for two flows, their rank ($9$).
+  and, for two flows, their rank; replacing instances ($15$).
   & Products in stages against the unification of all the links of a
   word, with a negative control for closing ($1$ script).
   & Paths and cycles
@@ -115,11 +115,13 @@ Lean & Computed & By hand\\
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:automaton}, \nameref{sec:automaton}}}\\*[2pt]
   Cyclic words and their local equations; a finite set of ground
   terms; closed paths; the bridge, for any finite set that keeps every
-  word; finiteness through the spectral radius, for the same sets ($9$).
+  word; finiteness through the spectral radius, with its bounds and its
+  test, decided over the rationals, for the same sets ($13$).
   & Parts (2) and (3) of Theorem~\ref{thm:automaton} on random words,
   against the unification of their paths and cycles (the script of
   Section~\ref{sec:flows}).
-  & The symbolic automaton; the rationality of the zeta function; the
+  & The symbolic automaton; that Gaussian elimination decides the test of
+  Theorem~\ref{thm:spectral}; the rationality of the zeta function; the
   comparison with $1$.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:deciding}, \nameref{sec:deciding}}}\\*[2pt]
   Lemma~\ref{dec:transfer}, for any finite set with partial maps: the
